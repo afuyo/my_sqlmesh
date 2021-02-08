@@ -1,0 +1,27 @@
+apiVersion: bi-factory.tryg.com/v1alpha1
+kind: BIComponent
+metadata:
+  name: sample_project  # unique + immutable (non-enforced)
+spec:
+  project:
+    name: sample_project # unique + immutable (non-enforced), NEEDS to be the same as parent folder name if using scripts
+
+  kafka:  # unique + immutable (non-enforced)
+    topics:
+      avro:
+        - RAW.my-topic-1
+
+  database:
+    type: azure_sql
+    ad_users:  # additions to this list can be included in-place, removals require recreate
+      - Azure_CAP_DevOps
+      - me.myself@tryg.no
+    scripts:
+      - name: my-recurring-script  # naming: (characters and "-")
+        entrypoint: echo placeholder_recurring
+        schedule:
+          cron: "*/30 * * * *"
+      - name: qualtrics-initial-authorization
+        entrypoint: echo placeholder_single_run
+        schedule:
+          priority: 1  # runs on db startup before cron jobs - higher number = higher priority, defaults to 0

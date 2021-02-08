@@ -1,0 +1,194 @@
+import os
+import re
+
+from root_file import ROOT_DIR
+
+blacklist = ["tmp", "framework"]
+root_folders = None
+
+p = re.compile('([a-zA-Z]+(?:_[a-zA-Z]+)*)')  # words with underscore, starting with a character
+for _, dirs, _ in os.walk(ROOT_DIR):
+    root_folders = [x for x in dirs if (x not in blacklist) and p.match(x)]
+    break
+
+build_spec = """
+variables:
+  DOCKER_API_VERSION: "1.39"
+  DOCKER_HOST: tcp://docker:2375/
+  DOCKER_DRIVER: overlay2
+  DOCKER_REGISTRY: "capcr.azurecr.io"
+
+  PROJECT_PREFIX: "bi-factory"
+  RUNNER_IMAGE: "$PROJECT_PREFIX/runner:0"
+  namespace: $PROJECT_PREFIX
+  
+services:
+    - name: docker:18.09.7-dind
+      command:
+        - /bin/sh
+        - -c
+        - |
+            apk update && apk add openssl
+            mkdir -p /etc/docker/certs.d/wecapacrdev001.azurecr.io
+            openssl s_client -connect wecapacrdev001.azurecr.io:443 -showcerts </dev/null 2>/dev/null | openssl x509 -outform PEM > /etc/docker/certs.d/wecapacrdev001.azurecr.io/ca.crt
+            dockerd-entrypoint.sh || exit
+  
+.init_k8s: &init_kubeconfig
+  - az login --service-principal -u $CLIENT_ID -p $CLIENT_SECRET --tenant $KV_TENANT_ID
+  - az keyvault secret show --vault-name $KEYVAULT_NAME --name aks-kubeconfig | jq '.value' --raw-output > kubeconfig
+  - export KUBECONFIG=$KUBECONFIG:kubeconfig
+  
+.job_template: &job_definition
+  image: $DOCKER_REGISTRY/$RUNNER_IMAGE
+  tags:
+    - cap
+    - docker-pool
+    
+stages:
+  - pre_build
+  - build
+  - deploy
+  - delete
+  
+ph_empty_step:
+  <<: *job_definition
+  stage: delete
+  only:
+    refs:
+      - master
+  script:
+    - echo "placeholder in case no jobs, will fail pipeline otherwise"
+"""
+
+if root_folders is not None:
+    for folder in root_folders:
+        app = folder.lower()
+
+        # this needs to be indented this way to generate correct yaml..
+        job = f"""
+build_project_image_{app}: 
+  <<: *job_definition
+  stage: build
+  only:
+    refs:  
+      - master
+    changes:
+      - {app}/**/*
+  script:
+    - echo $ACR_USERNAME
+    - echo $DOCKER_REGISTRY
+    - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
+    - IMG_TAG=$CI_COMMIT_SHA
+    - docker build --build-arg APP={app} -f framework/project_wrapper/Dockerfile -t "$DOCKER_REGISTRY/$PROJECT_PREFIX/{app}:$IMG_TAG" .
+    - docker push "$DOCKER_REGISTRY/$PROJECT_PREFIX/{app}:$IMG_TAG"
+        
+deploy_dev_{app}:
+  <<: *job_definition
+  stage: deploy
+  only:
+    refs:  
+      - master
+    changes:
+      - {app}/**/*
+  environment:
+    name: dev 
+  script:
+   - *init_kubeconfig
+   - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/{app}
+   - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
+   - docker pull $imageName:$CI_COMMIT_SHA
+   - docker tag $imageName:$CI_COMMIT_SHA $imageName:dev
+   - docker push $imageName:dev
+   - kubectl apply -f {app}/Config.yaml
+
+deploy_test_{app}:
+  <<: *job_definition
+  stage: deploy
+  only:
+    refs:
+      - master
+    changes:
+      - {app}/**/*
+  environment:
+    name: test
+  script:
+   - *init_kubeconfig
+   - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/{app}
+   - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
+   - docker pull $imageName:$CI_COMMIT_SHA
+   - docker tag $imageName:$CI_COMMIT_SHA $imageName:test
+   - docker push $imageName:test
+   - kubectl apply -f {app}/Config.yaml
+  when: manual
+
+deploy_prod_{app}:
+  <<: *job_definition
+  stage: deploy
+  only:
+    refs:
+      - master
+    changes:
+      - {app}/**/*
+  environment:
+    name: prod
+  script:
+   - *init_kubeconfig
+   - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/{app}
+   - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
+   - docker pull $imageName:$CI_COMMIT_SHA
+   - docker tag $imageName:$CI_COMMIT_SHA $imageName:prod
+   - docker push $imageName:prod
+   - kubectl apply -f {app}/Config.yaml
+  when: manual
+
+delete_dev_{app}: # cleans up everything
+  <<: *job_definition
+  only:
+    refs:  
+      - master
+    changes:
+      - {app}/**/*
+  stage: delete
+  environment:
+    name: dev
+  script:
+    - *init_kubeconfig
+    - kubectl delete -f {app}/Config.yaml
+  when: manual
+
+delete_test_{app}: # cleans up everything
+  <<: *job_definition
+  only:
+    refs:  
+      - master
+    changes:
+      - {app}/**/*
+  stage: delete
+  environment:
+    name: test
+  script:
+    - *init_kubeconfig
+    - kubectl delete -f {app}/Config.yaml
+  when: manual
+
+delete_prod_{app}: # cleans up everything
+  <<: *job_definition
+  only:
+    refs:  
+      - master
+    changes:
+      - {app}/**/*
+  stage: delete
+  environment:
+    name: prod
+  script:
+    - *init_kubeconfig
+    - kubectl delete -f {app}/Config.yaml
+  when: manual
+        """
+        build_spec += job
+else:
+    print("Failed to initialize root_folders")
+
+with open("generated-config.yml", "w") as f:
+    f.write(build_spec)

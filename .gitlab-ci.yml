@@ -1,0 +1,61 @@
+variables:
+  DOCKER_API_VERSION: "1.39"
+  DOCKER_HOST: tcp://docker:2375/
+  DOCKER_DRIVER: overlay2
+  DOCKER_REGISTRY: "capcr.azurecr.io" # todo needs to be injected
+
+  PROJECT_PREFIX: "bi-factory"
+  RUNNER_IMAGE: "$PROJECT_PREFIX/runner:0"
+  namespace: $PROJECT_PREFIX
+
+
+services:
+    - name: docker:18.09.7-dind
+      command:
+        - /bin/sh
+        - -c
+        - |
+            apk update && apk add openssl
+            mkdir -p /etc/docker/certs.d/wecapacrdev001.azurecr.io
+            openssl s_client -connect wecapacrdev001.azurecr.io:443 -showcerts </dev/null 2>/dev/null | openssl x509 -outform PEM > /etc/docker/certs.d/wecapacrdev001.azurecr.io/ca.crt
+            dockerd-entrypoint.sh || exit
+
+stages:
+  - pre_build
+  - build
+  - global_init
+  - deploy
+  - delete
+
+.job_template: &job_definition
+  image: $DOCKER_REGISTRY/$RUNNER_IMAGE
+  tags:
+    - cap
+    - docker-pool
+
+generate_project_pipelines:
+  <<: *job_definition
+  stage: pre_build
+  only:
+    refs:
+      - master
+  script:
+    - export PYTHONPATH="$PYTHONPATH:."
+    - python3 framework/pipeline/generate_ci.py
+  artifacts:
+    paths:
+      - generated-config.yml
+
+
+trigger_child_pipelines:
+  stage: build
+  only:
+    refs:
+      - master
+  needs:
+    - generate_project_pipelines
+  trigger:
+    include:
+      - artifact: generated-config.yml
+        job: generate_project_pipelines
+    strategy: depend
