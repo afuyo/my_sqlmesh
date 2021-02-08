@@ -89,6 +89,58 @@ Alternatively you can use a graphical git client like PyCharm.
 Gitlab will spin up a pipeline to deploy your BIComponent (database). 
 Deploying a database should in general take less than 5 minutes after the pipeline is finished, however the first time in a namespace it might take up to 45 min (worst case).
 
+### Accessing the database - Service User
+This part is subject to improvement. Currently you will need to use kubectl to extract the generated secrets if you want to use the service user:
+
+```shell script
+kubectl -n $NAMESPACE get secret bf-database -o=json | jq .data.scoped_db_user | base64 -d -i
+kubectl -n $NAMESPACE get secret bf-database -o=json | jq .data.scoped_db_pass | base64 -d -i
+kubectl -n $NAMESPACE get secret bf-database -o=json | jq .data.db_name | base64 -d -i
+kubectl -n $NAMESPACE get secret bf-database -o=json | jq .data.db_server | base64 -d -i
+```
+
+Running these commands will give you 1: username, 2: password, 3: database name, 4: database server url, for the database scoped admin service-user.
+Currently these secrets don't have a timeout, so you should only need to do this when you create the namespace, or if you manually rotate the secrets.
+All your scheduled jobs will run with these credentials.
+
+### Accessing the database - Active Directory
+An alternative method of accessing the database is to use a bootstrap script to give yourself AD access. If you choose this route, you can use this script (change the email to yourself), and schedule it 
+to run at database startup:
+
+```python
+from py_db_query import run_query
+
+query = f"""
+    GRANT CONTROL TO "me.myself@tryg.no";
+"""
+
+run_query(query)
+```
+
+Scheduled in the BIComponent like this (auth_script.py containing the above code):
+```yaml
+scripts:
+- name: my-initial-authorization
+  entrypoint: python -m auth_script.py
+  schedule:
+    priority: 1  
+```
+
+Using this method you will need to infer the database name manually. The databases are currently named 
+like this (subject to change): 
+
+```go
+  dbName := strings.ReplaceAll(b.Namespace+"_"+b.Spec.Project.Name, "-", "_")
+```
+This will evaluate to {$NAMESPACE}_{b.Spec.Project.Name} where b is your BIComponent, and all "-"s are replaced with underscores.
+For example my_namespace_my_project. This naming is to avoid collisions across multiple projects. The database server urls 
+should be available in the main BI-Factory repo README.
+
+
+### Schedule DBT scripts
+See the database.scripts section of the BIComponent spec for examples on how to schedule scripts. The entrypoints will be relative
+to $YOURPROJECTFOLDER/scripts/ .
+
 ### Potential error sources
 Please be aware at the current iteration that any user errors will silently fail, and still produce green pipelines.
 Examples of what could be wrong:
