@@ -43,7 +43,10 @@ services:
   tags:
     - cap
     - docker-pool
-    
+
+.apply_kafka_secret: &apply_kafka_secret
+  - kubectl create secret generic bf-kafka --from-literal=sasl_username=$KAFKA_USER --from-literal=sasl_password=$KAFKA_PASSWORD --from-literal=bootstrap_servers=$BOOTSTRAP_SERVERS --dry-run=client -o yaml | kubectl apply -f -
+
 stages:
   - pre_build
   - build
@@ -94,6 +97,7 @@ deploy_dev_{app}:
     name: dev 
   script:
    - *init_kubeconfig
+   - *apply_kafka_secret
    - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/{app}
    - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
    - docker pull $imageName:$CI_COMMIT_SHA
@@ -113,6 +117,7 @@ deploy_test_{app}:
     name: test
   script:
    - *init_kubeconfig
+   - *apply_kafka_secret
    - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/{app}
    - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
    - docker pull $imageName:$CI_COMMIT_SHA
@@ -133,6 +138,7 @@ deploy_prod_{app}:
     name: prod
   script:
    - *init_kubeconfig
+   - *apply_kafka_secret
    - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/{app}
    - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
    - docker pull $imageName:$CI_COMMIT_SHA
