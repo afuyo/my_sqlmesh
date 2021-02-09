@@ -12,8 +12,7 @@ Breaking changes might be introduced here for any component at a later stage.
 These can be provisioned [here](https://tryg01.atlassian.net/wiki/spaces/CD/pages/1546978131/Support).
 
 Note: The kubernetes namespace needs to be created with this variable "bi_factory_role = true" for your pipelines to work, please mention this in the kubernetes namespace
-request.
-
+request.  
 
 You will also need to be able to operate these tools in a basic capacity:
 * Git
@@ -245,7 +244,7 @@ request for namespace. By default, you will have 1-3 (constants subject to chang
 into the database. Each script you schedule will have a pod count of 1 while it is running. So if you have a namespace limit of 10 pods,
 this should scale comfortably up to 6+ scripts.
 
-### Potential error sources
+## Potential error sources
 Please be aware at the current iteration that any user errors will silently fail, and still produce green pipelines.
 Examples of what could be wrong:
 * Any of the Kafka topics you requested does not exist, or has a typo. This will most likely lead to no topics being consumed.
@@ -258,3 +257,51 @@ or by inspecting the pod with kubectl.
 If any pipeline fails explicitly (red pipeline), this is likely due to variables in the pipeline, or similar issues.
 If this happens, please check that you followed the above points, and that all your variables exists and are correct. Pipelines
 can also exhibit a range of transient/external issues, so you might need to get support if all the above was correct.
+
+## Tips and tricks for advanced users
+If you are willing to use kubectl (and have a Linux workstation), you can get substantial insight into how your BIComponents are doing. 
+This command will give you the current spec and status of your BIComponent.
+```shell script
+kubectl get bc -o=yaml 
+kubectl get BIComponents -o=yaml # equivalent command
+```
+Producing output like this:
+```yaml
+...
+spec:
+    kafka:
+      topics:
+...
+status:
+    consumer_suffix: "301094966"
+    database: hasData
+    job_status:
+      my-startup-script: complete
+      my-transform: hasRun
+    tables:
+    - MESSAGE
+    - METADATA
+    - t1
+    - t2
+    - t3
+```
+Detailed documentation on how the BIComponents are processed is provided in the main BI-factory repo, so we will just note
+a couple of details here:
+* status.database can currently take any of the values (down, up, hasTables, hasData). If we have tables, then we are in a good state here.
+    * Any BIComponent will transition through all of these states when created, and barring any errors they will converge to the final state. This can potentially take some minutes.
+* status.job_status describes how our scheduled scripts are progressing. The states for a non-cron script is currently (pending, scheduled, complete) and for cron-jobs (pending, scheduled, hasRun).
+If any job fails, they will be stuck in scheduled state (in the future this state should change to say failed).
+* status.tables includes a list of all the tables in the dbo schema.
+
+You can also use the regular kubectl commands to inspect the objects in your namespace:
+```shell script
+    # general commands
+    kubectl get pods
+    kubectl get jobs
+    kubectl get cronjobs
+    kubectl get secrets
+  
+    # useful debugging tools
+    kubectl logs $pod-name-here
+    kubectl describe pod/job 
+```
