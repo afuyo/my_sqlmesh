@@ -20,7 +20,6 @@ variables:
 
   PROJECT_PREFIX: "bi-factory"
   RUNNER_IMAGE: "$PROJECT_PREFIX/runner:0"
-  namespace: $PROJECT_PREFIX
   
 services:
     - name: docker:18.09.7-dind

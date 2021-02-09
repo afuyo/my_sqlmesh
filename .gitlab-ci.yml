@@ -6,7 +6,6 @@ variables:
 
   PROJECT_PREFIX: "bi-factory"
   RUNNER_IMAGE: "$PROJECT_PREFIX/runner:0"
-  namespace: $PROJECT_PREFIX
 
 
 services:
@@ -23,9 +22,6 @@ services:
 stages:
   - pre_build
   - build
-  - global_init
-  - deploy
-  - delete
 
 .job_template: &job_definition
   image: $DOCKER_REGISTRY/$RUNNER_IMAGE

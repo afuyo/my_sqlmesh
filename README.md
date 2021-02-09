@@ -26,7 +26,8 @@ Optionally for advanced users:
 
 ## Step by step setup guide
 ### Forking the template repo:
-Starting from [this path](https://gitlab.devops.prdroot.net/service/dwh/edh/factories/bi-factory-projects): 
+Starting from [this path](https://gitlab.devops.prdroot.net/service/dwh/edh/factories/bi-factory-projects) (you can also
+see other bi-factory projects here if you are in doubt): 
 
 * Create a new project by clicking "New project"
 * Click "Create from template", then "Group"
@@ -40,20 +41,18 @@ Starting from [this path](https://gitlab.devops.prdroot.net/service/dwh/edh/fact
 * Repeat for "test" and "prod"
 
 ### Adding pipeline variables
-First go to Settings->CI/CD, then add the following variables:  
-From email:  
+From requesting the kubernetes namespace and kafka service accounts, you should have received 3 emails (2 which are required) with credentials.
+To add these to the pipeline, first go to Settings->CI/CD, then add the following variables:  
+Service principal mail:
 * CLIENT_ID (Application ServicePrincipal Username)
 * CLIENT_SECRET (Application ServicePrincipal Password)
 * KEYVAULT_NAME (Application Keyvault Name)
-* namespace
+* KV_TENANT_ID (see "--tenant" from email)
+
+Kafka mail:
 * BOOTSTRAP_SERVERS
 * KAFKA_USER (service account name)
 * KAFKA_PASSWORD (service account token)
-
-From portal (portal.azure.com):  
-* KV_SUBSCRIPTION_ID
-* KV_TENANT_ID (Directory ID)
-* RESOURCE_GROUP (one of: dev-rg, test-rg, prod-rg)
 
 Repeat for test + prod, some of these variables can be shared for all environments, like namespace.
 
@@ -84,6 +83,7 @@ spec:
 ### Commit and push your changes
 This step will "activate" your changes:
 ```shell script
+git add .
 git commit -m "initial commit"
 git push 
 ```
