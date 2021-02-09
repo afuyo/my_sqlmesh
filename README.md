@@ -287,7 +287,7 @@ status:
 ```
 Detailed documentation on how the BIComponents are processed is provided in the main BI-factory repo, so we will just note
 a couple of details here:
-* status.database can currently take any of the values (down, up, hasTables, hasData). If we have tables, then we are in a good state here.
+* status.database can currently take any of the values (down, up, hasTables, hasData). If we have data, then we are in the desired state here.
     * Any BIComponent will transition through all of these states when created, and barring any errors they will converge to the final state. This can potentially take some minutes.
 * status.job_status describes how our scheduled scripts are progressing. The states for a non-cron script is currently (pending, scheduled, complete) and for cron-jobs (pending, scheduled, hasRun).
 If any job fails, they will be stuck in scheduled state (in the future this state should change to say failed).
@@ -304,4 +304,8 @@ You can also use the regular kubectl commands to inspect the objects in your nam
     # useful debugging tools
     kubectl logs $pod-name-here
     kubectl describe pod/job 
+
+    # real time updates on the command line, also works with standard objects
+    kubectl get bc --watch
+    kubectl get bc $my-bc-metadata-name -o=yaml --watch  
 ```
