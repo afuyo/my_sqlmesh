@@ -20,6 +20,8 @@ You will also need to be able to operate these tools in a basic capacity:
 * Gitlab pipelines
 * Some database client (DBeaver, MSSMS)
 * DBT for transformations 
+* Yaml files 
+* Basic command line functions (like setting environment variables)
 
 Optionally for advanced users:
 * kubectl 
@@ -49,12 +51,14 @@ Service principal mail:
 * KEYVAULT_NAME (Application Keyvault Name)
 * KV_TENANT_ID (see "--tenant" from email)
 
-Kafka mail:
+Kafka mail (these can be automatically inferred in the future):
 * BOOTSTRAP_SERVERS
 * KAFKA_USER (service account name)
 * KAFKA_PASSWORD (service account token)
 
 Repeat for test + prod, some of these variables can be shared for all environments, like namespace.
+For the environment specific variables (changes between dev, test, and prod), please specify the environment in the GUI.
+If you are in doubt, specify the environment.
 
 ### Configure the BIComponent spec
 WARNING: If you change any of the fields in the BIComponent which are marked as immutable (metadata.name + project.name), you will end up in an inconsistent state.
@@ -140,10 +144,106 @@ This will evaluate to {$NAMESPACE}_{b.Spec.Project.Name} where b is your BICompo
 For example my_namespace_my_project. This naming is to avoid collisions across multiple projects. The database server urls 
 should be available in the main BI-Factory repo README.
 
+### Setting up a local development environment
+At this point, you should be able to access the database. As pipelines are long running, it's recommended to do development locally
+before deploying it with the pipeline. For running dbt locally against a database, you will need the following tools:
+* Python 3.6+ (Anaconda is fine) with pip
+* Git
+* ODBC drivers - [download](https://docs.microsoft.com/en-us/sql/connect/odbc/download-odbc-driver-for-sql-server?view=sql-server-ver15)
+* DBT
+
+It is recommended to use a virtual python environment. If you are using PyCharm you can do this in File/Settings/Project/Python interpreter. 
+For CLIs, it will depend a bit on which type of environment you are using, this should not be difficult to google.
+
+After activating your virtual environment, you can install DBT with one of these commands:
+
+```shell script
+  pip install dbt  # VM
+  pip install --proxy tcsproxy:8080 --trusted-host pypi.org --trusted-host pypi.python.org --trusted-host files.pythonhosted.org --default-timeout=1000 dbt  # local machine
+```
+
+To access DBT, you will need a profiles.yml file with your credentials. This will be different depending on if you are using 
+the service principal credentials or AD. These credentials will be injected with the following environment variables 
+automatically when scheduled on kubernetes.
+
+For service principals: 
+```yaml
+azuresql:
+  target: default
+  outputs:
+    default:
+      type: sqlserver
+      driver: 'ODBC Driver 17 for SQL Server' 
+      server: "{{env_var('db_server')}}"
+      port: 1433
+      user: "{{ env_var('scoped_db_user') }}"
+      password: "{{ env_var('scoped_db_pass') }}"
+      database: "{{ env_var('db_name') }}"
+      schema: qualtrics_
+
+    local:
+      type: sqlserver
+      driver: 'ODBC Driver 17 for SQL Server'
+      server: "{{env_var('db_server')}}"
+      port: 1433
+      windows_login: True
+      database: "{{ env_var('db_name') }}"
+      schema: dbo
+```
+
+Keep in mind you will need to reference the default schema in your entrypoint for BIComponents, for example:
+```yaml
+  database:
+    type: azure_sql
+    scripts:
+      - name: my-transform  
+        entrypoint: dbt run --profiles-dir profile --target default 
+        schedule:
+          cron: "*/30 * * * *" # every 30th minute
+
+```
+
+When running dbt locally, you will need to first export the environment variables (Windows example):
+
+```bat
+SET db_server=dev-sqlserver-avocado.database.windows.net  # dev
+SET db_name=my_db_name_here
+SET scoped_db_user=my_user_name_here  # if using database user
+SET scoped_db_pass=my_db_password_here  # if using database user
+
+dbt run --profiles-dir profile --target local  # if using AD
+dbt run --profiles-dir profile --target default  # if using database user
+```
+
+
 
 ### Schedule DBT scripts
-See the database.scripts section of the BIComponent spec for examples on how to schedule scripts. The entrypoints will be relative
-to $YOURPROJECTFOLDER/scripts/ .
+As shown above, you can include scripts in your BIComponent to schedule arbitrary code:
+```yaml
+database:
+type: azure_sql
+scripts:
+  - name: my-transform  
+    entrypoint: dbt run --profiles-dir profile --target default 
+    schedule:
+      cron: "*/30 * * * *" # every 30th minute
+  - name: my-startup-script
+      entrypoint: echo "placeholder"
+      schedule:
+        priority: 1  
+```
+
+You can include as many scripts as you want. These are scheduled according to the following mechanisms:
+* Scripts with schedule.priority are scheduled before scripts with schedule.cron.
+* Scripts with schedule.priority are run sequentially based on descending priority (higher number = higher priority)
+* If any script with schedule.priority fails, no more scripts will run until this is fixed.
+* After all scripts with schedule.priority has run, all cron scripts will be scheduled asynchronously (at once).
+* All scripts with schedule.cron run independently.
+
+If you have a lot of scheduled jobs, please keep in mind your namespace pod limit. This number is specified in your jira 
+request for namespace. By default, you will have 1-3 (constants subject to change) pods running in your namespace to ingest data
+into the database. Each script you schedule will have a pod count of 1 while it is running. So if you have a namespace limit of 10 pods,
+this should scale comfortably up to 6+ scripts.
 
 ### Potential error sources
 Please be aware at the current iteration that any user errors will silently fail, and still produce green pipelines.
@@ -151,7 +251,9 @@ Examples of what could be wrong:
 * Any of the Kafka topics you requested does not exist, or has a typo. This will most likely lead to no topics being consumed.
 * Mutation of immutable fields in the BIComponent spec will lead to orphaned objects, please don't do this.
 * Any of the code you have written can potentially fail, as these run asynchronously with respect to pipelines, you will not receive any feedback on this without
-checking the job status (automated alerting TBI). Making sure your DBT code runs locally before deployment can mitigate this somewhat. Logs from any of your jobs can be found in Kibana.
+checking the job status (automated alerting TBI). Making sure your DBT code runs locally before deployment can mitigate this somewhat. Logs from any of your jobs can be found in Kibana,
+or by inspecting the pod with kubectl.
+* Failures can also occur due to environment variable naming or values. 
 
 If any pipeline fails explicitly (red pipeline), this is likely due to variables in the pipeline, or similar issues.
 If this happens, please check that you followed the above points, and that all your variables exists and are correct. Pipelines
