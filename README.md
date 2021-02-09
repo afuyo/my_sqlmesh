@@ -11,6 +11,10 @@ Breaking changes might be introduced here for any component at a later stage.
 
 These can be provisioned [here](https://tryg01.atlassian.net/wiki/spaces/CD/pages/1546978131/Support).
 
+Note: The kubernetes namespace needs to be created with this variable "bi_factory_role = true" for your pipelines to work, please mention this in the kubernetes namespace
+request.
+
+
 You will also need to be able to operate these tools in a basic capacity:
 * Git
 * Gitlab pipelines
