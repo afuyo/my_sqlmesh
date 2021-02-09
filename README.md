@@ -221,16 +221,16 @@ dbt run --profiles-dir profile --target default  # if using database user
 As shown above, you can include scripts in your BIComponent to schedule arbitrary code:
 ```yaml
 database:
-type: azure_sql
-scripts:
-  - name: my-transform  
-    entrypoint: dbt run --profiles-dir profile --target default 
-    schedule:
-      cron: "*/30 * * * *" # every 30th minute
-  - name: my-startup-script
-      entrypoint: echo "placeholder"
+  type: azure_sql
+  scripts:
+    - name: my-transform  
+      entrypoint: dbt run --profiles-dir profile --target default 
       schedule:
-        priority: 1  
+        cron: "*/30 * * * *" # every 30th minute
+    - name: my-startup-script
+        entrypoint: echo "placeholder"
+        schedule:
+          priority: 1  
 ```
 
 You can include as many scripts as you want. These are scheduled according to the following mechanisms:
