@@ -179,7 +179,7 @@ azuresql:
       user: "{{ env_var('scoped_db_user') }}"
       password: "{{ env_var('scoped_db_pass') }}"
       database: "{{ env_var('db_name') }}"
-      schema: qualtrics_
+      schema: dbo
 
     local:
       type: sqlserver
