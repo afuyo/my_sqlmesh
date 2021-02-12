@@ -287,7 +287,7 @@ status:
 ```
 Detailed documentation on how the BIComponents are processed is provided in the main BI-factory repo, so we will just note
 a couple of details here:
-* status.database can currently take any of the values (down, up, hasTables, hasData). If we have data, then we are in the desired state here.
+* status.database can currently take any of the values (down, up, hasTables, hasData). Each of these states include the preceding, for example hasTables also implies the database is up. If the database is in the hasData state, then we are in the desired state. 
     * Any BIComponent will transition through all of these states when created, and barring any errors they will converge to the final state. This can potentially take some minutes.
 * status.job_status describes how our scheduled scripts are progressing. The states for a non-cron script is currently (pending, scheduled, complete) and for cron-jobs (pending, scheduled, hasRun).
 If any job fails, they will be stuck in scheduled state (in the future this state should change to say failed).
