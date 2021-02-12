@@ -23,7 +23,7 @@ You will also need to be able to operate these tools in a basic capacity:
 * Basic command line functions (like setting environment variables)
 
 Optionally for advanced users:
-* kubectl 
+* kubectl (requires linux VM in Azure CAP)
 
 ## Step by step setup guide
 ### Forking the template repo:
@@ -97,13 +97,13 @@ Gitlab will spin up a pipeline to deploy your BIComponent (database).
 Deploying a database should in general take less than 5 minutes after the pipeline is finished, however the first time in a namespace it might take up to 45 min (worst case).
 
 ### Accessing the database - Service User
-This part is subject to improvement. Currently you will need to use kubectl to extract the generated secrets if you want to use the service user:
+This part is subject to improvement. Currently you will need to use kubectl to extract the generated secrets if you want to use the service user (replace $project.name with the project.name you put in the BIComponent file):
 
 ```shell script
-kubectl -n $NAMESPACE get secret bf-database -o=json | jq .data.scoped_db_user | base64 -d -i
-kubectl -n $NAMESPACE get secret bf-database -o=json | jq .data.scoped_db_pass | base64 -d -i
-kubectl -n $NAMESPACE get secret bf-database -o=json | jq .data.db_name | base64 -d -i
-kubectl -n $NAMESPACE get secret bf-database -o=json | jq .data.db_server | base64 -d -i
+kubectl get secret bf-database.$project.name -o=json | jq .data.scoped_db_user | base64 -d -i
+kubectl get secret bf-database.$project.name -o=json | jq .data.scoped_db_pass | base64 -d -i
+kubectl get secret bf-database.$project.name -o=json | jq .data.db_name | base64 -d -i
+kubectl get secret bf-database.$project.name -o=json | jq .data.db_server | base64 -d -i
 ```
 
 Running these commands will give you 1: username, 2: password, 3: database name, 4: database server url, for the database scoped admin service-user.
