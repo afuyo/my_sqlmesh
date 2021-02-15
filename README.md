@@ -4,6 +4,22 @@ Template repo for scaffolding repositories to be used with the BI Factory.
 This template should be considered to have the status Beta/Test, and should not be used for production workloads.
 Breaking changes might be introduced here for any component at a later stage.
 
+## Table of contents:
+1. Per-project Prerequisites
+2. Step by step setup guide  
+2.1  Forking the template repo  
+2.2  Setting up deployment environments  
+2.3  Adding pipeline variables  
+2.4  Configure the BIComponent spec  
+2.5  Commit and push your changes  
+2.6  Accessing the database - Service User  
+2.7  Accessing the database - Active Directory  
+2.8  Setting up a local development environment  
+2.9  Schedule DBT scripts  
+3.  Potential error sources
+4. Tips and tricks for advanced users
+5. Folder structure - example setup
+
 ## Per-project Prerequisites
 * Kubernetes namespace which is BI-Factory enabled.
 * Kafka Service account with access to the topics you want to sink.
@@ -15,18 +31,21 @@ Note: The kubernetes namespace needs to be created with this variable "bi_factor
 request.  
 
 You will also need to be able to operate these tools in a basic capacity:
-* Git
+* [Git](https://try.github.io/)*  
 * Gitlab pipelines
 * Some database client (DBeaver, MSSMS)
-* DBT for transformations 
-* Yaml files 
+* [DBT](https://docs.getdbt.com/) for transformations 
+* [Yaml files](https://blog.stackpath.com/yaml/) for configuration
 * Basic command line functions (like setting environment variables)
+* Any text editor (not Word) - Good options are [PyCharm](https://www.jetbrains.com/pycharm/download/#section=windows) or [VSCode](https://code.visualstudio.com/), these come with Git.
+
+*Git is a large topic, and you don't need to know everything. A basic understanding of repositories and commits will probably be enough for this guide.
 
 Optionally for advanced users:
 * kubectl (requires linux VM in Azure CAP)
 
 ## Step by step setup guide
-### Forking the template repo:
+### Forking the template repo
 Starting from [this path](https://gitlab.devops.prdroot.net/service/dwh/edh/factories/bi-factory-projects) (you can also
 see other bi-factory projects here if you are in doubt): 
 
@@ -36,7 +55,7 @@ see other bi-factory projects here if you are in doubt):
 * For project URL, make sure you have selected "service/dwh/edh/factories/bi-factory-projects"
 * Give your project a unique name and create.
 
-### Setting up deployment environments:
+### Setting up deployment environments
 * Operations / environment / New Environment
 * Name it "dev" and create
 * Repeat for "test" and "prod"
@@ -100,10 +119,14 @@ Deploying a database should in general take less than 5 minutes after the pipeli
 This part is subject to improvement. Currently you will need to use kubectl to extract the generated secrets if you want to use the service user (replace $project.name with the project.name you put in the BIComponent file):
 
 ```shell script
+# Commands to print each field
 kubectl get secret bf-database.$project.name -o=json | jq .data.scoped_db_user | base64 -d -i
 kubectl get secret bf-database.$project.name -o=json | jq .data.scoped_db_pass | base64 -d -i
 kubectl get secret bf-database.$project.name -o=json | jq .data.db_name | base64 -d -i
 kubectl get secret bf-database.$project.name -o=json | jq .data.db_server | base64 -d -i
+
+# Command to print ALL fields
+kubectl get secret bf-database.$project.name -o go-template='{{range $k,$v := .data}}{{printf "%s: " $k}}{{if not $v}}{{$v}}{{else}}{{$v | base64decode}}{{end}}{{"\n"}}{{end}}'
 ```
 
 Running these commands will give you 1: username, 2: password, 3: database name, 4: database server url, for the database scoped admin service-user.
@@ -309,3 +332,25 @@ You can also use the regular kubectl commands to inspect the objects in your nam
     kubectl get bc --watch
     kubectl get bc $my-bc-metadata-name -o=yaml --watch  
 ```
+
+# Folder structure - example setup
+Any repository supports an arbitrary number of databases. Each database has some configuration (and optionally transformation files).
+The scope of all the things related to a database is included in the BIComponent concept. The following figure shows an example 
+with 2 BIComponents. The BIComponents can share Kafka (or EDH) credentials, but the access of the database will be isolated (two sets of credentials will be generated).
+
+![folder structure](framework/figures/folder_structure.png "folder_structure")
+
+In order to avoid naming collisions within the namespace, the following naming convention is recommended (for sample_project_2 in the figure):
+```shell script
+apiVersion: bi-factory.tryg.com/v1alpha1
+kind: BIComponent
+metadata:
+  name: sample_project_2  
+spec:
+  project:
+    name: sample_project_2 
+```
+
+The rest of the Config.yaml files can be identical (although you probably want to change something for functional reasons since you have 2).
+
+The files outside of the red boxes above can be disregarded completely. They are there to generate pipelines when you deploy with git.
