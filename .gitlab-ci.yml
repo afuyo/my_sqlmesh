@@ -2,11 +2,9 @@ variables:
   DOCKER_API_VERSION: "1.39"
   DOCKER_HOST: tcp://docker:2375/
   DOCKER_DRIVER: overlay2
-  DOCKER_REGISTRY: "capcr.azurecr.io" # todo needs to be injected
+  DOCKER_REGISTRY: "capcr.azurecr.io"
 
   PROJECT_PREFIX: "bi-factory"
-  RUNNER_IMAGE: "$PROJECT_PREFIX/runner:0"
-
 
 services:
     - name: docker:18.09.7-dind
@@ -24,7 +22,7 @@ stages:
   - build
 
 .job_template: &job_definition
-  image: $DOCKER_REGISTRY/$RUNNER_IMAGE
+  image: $RUNNER_IMAGE
   tags:
     - cap
     - docker-pool

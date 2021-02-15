@@ -19,8 +19,7 @@ variables:
   DOCKER_REGISTRY: "capcr.azurecr.io"
 
   PROJECT_PREFIX: "bi-factory"
-  RUNNER_IMAGE: "$PROJECT_PREFIX/runner:0"
-  
+
 services:
     - name: docker:18.09.7-dind
       command:
@@ -38,7 +37,7 @@ services:
   - export KUBECONFIG=$KUBECONFIG:kubeconfig
   
 .job_template: &job_definition
-  image: $DOCKER_REGISTRY/$RUNNER_IMAGE
+  image: $RUNNER_IMAGE
   tags:
     - cap
     - docker-pool
@@ -76,14 +75,20 @@ build_project_image_{app}:
       - master
     changes:
       - {app}/**/*
+  environment:
+    name: dev 
   script:
+    - *init_kubeconfig
     - echo $ACR_USERNAME
     - echo $DOCKER_REGISTRY
+    - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}')
+    - echo $NAMESPACE
     - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
+    - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app} 
     - IMG_TAG=$CI_COMMIT_SHA
-    - docker build --build-arg APP={app} -f framework/project_wrapper/Dockerfile -t "$DOCKER_REGISTRY/$PROJECT_PREFIX/{app}:$IMG_TAG" .
-    - docker push "$DOCKER_REGISTRY/$PROJECT_PREFIX/{app}:$IMG_TAG"
-        
+    - docker build --build-arg APP={app} -f framework/project_wrapper/Dockerfile -t "$imageName:$IMG_TAG" -t "$imageName:dev" .
+    - docker push "$imageName" #--all-tags  # old clients should push all by default
+
 deploy_dev_{app}:
   <<: *job_definition
   stage: deploy
@@ -97,11 +102,6 @@ deploy_dev_{app}:
   script:
    - *init_kubeconfig
    - *apply_kafka_secret
-   - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/{app}
-   - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
-   - docker pull $imageName:$CI_COMMIT_SHA
-   - docker tag $imageName:$CI_COMMIT_SHA $imageName:dev
-   - docker push $imageName:dev
    - kubectl apply -f {app}/Config.yaml
 
 deploy_test_{app}:
@@ -117,7 +117,8 @@ deploy_test_{app}:
   script:
    - *init_kubeconfig
    - *apply_kafka_secret
-   - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/{app}
+   - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}')
+   - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app} 
    - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
    - docker pull $imageName:$CI_COMMIT_SHA
    - docker tag $imageName:$CI_COMMIT_SHA $imageName:test
@@ -138,7 +139,8 @@ deploy_prod_{app}:
   script:
    - *init_kubeconfig
    - *apply_kafka_secret
-   - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/{app}
+   - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}')
+   - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app} 
    - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
    - docker pull $imageName:$CI_COMMIT_SHA
    - docker tag $imageName:$CI_COMMIT_SHA $imageName:prod

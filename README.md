@@ -82,7 +82,8 @@ If you are in doubt, specify the environment.
 WARNING: If you change any of the fields in the BIComponent which are marked as immutable (metadata.name + project.name), you will end up in an inconsistent state.
 This will only affect your project, but will need a manual fix, so please don't mutate these fields (validation is TBI).
 
-First rename the sample_project folder to an appropriate value, for example the project name. The naming needs to be lowercase / underscores.
+First rename the sample_project folder to an appropriate value, for example the project name.  
+Important: The folder name needs to be lowercase / underscores.
 
 Next, fill the fields in the Config.yaml file, as specified in the inline comments.
 Anything below the database section is optional and can be omitted if you are just getting started. Example bare-bones config:
