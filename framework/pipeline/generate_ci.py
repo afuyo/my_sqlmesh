@@ -3,7 +3,7 @@ import re
 
 from root_file import ROOT_DIR
 
-blacklist = ["tmp", "framework"]
+blacklist = ["tmp", "framework", "sample_project"]
 root_folders = None
 
 p = re.compile('([a-zA-Z]+(?:_[a-zA-Z]+)*)')  # words with underscore, starting with a character
