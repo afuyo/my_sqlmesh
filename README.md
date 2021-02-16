@@ -4,7 +4,10 @@ Template repo for scaffolding repositories to be used with the BI Factory.
 This template should be considered to have the status Beta/Test, and should not be used for production workloads.
 Breaking changes might be introduced here for any component at a later stage.
 
+When interacting with databases, please keep in mind that all databases are ephemeral, also in production.
+
 ## Table of contents:
+0. Terms and abbreviations
 1. Per-project Prerequisites
 2. Step by step setup guide  
 2.1  Forking the template repo  
@@ -19,6 +22,27 @@ Breaking changes might be introduced here for any component at a later stage.
 3.  Potential error sources
 4. Tips and tricks for advanced users
 5. Folder structure - example setup
+
+## Terms and abbreviations
+| Term        | Explanation           
+| ------------- |:-------------:|
+| [Kubernetes](https://kubernetes.io/) / K8s      | Container orchestration platform. You can think of this as the non-database "servers". |
+| [Kafka](https://kafka.apache.org/)              | Streaming platform. Data is stored here as "topics" - essentially persisted message queues. Authentication towards this data is done through service accounts.      | 
+| [Git](https://try.github.io/)                   | Version control system. This keeps track of your configurations and code. We also use git to trigger Gitlab pipelines to execute the configuration.      |
+| BIComponent / bc                                | BI-factory instantiation. You can think of a BIComponent as one database with it's auxiliary processes. The BIComponents "run" on Kubernetes. |
+| Pipeline                                        | A set of steps executed in containers. In this context, the pipelines are generally used to deploy your configuration and code.  |
+| Spec                                            | Short form for Specification.  |
+| Kubectl                                         | Kubernetes command line client.  |
+| CLI                                             | Command Line Interface |
+| Service Principal                               | Programmatic "user identity". Usually used to authenticate/authorize program (machine) users.  |
+| Entrypoint                                      | A command to start a program. In the context of DBT, the entrypoint will usually look something like "dbt run --params"  |
+| Mutation / Immutable                            | Mutation simply means update. An immutable field is a field which can't be changed/updated. In the cases where you need to change these fields, delete the object and create it again. |
+| Ephemeral                                       | Not permanently persisted. Ephemeral resources should, as a rule, be re-creatable from source (git). |
+| [Cron](https://crontab.guru/)                   | Format used to schedule time.   |
+| $                                               | Linux/Shell syntax to indicate a variable. Anywhere you see $ in this guide, you will need to replace that part with your own variable.  |
+| #                                               | Indicates a comment. When included in scripts, the text after # will not run. |
+
+
 
 ## Per-project Prerequisites
 * Kubernetes namespace which is BI-Factory enabled.
@@ -148,11 +172,11 @@ query = f"""
 run_query(query)
 ```
 
-Scheduled in the BIComponent like this (auth_script.py containing the above code):
+Scheduled in the BIComponent like this ($APP/scripts/auth_script.py containing the above code):
 ```yaml
 scripts:
 - name: my-initial-authorization
-  entrypoint: python -m auth_script.py
+  entrypoint: python -m auth_script
   schedule:
     priority: 1  
 ```
