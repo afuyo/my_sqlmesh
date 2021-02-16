@@ -43,6 +43,9 @@ services:
     - docker-pool
 
 .apply_kafka_secret: &apply_kafka_secret
+  - KAFKA_USER=$(az keyvault secret show --vault-name $KEYVAULT_NAME --name kafka-username | jq .value --raw-output)
+  - KAFKA_PASSWORD=$(az keyvault secret show --vault-name $KEYVAULT_NAME --name kafka-password | jq .value --raw-output)
+  - BOOTSTRAP_SERVERS=$(bash framework/pipeline/convert_group_to_env_bootstrap.sh) # will attempt to infer from group variables
   - kubectl create secret generic bf-kafka --from-literal=sasl_username=$KAFKA_USER --from-literal=sasl_password=$KAFKA_PASSWORD --from-literal=bootstrap_servers=$BOOTSTRAP_SERVERS --dry-run=client -o yaml | kubectl apply -f -
 
 stages:
@@ -101,6 +104,7 @@ deploy_dev_{app}:
     name: dev 
   script:
    - *init_kubeconfig
+   - export ENV=dev
    - *apply_kafka_secret
    - kubectl apply -f {app}/Config.yaml
 
@@ -116,6 +120,7 @@ deploy_test_{app}:
     name: test
   script:
    - *init_kubeconfig
+   - export ENV=test
    - *apply_kafka_secret
    - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}')
    - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app} 
@@ -138,6 +143,7 @@ deploy_prod_{app}:
     name: prod
   script:
    - *init_kubeconfig
+   - export ENV=prod
    - *apply_kafka_secret
    - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}')
    - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app} 

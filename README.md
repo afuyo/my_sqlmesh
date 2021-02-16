@@ -85,7 +85,7 @@ see other bi-factory projects here if you are in doubt):
 * Repeat for "test" and "prod"
 
 ### Adding pipeline variables
-From requesting the kubernetes namespace and kafka service accounts, you should have received 3 emails (2 which are required) with credentials.
+From requesting the kubernetes namespace and kafka service accounts, you should have received 3 emails (1 which are required) with credentials.
 To add these to the pipeline, first go to Settings->CI/CD, then add the following variables:  
 Service principal mail:
 * CLIENT_ID (Application ServicePrincipal Username)
@@ -93,14 +93,10 @@ Service principal mail:
 * KEYVAULT_NAME (Application Keyvault Name)
 * KV_TENANT_ID (see "--tenant" from email)
 
-Kafka mail (these can be automatically inferred in the future):
-* BOOTSTRAP_SERVERS
-* KAFKA_USER (service account name)
-* KAFKA_PASSWORD (service account token)
+Repeat for test and prod.
 
-Repeat for test + prod, some of these variables can be shared for all environments, like namespace.
-For the environment specific variables (changes between dev, test, and prod), please specify the environment in the GUI.
-If you are in doubt, specify the environment.
+The pipeline will infer Kubernetes and Kafka variables if these are present in the keyvault. If you for some reason need to 
+override this, you can change the pipeline to inject these directly, but this is not recommended. 
 
 ### Configure the BIComponent spec
 WARNING: If you change any of the fields in the BIComponent which are marked as immutable (metadata.name + project.name), you will end up in an inconsistent state.
