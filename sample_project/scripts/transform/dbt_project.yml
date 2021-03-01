@@ -1,0 +1,23 @@
+# Full documentation at: https://docs.getdbt.com/docs
+
+# Name can be anything (consistent in this file), but the same name as root folder is recommended
+name: 'sample_project' # change me
+version: '1.0.0'
+config-version: 2
+
+profile: 'azuresql'
+source-paths: ["models"]
+
+target-path: "target"  # directory which will store compiled SQL files
+clean-targets:
+    - "target"
+    - "dbt_modules"
+
+
+# Configuring models - you will probably want to make changes to this section
+models:
+    sample_project: # change me
+    # Applies to all files under models/example/
+      example:
+          +materialized: table
+          +schema: MY_OUTPUT_SCHEMA

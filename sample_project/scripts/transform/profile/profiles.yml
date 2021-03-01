@@ -1,0 +1,21 @@
+azuresql:
+  target: default
+  outputs:
+    default:
+      type: sqlserver
+      driver: 'ODBC Driver 17 for SQL Server' 
+      server: "{{env_var('db_server')}}"
+      port: 1433
+      user: "{{ env_var('scoped_db_user') }}"
+      password: "{{ env_var('scoped_db_pass') }}"
+      database: "{{ env_var('db_name') }}"
+      schema: example # change me
+
+    local:
+      type: sqlserver
+      driver: 'ODBC Driver 17 for SQL Server'
+      server: "{{env_var('db_server')}}"
+      port: 1433
+      windows_login: True
+      database: "{{ env_var('db_name') }}"
+      schema: example # change me
