@@ -48,6 +48,9 @@ services:
   - BOOTSTRAP_SERVERS=$(bash framework/pipeline/convert_group_to_env_bootstrap.sh) # will attempt to infer from group variables
   - kubectl create secret generic bf-kafka --from-literal=sasl_username=$KAFKA_USER --from-literal=sasl_password=$KAFKA_PASSWORD --from-literal=bootstrap_servers=$BOOTSTRAP_SERVERS --dry-run=client -o yaml | kubectl apply -f -
 
+.apply_gitlab_token: &apply_gitlab_token
+  - sh framework/pipeline/apply_gitlab.sh
+
 stages:
   - pre_build
   - build
@@ -106,6 +109,7 @@ deploy_dev_{app}:
    - *init_kubeconfig
    - export ENV=dev
    - *apply_kafka_secret
+   - *apply_gitlab_token
    - kubectl apply -f {app}/Config.yaml
 
 deploy_test_{app}:
@@ -122,6 +126,7 @@ deploy_test_{app}:
    - *init_kubeconfig
    - export ENV=test
    - *apply_kafka_secret
+   - *apply_gitlab_token
    - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}')
    - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app} 
    - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
@@ -145,6 +150,7 @@ deploy_prod_{app}:
    - *init_kubeconfig
    - export ENV=prod
    - *apply_kafka_secret
+   - *apply_gitlab_token
    - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}')
    - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app} 
    - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
