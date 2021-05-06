@@ -1,7 +1,7 @@
 apiVersion: bi-factory.tryg.com/v1alpha1
 kind: BIComponent
 metadata:
-  name: sample_project  # unique + immutable (non-enforced)
+  name: sample-project  # unique + immutable (non-enforced)
 spec:
   project:
     name: sample_project # unique + immutable (non-enforced), NEEDS to be the same as parent folder name if using scripts
