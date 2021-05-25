@@ -1,12 +1,14 @@
 import os
 import re
+import logging
+import yaml
 
 from root_file import ROOT_DIR
 
 blacklist = ["tmp", "framework", "sample_project"]
 root_folders = None
 
-p = re.compile('([a-zA-Z]+(?:_[a-zA-Z]+)*)')  # words with underscore, starting with a character
+p = re.compile('([a-zA-Z]+(?:_-[a-zA-Z]+)*)')  # words with underscore and -, starting with a character
 for _, dirs, _ in os.walk(ROOT_DIR):
     root_folders = [x for x in dirs if (x not in blacklist) and p.match(x)]
     break
@@ -68,9 +70,31 @@ ph_empty_step:
 """
 
 if root_folders is not None:
-    for folder in root_folders:
-        app = folder.lower()
+    for app in root_folders:
+        for  _, _, filenames in os.walk(ROOT_DIR + "/" + app):
+          files = filenames
+          inferred_filename = None # bicomponent file
+          for file in files:
+            if file.lower() == "config.yaml":
+              inferred_filename = file
+          break
+        if inferred_filename is None:
+          logging.info(f"No files matching config.yaml was detected in folder {app} - skipping")
+          break
 
+        # check folder name == project.name
+        with open(f"{app}/{inferred_filename}", 'r') as stream: 
+          try:
+              bicomponent = yaml.safe_load(stream)
+          except yaml.YAMLError as exc:
+              print(exc)
+              exit(1)
+        project_name = bicomponent['spec']['project']['name']  # throw if these keys are not present
+        if app != project_name:
+          raise Exception(f"the folder name of the root level folder needs to be "
+           f"equal to the BIComponent.spec.name - received root_folder={app}, spec.project.name={project_name}")
+
+        app_standardized = app.lower().replace("-", "_")
         # this needs to be indented this way to generate correct yaml..
         job = f"""
 build_project_image_{app}: 
@@ -90,7 +114,7 @@ build_project_image_{app}:
     - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}')
     - echo $NAMESPACE
     - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
-    - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app} 
+    - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app_standardized} 
     - IMG_TAG=$CI_COMMIT_SHA
     - docker build --build-arg APP={app} -f framework/project_wrapper/Dockerfile -t "$imageName:$IMG_TAG" -t "$imageName:dev" .
     - docker push "$imageName" #--all-tags  # old clients should push all by default
@@ -110,7 +134,7 @@ deploy_dev_{app}:
    - export ENV=dev
    - *apply_kafka_secret
    - *apply_gitlab_token
-   - kubectl apply -f {app}/Config.yaml
+   - kubectl apply -f {app}/{inferred_filename}
 
 deploy_test_{app}:
   <<: *job_definition
@@ -128,12 +152,12 @@ deploy_test_{app}:
    - *apply_kafka_secret
    - *apply_gitlab_token
    - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}')
-   - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app} 
+   - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app_standardized} 
    - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
    - docker pull $imageName:$CI_COMMIT_SHA
    - docker tag $imageName:$CI_COMMIT_SHA $imageName:test
    - docker push $imageName:test
-   - kubectl apply -f {app}/Config.yaml
+   - kubectl apply -f {app}/{inferred_filename}
   when: manual
 
 deploy_prod_{app}:
@@ -152,12 +176,12 @@ deploy_prod_{app}:
    - *apply_kafka_secret
    - *apply_gitlab_token
    - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}')
-   - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app} 
+   - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app_standardized} 
    - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
    - docker pull $imageName:$CI_COMMIT_SHA
    - docker tag $imageName:$CI_COMMIT_SHA $imageName:prod
    - docker push $imageName:prod
-   - kubectl apply -f {app}/Config.yaml
+   - kubectl apply -f {app}/{inferred_filename}
   when: manual
 
 delete_dev_{app}: # cleans up everything
@@ -172,7 +196,7 @@ delete_dev_{app}: # cleans up everything
     name: dev
   script:
     - *init_kubeconfig
-    - kubectl delete -f {app}/Config.yaml
+    - kubectl delete -f {app}/{inferred_filename}
   when: manual
 
 delete_test_{app}: # cleans up everything
@@ -187,7 +211,7 @@ delete_test_{app}: # cleans up everything
     name: test
   script:
     - *init_kubeconfig
-    - kubectl delete -f {app}/Config.yaml
+    - kubectl delete -f {app}/{inferred_filename}
   when: manual
 
 delete_prod_{app}: # cleans up everything
@@ -202,7 +226,7 @@ delete_prod_{app}: # cleans up everything
     name: prod
   script:
     - *init_kubeconfig
-    - kubectl delete -f {app}/Config.yaml
+    - kubectl delete -f {app}/{inferred_filename}
   when: manual
         """
         build_spec += job
