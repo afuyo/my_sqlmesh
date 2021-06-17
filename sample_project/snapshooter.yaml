@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: snapshooter
+  labels:
+    app: snapshooter
+spec:
+  selector:
+    matchLabels:
+      app: snapshooter
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: snapshooter
+    spec:
+      containers:
+      - image: "capcr.azurecr.io/bi-factory/<my-namespace>/snapshooter/<sample_project (root folder name)>:<env>"
+        name: snapshooter
+        imagePullPolicy: Always
+        resources:
+          limits:
+            cpu: 2
+            memory: 6Gi
+          requests:
+            cpu: 250m
+            memory: 1Gi
+        envFrom:
+        - secretRef:
+            name: snapshooter
+        - secretRef:
+            name: bf-kafka
+      imagePullSecrets:
+        - name: wecapacrdev001-azurecr-io-pull-secret

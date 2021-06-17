@@ -8,7 +8,7 @@ spec:
 
   kafka:  # unique + immutable (non-enforced)
     topics:
-      avro:
+      avro: # can be left empty if only using subscription
         - RAW.my-topic-1
 
   database:
