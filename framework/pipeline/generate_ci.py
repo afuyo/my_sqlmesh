@@ -236,7 +236,7 @@ delete_dev_{app}: # cleans up everything
   script:
     - *init_kubeconfig
     - kubectl delete -f {app}/{inferred_filename}
-    - test -f {app}/snapshooter.yaml && - kubectl delete -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"
+    - test -f {app}/snapshooter.yaml && kubectl delete -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"
   when: manual
 
 delete_test_{app}: # cleans up everything
@@ -252,7 +252,7 @@ delete_test_{app}: # cleans up everything
   script:
     - *init_kubeconfig
     - kubectl delete -f {app}/{inferred_filename}
-    - test -f {app}/snapshooter.yaml && - kubectl delete -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"
+    - test -f {app}/snapshooter.yaml && kubectl delete -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"
   when: manual
 
 delete_prod_{app}: # cleans up everything
@@ -268,7 +268,7 @@ delete_prod_{app}: # cleans up everything
   script:
     - *init_kubeconfig
     - kubectl delete -f {app}/{inferred_filename}
-    - test -f {app}/snapshooter.yaml && - kubectl delete -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"
+    - test -f {app}/snapshooter.yaml && kubectl delete -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"
   when: manual
         """
         build_spec += job
