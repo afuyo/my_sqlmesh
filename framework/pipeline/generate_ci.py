@@ -54,7 +54,7 @@ services:
   - sh framework/pipeline/apply_gitlab.sh
 
 .apply_snapshooter_secret: &apply_snapshooter_secret
-  - kubectl create secret generic snapshooter --from-literal=CLIENT_ID=${TRYG360_CLIENT_ID} --from-literal=CLIENT_SECRET=${TRYG360_CLIENT_SECRET} --from-literal=SCOPE=${SCOPE} --from-literal=TOKEN_URL=${TOKEN_URL} --from-literal=API_URL=${API_URL} --dry-run=client -o yaml | kubectl apply -f -
+  - kubectl create secret generic snapshooter --from-literal=CLIENT_ID=${TRYG360_CLIENT_ID} --from-literal=CLIENT_SECRET=${TRYG360_CLIENT_SECRET} --from-literal=SCOPE=${SCOPE} --from-literal=TOKEN_URL=${TOKEN_URL} --from-literal=API_URL=${API_URL} --from-literal=BATCH_SIZE=${BATCH_SIZE} --dry-run=client -o yaml | kubectl apply -f -
 
 
 stages:
