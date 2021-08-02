@@ -29,9 +29,10 @@ services:
         - -c
         - |
             apk update && apk add openssl
-            mkdir -p /etc/docker/certs.d/wecapacrdev001.azurecr.io
-            openssl s_client -connect wecapacrdev001.azurecr.io:443 -showcerts </dev/null 2>/dev/null | openssl x509 -outform PEM > /etc/docker/certs.d/wecapacrdev001.azurecr.io/ca.crt
+            mkdir -p /etc/docker/certs.d/capcr.azurecr.io
+            openssl s_client -connect capcr.azurecr.io:443 -showcerts </dev/null 2>/dev/null | openssl x509 -outform PEM > /etc/docker/certs.d/capcr.azurecr.io/ca.crt
             dockerd-entrypoint.sh || exit
+
   
 .init_k8s: &init_kubeconfig
   - az login --service-principal -u $CLIENT_ID -p $CLIENT_SECRET --tenant $KV_TENANT_ID
