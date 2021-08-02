@@ -54,6 +54,10 @@ services:
 .apply_gitlab_token: &apply_gitlab_token
   - sh framework/pipeline/apply_gitlab.sh
 
+.apply_snapshooter_secret: &apply_snapshooter_secret
+  - kubectl create secret generic snapshooter --from-literal=CLIENT_ID=${TRYG360_CLIENT_ID} --from-literal=CLIENT_SECRET=${TRYG360_CLIENT_SECRET} --from-literal=SCOPE=${SCOPE} --from-literal=TOKEN_URL=${TOKEN_URL} --from-literal=API_URL=${API_URL} --from-literal=BATCH_SIZE=${BATCH_SIZE} --dry-run=client -o yaml | kubectl apply -f -
+
+
 stages:
   - pre_build
   - build
@@ -72,28 +76,32 @@ ph_empty_step:
 
 if root_folders is not None:
     for app in root_folders:
-        for  _, _, filenames in os.walk(ROOT_DIR + "/" + app):
-          files = filenames
-          inferred_filename = None # bicomponent file
-          for file in files:
-            if file.lower() == "config.yaml":
-              inferred_filename = file
-          break
+        for _, _, filenames in os.walk(ROOT_DIR + "/" + app):
+            files = filenames
+            inferred_filename = None  # bicomponent file
+            for file in files:
+                if file.lower() == "config.yaml":
+                    inferred_filename = file
+            break
         if inferred_filename is None:
-          logging.info(f"No files matching config.yaml was detected in folder {app} - skipping")
-          break
+            logging.info(f"No files matching config.yaml was detected in folder {app} - skipping")
+            break
 
         # check folder name == project.name
-        with open(f"{app}/{inferred_filename}", 'r') as stream: 
-          try:
-              bicomponent = yaml.safe_load(stream)
-          except yaml.YAMLError as exc:
-              print(exc)
-              exit(1)
+        with open(f"{app}/{inferred_filename}", 'r') as stream:
+            try:
+                bicomponent = yaml.safe_load(stream)
+            except yaml.YAMLError as exc:
+                print(exc)
+                exit(1)
         project_name = bicomponent['spec']['project']['name']  # throw if these keys are not present
+
+        with open("generated-config.yml", "w") as f:
+            f.write(build_spec)
+
         if app != project_name:
-          raise Exception(f"the folder name of the root level folder needs to be "
-           f"equal to the BIComponent.spec.name - received root_folder={app}, spec.project.name={project_name}")
+            raise Exception(f"the folder name of the root level folder needs to be "
+                            f"equal to the BIComponent.spec.name - received root_folder={app}, spec.project.name={project_name}")
 
         app_standardized = app.lower().replace("-", "_")
         # this needs to be indented this way to generate correct yaml..
@@ -120,6 +128,30 @@ build_project_image_{app}:
     - docker build --build-arg APP={app} -f framework/project_wrapper/Dockerfile -t "$imageName:$IMG_TAG" -t "$imageName:dev" .
     - docker push "$imageName" #--all-tags  # old clients should push all by default
 
+
+build_project_snapshooter_{app}: 
+  <<: *job_definition
+  stage: build
+  only:
+    refs:  
+      - master
+    changes:
+      - {app}/**/*
+  environment:
+    name: dev 
+  script:
+    - test -f {app}/snapshooter.yaml || exit 0
+    - *init_kubeconfig
+    - echo $ACR_USERNAME
+    - echo $DOCKER_REGISTRY
+    - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}')
+    - echo $NAMESPACE
+    - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
+    - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/snapshooter/{app_standardized} 
+    - IMG_TAG=$CI_COMMIT_SHA
+    - docker build --build-arg APP={app} --build-arg COMMIT=$CI_COMMIT_SHA -f framework/custom_containers/Dockerfile -t "$imageName:$IMG_TAG" -t "$imageName:dev" .
+    - docker push "$imageName" #--all-tags  # old clients should push all by default
+
 deploy_dev_{app}:
   <<: *job_definition
   stage: deploy
@@ -135,7 +167,10 @@ deploy_dev_{app}:
    - export ENV=dev
    - *apply_kafka_secret
    - *apply_gitlab_token
+   - *apply_snapshooter_secret
+   - python3 framework/pipeline/extend_config.py $KAFKA_USER $CI_COMMIT_SHA
    - kubectl apply -f {app}/{inferred_filename}
+   - test -f {app}/snapshooter.yaml && kubectl apply -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"
 
 deploy_test_{app}:
   <<: *job_definition
@@ -152,6 +187,7 @@ deploy_test_{app}:
    - export ENV=test
    - *apply_kafka_secret
    - *apply_gitlab_token
+   - *apply_snapshooter_secret
    - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}')
    - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app_standardized} 
    - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
@@ -159,6 +195,7 @@ deploy_test_{app}:
    - docker tag $imageName:$CI_COMMIT_SHA $imageName:test
    - docker push $imageName:test
    - kubectl apply -f {app}/{inferred_filename}
+   - test -f {app}/snapshooter.yaml && kubectl apply -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"
   when: manual
 
 deploy_prod_{app}:
@@ -176,6 +213,7 @@ deploy_prod_{app}:
    - export ENV=prod
    - *apply_kafka_secret
    - *apply_gitlab_token
+   - *apply_snapshooter_secret
    - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}')
    - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app_standardized} 
    - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
@@ -183,6 +221,7 @@ deploy_prod_{app}:
    - docker tag $imageName:$CI_COMMIT_SHA $imageName:prod
    - docker push $imageName:prod
    - kubectl apply -f {app}/{inferred_filename}
+   - test -f {app}/snapshooter.yaml && kubectl apply -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"
   when: manual
 
 delete_dev_{app}: # cleans up everything
@@ -198,6 +237,7 @@ delete_dev_{app}: # cleans up everything
   script:
     - *init_kubeconfig
     - kubectl delete -f {app}/{inferred_filename}
+    - test -f {app}/snapshooter.yaml && kubectl delete -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"
   when: manual
 
 delete_test_{app}: # cleans up everything
@@ -213,6 +253,7 @@ delete_test_{app}: # cleans up everything
   script:
     - *init_kubeconfig
     - kubectl delete -f {app}/{inferred_filename}
+    - test -f {app}/snapshooter.yaml && kubectl delete -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"
   when: manual
 
 delete_prod_{app}: # cleans up everything
@@ -228,6 +269,7 @@ delete_prod_{app}: # cleans up everything
   script:
     - *init_kubeconfig
     - kubectl delete -f {app}/{inferred_filename}
+    - test -f {app}/snapshooter.yaml && kubectl delete -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"
   when: manual
         """
         build_spec += job
