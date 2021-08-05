@@ -14,7 +14,6 @@ spec:
       labels:
         app: snapshooter
     spec:
-      restartPolicy: OnFailure
       containers:
       - image: "capcr.azurecr.io/bi-factory/<my-namespace>/snapshooter/<sample_project (root folder name)>:<env>"
         name: snapshooter
