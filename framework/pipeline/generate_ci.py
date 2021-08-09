@@ -102,8 +102,10 @@ if root_folders is not None:
         if app != project_name:
             raise Exception(f"the folder name of the root level folder needs to be "
                             f"equal to the BIComponent.spec.name - received root_folder={app}, spec.project.name={project_name}")
-
+        
         app_standardized = app.lower().replace("-", "_")
+        if 'queries' in os.listdir("./" + app):
+            trigger_snapshooter = (len(x for x in os.listdir(os.path.join('.', app, 'queries')) if '.gql' in x])>0)
         # this needs to be indented this way to generate correct yaml..
         job = f"""
 build_project_image_{app}: 
@@ -137,10 +139,10 @@ build_project_snapshooter_{app}:
       - master
     changes:
       - {app}/**/*
+  needs: ["build_project_image_{app}"]
   environment:
     name: dev 
   script:
-    - test -f {app}/snapshooter.yaml || exit 0
     - *init_kubeconfig
     - echo $ACR_USERNAME
     - echo $DOCKER_REGISTRY
@@ -168,9 +170,10 @@ deploy_dev_{app}:
    - *apply_kafka_secret
    - *apply_gitlab_token
    - *apply_snapshooter_secret
-   - python3 framework/pipeline/extend_config.py $KAFKA_USER $CI_COMMIT_SHA
    - kubectl apply -f {app}/{inferred_filename}
+   - python3 framework/pipeline/extend_config.py {app} $KAFKA_USER $NAMESPACE
    - test -f {app}/snapshooter.yaml && kubectl apply -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"
+  when: manual
 
 deploy_test_{app}:
   <<: *job_definition
@@ -188,6 +191,7 @@ deploy_test_{app}:
    - *apply_kafka_secret
    - *apply_gitlab_token
    - *apply_snapshooter_secret
+   - python3 framework/pipeline/extend_config.py {app} $KAFKA_USER $NAMESPACE
    - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}')
    - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app_standardized} 
    - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
@@ -214,6 +218,7 @@ deploy_prod_{app}:
    - *apply_kafka_secret
    - *apply_gitlab_token
    - *apply_snapshooter_secret
+   - python3 framework/pipeline/extend_config.py {app} $KAFKA_USER $NAMESPACE
    - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}')
    - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app_standardized} 
    - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
@@ -236,8 +241,8 @@ delete_dev_{app}: # cleans up everything
     name: dev
   script:
     - *init_kubeconfig
-    - kubectl delete -f {app}/{inferred_filename}
     - test -f {app}/snapshooter.yaml && kubectl delete -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"
+    - kubectl delete -f {app}/{inferred_filename}
   when: manual
 
 delete_test_{app}: # cleans up everything
@@ -252,8 +257,8 @@ delete_test_{app}: # cleans up everything
     name: test
   script:
     - *init_kubeconfig
-    - kubectl delete -f {app}/{inferred_filename}
     - test -f {app}/snapshooter.yaml && kubectl delete -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"
+    - kubectl delete -f {app}/{inferred_filename}
   when: manual
 
 delete_prod_{app}: # cleans up everything
@@ -268,8 +273,8 @@ delete_prod_{app}: # cleans up everything
     name: prod
   script:
     - *init_kubeconfig
-    - kubectl delete -f {app}/{inferred_filename}
     - test -f {app}/snapshooter.yaml && kubectl delete -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"
+    - kubectl delete -f {app}/{inferred_filename}
   when: manual
         """
         build_spec += job
