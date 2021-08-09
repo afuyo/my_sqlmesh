@@ -42,7 +42,7 @@ if root_folders is not None:
         KAFKA_USERNAME = sys.argv[-2]
         COMMIT_SHA = sys.argv[-1]
         if 'queries' in os.listdir("./" + app):
-            sub_topics = [f"{KAFKA_USERNAME}.{project_name}-{x.split('.')[0]}-{COMMIT_SHA}"[:255] for x in os.listdir(os.path.join('.', app, 'queries')) if '.gql' in x]
+            sub_topics = [f"{KAFKA_USERNAME}.{project_name}-snapshooter-{x.split('.')[0]}"[:255] for x in os.listdir(os.path.join('.', app, 'queries')) if '.gql' in x]
             if sub_topics == []:
                 continue
             elif bicomponent['spec']['kafka']['topics']['avro'] is None:
