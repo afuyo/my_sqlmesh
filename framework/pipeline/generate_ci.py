@@ -105,7 +105,7 @@ if root_folders is not None:
         
         app_standardized = app.lower().replace("-", "_")
         if 'queries' in os.listdir("./" + app):
-            trigger_snapshooter = (len(x for x in os.listdir(os.path.join('.', app, 'queries')) if '.gql' in x])>0)
+            trigger_snapshooter = (len([x for x in os.listdir(os.path.join('.', app, 'queries')) if '.gql' in x])>0)
         # this needs to be indented this way to generate correct yaml..
         job = f"""
 build_project_image_{app}: 
@@ -129,30 +129,9 @@ build_project_image_{app}:
     - IMG_TAG=$CI_COMMIT_SHA
     - docker build --build-arg APP={app} -f framework/project_wrapper/Dockerfile -t "$imageName:$IMG_TAG" -t "$imageName:dev" .
     - docker push "$imageName" #--all-tags  # old clients should push all by default
-
-
-build_project_snapshooter_{app}: 
-  <<: *job_definition
-  stage: build
-  only:
-    refs:  
-      - master
-    changes:
-      - {app}/**/*
-  needs: ["build_project_image_{app}"]
-  environment:
-    name: dev 
-  script:
-    - *init_kubeconfig
-    - echo $ACR_USERNAME
-    - echo $DOCKER_REGISTRY
-    - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}')
-    - echo $NAMESPACE
-    - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
-    - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/snapshooter/{app_standardized} 
-    - IMG_TAG=$CI_COMMIT_SHA
-    - docker build --build-arg APP={app} --build-arg COMMIT=$CI_COMMIT_SHA -f framework/custom_containers/Dockerfile -t "$imageName:$IMG_TAG" -t "$imageName:dev" .
-    - docker push "$imageName" #--all-tags  # old clients should push all by default
+    {f'''- snapshooterImageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/snapshooter/{app_standardized} 
+    - docker build --build-arg APP={app} --build-arg COMMIT=$CI_COMMIT_SHA -f framework/custom_containers/Dockerfile -t "$snapshooterImageName:$IMG_TAG" -t "$snapshooterImageName:dev" .
+    - docker push "$snapshooterImageName"''' if trigger_snapshooter else ""}
 
 deploy_dev_{app}:
   <<: *job_definition
@@ -170,8 +149,9 @@ deploy_dev_{app}:
    - *apply_kafka_secret
    - *apply_gitlab_token
    - *apply_snapshooter_secret
-   - kubectl apply -f {app}/{inferred_filename}
+   - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}')
    - python3 framework/pipeline/extend_config.py {app} $KAFKA_USER $NAMESPACE
+   - kubectl apply -f {app}/{inferred_filename}
    - test -f {app}/snapshooter.yaml && kubectl apply -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"{f'''
   artifacts:
     paths:
@@ -194,8 +174,8 @@ deploy_test_{app}:
    - *apply_kafka_secret
    - *apply_gitlab_token
    - *apply_snapshooter_secret
+   - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}'
    - python3 framework/pipeline/extend_config.py {app} $KAFKA_USER $NAMESPACE
-   - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}')
    - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app_standardized} 
    - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
    - docker pull $imageName:$CI_COMMIT_SHA
@@ -224,8 +204,8 @@ deploy_prod_{app}:
    - *apply_kafka_secret
    - *apply_gitlab_token
    - *apply_snapshooter_secret
-   - python3 framework/pipeline/extend_config.py {app} $KAFKA_USER $NAMESPACE
    - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}')
+   - python3 framework/pipeline/extend_config.py {app} $KAFKA_USER $NAMESPACE
    - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app_standardized} 
    - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
    - docker pull $imageName:$CI_COMMIT_SHA
@@ -251,6 +231,7 @@ delete_dev_{app}: # cleans up everything
   script:
     - *init_kubeconfig
     - test -f {app}/snapshooter.yaml && kubectl delete -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"
+    - test -f {app}/snapshooter.yaml && kubectl wait --for=delete pod -l app=snapshooter --timeout=300s || echo "Ready to delete project image"
     - kubectl delete -f {app}/{inferred_filename}
   when: manual
 
@@ -267,6 +248,7 @@ delete_test_{app}: # cleans up everything
   script:
     - *init_kubeconfig
     - test -f {app}/snapshooter.yaml && kubectl delete -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"
+    - test -f {app}/snapshooter.yaml && kubectl wait --for=delete pod -l app=snapshooter --timeout=300s || echo "Ready to delete project image"
     - kubectl delete -f {app}/{inferred_filename}
   when: manual
 
@@ -283,6 +265,7 @@ delete_prod_{app}: # cleans up everything
   script:
     - *init_kubeconfig
     - test -f {app}/snapshooter.yaml && kubectl delete -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"
+    - test -f {app}/snapshooter.yaml && kubectl wait --for=delete pod -l app=snapshooter --timeout=300s || echo "Ready to delete project image"
     - kubectl delete -f {app}/{inferred_filename}
   when: manual
         """
