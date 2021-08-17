@@ -104,6 +104,7 @@ if root_folders is not None:
                             f"equal to the BIComponent.spec.name - received root_folder={app}, spec.project.name={project_name}")
         
         app_standardized = app.lower().replace("-", "_")
+        trigger_snapshooter = False
         if 'queries' in os.listdir("./" + app):
             trigger_snapshooter = (len([x for x in os.listdir(os.path.join('.', app, 'queries')) if '.gql' in x])>0)
         # this needs to be indented this way to generate correct yaml..
