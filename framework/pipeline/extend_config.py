@@ -23,7 +23,7 @@ spec:
     spec:
       containers:
       - image: "capcr.azurecr.io/bi-factory/{namespace}/snapshooter/{app}:dev"
-        name: {app}-snapshooter
+        name: snapshooter-{app}
         imagePullPolicy: Always
         resources:
           limits:
