@@ -85,7 +85,8 @@ if root_folders is not None:
             break
         if inferred_filename is None:
             logging.info(f"No files matching config.yaml was detected in folder {app} - skipping")
-            break
+#            break   #STATSDB: If first app in root_folders does not have a config.yaml, then no pipelines are generated for any app...
+            continue #STATSDB: Skips this app and proceeds with the next
 
         # check folder name == project.name
         with open(f"{app}/{inferred_filename}", 'r') as stream:
