@@ -158,6 +158,7 @@ deploy_dev_{app}:
   artifacts:
     paths:
       - {app}/snapshooter.yaml''' if trigger_snapshooter else ""}
+    expire_in: never
   when: manual
 
 deploy_test_{app}:
@@ -188,6 +189,7 @@ deploy_test_{app}:
   artifacts:
     paths:
       - {app}/snapshooter.yaml''' if trigger_snapshooter else ""}
+    expire_in: never
   when: manual
 
 deploy_prod_{app}:
@@ -218,6 +220,7 @@ deploy_prod_{app}:
   artifacts:
     paths:
       - {app}/snapshooter.yaml''' if trigger_snapshooter else ""}
+    expire_in: never
   when: manual
 
 delete_dev_{app}: # cleans up everything
