@@ -154,11 +154,13 @@ deploy_dev_{app}:
    - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}')
    - python3 framework/pipeline/extend_config.py {app} $KAFKA_USER $NAMESPACE
    - kubectl apply -f {app}/{inferred_filename}
-   - test -f {app}/snapshooter.yaml && kubectl apply -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"{f'''
+   - test -f {app}/snapshooter.yaml && kubectl apply -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"
+   {f'''
   artifacts:
     paths:
-      - {app}/snapshooter.yaml''' if trigger_snapshooter else ""}
+      - {app}/snapshooter.yaml
     expire_in: never
+    ''' if trigger_snapshooter else ""}
   when: manual
 
 deploy_test_{app}:
@@ -185,11 +187,13 @@ deploy_test_{app}:
    - docker tag $imageName:$CI_COMMIT_SHA $imageName:test
    - docker push $imageName:test
    - kubectl apply -f {app}/{inferred_filename}
-   - test -f {app}/snapshooter.yaml && kubectl apply -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"{f'''
+   - test -f {app}/snapshooter.yaml && kubectl apply -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"
+   {f'''
   artifacts:
     paths:
-      - {app}/snapshooter.yaml''' if trigger_snapshooter else ""}
+      - {app}/snapshooter.yaml
     expire_in: never
+    ''' if trigger_snapshooter else ""}
   when: manual
 
 deploy_prod_{app}:
@@ -216,11 +220,13 @@ deploy_prod_{app}:
    - docker tag $imageName:$CI_COMMIT_SHA $imageName:prod
    - docker push $imageName:prod
    - kubectl apply -f {app}/{inferred_filename}
-   - test -f {app}/snapshooter.yaml && kubectl apply -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"{f'''
+   - test -f {app}/snapshooter.yaml && kubectl apply -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"
+   {f'''
   artifacts:
     paths:
-      - {app}/snapshooter.yaml''' if trigger_snapshooter else ""}
+      - {app}/snapshooter.yaml
     expire_in: never
+    ''' if trigger_snapshooter else ""}
   when: manual
 
 delete_dev_{app}: # cleans up everything
