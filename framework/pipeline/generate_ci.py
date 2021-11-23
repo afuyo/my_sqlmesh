@@ -179,7 +179,7 @@ deploy_test_{app}:
    - *apply_kafka_secret
    - *apply_gitlab_token
    - *apply_snapshooter_secret
-   - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}'
+   - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}')
    - python3 framework/pipeline/extend_config.py {app} $KAFKA_USER $NAMESPACE
    - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app_standardized} 
    - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
