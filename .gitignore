@@ -1,0 +1,9 @@
+
+.idea
+.iml
+.env
+.vscode/*
+__pycache__
+.log
+target/
+logs/
