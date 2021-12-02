@@ -5,5 +5,5 @@
 .vscode/*
 __pycache__
 .log
-**/target
-**/logs
+target/
+logs/
