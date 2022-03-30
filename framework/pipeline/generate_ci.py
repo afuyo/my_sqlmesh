@@ -33,12 +33,12 @@ services:
             openssl s_client -connect capcr.azurecr.io:443 -showcerts </dev/null 2>/dev/null | openssl x509 -outform PEM > /etc/docker/certs.d/capcr.azurecr.io/ca.crt
             dockerd-entrypoint.sh || exit
 
-  
+
 .init_k8s: &init_kubeconfig
   - az login --service-principal -u $CLIENT_ID -p $CLIENT_SECRET --tenant $KV_TENANT_ID
   - az keyvault secret show --vault-name $KEYVAULT_NAME --name aks-kubeconfig | jq '.value' --raw-output > kubeconfig
   - export KUBECONFIG=$KUBECONFIG:kubeconfig
-  
+
 .job_template: &job_definition
   image: $RUNNER_IMAGE
   tags:
@@ -46,14 +46,16 @@ services:
     - docker-pool
 
 .apply_kafka_secret: &apply_kafka_secret
-  - KAFKA_USER=$(az keyvault secret show --vault-name $KEYVAULT_NAME --name kafka-username | jq .value --raw-output)
-  - KAFKA_PASSWORD=$(az keyvault secret show --vault-name $KEYVAULT_NAME --name kafka-password | jq .value --raw-output)
-  - BOOTSTRAP_SERVERS=$(bash framework/pipeline/convert_group_to_env_bootstrap.sh) # will attempt to infer from group variables
+  - if [ -z $KAFKA_USER ]; then KAFKA_USER=$(az keyvault secret show --vault-name $KEYVAULT_NAME --name kafka-username | jq .value --raw-output); fi
+  - if [ -z $KAFKA_PASSWORD ]; then KAFKA_PASSWORD=$(az keyvault secret show --vault-name $KEYVAULT_NAME --name kafka-password | jq .value --raw-output); fi
+  - if [ -z $BOOTSTRAP_SERVERS ]; then BOOTSTRAP_SERVERS=$(bash framework/pipeline/convert_group_to_env_bootstrap.sh); fi # will attempt to infer from group variables
+  - echo "using BOOTSTRAP_SERVERS=$BOOTSTRAP_SERVERS"
   - kubectl create secret generic bf-kafka --from-literal=sasl_username=$KAFKA_USER --from-literal=sasl_password=$KAFKA_PASSWORD --from-literal=bootstrap_servers=$BOOTSTRAP_SERVERS --dry-run=client -o yaml | kubectl apply -f -
 
 .apply_gitlab_token: &apply_gitlab_token
   - sh framework/pipeline/apply_gitlab.sh
 
+# Unused in current version, but we can keep this around as we'd likely want these variables for subscription auth in the future
 .apply_snapshooter_secret: &apply_snapshooter_secret
   - kubectl create secret generic snapshooter --from-literal=CLIENT_ID=${TRYG360_CLIENT_ID} --from-literal=CLIENT_SECRET=${TRYG360_CLIENT_SECRET} --from-literal=SCOPE=${SCOPE} --from-literal=TOKEN_URL=${TOKEN_URL} --from-literal=API_URL=${API_URL} --from-literal=BATCH_SIZE=${BATCH_SIZE} --dry-run=client -o yaml | kubectl apply -f -
 
@@ -63,7 +65,7 @@ stages:
   - build
   - deploy
   - delete
-  
+
 ph_empty_step:
   <<: *job_definition
   stage: delete
@@ -89,7 +91,7 @@ if root_folders is not None:
             break
         if inferred_filename is None:
             logging.info(f"No files matching config.yaml was detected in folder {app} - skipping")
-#            break   #STATSDB: If first app in root_folders does not have a config.yaml,
+            #            break   #STATSDB: If first app in root_folders does not have a config.yaml,
             #            then no pipelines are generated for any app...
             continue  # STATSDB: Skips this app and proceeds with the next
 
@@ -108,7 +110,7 @@ if root_folders is not None:
         if app != project_name:
             raise Exception(f"the folder name of the root level folder needs to be "
                             f"equal to the BIComponent.spec.name - received root_folder={app}, spec.project.name={project_name}")
-        
+
         app_standardized = app.lower().replace("-", "_")
         # this needs to be indented this way to generate correct yaml..
         job = f"""
