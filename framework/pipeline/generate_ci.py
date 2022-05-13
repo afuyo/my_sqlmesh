@@ -133,8 +133,8 @@ build_project_image_{app}:
     - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
     - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app_standardized} 
     - IMG_TAG=$CI_COMMIT_SHA
-    - docker build --build-arg APP={app} -f framework/project_wrapper/Dockerfile -t "$imageName:$IMG_TAG" -t "$imageName:dev" .
-    - docker push "$imageName" #--all-tags  # old clients should push all by default
+    - docker build --build-arg APP={app} -f framework/project_wrapper/Dockerfile -t "$imageName:$IMG_TAG" .
+    - docker push "$imageName" 
 
 deploy_dev_{app}:
   <<: *job_definition
@@ -148,12 +148,18 @@ deploy_dev_{app}:
     name: dev 
   script:
    - *init_kubeconfig
-   - export ENV=dev
    - *apply_kafka_secret
    - *apply_gitlab_token
    - *apply_snapshooter_secret
    - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}')
+   - echo $NAMESPACE
+   - image=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app_standardized} 
+   - python3 framework/pipeline/template_config.py {app} $image
    - kubectl apply -f {app}/
+  artifacts:
+    paths:
+      - {app}/*.yaml
+    expire_in: 1 week
   when: manual
 
 deploy_test_{app}:
@@ -168,17 +174,18 @@ deploy_test_{app}:
     name: test
   script:
    - *init_kubeconfig
-   - export ENV=test
    - *apply_kafka_secret
    - *apply_gitlab_token
    - *apply_snapshooter_secret
    - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}')
-   - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app_standardized} 
-   - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
-   - docker pull $imageName:$CI_COMMIT_SHA
-   - docker tag $imageName:$CI_COMMIT_SHA $imageName:test
-   - docker push $imageName:test
+   - echo $NAMESPACE
+   - image=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app_standardized} 
+   - python3 framework/pipeline/template_config.py {app} $image
    - kubectl apply -f {app}/
+  artifacts:
+    paths:
+      - {app}/*.yaml
+    expire_in: 1 week
   when: manual
 
 deploy_prod_{app}:
@@ -193,18 +200,18 @@ deploy_prod_{app}:
     name: prod
   script:
    - *init_kubeconfig
-   - export ENV=prod
    - *apply_kafka_secret
    - *apply_gitlab_token
    - *apply_snapshooter_secret
    - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}')
-   - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app_standardized} 
-   - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
-   - docker pull $imageName:$CI_COMMIT_SHA
-   - docker tag $imageName:$CI_COMMIT_SHA $imageName:prod
-   - docker push $imageName:prod
+   - echo $NAMESPACE
+   - image=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app_standardized} 
+   - python3 framework/pipeline/template_config.py {app} $image
    - kubectl apply -f {app}/
-   - test -f {app}/snapshooter.yaml && kubectl apply -f {app}/snapshooter.yaml  || echo "No snapshooter.yaml"
+  artifacts:
+    paths:
+      - {app}/*.yaml
+    expire_in: 1 week
   when: manual
 
 delete_dev_{app}: # cleans up everything
