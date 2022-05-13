@@ -18,7 +18,7 @@ def render_bicomponent(b: dict, patches: List[dict]) -> dict:
             current_patch = current_patch[current_k]
             current_k = list(current_patch)[0]
 
-        current_b[current_k] = current_patch[current_k] # in-place mutation
+        current_b[current_k] = current_patch[current_k]  # in-place mutation
     return b
 
 
@@ -52,7 +52,7 @@ if __name__ == '__main__':
     # Iterate over top level for $app/
     for _, _, filenames in os.walk(f"{ROOT_DIR}/{app}"):
         files = filenames
-        for file in files:
-            if file.endswith(".yaml"):
-                process_file_at_path(f"{ROOT_DIR}/{app}/{file}", image)
+        for f in files:
+            if f.endswith(".yaml"):
+                process_file_at_path(f"{ROOT_DIR}/{app}/{f}", image)
         break

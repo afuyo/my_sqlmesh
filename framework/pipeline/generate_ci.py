@@ -13,68 +13,8 @@ for _, dirs, _ in os.walk(ROOT_DIR):
     root_folders = [x for x in dirs if (x not in blacklist) and p.match(x)]
     break
 
-build_spec = """
-variables:
-  DOCKER_API_VERSION: "1.39"
-  DOCKER_HOST: tcp://docker:2375/
-  DOCKER_DRIVER: overlay2
-  DOCKER_REGISTRY: "capcr.azurecr.io"
-
-  PROJECT_PREFIX: "bi-factory"
-
-services:
-    - name: docker:18.09.7-dind
-      command:
-        - /bin/sh
-        - -c
-        - |
-            apk update && apk add openssl
-            mkdir -p /etc/docker/certs.d/capcr.azurecr.io
-            openssl s_client -connect capcr.azurecr.io:443 -showcerts </dev/null 2>/dev/null | openssl x509 -outform PEM > /etc/docker/certs.d/capcr.azurecr.io/ca.crt
-            dockerd-entrypoint.sh || exit
-
-
-.init_k8s: &init_kubeconfig
-  - az login --service-principal -u $CLIENT_ID -p $CLIENT_SECRET --tenant $KV_TENANT_ID
-  - az keyvault secret show --vault-name $KEYVAULT_NAME --name aks-kubeconfig | jq '.value' --raw-output > kubeconfig
-  - export KUBECONFIG=$KUBECONFIG:kubeconfig
-
-.job_template: &job_definition
-  image: $RUNNER_IMAGE
-  tags:
-    - cap
-    - docker-pool
-
-.apply_kafka_secret: &apply_kafka_secret
-  - if [ -z $KAFKA_USER ]; then KAFKA_USER=$(az keyvault secret show --vault-name $KEYVAULT_NAME --name kafka-username | jq .value --raw-output); fi
-  - if [ -z $KAFKA_PASSWORD ]; then KAFKA_PASSWORD=$(az keyvault secret show --vault-name $KEYVAULT_NAME --name kafka-password | jq .value --raw-output); fi
-  - if [ -z $BOOTSTRAP_SERVERS ]; then BOOTSTRAP_SERVERS=$(bash framework/pipeline/convert_group_to_env_bootstrap.sh); fi # will attempt to infer from group variables
-  - echo "using BOOTSTRAP_SERVERS=$BOOTSTRAP_SERVERS"
-  - kubectl create secret generic bf-kafka --from-literal=sasl_username=$KAFKA_USER --from-literal=sasl_password=$KAFKA_PASSWORD --from-literal=bootstrap_servers=$BOOTSTRAP_SERVERS --dry-run=client -o yaml | kubectl apply -f -
-
-.apply_gitlab_token: &apply_gitlab_token
-  - sh framework/pipeline/apply_gitlab.sh
-
-# Unused in current version, but we can keep this around as we'd likely want these variables for subscription auth in the future
-.apply_snapshooter_secret: &apply_snapshooter_secret
-  - kubectl create secret generic snapshooter --from-literal=CLIENT_ID=${TRYG360_CLIENT_ID} --from-literal=CLIENT_SECRET=${TRYG360_CLIENT_SECRET} --from-literal=SCOPE=${SCOPE} --from-literal=TOKEN_URL=${TOKEN_URL} --from-literal=API_URL=${API_URL} --from-literal=BATCH_SIZE=${BATCH_SIZE} --dry-run=client -o yaml | kubectl apply -f -
-
-
-stages:
-  - pre_build
-  - build
-  - deploy
-  - delete
-
-ph_empty_step:
-  <<: *job_definition
-  stage: delete
-  only:
-    refs:
-      - master
-  script:
-    - echo "placeholder in case no jobs, will fail pipeline otherwise"
-"""
+with open("./header.yaml", "r") as f:
+    build_spec = f.read()
 
 if root_folders is not None:
     for app in root_folders:
@@ -82,9 +22,9 @@ if root_folders is not None:
         for _, _, filenames in os.walk(ROOT_DIR + "/" + app):
             files = filenames
             inferred_filename = None  # bicomponent file
-            for file in files:
-                if file.lower() == "config.yaml" or file.lower() == "bicomponent.yaml":
-                    inferred_filename = file
+            for f in files:
+                if f.lower() == "config.yaml" or f.lower() == "bicomponent.yaml":
+                    inferred_filename = f
                     break
             # hack to get the filenames with os.walk?
             # presumably we don't want to dive more than 1 level here at least
