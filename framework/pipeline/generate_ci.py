@@ -8,7 +8,7 @@ from root_file import ROOT_DIR
 blacklist = ["tmp", "framework", "sample_project"]
 root_folders = None
 
-p = re.compile('([a-zA-Z]+(?:_-[a-zA-Z]+)*)')  # words with underscore and -, starting with a character
+p = re.compile(r'(^[a-zA-Z](?:[\-\w]+)*$)')  # words with underscore and -, starting with a character
 for _, dirs, _ in os.walk(ROOT_DIR):
     root_folders = [x for x in dirs if (x not in blacklist) and p.match(x)]
     break
