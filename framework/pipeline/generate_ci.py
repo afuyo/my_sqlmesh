@@ -11,7 +11,7 @@ for _, dirs, _ in os.walk(ROOT_DIR):
     root_folders = [x for x in dirs if (x not in blacklist) and p.match(x)]
     break
 
-with open("./header.yaml", "r") as f:
+with open(f"{ROOT_DIR}/framework/pipeline/header.yaml", "r") as f:
     build_spec = f.read()
 
 if root_folders is not None:
@@ -19,6 +19,7 @@ if root_folders is not None:
         app_standardized = app.lower().replace("-", "_")
         # this needs to be indented this way to generate correct yaml..
         job = f"""
+
 build_project_image_{app}: 
   <<: *job_definition
   stage: build
@@ -58,10 +59,12 @@ deploy_{env}_{app}:
    - *apply_kafka_secret
    - *apply_gitlab_token
    - *apply_snapshooter_secret
-   - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}')
-   - echo $NAMESPACE
-   - image=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app_standardized} 
+   
+   - export PYTHONPATH="$PYTHONPATH:."
+   - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}') && echo $NAMESPACE
+   - image="$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app_standardized}:$CI_COMMIT_SHA"
    - python3 framework/pipeline/template_config.py {app} $image
+   
    - kubectl apply -f {app}/
   artifacts:
     paths:
