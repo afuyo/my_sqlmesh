@@ -55,6 +55,7 @@ deploy_{env}_{app}:
   environment:
     name: {env} 
   script:
+   - export ENV={env}
    - *init_kubeconfig
    - *apply_kafka_secret
    - *apply_gitlab_token
