@@ -35,7 +35,7 @@ services:
   - if [ -z $KAFKA_PASSWORD ]; then KAFKA_PASSWORD=$(az keyvault secret show --vault-name $KEYVAULT_NAME --name kafka-password | jq .value --raw-output); fi
   - if [ -z $BOOTSTRAP_SERVERS ]; then BOOTSTRAP_SERVERS=$(bash framework/pipeline/convert_group_to_env_bootstrap.sh); fi # will attempt to infer from group variables
   - echo "using BOOTSTRAP_SERVERS=$BOOTSTRAP_SERVERS"
-  - if [ -z $KAFKA_USER ] && [ -z $KAFKA_PASSWORD ]; then kubectl create secret generic bf-kafka --from-literal=sasl_username=$KAFKA_USER --from-literal=sasl_password=$KAFKA_PASSWORD --from-literal=bootstrap_servers=$BOOTSTRAP_SERVERS --dry-run=client -o yaml | kubectl apply -f - ; fi
+  - if [ ! -z $KAFKA_USER ] && [ ! -z $KAFKA_PASSWORD ]; then kubectl create secret generic bf-kafka --from-literal=sasl_username=$KAFKA_USER --from-literal=sasl_password=$KAFKA_PASSWORD --from-literal=bootstrap_servers=$BOOTSTRAP_SERVERS --dry-run=client -o yaml | kubectl apply -f - ; fi
 
 .apply_gitlab_token: &apply_gitlab_token
   - sh framework/pipeline/apply_gitlab.sh
