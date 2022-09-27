@@ -6,7 +6,7 @@ version: '1.0.0'
 config-version: 2
 
 profile: 'azuresql'
-source-paths: ["models"]
+model-paths: ["models"]
 
 target-path: "target"  # directory which will store compiled SQL files
 clean-targets:
