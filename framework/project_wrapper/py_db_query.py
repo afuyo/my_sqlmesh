@@ -30,7 +30,7 @@ def run_query(query):
     connectionString = (('DRIVER={ODBC Driver 17 for SQL Server};SERVER=' + server +
                          ';DATABASE=' + database + ';UID=' + username + ';PWD={' + password + "}"))
 
-    conn = pyodbc.connect(connectionString, timeout=25)
+    conn = pyodbc.connect(connectionString, timeout=25, autocommit=True)
 
     logger.info("running query:")
     logger.info(query)
