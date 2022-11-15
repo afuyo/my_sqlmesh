@@ -20,12 +20,13 @@ spec:
     ad_users:
     - Azure_CAP_DevOps
     - me.myself@tryg.no
-    scripts:
-    - entrypoint: echo placeholder_recurring
-      name: my-recurring-script
-      schedule:
-        cron: '*/30 * * * *'
-    - entrypoint: echo placeholder_single_run
+    scripts: 
+    - entrypoint: python3 -m auth_setup 
       name: initial-authorization
       schedule:
         priority: 1
+    # Note to user: this is how you can schedule recurring scripts
+    # - entrypoint: echo placeholder_recurring  # replace for example with dbt run 
+    #   name: my-recurring-script
+    #   schedule:
+    #     cron: '*/30 * * * *'
