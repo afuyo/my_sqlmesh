@@ -1,4 +1,4 @@
-FROM capcr.azurecr.io/bi-factory/base:3
+FROM capcr.azurecr.io/bi-factory/base:4
 ENV SHELL /bin/bash
 
 ARG APP
