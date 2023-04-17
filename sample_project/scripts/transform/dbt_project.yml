@@ -13,6 +13,7 @@ clean-targets:
     - "target"
     - "dbt_modules"
 
+packages-install-path: /app/tmp/dbt_packages
 
 # Configuring models - you will probably want to make changes to this section
 models:
