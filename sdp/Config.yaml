@@ -1,30 +1,28 @@
 apiVersion: bi-factory.tryg.com/v1alpha1
 kind: BIComponent
 metadata:
-  name: sample-project
+  name: sdp
 spec:
   project:
-    name: sample_project
+    name: sdp
 
   kafka:
     topics:
-      avro:
-        - example-topic
       fromSubscription:
-        - name: example-subscription
+        - name: claim
     credentialsFromSecret:
-      name: t360subscription
+      name: subscription-strimzi
 
   database:
-    type: azure_sql
+    deploy_docs: true
+    type: trino
     ad_users:
     - Azure_CAP_DevOps
-    - me.myself@tryg.no
-    scripts: 
-    - entrypoint: python3 -m auth_setup 
-      name: initial-authorization
-      schedule:
-        priority: 1
+    - svein.arne.lynge@tryg.no
+    - artur.mrozowski@tryg.dk
+    - dimitrios.chantziaras@tryg.dk
+    scripts: []
+
     # Note to user: this is how you can schedule recurring scripts
     # - entrypoint: echo placeholder_recurring  # replace for example with dbt run 
     #   name: my-recurring-script
