@@ -1,0 +1,3 @@
+pandas==2.1.3
+PyYAML==6.0.1
+#python-certifi-win32==1.6.1
