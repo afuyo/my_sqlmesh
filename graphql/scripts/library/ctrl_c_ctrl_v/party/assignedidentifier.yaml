@@ -1,0 +1,30 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: assignedidentifier
+spec:
+  gql:
+  '
+{
+    AssignedIdentifier(where:{id:{_in:["FKS.FF_NR:91839142542171403102","FKS.FF_NR:eb5aa752163434590faf9d3f13d038622bdcc0cf4be4512f21651b3de121d3c5","DK.CPR_NR:1806732881"]}})
+  {
+
+    assignedIdentifierKey
+    assignorCode
+    id
+    identifier
+    Party_IdentifiedObjectId
+    Party_IdentifiedObject{id}
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaLoadTime
+    txPrimaryKey
+    typeName
+  }
+
+}
+
+  '
+  mode: versioned

@@ -1,0 +1,28 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: lossoccurrence
+spec:
+  gql:
+'
+{
+  LossOccurrence(where: {txMetaSource: {_in: ["GWNO", "PMS"]}})
+  {
+
+    creationDateTime
+    creationDateTimeLocal
+    dateTime
+    dateTimeLocal
+    id
+    lossOccurrenceKey
+    occurringPlacePlaceKey
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaLoadTime
+    txPrimaryKey
+  }
+}
+'
+  mode: versioned

@@ -1,0 +1,38 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: structuralcomponent
+spec:
+  gql:
+  '
+  {
+  StructuralComponent(where:{id:{_in:["TOSCA.ZB|A7|ZD|TYPENAME:6055003903894|992|2|INSURANCE LOCATION",
+    "TOSCA.ZB|A7|ZD|TYPENAME:6055003903894|992|1|INSURANCE LOCATION","TOSCA.ZB|A7|ZD|TYPENAME:6055003903894|992|2|INSURED OBJECT"]}})
+  {
+    agreementBaseKey
+    Coverage_IncludedAgreementComponent{id}
+    governingPlacePlaceKey
+    id
+    identifier
+    includingAgreementBaseAgreementBaseKey
+    InsuranceAgreement_IncludingAgreementBaseId
+    StructuralComponent_IncludedAgreementComponent
+    {
+      id
+      Coverage_IncludedAgreementComponent{id}
+
+    }
+    StructuralComponentSpecification_IsBasedOnSpecificationId
+    StructuralComponent_IncludingAgreementBaseId
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaLoadTime
+    txPrimaryKey
+    txTypeCode
+  }
+}
+
+  '
+  mode: versioned

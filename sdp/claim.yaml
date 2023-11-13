@@ -3,23 +3,36 @@ kind: T360Subscription
 metadata:
   name: claim
 spec:
-  gql: '
+  gql:
+  '
 {
-  Claim(where: {txMetaSource: {_in: ["GWNO", "PMS"]}}) {
+
+  Claim(where: {txMetaSource: {_in: ["GWNO", "PMS"]}})
+  {
+    claimBaseKey
+    creationDateTime
+    creationDateTimeLocal
+    decisionReasonDescription
+    effectivePeriodEnd
+    effectivePeriodEndLocal
+    effectivePeriodStart
+    effectivePeriodStartLocal
     id
     identifier
-    typeName
-    txTypeCode
-    txStpLevel
-    effectivePeriodStart
-    effectivePeriodStart
-    decisionReasonDescription
-    typeName
-    creationDateTime
+    initiatingLossOccurrenceLossOccurrenceKey
+    LossOccurrence_InitiatingLossOccurrenceId
+    txBonusLossIndicator
     txMetaChange
-    txMetaStartEventTime
     txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaLoadTime
+    txPrimaryKey
+    txStpLevel
+    txTypeCode
+    typeName
   }
 }
-'
+
+  '
   mode: versioned

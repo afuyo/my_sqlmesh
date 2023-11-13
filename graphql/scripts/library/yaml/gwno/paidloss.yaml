@@ -1,0 +1,8 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: paidloss
+spec:
+  gql: '{  PaidLoss(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    txMetaStartEventTimeLocal     id     isBasedOnSpecificationSpecificationKey     claimCoverage_InvolvingClaimBaseId     effectivePeriodStart     txIdentifier     typeName     creationDateTime     financialProvisionSpecification_IsBasedOnSpecification     amountCurrency     creationDateTimeLocal     txMetaSourceKey     txPrimaryKey     amount     financialProvisionKey     effectivePeriodStartLocal     txMetaStartEventTime     claim_InvolvingClaimBaseId     txDoesNotErodeReservesIndicator     txTransactionStatus  }
+    }'
+  mode: versioned

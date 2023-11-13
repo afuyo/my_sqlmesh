@@ -1,0 +1,25 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: categorymembership
+spec:
+  gql:
+  '
+
+{
+  CategoryMembership(where:{id:{_eq:"PMS.CLAIM_NUMBER|LOSS_CAUSE:09902231|BP|__"}})
+  {
+    categoryMembershipKey
+    Category_IncludingCategoryId
+    id
+    includingCategoryCategoryKey
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaLoadTime
+    txPrimaryKey
+  }
+}
+  '
+  mode: versioned

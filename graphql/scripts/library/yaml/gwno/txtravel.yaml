@@ -1,0 +1,8 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: txtravel
+spec:
+  gql: '{  TxTravel(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    plannedPeriodEndLocal     activityPeriodStartLocal     requestDateTimeLocal     requestDateTime     creationDateTime     txMetaSourceKey     claim_UtilizingClaimBaseId     txMetaChange     activityPeriodEndLocal     plannedPeriodStartLocal     txMetaStartEventTimeLocal     txPrimaryKey     activityKey     id     txMetaStartEventTime     activityPeriodStart     plannedPeriodStart     activityPeriodEnd     creationDateTimeLocal     plannedPeriodEnd  }
+    }'
+  mode: versioned

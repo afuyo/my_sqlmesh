@@ -1,0 +1,37 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: claimcoverage
+spec:
+  gql:
+  '
+  {
+  ClaimCoverage(where: {txMetaSource: {_in: ["GWNO", "PMS"]}})
+  {
+    authorizingAgreementComponentAgreementBaseKey
+    claimBaseKey
+    Claim_IncludingClaimId
+    Coverage_AuthorizingAgreementComponentId
+    creationDateTime
+    creationDateTimeLocal
+    effectivePeriodEnd
+    effectivePeriodEndLocal
+    effectivePeriodStart
+    effectivePeriodStartLocal
+    id
+    identifier
+    includingClaimClaimBaseKey
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaLoadTime
+    txPrimaryKey
+    txTypeCode
+    typeName
+    TxClaimCoverageSpecification_BasedOnId
+  }
+}
+
+  '
+  mode: versioned

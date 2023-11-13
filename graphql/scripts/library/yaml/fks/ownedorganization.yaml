@@ -1,0 +1,8 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: ownedorganization
+spec:
+  gql: '{  OwnedOrganization(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    roleKey     txPrimaryKey     id     txMetaStartEventTimeLocal     namePartyNameKey     playingPartyPartyKey     txMetaStartEventTime     partyName_Name     party_PlayingParty  }
+    }'
+  mode: versioned

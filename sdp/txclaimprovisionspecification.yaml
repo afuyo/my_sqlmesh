@@ -1,0 +1,24 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: txclaimprovisionspecification
+spec:
+  gql:
+  '
+{
+    TxClaimProvisionSpecification(where: {txMetaSource: {_in: ["GWNO", "PMS"]}}) {
+        id
+        txTypeCode
+        typeName
+        specificationKind
+        txMetaChange
+        txMetaSource
+				txMetaSourceKey
+   		 	txMetaStartEventTime
+    		txMetaLoadTime
+    		txPrimaryKey
+      }
+  }
+
+  '
+  mode: versioned

@@ -1,0 +1,8 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: organizationrelationship
+spec:
+  gql: '{  OrganizationRelationship(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    txPrimaryKey     id     txTypeCode     parentOrganization_Parent     parentRoleKey     description     childOrganization_Child     childRoleKey     partyRoleRelationshipKey     txMetaStartEventTime     txMetaStartEventTimeLocal  }
+    }'
+  mode: versioned

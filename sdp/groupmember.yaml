@@ -1,0 +1,31 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: groupmember
+spec:
+  gql:
+  '
+{
+   GroupMember
+  {
+    description
+    GroupMembership_GroupId
+    groupPartyRoleRelationshipKey
+    id
+    namePartyNameKey
+    PartyName_NameId
+    Party_PlayingPartyId
+    playingPartyPartyKey
+    roleKey
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaLoadTime
+    txPrimaryKey
+    txTypeCode
+    typeName
+  }
+}
+  '
+  mode: versioned

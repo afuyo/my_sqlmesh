@@ -1,0 +1,34 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: premium
+spec:
+  gql:
+  '
+{
+  Premium(where: {_and: [{txMetaSource: {_in : ["TOSCA","PMS"]}}, {txMetaChange: {_neq: "Delete"}}]})
+  #(where: {_and: [{txMetaSource: {_in : ["TOSCA"]}}, {txMetaChange: {_neq: "Delete"}}]})
+  {
+    amount
+    amountCurrency
+    #coverage_ProvidingAgreementBaseId
+    Coverage_ProvidingAgreementBaseId
+    financialProvisionKey
+    #financialProvisionSpecification_IsBasedOnSpecification does not exist
+    PremiumProvisionSpecification_IsBasedOnSpecificationId #????
+    id
+    #insuranceAgreement_ProvidingAgreementBaseId
+    InsuranceAgreement_ProvidingAgreementBaseId
+    InsuranceAgreement_ProvidingAgreementBase{id}
+    isBasedOnSpecificationSpecificationKey
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaLoadTime
+    txPrimaryKey
+    typeName
+  }
+}
+  '
+  mode: versioned

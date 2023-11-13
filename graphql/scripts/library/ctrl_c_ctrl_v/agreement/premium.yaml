@@ -1,0 +1,33 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: premium
+spec:
+  gql:
+  '
+{
+  Premium(where:{id:{_eq:"TOSCA.HC|CW|CX|TYPENAME:15651454229851851153|H5AN|PRIV|Policy_Level_Coverage_Gross_Premium"}})
+  {
+    amount
+    amountCurrency
+    #coverage_ProvidingAgreementBaseId
+    Coverage_ProvidingAgreementBaseId
+    financialProvisionKey
+    #financialProvisionSpecification_IsBasedOnSpecification does not exist
+    PremiumProvisionSpecification_IsBasedOnSpecificationId #????
+    id
+    #insuranceAgreement_ProvidingAgreementBaseId
+    InsuranceAgreement_ProvidingAgreementBaseId
+    InsuranceAgreement_ProvidingAgreementBase{id}
+    isBasedOnSpecificationSpecificationKey
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaLoadTime
+    txPrimaryKey
+    typeName
+  }
+}
+  '
+  mode: versioned

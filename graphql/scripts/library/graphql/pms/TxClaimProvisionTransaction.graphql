@@ -1,0 +1,13 @@
+{
+  TxClaimProvisionTransaction(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})
+  {
+    comprisedClaimComponentClaimBaseKey
+    creationDateTime
+    creationDateTimeLocal
+    txAmount
+    txAmountCurrency
+    txMetaStartEventTime
+    txMetaStartEventTimeLocal
+    txTypeCode
+  }
+}

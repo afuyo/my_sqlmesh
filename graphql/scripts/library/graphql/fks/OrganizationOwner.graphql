@@ -1,0 +1,18 @@
+{
+  OrganizationOwner(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})
+  {
+    id
+    namePartyNameKey
+    ownershipRelationshipPartyRoleRelationshipKey
+    ownershipRelationship_OwnershipRelationship
+    partyName_Name
+    party_PlayingParty
+    playingPartyPartyKey
+    roleKey
+    txMetaStartEventTime
+    txMetaStartEventTimeLocal
+    txPrimaryKey
+    txTypeCode
+    typeName
+  }
+}

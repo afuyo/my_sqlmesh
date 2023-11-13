@@ -1,0 +1,14 @@
+{
+  RiskExposure(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})
+  {
+    id
+    identifiedAgreementBaseAgreementBaseKey
+    riskEstimate_ValuingRiskEstimateId
+    riskExposureKey
+    txMetaChange
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaStartEventTimeLocal
+    txPrimaryKey
+  }
+}

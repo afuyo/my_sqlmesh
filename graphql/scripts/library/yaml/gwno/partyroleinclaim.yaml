@@ -1,0 +1,8 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: partyroleinclaim
+spec:
+  gql: '{  PartyRoleInClaim(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    party_PlayingParty     id     partyName_Name     txMetaStartEventTimeLocal     typeName     txMetaSourceKey     roleKey     txPrimaryKey     playingPartyPartyKey     txMetaStartEventTime     txMetaChange     namePartyNameKey     involvingClaimBaseClaimBaseKey     description  }
+    }'
+  mode: versioned

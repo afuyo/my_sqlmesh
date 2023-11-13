@@ -1,0 +1,32 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: coverage
+spec:
+  gql:
+    '
+  {
+
+    #Coverage(where: {_and: [{txMetaSource: {_in : ["TOSCA"]}}, {txMetaChange: {_neq: "Delete"}}]})
+    Coverage(where: {_and: [{txMetaSource: {_in : ["TOSCA","PMS"]}}, {txMetaChange: {_neq: "Delete"}}]})
+  {
+    agreementBaseKey
+    CoverageSpecification_IsBasedOnSpecificationId
+    id
+    identifier
+    includingAgreementBaseAgreementBaseKey
+    isBasedOnSpecificationSpecificationKey
+    #completeyly missing
+    #productSpecification_IsBasedOnSpecification
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaLoadTime
+    txPrimaryKey
+    txTypeCode
+    version
+  }
+}
+    '
+  mode: versioned

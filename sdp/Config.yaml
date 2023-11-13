@@ -9,7 +9,37 @@ spec:
   kafka:
     topics:
       fromSubscription:
+        # agreement
+        - name: coverage
+        - name: coveragespecification
+        - name: insuranceagreement
+        - name: premium
+        - name: productassociation
+        - name: productspecification
+        - name: structuralcomponent
+        - name: txagreementadministrativeactivity
+        #claim
+        - name: category
+        - name: categorymembership
         - name: claim
+        - name: claimcoverage
+        - name: claimstatus
+        - name: lossnotification
+        - name: lossoccurrence
+        - name: txclaimcoveragespecification
+        - name: txclaimprovisionspecification
+        - name: txclaimprovisionsummary
+        #party
+        - name: assignedidentifier
+        - name: childorganization
+        - name: group
+        - name: groupmember
+        - name: groupmembership
+        - name: organizationrelationship
+        - name: party
+        - name: partyroleinagreement
+        - name: partyroleinclaim
+        - name: person
     credentialsFromSecret:
       name: subscription-strimzi
 
@@ -24,7 +54,7 @@ spec:
     scripts: []
 
     # Note to user: this is how you can schedule recurring scripts
-    # - entrypoint: echo placeholder_recurring  # replace for example with dbt run 
+    # - entrypoint: echo placeholder_recurring  # replace for example with dbt run
     #   name: my-recurring-script
     #   schedule:
     #     cron: '*/30 * * * *'

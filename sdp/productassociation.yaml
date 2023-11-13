@@ -1,0 +1,27 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: productassociation
+spec:
+  gql:
+  '
+{
+  ProductAssociation(where: {_and: [{txMetaSource: {_in : ["TOSCA","PMS"]}}, {txMetaChange: {_neq: "Delete"}}]})
+  #(where: {_and: [{txMetaSource: {_in : ["TOSCA"]}}, {txMetaChange: {_neq: "Delete"}}]})
+  {
+    associatedProductSpecificationBaseSpecificationKey
+    id
+    includingProductSpecificationBaseSpecificationKey
+    productAssociationKey
+    ProductSpecification_IncludingProductSpecificationBaseId
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaLoadTime
+    txPrimaryKey
+  }
+}
+
+  '
+  mode: versioned

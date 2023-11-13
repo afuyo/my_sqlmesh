@@ -1,0 +1,19 @@
+{
+  ClaimOffer(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})
+  {
+    claimBaseKey
+    claimComponent_UtilizedClaimComponentId
+    claim_SupportedClaim
+    creationDateTime
+    creationDateTimeLocal
+    effectivePeriodEnd
+    effectivePeriodEndLocal
+    id
+    supportedClaimClaimBaseKey
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaStartEventTimeLocal
+    txPrimaryKey
+    txTypeCode
+  }
+}

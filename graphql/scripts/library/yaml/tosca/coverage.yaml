@@ -1,0 +1,8 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: coverage
+spec:
+  gql: '{  Coverage(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    productSpecification_IsBasedOnSpecification     txPrimaryKey     includingAgreementBaseAgreementBaseKey     agreementBaseKey     txMetaSourceKey     id     version     txTypeCode     identifier     isBasedOnSpecificationSpecificationKey     txMetaChange  }
+    }'
+  mode: versioned

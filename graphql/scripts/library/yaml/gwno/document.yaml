@@ -1,0 +1,8 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: document
+spec:
+  gql: '{  Document(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    creationDateTime     txMetaStartEventTimeLocal     documentKey     identifier     txPrimaryKey     txMetaChange     txMetaStartEventTime     txMetaSourceKey     claimActivity_UtilizingActivityId     creationDateTimeLocal     txAuthor     typeName     name     id     txDocumentSecurity     txDescription     txMimeType     txFraudAssessment_UtilizingActivityId  }
+    }'
+  mode: versioned

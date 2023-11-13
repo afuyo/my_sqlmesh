@@ -1,0 +1,26 @@
+{
+  ClaimCoverage(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})
+  {
+    authorizingAgreementComponentAgreementBaseKey
+    claimBaseKey
+    claim_IncludingClaim
+    creationDateTime
+    creationDateTimeLocal
+    decisionReasonDescription
+    decisionTypeCode
+    effectivePeriodEnd
+    effectivePeriodEndLocal
+    effectivePeriodStart
+    effectivePeriodStartLocal
+    id
+    identifier
+    includingClaimClaimBaseKey
+    txMetaChange
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaStartEventTimeLocal
+    txPrimaryKey
+    txTypeCode
+    typeName
+  }
+}
