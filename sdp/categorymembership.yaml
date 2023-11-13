@@ -3,9 +3,7 @@ kind: T360Subscription
 metadata:
   name: categorymembership
 spec:
-  gql:
-  '
-
+  gql: '
 {
   CategoryMembership(where: {txMetaSource: {_in: ["GWNO", "PMS"]}})
   {

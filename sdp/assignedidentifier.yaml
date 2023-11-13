@@ -3,8 +3,7 @@ kind: T360Subscription
 metadata:
   name: assignedidentifier
 spec:
-  gql:
-  '
+  gql: '
 {
     AssignedIdentifier
   {

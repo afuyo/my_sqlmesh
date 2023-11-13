@@ -3,8 +3,7 @@ kind: T360Subscription
 metadata:
   name: groupmembership
 spec:
-  gql:
-  '
+  gql: '
 {
   GroupMembership
   {

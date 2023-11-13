@@ -3,8 +3,7 @@ kind: T360Subscription
 metadata:
   name: person
 spec:
-  gql:
-  '
+  gql: '
   {
     Person
   {

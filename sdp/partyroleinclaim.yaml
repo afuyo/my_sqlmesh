@@ -3,8 +3,7 @@ kind: T360Subscription
 metadata:
   name: partyroleinclaim
 spec:
-  gql:
-  '
+  gql: '
 {
   PartyRoleInClaim
   {

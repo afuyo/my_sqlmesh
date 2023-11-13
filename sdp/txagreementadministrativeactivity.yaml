@@ -3,8 +3,7 @@ kind: T360Subscription
 metadata:
   name: txagreementadministrativeactivity
 spec:
-  gql:
-  '
+  gql: '
   {
   TxAgreementAdministrativeActivity(where: {_and: [{txMetaSource: {_in : ["TOSCA"]}}, {txMetaChange: {_neq: "Delete"}}]})
   {

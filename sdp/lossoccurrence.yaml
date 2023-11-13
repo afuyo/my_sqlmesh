@@ -3,8 +3,7 @@ kind: T360Subscription
 metadata:
   name: lossoccurrence
 spec:
-  gql:
-'
+  gql: '
 {
   LossOccurrence(where: {txMetaSource: {_in: ["GWNO", "PMS"]}})
   {

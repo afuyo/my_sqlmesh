@@ -3,8 +3,7 @@ kind: T360Subscription
 metadata:
   name: childorganization
 spec:
-  gql:
-  '
+  gql: '
 {
   ChildOrganization(where:{txMetaSource:{_in:["GWNO"]}})
   {
