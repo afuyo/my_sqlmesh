@@ -3,8 +3,7 @@ kind: T360Subscription
 metadata:
   name: lossnotification
 spec:
-  gql:
-  '
+  gql: '
 {
   LossNotification(where: {txMetaSource: {_in: ["GWNO", "PMS"]}})
   {

@@ -3,8 +3,7 @@ kind: T360Subscription
 metadata:
   name: category
 spec:
-  gql:
-  '
+  gql: '
 {
   Category(where: {txMetaSource: {_in: ["GWNO", "PMS"]}})
   {

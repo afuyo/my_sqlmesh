@@ -3,8 +3,7 @@ kind: T360Subscription
 metadata:
   name: txclaimprovisionspecification
 spec:
-  gql:
-  '
+  gql: '
 {
     TxClaimProvisionSpecification(where: {txMetaSource: {_in: ["GWNO", "PMS"]}}) {
         id

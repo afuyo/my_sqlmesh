@@ -3,8 +3,7 @@ kind: T360Subscription
 metadata:
   name: claimstatus
 spec:
-  gql:
-  '
+  gql: '
   {
   ClaimStatus(where: {txMetaSource: {_in: ["GWNO", "PMS"]}})
   {
