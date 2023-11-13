@@ -1,0 +1,29 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: partyroleinclaim
+spec:
+  gql:
+  '
+{
+  PartyRoleInClaim(where:{id:{_in:["PMS.SKADENR|SKADETILFELLE|SKADELIDTNR:09902231|001|001","PMS.ClaimNumber|VS_IDENT:09902231|VS07742"]}})
+  {
+    description
+    id
+    involvingClaimBaseClaimBaseKey
+    namePartyNameKey
+    PartyName_NameId
+    Party_PlayingPartyId
+    playingPartyPartyKey
+    roleKey
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaLoadTime
+    txPrimaryKey
+    typeName
+  }
+}
+  '
+  mode: versioned

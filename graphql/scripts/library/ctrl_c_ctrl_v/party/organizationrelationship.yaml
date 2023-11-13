@@ -1,0 +1,26 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: organizationrelationship
+spec:
+  gql:
+  '
+{
+  OrganizationRelationship(where:{id:{_eq:"GWNO.ParentGroupID:2811"}})
+  {
+    ChildOrganization_ChildId
+    childRoleKey
+    id
+    ParentOrganization_ParentId
+    parentRoleKey
+    partyRoleRelationshipKey
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaLoadTime
+    txPrimaryKey
+  }
+}
+  '
+  mode: versioned

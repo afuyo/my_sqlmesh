@@ -1,0 +1,27 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: person
+spec:
+  gql:
+  '
+  {
+    Person(where:{id:{_eq:"FKS.FF_NR:91839142542171403102"}})
+  {
+    birthDateTime
+    birthDateTimeLocal
+    deathIndicator
+    genderCode
+    id
+    partyKey
+    Party_IsId
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaLoadTime
+    txPrimaryKey
+  }
+}
+    '
+  mode: versioned
