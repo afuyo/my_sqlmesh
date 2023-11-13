@@ -1,0 +1,12 @@
+{
+  TxRaw(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})
+  {
+    communicationContentKey
+    coverage_SubjectId
+    id
+    insuranceAgreement_SubjectId
+    structuralComponent_SubjectId
+    txMetaSourceKey
+    txPrimaryKey
+  }
+}

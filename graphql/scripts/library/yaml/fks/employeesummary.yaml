@@ -1,0 +1,8 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: employeesummary
+spec:
+  gql: '{  EmployeeSummary(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    effectivePeriodStartLocal     averageEmployeeCount     effectivePeriodEndLocal     detailOwnerPartyKey     effectivePeriodEnd     txPrimaryKey     txMetaStartEventTimeLocal     txMetaStartEventTime     partyDetailKey     id     effectivePeriodStart  }
+    }'
+  mode: versioned

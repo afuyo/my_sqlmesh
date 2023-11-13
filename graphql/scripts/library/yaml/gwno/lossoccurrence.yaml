@@ -1,0 +1,8 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: lossoccurrence
+spec:
+  gql: '{  LossOccurrence(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    txMetaSourceKey     txMetaChange     occurringPlacePlaceKey     dateTime     creationDateTimeLocal     id     txMetaStartEventTime     txPrimaryKey     dateTimeLocal     creationDateTime     txMetaStartEventTimeLocal     lossOccurrenceKey  }
+    }'
+  mode: versioned

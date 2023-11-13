@@ -1,0 +1,25 @@
+{
+  StructuralComponent(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})
+  {
+    agreementBaseKey
+    description
+    effectivePeriodEnd
+    effectivePeriodEndLocal
+    effectivePeriodStart
+    effectivePeriodStartLocal
+    governingPlacePlaceKey
+    id
+    identifier
+    includingAgreementBaseAgreementBaseKey
+    isBasedOnSpecificationSpecificationKey
+    name
+    productSpecification_IsBasedOnSpecification
+    purposeCode
+    txMetaChange
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaStartEventTimeLocal
+    txPrimaryKey
+    version
+  }
+}

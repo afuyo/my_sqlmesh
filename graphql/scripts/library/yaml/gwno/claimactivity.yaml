@@ -1,0 +1,8 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: claimactivity
+spec:
+  gql: '{  ClaimActivity(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    txMetaStartEventTimeLocal     creationDateTime     completedDateTimeLocal     requestDateTime     txPrimaryKey     description     txMetaChange     activityKey     id     txMetaStartEventTime     creationDateTimeLocal     plannedPeriodStart     claim_UtilizingClaimBaseId     txMetaSourceKey     plannedPeriodStartLocal     priority     followUpDateTime     followUpDateTimeLocal     name     identifier     txTypeCode     claimComponent_UtilizingClaimBaseId     requestDateTimeLocal     completedDateTime  }
+    }'
+  mode: versioned

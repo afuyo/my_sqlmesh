@@ -1,0 +1,8 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: postaladdress
+spec:
+  gql: '{  PostalAddress(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    unstructuredAddress     place_IdentifiedPlace     unitNumber     identifiedPlacePlaceKey     txPrimaryKey     postCode_PostalPostCode     country_PostalCountry     id     postalPostCodePlaceKey     addressKey     postalStreetAddressAddressKey     txMetaStartEventTime     streetAddress_PostalStreetAddress     txMetaStartEventTimeLocal     floorNumber     postalCountryPlaceKey     municipality_PostalMunicipalityId     txEntrance  }
+    }'
+  mode: versioned

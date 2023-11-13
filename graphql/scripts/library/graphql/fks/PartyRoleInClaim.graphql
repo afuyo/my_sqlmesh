@@ -1,0 +1,20 @@
+{
+  PartyRoleInClaim(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})
+  {
+    description
+    id
+    involvingClaimBaseClaimBaseKey
+    namePartyNameKey
+    partyName_Name
+    party_PlayingParty
+    playingPartyPartyKey
+    roleKey
+    txMetaChange
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaStartEventTimeLocal
+    txPrimaryKey
+    txTypeCode
+    typeName
+  }
+}

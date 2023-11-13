@@ -1,0 +1,24 @@
+{
+  Claim(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})
+  {
+    claimBaseKey
+    claimedFinancialServicesAgreementAgreementBaseKey
+    creationDateTime
+    creationDateTimeLocal
+    effectivePeriodEnd
+    effectivePeriodEndLocal
+    effectivePeriodStart
+    effectivePeriodStartLocal
+    id
+    identifier
+    initiatingLossOccurrenceLossOccurrenceKey
+    lossOccurrence_InitiatingLossOccurrence
+    txMetaChange
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaStartEventTimeLocal
+    txPrimaryKey
+    txTypeCode
+    typeName
+  }
+}

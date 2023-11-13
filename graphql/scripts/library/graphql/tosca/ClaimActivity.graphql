@@ -1,0 +1,25 @@
+{
+  ClaimActivity(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})
+  {
+    activityKey
+    activityPeriodEnd
+    activityPeriodEndLocal
+    activityPeriodStart
+    activityPeriodStartLocal
+    claim_UtilizingClaimBaseId
+    creationDateTime
+    creationDateTimeLocal
+    description
+    id
+    identifier
+    name
+    priority
+    subjectClaimBaseKey
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaStartEventTimeLocal
+    txPrimaryKey
+    txTypeCode
+    typeName
+  }
+}

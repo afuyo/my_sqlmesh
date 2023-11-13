@@ -1,0 +1,17 @@
+{
+  EmploymentRelationship(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})
+  {
+    employeeRoleKey
+    employee_Employee
+    employerRoleKey
+    employer_Employer
+    id
+    identifier
+    jobDescription
+    jobTitleCode
+    partyRoleRelationshipKey
+    txMetaStartEventTime
+    txMetaStartEventTimeLocal
+    txPrimaryKey
+  }
+}

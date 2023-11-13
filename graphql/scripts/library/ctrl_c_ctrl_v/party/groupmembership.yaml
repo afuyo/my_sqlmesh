@@ -1,0 +1,26 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: groupmembership
+spec:
+  gql:
+  '
+{
+  GroupMembership(where:{id:{_eq:"SUCCESSFACTOR.TEGNINGSAGENTUR:477126"}})
+  {
+    description
+    id
+    partyRoleRelationshipKey
+    partyRoleRelationshipKind
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaLoadTime
+    txPrimaryKey
+    txTypeCode
+    typeName
+  }
+}
+  '
+  mode: versioned

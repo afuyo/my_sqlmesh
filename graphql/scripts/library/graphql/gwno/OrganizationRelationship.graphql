@@ -1,0 +1,16 @@
+{
+  OrganizationRelationship(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})
+  {
+    childOrganization_Child
+    childRoleKey
+    id
+    parentOrganization_Parent
+    parentRoleKey
+    partyRoleRelationshipKey
+    txMetaChange
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaStartEventTimeLocal
+    txPrimaryKey
+  }
+}

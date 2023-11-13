@@ -1,0 +1,26 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: party
+spec:
+  gql:
+  '
+    {
+  Party(where: {id: {_in: ["SUCCESSFACTOR.TEGNINGSAGENTUR:477126","FKS.FF_NR:91839142542171403102"]}}) {
+    id
+    partyKey
+    partyKind
+    typeName
+    txGlobalTypeName
+    txTypeCode
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaLoadTime
+    txPrimaryKey
+    AssignedIdentifier_IdentifyingAssignedIdentifier{id}
+  }
+}
+  '
+  mode: versioned

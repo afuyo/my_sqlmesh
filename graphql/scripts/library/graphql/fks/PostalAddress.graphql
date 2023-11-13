@@ -1,0 +1,23 @@
+{
+  PostalAddress(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})
+  {
+    addressKey
+    country_PostalCountry
+    floorNumber
+    id
+    identifiedPlacePlaceKey
+    municipality_PostalMunicipalityId
+    place_IdentifiedPlace
+    postCode_PostalPostCode
+    postalCountryPlaceKey
+    postalPostCodePlaceKey
+    postalStreetAddressAddressKey
+    streetAddress_PostalStreetAddress
+    txEntrance
+    txMetaStartEventTime
+    txMetaStartEventTimeLocal
+    txPrimaryKey
+    unitNumber
+    unstructuredAddress
+  }
+}

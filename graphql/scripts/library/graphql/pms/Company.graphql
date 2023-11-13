@@ -1,0 +1,14 @@
+{
+  Company(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})
+  {
+    definingPartyRoleRelationshipPartyRoleRelationshipKey
+    id
+    memberCount
+    partyKey
+    txMetaChange
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaStartEventTimeLocal
+    txPrimaryKey
+  }
+}

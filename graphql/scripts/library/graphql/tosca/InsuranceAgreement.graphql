@@ -1,0 +1,24 @@
+{
+  InsuranceAgreement(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})
+  {
+    agreementBaseKey
+    effectivePeriodEnd
+    effectivePeriodEndLocal
+    effectivePeriodStart
+    effectivePeriodStartLocal
+    id
+    identifier
+    includingAgreementAgreementBaseKey
+    isBasedOnSpecificationSpecificationKey
+    originalInceptionDateTime
+    originalInceptionDateTimeLocal
+    productSpecification_IsBasedOnSpecification
+    purposeCode
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaStartEventTimeLocal
+    txPrimaryKey
+    txTypeCode
+    version
+  }
+}

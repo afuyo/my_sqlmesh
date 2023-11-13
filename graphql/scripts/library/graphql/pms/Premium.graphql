@@ -1,0 +1,30 @@
+{
+  Premium(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})
+  {
+    amount
+    amountCurrency
+    calculationBasisAmount
+    calculationBasisAmountCurrency
+    comprisedFinancialProvisionFinancialProvisionKey
+    coverage_ProvidingAgreementBaseId
+    creationDateTime
+    creationDateTimeLocal
+    effectivePeriodEnd
+    effectivePeriodEndLocal
+    effectivePeriodStart
+    effectivePeriodStartLocal
+    financialProvisionKey
+    financialProvision_ComprisedFinancialProvision
+    id
+    insuranceAgreement_ProvidingAgreementBaseId
+    txAccountingMonth
+    txChangeDateTime
+    txChangeDateTimeLocal
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaStartEventTimeLocal
+    txPrimaryKey
+    txReasonForChange
+    txTypeCode
+  }
+}
