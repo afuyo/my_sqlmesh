@@ -3,8 +3,7 @@ kind: T360Subscription
 metadata:
   name: partyname
 spec:
-  gql:
-  '
+  gql: '
   {
     PartyName
   {
