@@ -6,7 +6,7 @@ spec:
   gql:
   '
 {
-  OrganizationRelationship(where:{id:{_eq:"GWNO.ParentGroupID:2811"}})
+  OrganizationRelationship
   {
     ChildOrganization_ChildId
     childRoleKey

@@ -6,7 +6,7 @@ spec:
   gql:
   '
   {
-    Person(where:{id:{_eq:"FKS.FF_NR:91839142542171403102"}})
+    Person
   {
     birthDateTime
     birthDateTimeLocal

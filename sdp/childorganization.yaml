@@ -6,7 +6,7 @@ spec:
   gql:
   '
 {
-  ChildOrganization(where:{txMetaSource:{_in:["GWNO"]}} limit:10)
+  ChildOrganization(where:{txMetaSource:{_in:["GWNO"]}})
   {
     id
     namePartyNameKey

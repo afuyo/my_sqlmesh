@@ -6,7 +6,7 @@ spec:
   gql:
   '
   {
-    PartyName(where:{id:{_in:["SUCCESSFACTOR.TEGNINGSAGENTUR:477126", "FKS.FF_NR:91839142542171403102"]}})
+    PartyName
   {
     description
     fullName

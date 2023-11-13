@@ -6,7 +6,7 @@ spec:
   gql:
   '
 {
-  PartyRoleInClaim(where:{id:{_in:["PMS.SKADENR|SKADETILFELLE|SKADELIDTNR:09902231|001|001","PMS.ClaimNumber|VS_IDENT:09902231|VS07742"]}})
+  PartyRoleInClaim
   {
     description
     id
