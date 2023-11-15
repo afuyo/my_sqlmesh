@@ -6,7 +6,6 @@ spec:
   gql: '
 {
   CoverageSpecification(where: {_and: [{txMetaSource: {_in : ["TOSCA","PMS"]}}, {txMetaChange: {_neq: "Delete"}}]})
-  #(where: {_and: [{txMetaSource: {_in : ["TOSCA"]}}, {txMetaChange: {_neq: "Delete"}}]})
   {
     description
     id
