@@ -32,6 +32,33 @@ clean-targets:         # directories to be removed by `dbt clean`
 # files using the `{{ config(...) }}` macro.
 models:
   shared_data_product:
-    # Config indicated by + and applies to all files under models/example/
-    example:
-      +materialized: view
+    agreement:
+      +tags:
+        - 'agreement'
+      materialized: view
+      #rhs:
+       # +tags:
+        #- 'agreement_rhs'
+      ehs:
+        +tags:
+        - 'agreement_ehs'
+    party:
+      +tags:
+        - 'party'
+      rhs:
+        +tags:
+        - 'rhs'
+      ehs:
+        +tags:
+        - 'ehs'
+    sales:
+      +tags:
+       - 'sales'
+      integrated:
+        tags:
+        - 'integrated'
+      marts:
+        tags:
+        - 'marts'
+
+
