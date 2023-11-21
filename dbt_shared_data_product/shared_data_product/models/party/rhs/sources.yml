@@ -1,0 +1,23 @@
+version: 2
+
+
+sources:
+    - name: dbo
+      database: iceberg
+      tables:
+       - name: assignedidentifier
+       - name: party
+       - name: partyname
+       - name: partyroleinactivity
+       - name: partyroleinagreement
+       - name: jt_assignedidentifier_party
+       - name: contactmethod
+       - name: group
+         quoting:
+          identifier: true
+       - name: groupmember
+
+
+
+
+

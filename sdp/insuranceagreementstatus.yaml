@@ -6,7 +6,7 @@ metadata:
 spec:
   gql: '
   {
-  InsuranceAgreementStatus(where:{id:{_eq:"TOSCA.HC:15651454229851851153"}})
+  InsuranceAgreementStatus(where: {_and: [{txMetaSource: {_in : ["TOSCA","PMS"]}}, {txMetaChange: {_neq: "Delete"}}]})
   {
     code
     id

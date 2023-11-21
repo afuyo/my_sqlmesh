@@ -15,7 +15,7 @@
      table_="insuranceagreement",
      use_window_=True,
      columns_=[ 'version' ,'productspecification_isbasedonspecificationid','txmetastarteventtime','effectiveperiodstart','effectiveperiodend','txmetasourcekey','id','creationdatetime','identifier','txmetasource','txtypecode','txglobaltypename','typename','kafka_partition','kafka_timestamp'],
-     predicate_="  typename not in ('MASTER','POLICYHISTORY') and identifier  not like '%0000000000%' ",
+     predicate_=" identifier  not like '%0000000000%' ",
      unique_key_=['id'])
        }}
 

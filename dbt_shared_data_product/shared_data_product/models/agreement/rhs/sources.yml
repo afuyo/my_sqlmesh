@@ -1,0 +1,23 @@
+version: 2
+
+
+sources:
+    - name: dbo
+      database: iceberg
+      tables:
+       - name: coverage
+       - name: coveragespecification
+       - name: insuranceagreement
+       - name: insuranceagreementstatus
+       - name: insuredobject
+       - name: jt_insurance_agreement_premium
+       - name: premium
+       - name: productassociation
+       - name: productspecification
+       - name: structuralcomponent
+       - name: structuralcomponentspecification
+       - name: txagreementadministrativeactivity
+       - name: jt_insuranceagreement_premium
+       - name: all_cols_reduced
+
+
