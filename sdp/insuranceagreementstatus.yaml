@@ -1,0 +1,26 @@
+
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: insuranceagreementstatus
+spec:
+  gql: '
+  {
+  InsuranceAgreementStatus(where:{id:{_eq:"TOSCA.HC:15651454229851851153"}})
+  {
+    code
+    id
+    name
+    owningAgreementBaseAgreementBaseKey
+    reason
+    statusKey
+    txMetaSourceKey
+    txPrimaryKey
+  }
+}
+  '
+  mode: versioned
+
+
+
+

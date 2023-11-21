@@ -30,6 +30,7 @@ spec:
 
     ProductSpecification_IsBasedOnSpecificationId
     purposeCode
+    typeName
     txMetaChange
     txMetaSource
     txMetaSourceKey
