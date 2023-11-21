@@ -37,7 +37,7 @@ Generated model files are written to the specified staging_model_path directory.
 ### **Execution:**
 
 python script_name.py csv_path staging_model_path
-eg., `python generate_inc_models.py "data/Agreement/staging_tables2.csv" "models/agreement/rhs" `
+eg., `python generate_inc_models.py "data/Agreement/staging_tables.csv" "models/agreement/rhs" `
 ### **Notes:**
 
 - The models have the `incremental` materialization and are partitioned by `kafka_partition`.
