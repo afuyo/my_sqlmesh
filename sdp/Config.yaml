@@ -37,6 +37,7 @@ spec:
         - name: groupmembership
         - name: organizationrelationship
         - name: party
+        - name: partyname
         - name: partyroleinagreement
         - name: partyroleinclaim
         - name: person
