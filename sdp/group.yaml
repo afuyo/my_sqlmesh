@@ -9,10 +9,8 @@ spec:
   {
     definingPartyRoleRelationshipPartyRoleRelationshipKey
     id
-    #missing
     GroupMembership_DefiningPartyRoleRelationshipId
     partyKey
-    #missing
     Party_IsId
     txMetaChange
     txMetaSource

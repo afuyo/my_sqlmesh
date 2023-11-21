@@ -11,6 +11,7 @@ spec:
     includingAgreementBaseAgreementBaseKey
     InsuranceAgreement_IncludingAgreementBaseId
     Party_PlayingPartyId
+    partyRoleInAgreementKind
     playingPartyPartyKey
     roleKey
     txAccess

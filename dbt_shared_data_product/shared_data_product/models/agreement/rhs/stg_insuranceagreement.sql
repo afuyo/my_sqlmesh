@@ -14,7 +14,7 @@
      source_="dbo",
      table_="insuranceagreement",
      use_window_=True,
-     columns_=[ 'version' ,'productspecification_isbasedonspecificationid','txmetastarteventtime','effectiveperiodstart','effectiveperiodend','txmetasourcekey','id','creationdatetime','identifier','txmetasource','txtypecode','txglobaltypename','typename','kafka_partition','kafka_timestamp'],
+     columns_=[ 'version' ,'productspecification_isbasedonspecificationid','txmetastarteventtime','effectiveperiodstart','effectiveperiodend','txmetasourcekey','id','identifier','txmetasource','txtypecode','kafka_partition','kafka_timestamp'],
      predicate_=" identifier  not like '%0000000000%' ",
      unique_key_=['id'])
        }}
