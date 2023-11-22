@@ -11,8 +11,10 @@ spec:
     id
     name
     ProductAssociation_Included{id}
+    productCode
     shortName
     specificationKey
+    typeName
     txMetaChange
     txMetaSource
     txMetaSourceKey

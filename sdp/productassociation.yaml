@@ -12,6 +12,8 @@ spec:
     includingProductSpecificationBaseSpecificationKey
     productAssociationKey
     ProductSpecification_IncludingProductSpecificationBaseId
+    ProductSpecification_AssociatedProductSpecificationBaseId
+    typeName
     txMetaChange
     txMetaSource
     txMetaSourceKey

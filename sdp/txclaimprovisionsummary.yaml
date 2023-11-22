@@ -16,6 +16,7 @@ spec:
     creationDateTimeLocal
     id
     includingClaimClaimBaseKey
+    typeName
     txAmount
     txAmountCurrency
     TxClaimProvisionSpecification_BasedOnId
