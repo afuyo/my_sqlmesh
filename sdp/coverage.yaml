@@ -13,8 +13,7 @@ spec:
     identifier
     includingAgreementBaseAgreementBaseKey
     isBasedOnSpecificationSpecificationKey
-    #completeyly missing
-    #productSpecification_IsBasedOnSpecification
+    StructuralComponent_IncludingAgreementBaseId
     txMetaChange
     txMetaSource
     txMetaSourceKey

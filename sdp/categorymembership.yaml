@@ -9,8 +9,10 @@ spec:
   {
     categoryMembershipKey
     Category_IncludingCategoryId
+    ClaimCoverage_CategorizedSubjectId
     id
     includingCategoryCategoryKey
+    LossOccurrence_CategorizedSubjectId
     txMetaChange
     txMetaSource
     txMetaSourceKey
