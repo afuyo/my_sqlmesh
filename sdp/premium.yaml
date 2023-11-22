@@ -7,15 +7,12 @@ spec:
 {
   Premium(where: {_and: [{txMetaSource: {_in : ["TOSCA","PMS"]}}, {txMetaChange: {_neq: "Delete"}}]})
   {
-    amount
+     amount
     amountCurrency
-    #coverage_ProvidingAgreementBaseId
     Coverage_ProvidingAgreementBaseId
     financialProvisionKey
-    #financialProvisionSpecification_IsBasedOnSpecification does not exist
-    PremiumProvisionSpecification_IsBasedOnSpecificationId #????
+    PremiumProvisionSpecification_IsBasedOnSpecificationId
     id
-    #insuranceAgreement_ProvidingAgreementBaseId
     InsuranceAgreement_ProvidingAgreementBaseId
     InsuranceAgreement_ProvidingAgreementBase{id}
     isBasedOnSpecificationSpecificationKey
