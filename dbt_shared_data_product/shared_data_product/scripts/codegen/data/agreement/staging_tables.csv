@@ -2,7 +2,7 @@ tab_name,window,predicate,dedup,columns,unique_key
 insuranceagreement,True," typename not in ('MASTER','POLICYHISTORY') and identifier  not like '%0000000000%' ",Y,"[ 'version' ,'productspecification_isbasedonspecificationid','txmetastarteventtime','effectiveperiodstart','effectiveperiodend','txmetasourcekey','id','creationdatetime','identifier','txmetasource','txtypecode','txglobaltypename','typename','kafka_partition','kafka_timestamp']",
 insuranceagreementstatus,True,,Y,"['id','code','name','reason','statuskey','statuskind','txmetachange','txmetaloadtime','txmetasource','insuranceagreement_owningagreementbaseid','kafka_partition', 'kafka_timestamp']"
 jt_insuranceagreement_premium,True,,Y,"['insuranceagreement', 'premium','kafka_partition','kafka_timestamp']","['premium','insuranceagreement']"
-premium,True,,Y,"['txmetasourcekey','id','amountcurrency','txmetasource','txtypecode','typename','amount','kafka_partition','kafka_timestamp']",
+premium,True,,Y,"['txmetasourcekey','id','amountcurrency','txmetasource','typename','amount','kafka_partition','kafka_timestamp']",
 txagreementadministrativeactivity,True," cast(replace(creationdatetime,'T',' ') as timestamp(6)) >=cast('2021-01-01 00:00' as timestamp(6) )",Y,"['id' ,'txmetasource' , 'creationDateTime','txtypecode' ,'name','insuranceagreement_subjectid' ,'typename' , 'kafka_partition','kafka_timestamp']",
 
 
