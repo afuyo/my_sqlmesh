@@ -1,0 +1,14 @@
+shared_data_product:
+  target: default
+  outputs:
+    default:
+      type: trino
+      user: "{{ env_var('scoped_db_user') }}"
+      password: "{{ env_var('scoped_db_pass') }}"
+      method: ldap
+      host: "{{ env_var('TRINO_URL') }}"
+      port: 443
+      database: iceberg
+      schema: dbo
+      threads: 1
+      http_scheme: https
