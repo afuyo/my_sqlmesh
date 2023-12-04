@@ -15,7 +15,7 @@
      table_="partyroleinagreement",
      use_window_=True,
      columns_=['rolekey' ,'id','playingpartypartykey' ,'txmetasource' ,'partyroleinagreementkind' ,'insuranceagreement_includingagreementbaseid' , 'party_playingpartyid','kafka_partition','kafka_timestamp'],
-     predicate_=" txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR') and txmetachange <>'Delete'",
+     predicate_=" txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR','PMS') and txmetachange <>'Delete'",
      unique_key_=['id'])
        }}
 
