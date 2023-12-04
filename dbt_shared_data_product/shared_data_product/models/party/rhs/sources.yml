@@ -13,6 +13,7 @@ sources:
        - name: partyname
        - name: partyroleinactivity
        - name: partyroleinagreement
+       - name: partyroleinclaim
        - name: jt_assignedidentifier_party
        - name: contactmethod
        - name: group
