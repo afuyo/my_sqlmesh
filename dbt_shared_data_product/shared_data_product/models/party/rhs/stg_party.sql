@@ -14,8 +14,8 @@
      source_="dbo",
      table_="party",
      use_window_=True,
-     columns_=['id','creationdatetime' ,'partykey' , 'partykind','txglobaltypename' ,'txmetachange', 'txmetasource' , 'txmetasourcekey','assignedidentifier_identifyingassignedidentifierid' , 'kafka_key','kafka_partition','kafka_timestamp'],
-     predicate_=" txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR') and txmetachange <>'Delete'",
+     columns_=['id','partykey' , 'partykind','txglobaltypename' ,'txmetachange', 'txmetasource' , 'txmetasourcekey','assignedidentifier_identifyingassignedidentifierid' , 'kafka_key','kafka_partition','kafka_timestamp'],
+     predicate_=" (txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR', 'PMS', 'KN') and txmetachange <>'Delete') or (txmetasource in ('GWNO'))",
      unique_key_=['id'])
        }}
 
