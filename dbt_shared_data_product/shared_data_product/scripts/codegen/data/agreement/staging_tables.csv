@@ -7,5 +7,5 @@ jt_insuranceagreement_premium,True,,Y,"['insuranceagreement', 'premium','kafka_p
 productassociation,True,,Y,"['id','productspecification_associatedproductspecificationbaseid','productspecification_includingproductspecificationbaseid', 'kafka_partition', 'kafka_timestamp','txmetachange', 'txmetasource', 'txmetastarteventtime']",
 productspecification,True,,Y,"['id', 'kafka_partition', 'kafka_timestamp', 'name', 'productcode', 'txmetachange', 'txmetasource', 'txmetastarteventtime', 'typename']",
 structuralcomponent,True,,Y,"['id', 'identifier', 'kafka_partition', 'kafka_timestamp', 'txmetachange', 'txmetasource', 'txmetastarteventtime', 'typename', 'structuralcomponent_includingagreementbaseid', 'insuranceagreement_includingagreementbaseid']",
-premium,True,,Y,"['txmetasourcekey','id','amountcurrency','txmetasource','typename','amount','kafka_partition','kafka_timestamp']",
+premium,True," txmetachange is not null",Y,"['txmetasourcekey','id','amountcurrency','txmetasource','typename','amount','kafka_partition','kafka_timestamp']",
 txagreementadministrativeactivity,True," cast(replace(creationdatetime,'T',' ') as timestamp(6)) >=cast('2021-01-01 00:00' as timestamp(6) )",Y,"['id' ,'txmetasource' , 'creationDateTime','txtypecode' ,'name','insuranceagreement_subjectid' ,'typename' , 'kafka_partition','kafka_timestamp']",
