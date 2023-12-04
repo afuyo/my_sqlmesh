@@ -6,6 +6,9 @@ sources:
       database: iceberg
       tables:
        - name: assignedidentifier
+       - name: childorganization
+       - name: organizationrelationship
+       - name: parentorganization
        - name: party
        - name: partyname
        - name: partyroleinactivity
@@ -16,8 +19,4 @@ sources:
          quoting:
           identifier: true
        - name: groupmember
-
-
-
-
 

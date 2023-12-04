@@ -1,0 +1,11 @@
+tab_name,window,predicate,dedup,columns,unique_key
+category,True,,Y,"['id', 'kafka_partition', 'kafka_timestamp', 'name', 'txmetachange', 'txmetasource', 'txmetastarteventtime', 'txtypecode', 'typename']",
+categorymembership,True,,Y,"['category_includingcategoryid', 'claimcoverage_categorizedsubjectid', 'id', 'kafka_partition', 'kafka_timestamp', 'lossoccurrence_categorizedsubjectid', 'txmetachange', 'txmetasource', 'txmetastarteventtime']",
+claim,True," lossoccurrence_initiatinglossoccurrenceid is not null",Y,"['creationdatetime', 'decisionreasondescription', 'effectiveperiodend', 'effectiveperiodstart', 'id', 'identifier', 'kafka_partition', 'kafka_timestamp', 'lossoccurrence_initiatinglossoccurrenceid', 'txmetachange', 'txmetasource', 'txmetastarteventtime', 'txstplevel', 'txtypecode', 'typename']",
+claimcoverage,True,,Y,"['claim_includingclaimid', 'coverage_authorizingagreementcomponentid', 'effectiveperiodend', 'id', 'identifier', 'kafka_partition', 'kafka_timestamp', 'txclaimcoveragespecification_basedonid', 'txmetachange', 'txmetasource', 'txmetastarteventtime', 'txtypecode', 'typename']",
+claimstatus,True,,Y,"['claim_owningclaimid', 'code', 'id', 'kafka_partition', 'kafka_timestamp', 'name', 'txmetachange', 'txmetasource', 'txmetastarteventtime', 'txtypecode', 'typename']",
+lossnotification,True,,Y,"['id', 'kafka_partition', 'kafka_timestamp', 'lossoccurrence_describedlossoccurrenceid', 'method', 'receptiondatetime', 'txmetachange', 'txmetasource', 'txmetastarteventtime']",
+lossoccurrence,True,,Y,"['datetime', 'id', 'kafka_partition', 'kafka_timestamp', 'txmetachange', 'txmetasource', 'txmetastarteventtime']",
+txclaimcoveragespecification,True,,Y,"['id', 'kafka_partition', 'kafka_timestamp', 'txmetachange', 'txmetasource', 'txmetastarteventtime', 'txtypecode', 'typename']",
+txclaimprovisionspecification,True,,Y,"['id', 'kafka_partition', 'kafka_timestamp', 'specificationkind', 'txmetachange', 'txmetasource', 'txmetastarteventtime', 'txtypecode', 'typename']",
+txclaimprovisionsummary,True,,Y,"['claim_includingclaimid', 'claimcoverage_comprisedclaimcomponentid', 'id', 'kafka_partition', 'kafka_timestamp', 'txamount', 'txamountcurrency', 'txclaimprovisionspecification_basedonid', 'txmetachange', 'txmetasource', 'txmetastarteventtime', 'typename']",

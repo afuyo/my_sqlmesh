@@ -42,6 +42,15 @@ models:
       ehs:
         +tags:
         - 'agreement_ehs'
+    claim:
+      +tags:
+        - 'claim'
+      rhs:
+        +tags:
+        - 'rhs'
+      ehs:
+        +tags:
+        - 'ehs'
     party:
       +tags:
         - 'party'

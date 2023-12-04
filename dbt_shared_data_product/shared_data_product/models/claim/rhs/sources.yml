@@ -1,0 +1,17 @@
+version: 2
+
+
+sources:
+    - name: dbo
+      database: iceberg
+      tables:
+       - name: category
+       - name: categorymembership
+       - name: claim
+       - name: claimcoverage
+       - name: claimstatus
+       - name: lossnotification
+       - name: lossoccurrence
+       - name: txclaimcoveragespecification
+       - name: txclaimprovisionspecification
+       - name: txclaimprovisionsummary
