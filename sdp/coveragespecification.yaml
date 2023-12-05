@@ -11,6 +11,7 @@ spec:
     id
     name
     productCode
+    typeCode
     shortName
     specificationKey
     txMetaChange
