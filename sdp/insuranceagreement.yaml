@@ -10,9 +10,7 @@ spec:
     agreementBaseKey
     creationDateTime
     effectivePeriodEnd
-    effectivePeriodEndLocal
     effectivePeriodStart
-    effectivePeriodStartLocal
     id
     identifier
     includingAgreementAgreementBaseKey
@@ -32,6 +30,7 @@ spec:
     ProductSpecification_IsBasedOnSpecificationId
     purposeCode
     typeName
+    txGlobalTypeName
     txMetaChange
     txMetaSource
     txMetaSourceKey

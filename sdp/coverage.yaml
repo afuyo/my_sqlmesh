@@ -8,6 +8,8 @@ spec:
     Coverage(where: {_and: [{txMetaSource: {_in : ["TOSCA","PMS"]}}, {txMetaChange: {_neq: "Delete"}}]})
   {
     agreementBaseKey
+    effectivePeriodEnd
+    effectivePeriodStart
     CoverageSpecification_IsBasedOnSpecificationId
     id
     identifier

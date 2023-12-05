@@ -22,6 +22,7 @@ spec:
     }
     StructuralComponentSpecification_IsBasedOnSpecificationId
     StructuralComponent_IncludingAgreementBaseId
+    typeName
     txMetaChange
     txMetaSource
     txMetaSourceKey
