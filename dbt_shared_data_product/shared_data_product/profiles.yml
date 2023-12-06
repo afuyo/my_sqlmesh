@@ -10,5 +10,5 @@ shared_data_product:
       port: 443
       database: iceberg
       schema: dbo
-      threads: 6
+      threads: 20
       http_scheme: https

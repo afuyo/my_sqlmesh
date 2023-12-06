@@ -11,9 +11,10 @@ spec:
     id
     name
     productCode
-    typeCode
     shortName
     specificationKey
+    typeCode
+    typeName
     txMetaChange
     txMetaSource
     txMetaSourceKey
