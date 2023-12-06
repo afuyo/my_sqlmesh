@@ -17,6 +17,7 @@ spec:
     isBasedOnSpecificationSpecificationKey
     name
     StructuralComponent_IncludingAgreementBaseId
+    typeName
     txMetaChange
     txMetaSource
     txMetaSourceKey

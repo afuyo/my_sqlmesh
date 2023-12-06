@@ -10,12 +10,18 @@ spec:
   {
     code
     id
+    InsuranceAgreement_OwningAgreementBaseId
     name
     owningAgreementBaseAgreementBaseKey
     reason
     statusKey
     statusKind
     txMetaSourceKey
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaLoadTime
     txPrimaryKey
   }
 }
