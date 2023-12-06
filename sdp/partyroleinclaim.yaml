@@ -14,8 +14,11 @@ spec:
     namePartyNameKey
     PartyName_NameId
     Party_PlayingPartyId
+    partyRoleInClaimKind
+    partyRoleKind
     playingPartyPartyKey
     roleKey
+    roleKind
     txMetaChange
     txMetaSource
     txMetaSourceKey

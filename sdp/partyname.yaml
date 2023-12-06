@@ -11,7 +11,10 @@ spec:
     fullName
     givenName
     id
+    middleName
+    OrganizationUnit_OwnerId
     ownerPartyKey
+    Party_OwnerId
     partyNameKey
     partyNameKind
     Person_OwnerId
