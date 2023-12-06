@@ -1,0 +1,11 @@
+tab_name,config,historized,partition_key
+category,view,N,
+categorymembership,view,N,
+claim,view,N,
+claimcoverage,view,N,
+claimstatus,view,N,
+lossnotification,view,N,
+lossoccurrence,view,N,
+txclaimcoveragespecification,view,N,
+txclaimprovisionspecification,view,N,
+txclaimprovisionsummary,view,N,
