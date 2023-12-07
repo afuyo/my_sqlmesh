@@ -9,6 +9,6 @@ shared_data_product:
       host: "{{ env_var('TRINO_URL') }}"
       port: 443
       database: iceberg
-      schema: dbo
+      schema: sdp
       threads: 20
       http_scheme: https
