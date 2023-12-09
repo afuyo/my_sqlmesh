@@ -15,7 +15,7 @@
      table_="premium",
      use_window_=True,
      columns_=['txmetasourcekey','id','amountcurrency','txmetasource','typename','amount','kafka_partition','kafka_timestamp'],
-     predicate_="  1=1",
+     predicate_="  txmetachange is not null",
      unique_key_=['id'])
        }}
 
