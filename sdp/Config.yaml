@@ -62,3 +62,4 @@ spec:
     #   name: my-recurring-script
     #   schedule:
     #     cron: '*/30 * * * *'
+    #
