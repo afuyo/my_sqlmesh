@@ -14,7 +14,7 @@
      source_="dbo",
      table_="partyroleinagreement",
      use_window_=True,
-     columns_=['rolekey' ,'id','playingpartypartykey' ,'txmetasource' ,'partyroleinagreementkind' ,'insuranceagreement_includingagreementbaseid' , 'party_playingpartyid','kafka_partition','kafka_timestamp'],
+     columns_=['rolekey' ,'id','playingpartypartykey' ,'txmetasource' ,'partyrolekind','partyroleinagreementkind' ,'rolekind','insuranceagreement_includingagreementbaseid' , 'party_playingpartyid','kafka_partition','kafka_timestamp'],
      predicate_=" txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR','PMS') and txmetachange <>'Delete'",
      unique_key_=['id'])
        }}
