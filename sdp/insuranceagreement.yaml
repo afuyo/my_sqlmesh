@@ -16,6 +16,7 @@ spec:
     includingAgreementAgreementBaseKey
     isBasedOnSpecificationSpecificationKey
     InsuranceAgreement_IncludingAgreementId
+    name
     originalInceptionDateTime
     originalInceptionDateTimeLocal
     Premium_ProvidedFinancialProvision
