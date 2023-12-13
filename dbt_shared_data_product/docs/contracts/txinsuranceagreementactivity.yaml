@@ -1,0 +1,24 @@
+ - name:  txagreementadministrativeactivity
+     description: "Tryg extension (i.e. subtype of Agreement Activity).  An administrative activity related an agreement."
+     owner: agreement_team@tryg.dk
+     version: 1.0.0
+     bifactory_path: hive.raw.txinsuranceagreementactivity
+     primary_keys:
+     columns:
+          - name: txtypecode
+            type: string
+            description: "Local term code from data source (optional)."
+            personal_data: false
+            anonymization_method: None
+
+          - name: typeName
+            type: string
+            description: "Indicates the name of the type the object belongs to. The typeName can be used to reduce inheritance structures for things that have the same attributes (to the organization) but different names. For example, instead of creating sub-types for every vehicle manufacturer, you can use typeName as a simple String to differentiate them. It's important to differentiate between typeName and Category. The former is a very simple means of identifying the class, while the latter is used to group classes of the same (or different) types."
+            personal_data: false
+            anonymization_method: None
+            tests: ['assert_beda_bege', 'assert_tilb_tida','assert_fk_to_insuranceagreement']
+          - name: name
+            type: string
+            description: "Official name of the activity"
+            personal_data: true
+            anonymization_method: MD5
