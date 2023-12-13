@@ -12,8 +12,11 @@ spec:
     InsuranceAgreement_IncludingAgreementBaseId
     Party_PlayingPartyId
     partyRoleInAgreementKind
+    partyRoleKind
     playingPartyPartyKey
     roleKey
+    roleKind
+    typeName
     txAccess
     txMetaChange
     txMetaLoadTime

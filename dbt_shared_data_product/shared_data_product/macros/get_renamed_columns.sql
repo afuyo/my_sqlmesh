@@ -4,7 +4,7 @@
      source_name,
      target_name
   --from iceberg.default.all_cols_renamed
-  from iceberg.sdp.all_cols_renamed
+  from  {{ ref('all_cols_renamed') }}
 
 
  where tab_name = '{{table_}}'

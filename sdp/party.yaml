@@ -7,7 +7,9 @@ spec:
     {
   Party
   {
+    AssignedIdentifier_IdentifyingAssignedIdentifierId
     id
+    creationDateTime
     partyKey
     partyKind
     typeName
