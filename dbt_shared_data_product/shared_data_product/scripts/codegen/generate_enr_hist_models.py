@@ -53,6 +53,8 @@ for _, row in tab_names.iterrows():
                     {{{{config(materialized = '{config}',)}}}}
                     {{{{ generate_enr_view(table_="{tab_name}") }}}}
 
+                     -- depends_on: {{{{ ref('all_cols_renamed') }}}}
+
                     """
     with enriched_model_file.open("w") as f:
          f.write(dedent(enriched_model_code).lstrip())

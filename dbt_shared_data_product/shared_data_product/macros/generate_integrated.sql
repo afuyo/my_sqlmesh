@@ -63,7 +63,19 @@
   {{ return(filtered_list) }}
 {% endmacro %}
 
+{% macro get_join_to_tables(list_of_joins_) %}
+   {% set join_to_tables = [] %}
 
+   {% for join_dict in list_of_joins_ %}
+        {% for key, value in join_dict.items() %}
+            {% if key == 'to' %}
+                {% do join_to_tables.append(value)  %}
+            {% endif %}
+        {% endfor %}
+    {% endfor %}
+
+    {{return(join_to_tables)}}
+{% endmacro %}
 
 
 
@@ -298,4 +310,28 @@ from final_join
 {% endmacro %}
 
 
+{% macro get_join_types(list_of_joins_) %}
+    {% set join_types_dict = {} %}
+    {% for i in range(0, list_of_joins_ | length) %}
+        {% set join_dict = list_of_joins_[i] %}
 
+        {% set join_to_table = join_dict['to'] %}
+        {% do join_types_dict.update({join_to_table:join_dict['type']}) %}
+
+    {% endfor %}
+
+    {{ return(join_types_dict) }}
+{% endmacro %}
+
+{% macro get_join_on_dict(list_of_joins_) %}
+    {% set join_on_dict = {} %}
+    {% for i in range(0, list_of_joins_ | length) %}
+
+        {% set join_dict = list_of_joins_[i] %}
+        {% set join_to_table = join_dict['to'] %}
+        {% do join_on_dict.update({join_to_table:join_dict['join_on']})  %}
+
+    {% endfor %}
+
+    {{return(join_on_dict)}}
+{% endmacro %}

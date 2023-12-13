@@ -14,7 +14,7 @@
      source_="dbo",
      table_="premium",
      use_window_=True,
-     columns_=['txmetasourcekey','id','amountcurrency','txmetasource','typename','amount','kafka_partition','kafka_timestamp'],
+     columns_=['txmetasourcekey','id','amountcurrency','txmetasource','typename','txtypecode','amount','kafka_partition','kafka_timestamp'],
      predicate_="  txmetachange is not null",
      unique_key_=['id'])
        }}

@@ -2,3 +2,5 @@
 {{config(materialized = 'view',)}}
 {{ generate_enr_view(table_="childorganization") }}
 
+ -- depends_on: {{ ref('all_cols_renamed') }}
+

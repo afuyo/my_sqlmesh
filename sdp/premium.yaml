@@ -22,6 +22,7 @@ spec:
     txMetaStartEventTime
     txMetaLoadTime
     txPrimaryKey
+    txTypeCode
     typeName
   }
 }

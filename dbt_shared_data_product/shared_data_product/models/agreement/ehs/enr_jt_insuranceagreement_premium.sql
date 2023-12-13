@@ -2,3 +2,5 @@
 {{config(materialized = 'view',)}}
 {{ generate_enr_view(table_="jt_insuranceagreement_premium") }}
 
+ -- depends_on: {{ ref('all_cols_renamed') }}
+
