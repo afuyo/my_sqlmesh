@@ -15,7 +15,7 @@
      table_="coveragespecification",
      use_window_=True,
      columns_=['id', 'kafka_partition', 'kafka_timestamp', 'name', 'productcode', 'txmetachange', 'txmetasource', 'txmetastarteventtime', 'typecode', 'typename'],
-     predicate_="  1=1",
+     predicate_="  txmetasource is not null",
      unique_key_=['id'])
        }}
 

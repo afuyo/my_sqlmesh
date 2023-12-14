@@ -15,7 +15,7 @@
      table_="structuralcomponent",
      use_window_=True,
      columns_=['id', 'identifier', 'kafka_partition', 'kafka_timestamp', 'txmetachange', 'txmetasource', 'txmetastarteventtime', 'typename', 'structuralcomponent_includingagreementbaseid', 'insuranceagreement_includingagreementbaseid'],
-     predicate_="  1=1",
+     predicate_="  txmetasource is not null",
      unique_key_=['id'])
        }}
 

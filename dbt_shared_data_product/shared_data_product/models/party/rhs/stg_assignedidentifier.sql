@@ -15,7 +15,7 @@
      table_="assignedidentifier",
      use_window_=True,
      columns_=['id','identifier','kafka_key','kafka_partition','kafka_timestamp','kafka_topic','txmetachange','txmetasource'],
-     predicate_="  1=1",
+     predicate_="  txmetasource is not null",
      unique_key_=['id'])
        }}
 
