@@ -15,7 +15,7 @@
      table_="txagreementadministrativeactivity",
      use_window_=True,
      columns_=['id' ,'txmetasource' , 'creationDateTime','txtypecode' ,'name','insuranceagreement_subjectid' ,'typename' , 'kafka_partition','kafka_timestamp'],
-     predicate_="  cast(replace(creationdatetime,'T',' ') as timestamp(6)) >=cast('2021-01-01 00:00' as timestamp(6) )",
+     predicate_="  txmetasource is not null",
      unique_key_=['id'])
        }}
 
