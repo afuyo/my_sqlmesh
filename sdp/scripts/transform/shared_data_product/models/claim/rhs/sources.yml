@@ -15,3 +15,8 @@ sources:
        - name: txclaimcoveragespecification
        - name: txclaimprovisionspecification
        - name: txclaimprovisionsummary
+       - name: document
+       - name: lossadjustmentcaseassessment
+       - name: txclaimprovisiontransaction
+       - name: txdocumentstatus
+       - name: txfreetext
