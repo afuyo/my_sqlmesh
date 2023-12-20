@@ -30,6 +30,11 @@ spec:
         - name: txclaimcoveragespecification
         - name: txclaimprovisionspecification
         - name: txclaimprovisionsummary
+        - name: document
+        - name: lossadjustmentcaseassessment
+        - name: txclaimprovisiontransaction
+        - name: txdocumentstatus
+        - name: txfreetext
         #party
         - name: assignedidentifier
         - name: childorganization
@@ -42,6 +47,7 @@ spec:
         - name: partyroleinagreement
         - name: partyroleinclaim
         - name: person
+        - name: partyroleinactivity
     credentialsFromSecret:
       name: subscription-strimzi
   unstableTrinoConfig:
