@@ -1,10 +1,11 @@
 {% macro generate_enr_view(table_) %}
 
-{% set columns = get_renamed_columns(table_) %}
+{% set columns = get_renamed_columns(table_, filter_="1=1") %}
 
 with source as (
 select * from {{ref('stg_'+table_)}}
-
+where
+{{filter_}}
 
 ),
 renamed as(
