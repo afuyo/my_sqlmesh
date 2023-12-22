@@ -17,7 +17,10 @@ def convert_yaml_to_dbt_model(yaml_file_path, output_file_path):
     (
         materialized = 'table',
     )
-}}}}"""
+}}}}
+-- depends_on: {{{{ ref('all_cols_renamed') }}}}
+
+"""
 
     # Step 1: Read the content of the YAML file
     with open(yaml_file_path, 'r') as file:
