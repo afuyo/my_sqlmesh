@@ -12,3 +12,14 @@ shared_data_product:
       schema: sdp
       threads: 20
       http_scheme: https
+    dwh:
+      type: trino
+      user: "{{ env_var('scoped_db_user') }}"
+      password: "{{ env_var('scoped_db_pass') }}"
+      method: ldap
+      host: "{{ env_var('TRINO_URL') }}"
+      port: 443
+      database: oracle
+      schema: sdp
+      threads: 1
+      http_scheme: https

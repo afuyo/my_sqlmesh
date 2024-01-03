@@ -33,6 +33,7 @@ clean-targets:         # directories to be removed by `dbt clean`
 models:
   shared_data_product:
     agreement:
+      +database: iceberg
       +tags:
         - 'agreement'
       materialized: view
@@ -43,6 +44,7 @@ models:
         +tags:
         - 'agreement_ehs'
     claim:
+      +database: iceberg
       +tags:
         - 'claim'
       rhs:
@@ -52,6 +54,7 @@ models:
         +tags:
         - 'ehs'
     party:
+      +database: iceberg
       +tags:
         - 'party'
       rhs:
@@ -61,6 +64,7 @@ models:
         +tags:
         - 'ehs'
     sales:
+      +database: iceberg
       +tags:
        - 'sales'
       integrated:
@@ -70,6 +74,7 @@ models:
         tags:
         - 'marts'
     claimdevelopment:
+        +database: iceberg
         +tags:
         - 'claimdevelopment'
         integrated:
@@ -78,3 +83,10 @@ models:
         mart:
             +tags:
             - 'mart'
+    dwh:
+      +materialized: table
+      +schema: no_rep_srno
+      +pre-hook:
+          - "{{ session_retry_policy() }}"
+      +tags:
+        - "oracle"
