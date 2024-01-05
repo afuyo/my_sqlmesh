@@ -5,19 +5,18 @@ metadata:
 spec:
   gql: '
 {
-    TxClaimProvisionSpecification(where: {txMetaSource: {_in: ["GWNO", "PMS"]}}) {
-        id
-        txTypeCode
-        typeName
-        specificationKind
-        txMetaChange
-        txMetaSource
-				txMetaSourceKey
-   		 	txMetaStartEventTime
-    		txMetaLoadTime
-    		txPrimaryKey
-      }
+  TxClaimProvisionSpecification {
+    id
+    txTypeCode
+    typeName
+    specificationKind
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaLoadTime
+    txPrimaryKey
   }
-
+}
   '
   mode: versioned
