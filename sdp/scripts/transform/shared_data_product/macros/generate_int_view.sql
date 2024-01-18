@@ -39,8 +39,8 @@ final as (
 {% set columns = get_renamed_columns(table_) %}
 
 with source as (
---select * from {{ref('int_'+table_)}}
-select * from {{ref('int_inc_demo_'+table_)}}
+select * from {{ref('int_'+table_)}}
+
 
 ),
 renamed as(
