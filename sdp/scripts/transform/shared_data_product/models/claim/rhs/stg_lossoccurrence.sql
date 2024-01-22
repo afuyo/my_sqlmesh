@@ -15,7 +15,7 @@
      table_="lossoccurrence",
      use_window_=True,
      columns_=['datetime', 'id', 'kafka_partition', 'kafka_timestamp', 'txmetachange', 'txmetasource', 'txmetastarteventtime'],
-     predicate_="  1=1",
+     predicate_="  txmetasource is not null",
      unique_key_=['id'])
        }}
 

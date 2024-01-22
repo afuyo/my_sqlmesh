@@ -68,7 +68,7 @@ with claim as (
     claimstatus_name,
     claimstatus_txtypecode,
     claimstatus_typename,
-    coverage_authorizingagreementcomponentid,
+    claimcoverage_coverage_authorizingagreementcomponentid,
     claimcoverage_effectiveperiodend,
     claimcoverage_id,
     claimcoverage_identifier,
@@ -80,19 +80,19 @@ with claim as (
     lossnotification
     inner join
     lossoccurrence
-    on lossnotification.lossoccurrence_describedlossoccurrenceid = lossoccurrence.lossoccurrence_id
+    on lossnotification.lossnotification_lossoccurrence_describedlossoccurrenceid = lossoccurrence.lossoccurrence_id
     inner join
     claim
-    on claim.lossoccurrence_initiatinglossoccurrenceid = lossoccurrence.lossoccurrence_id
+    on claim.claim_lossoccurrence_initiatinglossoccurrenceid = lossoccurrence.lossoccurrence_id
     inner join
     claimstatus
-    on claimstatus.claim_owningclaimid = claim.claim_id
+    on claimstatus.claimstatus_claim_owningclaimid = claim.claim_id
     left join
     claimcoverage
-    on claimcoverage.claim_includingclaimid = claim.claim_id
+    on claimcoverage.claimcoverage_claim_includingclaimid = claim.claim_id
     left join
     txclaimcoveragespecification
-    on claimcoverage.txclaimcoveragespecification_basedonid = txclaimcoveragespecification.txclaimcoveragespecification_id
+    on claimcoverage.claimcoverage_txclaimcoveragespecification_basedonid = txclaimcoveragespecification.txclaimcoveragespecification_id
 
 )
 

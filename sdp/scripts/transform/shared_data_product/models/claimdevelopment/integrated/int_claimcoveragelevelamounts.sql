@@ -18,7 +18,7 @@ with txclaimprovisionsummary as (
 
 ), final as (
     select
-    txclaimprovisionsummary.claimcoverage_comprisedclaimcomponentid ,
+    txclaimprovisionsummary.txclaimprovisionsummary_claimcoverage_comprisedclaimcomponentid ,
     sum(case when txclaimprovisionsummary.txclaimprovisionsummary_typename = 'Subrogation' and txclaimprovisionspecification.txclaimprovisionspecification_typename = 'Reserve'
         then txclaimprovisionsummary_txamount else 0 end) as subrogation_reserve,
     sum(case when txclaimprovisionsummary.txclaimprovisionsummary_typename = 'Subrogation' and txclaimprovisionspecification.txclaimprovisionspecification_typename = 'Payment'
@@ -35,7 +35,7 @@ with txclaimprovisionsummary as (
     txclaimprovisionsummary
     left join
     txclaimprovisionspecification
-    on txclaimprovisionsummary.txclaimprovisionspecification_basedonid = txclaimprovisionspecification.txclaimprovisionspecification_id
+    on txclaimprovisionsummary.txclaimprovisionsummary_txclaimprovisionspecification_basedonid = txclaimprovisionspecification.txclaimprovisionspecification_id
     group by 1
 
 )

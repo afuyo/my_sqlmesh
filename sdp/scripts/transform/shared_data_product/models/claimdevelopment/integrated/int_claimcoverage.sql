@@ -59,9 +59,9 @@ with claimcoveragebase as (
     claimcoveragelevelamounts.claim_reserve,
     claimcoveragelevelamounts.claim_payment,
     claimcoveragelevelamounts.expense_reserve,
-    claimrole_assignedgroup.partyroleinclaimkind,
+    claimrole_assignedgroup.partyroleinclaim_partyroleinclaimkind,
     claimrole_assignedgroup.partyroleinclaim_typename,
-    claimrole_assignedgroup.partykind,
+    claimrole_assignedgroup.party_partykind,
     claimrole_assignedgroup.partyname_fullname group_name,
     lossoccurrencecategories.feature_json,
     coveragetoinsuranceagreement.coverage_id,
@@ -81,7 +81,7 @@ with claimcoveragebase as (
     coveragetoinsuranceagreement.versioned_insuranceagreement_version,
     coveragetoinsuranceagreement.versioned_insuranceagreement_effectiveperiodend,
     coveragetoinsuranceagreement.versioned_insuranceagreement_effectiveperiodstart,
-    coveragetoinsuranceagreement.partyroleinagreementkind,
+    coveragetoinsuranceagreement.partyroleinagreement_partyroleinagreementkind,
     coveragetoinsuranceagreement.partyroleinagreement_typename,
     coveragetoinsuranceagreement.partyname_givenname,
     coveragetoinsuranceagreement.partyname_surname,
@@ -92,7 +92,7 @@ with claimcoveragebase as (
     claimcoveragebase
     left join
     claimcoveragelevelamounts
-    on claimcoveragebase.claimcoverage_id = claimcoveragelevelamounts.claimcoverage_comprisedclaimcomponentid
+    on claimcoveragebase.claimcoverage_id = claimcoveragelevelamounts.txclaimprovisionsummary_claimcoverage_comprisedclaimcomponentid
     left join
     claimrole_assignedgroup
     on claimcoveragebase.claim_id = claimrole_assignedgroup.claim_id
@@ -101,7 +101,7 @@ with claimcoveragebase as (
     on claimcoveragebase.lossoccurrence_id = lossoccurrencecategories.lossoccurrence_id
     left join
     coveragetoinsuranceagreement
-    on claimcoveragebase.coverage_authorizingagreementcomponentid = coveragetoinsuranceagreement.coverage_id
+    on claimcoveragebase.claimcoverage_coverage_authorizingagreementcomponentid = coveragetoinsuranceagreement.coverage_id
 
 
 )

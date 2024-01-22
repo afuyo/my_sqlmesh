@@ -15,7 +15,7 @@
      table_="lossnotification",
      use_window_=True,
      columns_=['id', 'kafka_partition', 'kafka_timestamp', 'lossoccurrence_describedlossoccurrenceid', 'method', 'receptiondatetime', 'txmetachange', 'txmetasource', 'txmetastarteventtime'],
-     predicate_="  1=1",
+     predicate_="  txmetasource is not null",
      unique_key_=['id'])
        }}
 

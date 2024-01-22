@@ -15,7 +15,7 @@
      table_="txfreetext",
      use_window_=True,
      columns_=['basicDataCompleteCode','communicationContentKey','communicationContentKind','content','creationDateTime','creationDateTimeLocal','declaringPartyRoleRoleKey','description','id','includingCommunicationContentCommunicationContentKey','informationModelObjectKind','name','txAccess','txGlobalTypeName','txMetaAccessFilter','txMetaCaptureTime','txMetaCaptureTimeLocal','txMetaChange','txMetaCorrection','txMetaLoadTime','txMetaSource','txMetaSourceEventTime','txMetaSourceEventTimeLocal','txMetaSourceKey','txMetaStartEventTime','txMetaStartEventTimeLocal','txPrimaryKey','txText','txTypeCode','typeName','unspecifiedContentKind','Document_IncludingDocumentId','kafka_partition', 'kafka_timestamp'],
-     predicate_="  1=1",
+     predicate_="  txmetasource is not null",
      unique_key_=['id'])
        }}
 
