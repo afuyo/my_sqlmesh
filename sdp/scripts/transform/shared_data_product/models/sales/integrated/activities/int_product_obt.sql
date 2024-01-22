@@ -7,6 +7,9 @@
         materialized = 'table',
     )
 }}
+-- depends_on: {{ ref('all_cols_renamed') }}
+
+
 {% set yaml_string %}
 version: 2
 
