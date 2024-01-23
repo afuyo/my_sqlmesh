@@ -15,7 +15,7 @@
      table_="partyroleinactivity",
      use_window_=True,
      columns_=['basicDataCompleteCode','creationDateTime','creationDateTimeLocal','description','id','includingActivityActivityKey','informationModelObjectKind','namePartyNameKey','partyRoleInActivityKind','partyRoleKind','playingPartyPartyKey','playerRoleRoleKey','roleKey','roleKind','rolePlayerPeriodEnd','rolePlayerPeriodEndLocal','rolePlayerPeriodStart','rolePlayerPeriodStartLocal','txAccess','txGlobalTypeName','txMetaAccessFilter','txMetaCaptureTime','txMetaCaptureTimeLocal','txMetaChange','txMetaCorrection','txMetaLoadTime','txMetaSource','txMetaSourceEventTime','txMetaSourceEventTimeLocal','txMetaSourceKey','txMetaStartEventTime','txMetaStartEventTimeLocal','txPrimaryKey','txTypeCode','typeName','AgreementActivity_IncludingActivityId','AssessmentActivity_IncludingActivityId','ClaimActivity_IncludingActivityId','CustomerActivity_IncludingActivityId','DamageAssessment_IncludingActivityId','DocumentActivity_IncludingActivityId','GroupMember_PlayerRoleId','LossAdjustmentCaseAssessment_IncludingActivityId','PartyName_NameId','PartyRoleInAgreement_PlayerRoleId','PartyRoleInClaim_PlayerRoleId','Party_PlayingPartyId','TxClaimStpAssessment_IncludingActivityId','TxFraudAssessment_IncludingActivityId','TxPoliceInvestigation_IncludingActivityId','TxTravel_IncludingActivityId','kafka_partition', 'kafka_timestamp'],
-     predicate_="  1=1",
+     predicate_="  txmetasource is not null",
      unique_key_=['id'])
        }}
 

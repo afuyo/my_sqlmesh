@@ -12,7 +12,7 @@ with object as (
     structuralcomponent_txmetasource object_txmetasource,
     structuralcomponent_txmetastarteventtime object_txmetastarteventtime,
     structuralcomponent_typename object_typename,
-    structuralcomponent_includingagreementbaseid object_includingagreementbaseid
+    structuralcomponent_structuralcomponent_includingagreementbaseid object_includingagreementbaseid
     from {{ ref('enr_structuralcomponent') }}
     where structuralcomponent_typename = 'OBJECT'
     and structuralcomponent_txmetasource = 'PMS'
@@ -26,7 +26,7 @@ with object as (
     structuralcomponent_txmetasource product_agreement_txmetasource,
     structuralcomponent_txmetastarteventtime product_agreement_location_txmetastarteventtime,
     structuralcomponent_typename product_agreement_location_typename,
-    insuranceagreement_includingagreementbaseid
+    structuralcomponent_insuranceagreement_includingagreementbaseid
     from {{ ref('enr_structuralcomponent') }}
     where structuralcomponent_typename = 'PRODUCT AGREEMENT LOCATION'
     and structuralcomponent_txmetasource = 'PMS'
@@ -60,15 +60,15 @@ with object as (
     object_identifier,
     product_agreement_location_id,
     product_agreement_location_identifier,
-    insuranceagreement_includingagreementbaseid
+    structuralcomponent_insuranceagreement_includingagreementbaseid
     from
     coverage
     left join
     coveragespecification
-    on coverage.coveragespecification_isbasedonspecificationid = coveragespecification.coveragespecification_id
+    on coverage.coverage_coveragespecification_isbasedonspecificationid = coveragespecification.coveragespecification_id
     left join
     object
-    on coverage.structuralcomponent_includingagreementbaseid = object.object_id
+    on coverage.coverage_structuralcomponent_includingagreementbaseid = object.object_id
     left join
     product_agreement_location
     on object.object_includingagreementbaseid = product_agreement_location.product_agreement_location_id

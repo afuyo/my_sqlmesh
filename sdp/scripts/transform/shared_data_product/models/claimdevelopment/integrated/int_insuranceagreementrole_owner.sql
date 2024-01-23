@@ -37,7 +37,7 @@ with insuranceagreement as (
     select
     *
     from {{ ref('enr_jt_assignedidentifier_party') }}
-    where assignedidentifier like 'KN.VN_KUNDENR%'
+    where jt_assignedidentifier_party_assignedidentifier like 'KN.VN_KUNDENR%'
 
 ), assignedidentifier as (
     select
@@ -50,7 +50,7 @@ with insuranceagreement as (
     select
     insuranceagreement_id,
     insuranceagreement_txmetasource,
-    partyroleinagreementkind,
+    partyroleinagreement_partyroleinagreementkind,
     partyroleinagreement_typename,
     party_id,
     partyname_id,
@@ -63,19 +63,19 @@ with insuranceagreement as (
     insuranceagreement
     left join
     partyroleinagreement
-    on insuranceagreement.insuranceagreement_id = partyroleinagreement.insuranceagreement_includingagreementbaseid
+    on insuranceagreement.insuranceagreement_id = partyroleinagreement.partyroleinagreement_insuranceagreement_includingagreementbaseid
     left join
     party
-    on partyroleinagreement.party_playingpartyid = party.party_id
+    on partyroleinagreement.partyroleinagreement_party_playingpartyid = party.party_id
     left join
     partyname
-    on party.party_id = partyname.party_ownerid
+    on party.party_id = partyname.partyname_party_ownerid
     left join
     jt_assignedidentifier_party
-    on party.party_id = jt_assignedidentifier_party.party
+    on party.party_id = jt_assignedidentifier_party.jt_assignedidentifier_party_party
     left join
     assignedidentifier
-    on jt_assignedidentifier_party.assignedidentifier = assignedidentifier.assignedidentifier_id
+    on jt_assignedidentifier_party.jt_assignedidentifier_party_assignedidentifier = assignedidentifier.assignedidentifier_id
 
 )
 
