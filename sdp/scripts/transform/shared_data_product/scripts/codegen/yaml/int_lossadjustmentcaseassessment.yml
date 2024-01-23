@@ -1,0 +1,22 @@
+version: 2
+models:
+  - name: enr_lossadjustmentcaseassessment
+    meta:
+      hidden: false
+      # these joins are only to demonstrate the possibilities; the stg models will be hidden in BI tool;
+      joins:
+        - to: enr_claim
+          type: left #inner, left, right, full
+          join_on: #allows for multiple columns
+            - from_field:  enr_lossadjustmentcaseassessment.lossadjustmentcaseassessment_claim_utilizingclaimbaseid
+              exp: '=' #optional; default '='; '=','<>'
+              to_field: enr_claim.claim_id
+            #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
+      predicate:
+        - field: enr_lossadjustmentcaseassessment.lossadjustmentcaseassessment_txmetasource
+          exp: '=' #optional; default '='; '=','<>','>','>'
+          value: "'GWNO'"
+          optional: 'AND'
+        - field: enr_claim.claim_txmetasource
+          exp: '=' #optional; default '='; '=','<>','>','>'
+          value: "'GWNO'"

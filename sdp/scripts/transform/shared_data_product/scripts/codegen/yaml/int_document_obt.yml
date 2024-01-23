@@ -1,0 +1,26 @@
+version: 2
+models:
+  - name: enr_document
+    meta:
+      hidden: false
+      # these joins are only to demonstrate the possibilities; the stg models will be hidden in BI tool;
+      joins:
+        - to: enr_txdocumentstatus
+          type: left #inner, left, right, full
+          join_on: #allows for multiple columns
+            - from_field:  enr_document.document_id
+              exp: '=' #optional; default '='; '=','<>'
+              to_field: enr_txdocumentstatus.txdocumentstatus_document_owningdocumentid
+            #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
+        - to: enr_txfreetext
+          type: left #inner, left, right, full
+          join_on: #allows for multiple columns
+            - from_field: enr_document.document_txfreetext_includedcommunicationcontentid
+              exp: '=' #optional; default '='; '=','<>'
+              to_field: enr_txfreetext.txfreetext_id
+            #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
+      predicate:
+        - field: enr_document.document_txmetasource
+          exp: '=' #optional; default '='; '=','<>','>','>'
+          value: "'GWNO'"
+
