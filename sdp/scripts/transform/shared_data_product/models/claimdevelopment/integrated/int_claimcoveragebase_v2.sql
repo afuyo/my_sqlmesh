@@ -77,10 +77,10 @@ models:
         - field: enr_claimcoverage.claimcoverage_txmetachange
           exp: '<>' #optional; default '='; '=','<>','>','>'
           value: "'Delete'"
-          optional: 'AND'          
-        - field: enr_txclaimcoveragespecification.txclaimcoveragespecification_txmetachange
-          exp: '<>' #optional; default '='; '=','<>','>','>'
-          value: "'Delete'"
+        #  optional: 'AND'          
+        #- field: enr_txclaimcoveragespecification.txclaimcoveragespecification_txmetachange
+        #  exp: '<>' #optional; default '='; '=','<>','>','>'
+        #  value: "'Delete'"
 {% endset %}
 {% set yaml_dict = fromyaml(yaml_string) %}
 
