@@ -20,7 +20,7 @@ with categorymembership as (
 
 ), category_array as (
     select categorymembership.categorymembership_lossoccurrence_categorizedsubjectid as lossoccurrence_id,
-    listagg('"'||category.category_typename||' Typecode":"'||category.category_txtypecode||'","'||category.category_typename||' Name":"'||category.category_name||'"', ',') within group (order by category.category_typename) as category_json
+    listagg('"'||replace(lower(category.category_typename), ' ', '_')||'_typecode":"'||category.category_txtypecode||'","'||replace(lower(category.category_typename), ' ', '_')||'_name":"'||category.category_name||'"', ',') within group (order by category.category_typename) as category_json
     from
     categorymembership
     inner join

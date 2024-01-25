@@ -36,6 +36,7 @@ with txclaimprovisionsummary as (
     left join
     txclaimprovisionspecification
     on txclaimprovisionsummary.txclaimprovisionsummary_txclaimprovisionspecification_basedonid = txclaimprovisionspecification.txclaimprovisionspecification_id
+    where txclaimprovisionsummary.txclaimprovisionsummary_claimcoverage_comprisedclaimcomponentid is not null
     group by 1
 
 )

@@ -30,6 +30,10 @@ models:
           exp: '=' #optional; default '='; '=','<>','>','>'
           value: "'GWNO'"
           optional: 'AND'
+        - field: enr_lossadjustmentcaseassessment.lossadjustmentcaseassessment_txmetachange
+          exp: '<>' #optional; default '='; '=','<>','>','>'
+          value: "'Delete'"
+          optional: 'AND'          
         - field: enr_claim.claim_txmetasource
           exp: '=' #optional; default '='; '=','<>','>','>'
           value: "'GWNO'"

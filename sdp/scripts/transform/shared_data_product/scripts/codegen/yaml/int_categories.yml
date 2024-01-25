@@ -1,0 +1,30 @@
+version: 2
+models:
+  - name: enr_categorymembership
+    meta:
+      hidden: false
+      # these joins are only to demonstrate the possibilities; the stg models will be hidden in BI tool;
+      joins:
+        - to: enr_category
+          type: inner #inner, left, right, full
+          join_on: #allows for multiple columns
+            - from_field: enr_categorymembership.categorymembership_category_includingcategoryid
+              exp: '=' #optional; default '='; '=','<>'
+              to_field: enr_category.category_id
+            #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
+      predicate:
+        - field: enr_categorymembership.categorymembership_txmetasource
+          exp: 'in' #optional; default '='; '=','<>','>','>'
+          value: "('GWNO', 'PMS')"
+          optional: 'AND'
+        - field: enr_category.category_txmetasource
+          exp: 'in' #optional; default '='; '=','<>','>','>'
+          value: "('GWNO', 'PMS')"
+          optional: 'AND'
+        - field: enr_categorymembership.categorymembership_txmetachange
+          exp: '<>' #optional; default '='; '=','<>','>','>'
+          value: "'Delete'"
+          optional: 'AND'
+        - field: enr_category.category_txmetachange
+          exp: '<>' #optional; default '='; '=','<>','>','>'
+          value: "'Delete'"

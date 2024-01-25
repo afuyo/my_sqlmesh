@@ -7,6 +7,9 @@
         materialized = 'table',
     )
 }}
+-- depends_on: {{ ref('all_cols_renamed') }}
+
+
 {% set yaml_string %}
 version: 2
 models:
@@ -47,6 +50,14 @@ models:
         - field: enr_partyroleinactivity.partyroleinactivity_txmetasource
           exp: '=' #optional; default '='; '=','<>','>','>'
           value: "'GWNO'"
+          optional: 'AND'          
+        - field: enr_partyroleinactivity.partyroleinactivity_txmetachange
+          exp: '<>' #optional; default '='; '=','<>','>','>'
+          value: "'Delete'"
+          optional: 'AND'                    
+        - field: enr_jt_assignedidentifier_party.jt_assignedidentifier_party_assignedidentifier
+          exp: 'like' #optional; default '='; '=','<>','>','>'
+          value: "'GWNO.CredentialID%'"
 
 {% endset %}
 {% set yaml_dict = fromyaml(yaml_string) %}
