@@ -14,6 +14,7 @@ with categories as (
     listagg('"'||replace(lower(categories.category_typename), ' ', '_')||'_typecode":"'||categories.category_txtypecode||'","'||replace(lower(categories.category_typename), ' ', '_')||'_name":"'||categories.category_name||'"', ',') within group (order by categories.category_typename) as category_json
     from
     categories
+    -- This ensures that we only get categories relatated Document
     where categorymembership_document_categorizedsubjectid is not null
     group by 1
 

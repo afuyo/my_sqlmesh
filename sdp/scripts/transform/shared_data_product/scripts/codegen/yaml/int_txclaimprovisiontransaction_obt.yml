@@ -16,3 +16,7 @@ models:
         - field: enr_txclaimprovisiontransaction.txclaimprovisiontransaction_txmetasource
           exp: '=' #optional; default '='; '=','<>','>','>'
           value: "'GWNO'"
+          optional: 'AND'
+        - field: enr_txclaimprovisiontransaction.txclaimprovisiontransaction_txmetachange
+          exp: '<>' #optional; default '='; '=','<>','>','>'
+          value: "'Delete'"
