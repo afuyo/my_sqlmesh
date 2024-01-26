@@ -48,6 +48,7 @@ claim,identifier,claim_identifier
 claim,lossoccurrence_initiatinglossoccurrenceid,claim_lossoccurrence_initiatinglossoccurrenceid
 claim,txmetachange,claim_txmetachange
 claim,txmetasource,claim_txmetasource
+claim,txmetasource,claim_source
 claim,txmetastarteventtime,claim_txmetastarteventtime
 claim,txstplevel,claim_txstplevel
 claim,txtypecode,claim_txtypecode
