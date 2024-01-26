@@ -36,7 +36,10 @@ models:
         - field: enr_document.document_txmetasource
           exp: '=' #optional; default '='; '=','<>','>','>'
           value: "'GWNO'"
-
+          optional: 'AND'
+        - field: enr_document.document_txmetachange
+          exp: '<>' #optional; default '='; '=','<>','>','>'
+          value: "'Delete'"
 
 {% endset %}
 {% set yaml_dict = fromyaml(yaml_string) %}

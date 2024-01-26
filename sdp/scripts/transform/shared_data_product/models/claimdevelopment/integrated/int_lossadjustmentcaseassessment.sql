@@ -19,7 +19,7 @@ models:
       # these joins are only to demonstrate the possibilities; the stg models will be hidden in BI tool;
       joins:
         - to: enr_claim
-          type: left #inner, left, right, full
+          type: inner #inner, left, right, full
           join_on: #allows for multiple columns
             - from_field:  enr_lossadjustmentcaseassessment.lossadjustmentcaseassessment_claim_utilizingclaimbaseid
               exp: '=' #optional; default '='; '=','<>'
@@ -30,14 +30,17 @@ models:
           exp: '=' #optional; default '='; '=','<>','>','>'
           value: "'GWNO'"
           optional: 'AND'
+        - field: enr_claim.claim_txmetasource
+          exp: '=' #optional; default '='; '=','<>','>','>'
+          value: "'GWNO'"
+          optional: 'AND'          
         - field: enr_lossadjustmentcaseassessment.lossadjustmentcaseassessment_txmetachange
           exp: '<>' #optional; default '='; '=','<>','>','>'
           value: "'Delete'"
           optional: 'AND'          
-        - field: enr_claim.claim_txmetasource
-          exp: '=' #optional; default '='; '=','<>','>','>'
-          value: "'GWNO'"
-
+        - field: enr_claim.claim_txmetachange
+          exp: '<>' #optional; default '='; '=','<>','>','>'
+          value: "'Delete'"
 {% endset %}
 {% set yaml_dict = fromyaml(yaml_string) %}
 
