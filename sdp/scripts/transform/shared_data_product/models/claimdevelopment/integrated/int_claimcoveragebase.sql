@@ -40,7 +40,7 @@ models:
               to_field: enr_claim.claim_id
             #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
         - to: enr_claimcoverage
-          type: inner #inner, left, right, full
+          type: left #inner, left, right, full
           join_on: #allows for multiple columns
             - from_field: enr_claim.claim_id
               exp: '=' #optional; default '='; '=','<>'
@@ -70,10 +70,11 @@ models:
           exp: 'in' #optional; default '='; '=','<>','>','>'
           value: "('GWNO','PMS')"
           optional: 'AND'
-        - field: enr_claimcoverage.claimcoverage_txmetasource
-          exp: 'in' #optional; default '='; '=','<>','>','>'
-          value: "('GWNO','PMS')"
-          optional: 'AND'
+        # Removed until where-clause is moved to initial CTE  
+        #- field: enr_claimcoverage.claimcoverage_txmetasource
+        #  exp: 'in' #optional; default '='; '=','<>','>','>'
+        #  value: "('GWNO','PMS')"
+        #  optional: 'AND'
         - field: enr_lossnotification.lossnotification_txmetachange
           exp: '<>' #optional; default '='; '=','<>','>','>'
           value: "'Delete'"
@@ -89,10 +90,11 @@ models:
         - field: enr_claimstatus.claimstatus_txmetachange
           exp: '<>' #optional; default '='; '=','<>','>','>'
           value: "'Delete'"
-          optional: 'AND'          
-        - field: enr_claimcoverage.claimcoverage_txmetachange
-          exp: '<>' #optional; default '='; '=','<>','>','>'
-          value: "'Delete'"
+        # Removed until where-clause is moved to initial CTE
+        #  optional: 'AND'          
+        #- field: enr_claimcoverage.claimcoverage_txmetachange
+        #  exp: '<>' #optional; default '='; '=','<>','>','>'
+        #  value: "'Delete'"
 
 {% endset %}
 {% set yaml_dict = fromyaml(yaml_string) %}

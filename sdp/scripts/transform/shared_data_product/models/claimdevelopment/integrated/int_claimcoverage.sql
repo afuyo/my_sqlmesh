@@ -8,6 +8,7 @@ with claimcoveragebase as (
     select
     *
     from {{ ref('int_claimcoveragebase') }}
+    where claimcoverage_change <> 'Delete'
 
 ), claimcoveragelevelamounts as (
     select
@@ -69,7 +70,6 @@ with claimcoveragebase as (
     coveragetoinsuranceagreement.coverage_version,
     coveragetoinsuranceagreement.coverage_effectiveperiodend,
     coveragetoinsuranceagreement.coverage_effectiveperiodstart,
-    --coveragetoinsuranceagreement.coverage_txmetasource,
     coveragetoinsuranceagreement.coveragespecification_name,
     coveragetoinsuranceagreement.coveragespecification_productcode,
     coveragetoinsuranceagreement.object_identifier,
@@ -81,13 +81,11 @@ with claimcoveragebase as (
     coveragetoinsuranceagreement.versioned_insuranceagreement_version,
     coveragetoinsuranceagreement.versioned_insuranceagreement_effectiveperiodend,
     coveragetoinsuranceagreement.versioned_insuranceagreement_effectiveperiodstart,
-    --coveragetoinsuranceagreement.partyroleinagreement_partyroleinagreementkind,
     coveragetoinsuranceagreement.partyroleinagreement_typename,
     coveragetoinsuranceagreement.partyname_givenname,
     coveragetoinsuranceagreement.partyname_surname,
     coveragetoinsuranceagreement.partyname_fullname,
     coveragetoinsuranceagreement.assignedidentifier_identifier
-    --coveragetoinsuranceagreement.partyname_txmetasource
     from
     claimcoveragebase
     left join
