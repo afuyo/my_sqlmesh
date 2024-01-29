@@ -8,6 +8,7 @@ with claimcoveragebase as (
     select
     *
     from {{ ref('int_claimcoveragebase') }}
+    where claimcoverage_change <> 'Delete'
 
 ), claimcoveragelevelamounts as (
     select
@@ -43,7 +44,7 @@ with claimcoveragebase as (
     claimcoveragebase.claim_effectiveperiodend,
     claimcoveragebase.claim_id,
     claimcoveragebase.claim_identifier,
-    claimcoveragebase.claim_txmetasource,
+    claimcoveragebase.claim_source,
     claimcoveragebase.claim_txstplevel,
     claimcoveragebase.claim_txtypecode,
     claimcoveragebase.claim_typename,
@@ -63,13 +64,12 @@ with claimcoveragebase as (
     claimrole_assignedgroup.partyroleinclaim_typename,
     claimrole_assignedgroup.party_partykind,
     claimrole_assignedgroup.partyname_fullname group_name,
-    lossoccurrencecategories.feature_json,
+    '{'||lossoccurrencecategories.category_json||'}' as feature_json,
     coveragetoinsuranceagreement.coverage_id,
     coveragetoinsuranceagreement.coverage_identifier,
     coveragetoinsuranceagreement.coverage_version,
     coveragetoinsuranceagreement.coverage_effectiveperiodend,
     coveragetoinsuranceagreement.coverage_effectiveperiodstart,
-    coveragetoinsuranceagreement.coverage_txmetasource,
     coveragetoinsuranceagreement.coveragespecification_name,
     coveragetoinsuranceagreement.coveragespecification_productcode,
     coveragetoinsuranceagreement.object_identifier,
@@ -81,13 +81,11 @@ with claimcoveragebase as (
     coveragetoinsuranceagreement.versioned_insuranceagreement_version,
     coveragetoinsuranceagreement.versioned_insuranceagreement_effectiveperiodend,
     coveragetoinsuranceagreement.versioned_insuranceagreement_effectiveperiodstart,
-    coveragetoinsuranceagreement.partyroleinagreement_partyroleinagreementkind,
     coveragetoinsuranceagreement.partyroleinagreement_typename,
     coveragetoinsuranceagreement.partyname_givenname,
     coveragetoinsuranceagreement.partyname_surname,
     coveragetoinsuranceagreement.partyname_fullname,
-    coveragetoinsuranceagreement.assignedidentifier_identifier,
-    coveragetoinsuranceagreement.partyname_txmetasource
+    coveragetoinsuranceagreement.assignedidentifier_identifier
     from
     claimcoveragebase
     left join

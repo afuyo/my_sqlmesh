@@ -4,7 +4,7 @@
     )
 }}
 
-with insuranceagreement as (
+with enr_insuranceagreement  as (
     select
     *
     from {{ ref('enr_insuranceagreement') }}
@@ -12,71 +12,28 @@ with insuranceagreement as (
     and insuranceagreement_txmetachange != 'Delete'
     and insuranceagreement_typename = 'Versioned Agreement'
 
-), partyroleinagreement as (
+), int_partyroleinagreement_obt as (
     select
     *
-    from {{ ref('enr_partyroleinagreement') }}
-    where partyroleinagreement_txmetasource = 'PMS'
-    and partyroleinagreement_txmetachange != 'Delete'
-
-), party as (
-    select
-    *
-    from {{ ref('enr_party') }}
-    where party_txmetasource in ('PMS', 'KN')
-    and party_txmetachange != 'Delete'
-
-), partyname as (
-    select
-    *
-    from {{ ref('enr_partyname') }}
-    where partyname_txmetasource in ('PMS', 'KN')
-    and partyname_txmetachange != 'Delete'
-
-), jt_assignedidentifier_party as (
-    select
-    *
-    from {{ ref('enr_jt_assignedidentifier_party') }}
-    where jt_assignedidentifier_party_assignedidentifier like 'KN.VN_KUNDENR%'
-
-), assignedidentifier as (
-    select
-    *
-    from {{ ref('enr_assignedidentifier') }}
-    where assignedidentifier_txmetasource = 'KN'
-    --and assignedidentifier_typename = 'VN_KUNDENR'
+    from {{ ref('int_partyroleinagreement_obt') }}
+    -- Captures only the Owner role from partyroleinagreement
+    where partyroleinagreement_partyroleinagreementkind = 'Owner'
+    and jt_assignedidentifier_party_assignedidentifier like 'KN.VN_KUNDENR%'
 
 ), final as (
     select
-    insuranceagreement_id,
-    insuranceagreement_txmetasource,
-    partyroleinagreement_partyroleinagreementkind,
-    partyroleinagreement_typename,
-    party_id,
-    partyname_id,
-    partyname_txmetasource,
-    partyname_givenname,
-    partyname_surname,
-    partyname_fullname,
-    assignedidentifier_identifier
+    enr_insuranceagreement.insuranceagreement_id,
+    int_partyroleinagreement_obt.partyroleinagreement_typename,
+    int_partyroleinagreement_obt.party_partykind,
+    int_partyroleinagreement_obt.partyname_fullname,
+    int_partyroleinagreement_obt.partyname_givenname,
+    int_partyroleinagreement_obt.partyname_surname,
+    int_partyroleinagreement_obt.assignedidentifier_identifier
     from
-    insuranceagreement
+    enr_insuranceagreement
     left join
-    partyroleinagreement
-    on insuranceagreement.insuranceagreement_id = partyroleinagreement.partyroleinagreement_insuranceagreement_includingagreementbaseid
-    left join
-    party
-    on partyroleinagreement.partyroleinagreement_party_playingpartyid = party.party_id
-    left join
-    partyname
-    on party.party_id = partyname.partyname_party_ownerid
-    left join
-    jt_assignedidentifier_party
-    on party.party_id = jt_assignedidentifier_party.jt_assignedidentifier_party_party
-    left join
-    assignedidentifier
-    on jt_assignedidentifier_party.jt_assignedidentifier_party_assignedidentifier = assignedidentifier.assignedidentifier_id
-
+    int_partyroleinagreement_obt
+    on enr_insuranceagreement.insuranceagreement_id = int_partyroleinagreement_obt.partyroleinagreement_insuranceagreement_includingagreementbaseid
 )
 
 select * from final

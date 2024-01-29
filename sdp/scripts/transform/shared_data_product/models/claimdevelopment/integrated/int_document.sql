@@ -7,21 +7,17 @@
         materialized = 'table',
     )
 }}
+-- depends_on: {{ ref('all_cols_renamed') }}
+
+
 {% set yaml_string %}
 version: 2
 models:
-  - name: enr_lossadjustmentcaseassessment
+  - name: enr_document
     meta:
       hidden: false
       # these joins are only to demonstrate the possibilities; the stg models will be hidden in BI tool;
       joins:
-        - to: enr_document
-          type: left #inner, left, right, full
-          join_on: #allows for multiple columns
-            - from_field:  enr_lossadjustmentcaseassessment.lossadjustmentcaseassessment_document_utilizeddocumentid
-              exp: '=' #optional; default '='; '=','<>'
-              to_field: enr_document.document_id
-            #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
         - to: enr_txdocumentstatus
           type: left #inner, left, right, full
           join_on: #allows for multiple columns
@@ -37,21 +33,13 @@ models:
               to_field: enr_txfreetext.txfreetext_id
             #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
       predicate:
-        - field: enr_lossadjustmentcaseassessment.lossadjustmentcaseassessment_txmetasource
-          exp: '=' #optional; default '='; '=','<>','>','>'
-          value: "'GWNO'"
-          optional: 'AND'
         - field: enr_document.document_txmetasource
           exp: '=' #optional; default '='; '=','<>','>','>'
           value: "'GWNO'"
           optional: 'AND'
-        - field: enr_txdocumentstatus.txdocumentstatus_txmetasource
-          exp: '=' #optional; default '='; '=','<>','>','>'
-          value: "'GWNO'"
-          optional: 'AND'
-        - field: enr_txfreetext.txfreetext_txmetasource
-          exp: '=' #optional; default '='; '=','<>','>','>'
-          value: "'GWNO'"
+        - field: enr_document.document_txmetachange
+          exp: '<>' #optional; default '='; '=','<>','>','>'
+          value: "'Delete'"
 
 {% endset %}
 {% set yaml_dict = fromyaml(yaml_string) %}

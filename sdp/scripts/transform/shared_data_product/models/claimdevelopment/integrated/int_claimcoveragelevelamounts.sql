@@ -16,7 +16,7 @@ with txclaimprovisionsummary as (
     *
     from {{ ref('enr_txclaimprovisionspecification') }}
 
-), final as (
+), amounts as (
     select
     txclaimprovisionsummary.txclaimprovisionsummary_claimcoverage_comprisedclaimcomponentid ,
     sum(case when txclaimprovisionsummary.txclaimprovisionsummary_typename = 'Subrogation' and txclaimprovisionspecification.txclaimprovisionspecification_typename = 'Reserve'
@@ -36,8 +36,19 @@ with txclaimprovisionsummary as (
     left join
     txclaimprovisionspecification
     on txclaimprovisionsummary.txclaimprovisionsummary_txclaimprovisionspecification_basedonid = txclaimprovisionspecification.txclaimprovisionspecification_id
+        where txclaimprovisionsummary.txclaimprovisionsummary_claimcoverage_comprisedclaimcomponentid is not null
     group by 1
 
+), final as (
+    select
+    txclaimprovisionsummary_claimcoverage_comprisedclaimcomponentid,
+    subrogation_reserve,
+    subrogation_payment,
+    claim_reserve,
+    claim_payment,
+    expense_reserve,
+    expense_payment,
+    subrogation_reserve + subrogation_payment + claim_reserve + claim_payment + expense_reserve + expense_payment as total_amount
+    from amounts
 )
-
 select * from final

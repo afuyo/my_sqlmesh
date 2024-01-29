@@ -7,6 +7,9 @@
         materialized = 'table',
     )
 }}
+-- depends_on: {{ ref('all_cols_renamed') }}
+
+
 {% set yaml_string %}
 version: 2
 models:
@@ -16,20 +19,28 @@ models:
       # these joins are only to demonstrate the possibilities; the stg models will be hidden in BI tool;
       joins:
         - to: enr_category
-          type: left #inner, left, right, full
+          type: inner #inner, left, right, full
           join_on: #allows for multiple columns
-            - from_field:  enr_categorymembership.categorymembership_category_includingcategoryid
+            - from_field: enr_categorymembership.categorymembership_category_includingcategoryid
               exp: '=' #optional; default '='; '=','<>'
               to_field: enr_category.category_id
             #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
       predicate:
         - field: enr_categorymembership.categorymembership_txmetasource
-          exp: '=' #optional; default '='; '=','<>','>','>'
-          value: "'GWNO'"
+          exp: 'in' #optional; default '='; '=','<>','>','>'
+          value: "('GWNO', 'PMS')"
           optional: 'AND'
-        - field: enr_categorymembership.categorymembership_txclaimprovisiontransaction_categorizedsubjectid
-          exp: '' #optional; default '='; '=','<>','>','>'
-          value: "is not null"
+        - field: enr_category.category_txmetasource
+          exp: 'in' #optional; default '='; '=','<>','>','>'
+          value: "('GWNO', 'PMS')"
+          optional: 'AND'
+        - field: enr_categorymembership.categorymembership_txmetachange
+          exp: '<>' #optional; default '='; '=','<>','>','>'
+          value: "'Delete'"
+          optional: 'AND'
+        - field: enr_category.category_txmetachange
+          exp: '<>' #optional; default '='; '=','<>','>','>'
+          value: "'Delete'"
 
 {% endset %}
 {% set yaml_dict = fromyaml(yaml_string) %}
