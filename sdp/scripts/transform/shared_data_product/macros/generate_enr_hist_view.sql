@@ -1,7 +1,7 @@
 {% macro generate_enr_hist_view(table_, partition_key_) %}
 
---{% set results = get_table_columns(table_) %}
 {% set columns = get_renamed_columns(table_) %}
+
 
 with source as (
 select * from {{ref('stg_'+table_)}}

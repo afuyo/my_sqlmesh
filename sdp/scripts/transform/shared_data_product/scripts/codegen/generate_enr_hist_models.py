@@ -66,6 +66,8 @@ for _, row in tab_names.iterrows():
                 {{{{ generate_enr_hist_view(
                 table_="{tab_name}",
                 partition_key_="{partition_key}") }}}}
+
+                -- depends_on: {{{{ ref('all_cols_renamed') }}}}
                 """
         with enriched_hist_model_file.open("w") as f:
                 f.write(dedent(enriched_hist_model_code).lstrip())
