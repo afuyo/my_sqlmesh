@@ -15,7 +15,7 @@
      table_="childorganization",
      use_window_=True,
      columns_=['id', 'kafka_partition', 'kafka_timestamp', 'party_playingpartyid', 'partyname_nameid', 'txmetachange', 'txmetasource', 'txmetastarteventtime'],
-     predicate_="  1=1",
+     predicate_="  txmetasource is not null",
      unique_key_=['id'])
        }}
 

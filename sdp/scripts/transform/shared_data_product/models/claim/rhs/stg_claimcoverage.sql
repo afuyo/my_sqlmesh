@@ -15,7 +15,7 @@
      table_="claimcoverage",
      use_window_=True,
      columns_=['claim_includingclaimid', 'coverage_authorizingagreementcomponentid', 'effectiveperiodend', 'id', 'identifier', 'kafka_partition', 'kafka_timestamp', 'txclaimcoveragespecification_basedonid', 'txmetachange', 'txmetasource', 'txmetastarteventtime', 'txtypecode', 'typename'],
-     predicate_="  1=1",
+     predicate_="  txmetasource is not null",
      unique_key_=['id'])
        }}
 

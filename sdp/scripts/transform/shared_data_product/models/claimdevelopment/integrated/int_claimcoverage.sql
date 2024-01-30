@@ -8,6 +8,7 @@ with claimcoveragebase as (
     select
     *
     from {{ ref('int_claimcoveragebase') }}
+    where claimcoverage_change <> 'Delete'
 
 ), claimcoveragelevelamounts as (
     select
@@ -43,7 +44,7 @@ with claimcoveragebase as (
     claimcoveragebase.claim_effectiveperiodend,
     claimcoveragebase.claim_id,
     claimcoveragebase.claim_identifier,
-    claimcoveragebase.claim_txmetasource,
+    claimcoveragebase.claim_source,
     claimcoveragebase.claim_txstplevel,
     claimcoveragebase.claim_txtypecode,
     claimcoveragebase.claim_typename,
@@ -59,17 +60,16 @@ with claimcoveragebase as (
     claimcoveragelevelamounts.claim_reserve,
     claimcoveragelevelamounts.claim_payment,
     claimcoveragelevelamounts.expense_reserve,
-    claimrole_assignedgroup.partyroleinclaimkind,
+    claimrole_assignedgroup.partyroleinclaim_partyroleinclaimkind,
     claimrole_assignedgroup.partyroleinclaim_typename,
-    claimrole_assignedgroup.partykind,
+    claimrole_assignedgroup.party_partykind,
     claimrole_assignedgroup.partyname_fullname group_name,
-    lossoccurrencecategories.feature_json,
+    '{'||lossoccurrencecategories.category_json||'}' as feature_json,
     coveragetoinsuranceagreement.coverage_id,
     coveragetoinsuranceagreement.coverage_identifier,
     coveragetoinsuranceagreement.coverage_version,
     coveragetoinsuranceagreement.coverage_effectiveperiodend,
     coveragetoinsuranceagreement.coverage_effectiveperiodstart,
-    coveragetoinsuranceagreement.coverage_txmetasource,
     coveragetoinsuranceagreement.coveragespecification_name,
     coveragetoinsuranceagreement.coveragespecification_productcode,
     coveragetoinsuranceagreement.object_identifier,
@@ -81,18 +81,16 @@ with claimcoveragebase as (
     coveragetoinsuranceagreement.versioned_insuranceagreement_version,
     coveragetoinsuranceagreement.versioned_insuranceagreement_effectiveperiodend,
     coveragetoinsuranceagreement.versioned_insuranceagreement_effectiveperiodstart,
-    coveragetoinsuranceagreement.partyroleinagreementkind,
     coveragetoinsuranceagreement.partyroleinagreement_typename,
     coveragetoinsuranceagreement.partyname_givenname,
     coveragetoinsuranceagreement.partyname_surname,
     coveragetoinsuranceagreement.partyname_fullname,
-    coveragetoinsuranceagreement.assignedidentifier_identifier,
-    coveragetoinsuranceagreement.partyname_txmetasource
+    coveragetoinsuranceagreement.assignedidentifier_identifier
     from
     claimcoveragebase
     left join
     claimcoveragelevelamounts
-    on claimcoveragebase.claimcoverage_id = claimcoveragelevelamounts.claimcoverage_comprisedclaimcomponentid
+    on claimcoveragebase.claimcoverage_id = claimcoveragelevelamounts.txclaimprovisionsummary_claimcoverage_comprisedclaimcomponentid
     left join
     claimrole_assignedgroup
     on claimcoveragebase.claim_id = claimrole_assignedgroup.claim_id
@@ -101,7 +99,7 @@ with claimcoveragebase as (
     on claimcoveragebase.lossoccurrence_id = lossoccurrencecategories.lossoccurrence_id
     left join
     coveragetoinsuranceagreement
-    on claimcoveragebase.coverage_authorizingagreementcomponentid = coveragetoinsuranceagreement.coverage_id
+    on claimcoveragebase.claimcoverage_coverage_authorizingagreementcomponentid = coveragetoinsuranceagreement.coverage_id
 
 
 )

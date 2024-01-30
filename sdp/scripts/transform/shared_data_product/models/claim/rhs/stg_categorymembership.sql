@@ -14,8 +14,8 @@
      source_="dbo",
      table_="categorymembership",
      use_window_=True,
-     columns_=['category_includingcategoryid', 'claimcoverage_categorizedsubjectid', 'id', 'kafka_partition', 'kafka_timestamp', 'lossoccurrence_categorizedsubjectid', 'txmetachange', 'txmetasource', 'txmetastarteventtime'],
-     predicate_="  1=1",
+     columns_=['category_includingcategoryid', 'claimcoverage_categorizedsubjectid', 'id', 'ClaimActivity_CategorizedSubjectId','ClaimComponent_CategorizedSubjectId','Claim_CategorizedSubjectId','Document_CategorizedSubjectId','LossAdjustmentCaseAssessment_CategorizedSubjectId','LossNotification_CategorizedSubjectId','ProductAssociation_CategorizedSubjectId','ProductSpecification_CategorizedSubjectId','StructuralComponentSpecification_CategorizedSubjectId','TxClaimProvisionSummary_CategorizedSubjectId','TxClaimProvisionTransaction_CategorizedSubjectId','kafka_partition', 'kafka_timestamp', 'lossoccurrence_categorizedsubjectid', 'txmetachange', 'txmetasource', 'txmetastarteventtime'],
+     predicate_="  txmetasource is not null",
      unique_key_=['id'])
        }}
 

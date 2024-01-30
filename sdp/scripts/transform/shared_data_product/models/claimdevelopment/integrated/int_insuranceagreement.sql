@@ -28,9 +28,9 @@ with versionedagreement as (
     insuranceagreement_effectiveperiodstart product_insuranceagreement_effectiveperiodstart,
     insuranceagreement_id product_insuranceagreement_id,
     insuranceagreement_identifier product_insuranceagreement_identifier,
-    insuranceagreement_includingagreementid product_insuranceagreement_includingagreementid,
+    insuranceagreement_insuranceagreement_includingagreementid product_insuranceagreement_includingagreementid,
     insuranceagreement_name product_insuranceagreement_name,
-    productspecification_isbasedonspecificationid productspecification_isbasedonspecificationid,
+    insuranceagreement_productspecification_isbasedonspecificationid productspecification_isbasedonspecificationid,
     insuranceagreement_txmetachange product_insuranceagreement_txmetachange,
     insuranceagreement_txmetasource product_insuranceagreement_txmetasource,
     insuranceagreement_txmetastarteventtime product_insuranceagreement_txmetastarteventtime,
@@ -88,10 +88,10 @@ with versionedagreement as (
     on productagreement.productspecification_isbasedonspecificationid = productspecification.productspecification_id
     left join
     productassociation
-    on productspecification.productspecification_id = productassociation.productspecification_associatedproductspecificationbaseid
+    on productspecification.productspecification_id = productassociation.productassociation_productspecification_associatedproductspecificationbaseid
     left join
     productgroupspecification
-    on productassociation.productspecification_includingproductspecificationbaseid = productgroupspecification.productgroupspecification_id
+    on productassociation.productassociation_productspecification_includingproductspecificationbaseid = productgroupspecification.productgroupspecification_id
     left join
     versionedagreement
     on productagreement.product_insuranceagreement_includingagreementid = versionedagreement.versioned_insuranceagreement_id

@@ -8,6 +8,7 @@ spec:
   PartyRoleInClaim
   {
     Claim_InvolvingClaimBaseId
+    TxClaimProvisionTransaction_InvolvingClaimBaseId
     description
     id
     involvingClaimBaseClaimBaseKey

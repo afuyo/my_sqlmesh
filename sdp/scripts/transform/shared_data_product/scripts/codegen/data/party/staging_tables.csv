@@ -1,6 +1,6 @@
 tab_name,window,predicate,dedup,columns,unique_key
 assignedidentifier,True," txmetasource is not null",Y,"['id','identifier','kafka_key','kafka_partition','kafka_timestamp','kafka_topic','txmetachange','txmetasource']",
-childorganization,True,,Y,"['id', 'kafka_partition', 'kafka_timestamp', 'party_playingpartyid', 'partyname_nameid', 'txmetachange', 'txmetasource', 'txmetastarteventtime']",
+childorganization,True," txmetasource is not null",Y,"['id', 'kafka_partition', 'kafka_timestamp', 'party_playingpartyid', 'partyname_nameid', 'txmetachange', 'txmetasource', 'txmetastarteventtime']",
 jt_assignedidentifier_party,True,,Y,"['assignedidentifier', 'kafka_partition', 'kafka_timestamp', 'party']","['assignedidentifier','party']"
 organizationrelationship,True,,Y,"['childorganization_childid', 'id', 'kafka_partition', 'kafka_timestamp', 'parentorganization_parentid', 'txmetachange', 'txmetasource']",
 partyroleinagreement,True,"txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR','PMS')",Y,"['rolekey' ,'id','playingpartypartykey' ,'txmetachange','txmetasource' ,'partyrolekind','partyroleinagreementkind' ,'rolekind','typename','insuranceagreement_includingagreementbaseid' , 'party_playingpartyid','kafka_partition','kafka_timestamp']",
