@@ -38,7 +38,8 @@ with activity_premium_beda as (
           activity_premium_beda.customer_fullname,
           activity_premium_beda.customer_party_id,
           activity_premium_beda.seller_fullname,
-          activity_premium_beda.seller_group_id
+          activity_premium_beda.seller_group_id,
+          activity_premium_beda.product_ts
 
 
     from activity_premium_beda
@@ -68,9 +69,10 @@ with activity_premium_beda as (
         activity_json.customer_party_id,
         activity_json.seller_fullname,
         activity_json.seller_group_id,
+        activity_json.product_ts,
         listagg('{"premium_id":"'||premium_id||'","premium_txtypecode":"'||premium_txtypecode||'","amount":"'||format('%.1f',amount)||'"}',',') within group(order by insuranceagreement_typename) as feature_json
     from activity_json
-    {{dbt_utils.group_by(21)}}
+    {{dbt_utils.group_by(22)}}
 
 ), premium_by_activity2 as
 (
@@ -96,6 +98,7 @@ with activity_premium_beda as (
         premium_by_activity.customer_party_id,
         premium_by_activity.seller_fullname,
         premium_by_activity.seller_group_id,
+        premium_by_activity.product_ts,
         '"premium_detail":['||feature_json||']' as feature_json
     from premium_by_activity
 
@@ -112,7 +115,7 @@ with activity_premium_beda as (
         premium_by_activity2.insuranceagreement_txtypecode,
         premium_by_activity2.insuranceagreement_typename,
         premium_by_activity2.insuranceagreementstatus_name,
-          premium_by_activity2.insuranceagreementstatus_code,
+        premium_by_activity2.insuranceagreementstatus_code,
         premium_by_activity2.agreement_activity_id,
         premium_by_activity2.agreement_activity_creationdatetime,
         premium_by_activity2.agreement_activity_txtypecode,
@@ -122,15 +125,17 @@ with activity_premium_beda as (
         premium_by_activity2.customer_party_id,
         premium_by_activity2.seller_fullname,
         premium_by_activity2.seller_group_id,
+        premium_by_activity2.product_ts,
        '['|| listagg('{'||feature_json||',"typeid":"'||premium_typename||'"}',',') within group(order by premium_typename)||']' as feature_json
     from premium_by_activity2
-    {{dbt_utils.group_by(20)}}
+    {{dbt_utils.group_by(21)}}
 
 )
 , premium_by_activity_json as (
     select
         premium_by_activity3.agreement_activity_id as activity_id,
-        try_cast(replace(premium_by_activity3.agreement_activity_creationdatetime,'T',' ') as timestamp(6)) as ts,
+        --try_cast(replace(premium_by_activity3.agreement_activity_creationdatetime,'T',' ') as timestamp(6)) as ts,
+        premium_by_activity3.product_ts as ts,
         premium_by_activity3.product_nr as product,
         'win back' as activity,
         premium_by_activity3.insuranceagreement_id as  anonymous_product_id,

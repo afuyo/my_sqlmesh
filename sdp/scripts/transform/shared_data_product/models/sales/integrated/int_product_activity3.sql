@@ -14,6 +14,7 @@ with union_bundled_items as
             ref('int_product_inforce_stream'),
             ref('int_product_abandoned_stream'),
             ref('int_product_winback_stream'),
+            ref('int_product_policy_cancelled_stream'),
             ref('int_product_customer_rejected_stream')
 
         ],

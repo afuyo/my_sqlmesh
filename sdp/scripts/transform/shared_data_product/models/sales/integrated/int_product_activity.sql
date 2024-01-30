@@ -10,9 +10,13 @@ with union_bundled_items as
         relations=[
             ref('int_product_quoted_stream'),
             ref('int_product_offered_stream'),
-            ref('int_product_cancelled_stream'),
+            ref('int_product_offer_cancelled_stream'),
             ref('int_product_inforce_stream'),
-            ref('int_product_abandoned_stream')
+            ref('int_product_abandoned_stream'),
+            ref('int_product_winback_stream'),
+            ref('int_product_policy_cancelled_stream'),
+            ref('int_product_customer_rejected_stream')
+
         ],
     )}}
 
