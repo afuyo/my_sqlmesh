@@ -14,7 +14,7 @@ with int_lossadjustmentcaseassessment as (
         when 'Egendefinert' then lossadjustmentcaseassessment_txcustomtypename
         else lossadjustmentcaseassessment_typename
         end as activity,
-    lossadjustmentcaseassessment_activityperiodstartlocal as ts,
+    {{ convert_string_to_timestamp('lossadjustmentcaseassessment_activityperiodstart') }} as ts,
     --rank() over(partition by claim_identifier, lossadjustmentcaseassessment_activityperiodstartlocal  order by lossadjustmentcaseassessment_activityperiodstartlocal , lossadjustmentcaseassessment_id asc) as seq,
     --date_add('millisecond', rank() over(partition by claim_identifier, lossadjustmentcaseassessment_activityperiodstartlocal  order by lossadjustmentcaseassessment_activityperiodstartlocal , lossadjustmentcaseassessment_id asc)-1, lossadjustmentcaseassessment_activityperiodstartlocal) as ts
     claim_source,
