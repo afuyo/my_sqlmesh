@@ -15,7 +15,7 @@
      table_="groupmember",
      use_window_=True,
      columns_=['id','typename','txmetachange', 'txmetasource','txmetasourcekey','groupmembership_groupid','party_playingpartyid','kafka_key', 'kafka_partition','kafka_timestamp'],
-     predicate_=" txmetasource in ('SUCCESSFACTOR') and txmetachange <>'Delete'",
+     predicate_=" txmetasource in ('SUCCESSFACTOR') ",
      unique_key_=['id'])
        }}
 
