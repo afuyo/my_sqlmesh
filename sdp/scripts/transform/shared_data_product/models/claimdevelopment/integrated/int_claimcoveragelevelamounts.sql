@@ -48,7 +48,7 @@ with txclaimprovisionsummary as (
     claim_payment,
     expense_reserve,
     expense_payment,
-    subrogation_reserve + subrogation_payment + claim_reserve + claim_payment + expense_reserve + expense_payment as total_amount
+    subrogation_reserve + subrogation_payment + claim_reserve + claim_payment + expense_reserve + expense_payment as total_amount_balance
     from amounts
 )
 select * from final
