@@ -27,7 +27,7 @@ with int_lossadjustmentcaseassessment as (
     lossadjustmentcaseassessment_document_utilizeddocumentid,
     lossadjustmentcaseassessment_claim_utilizingclaimbaseid,
     claim_lossoccurrence_initiatinglossoccurrenceid
-    from {{ ref('int_lossadjustmentcaseassessment') }}
+    from {{ ref('int_lossadjustmentcaseassessment_obt') }}
 
 ), claimproduct as (
     select distinct
