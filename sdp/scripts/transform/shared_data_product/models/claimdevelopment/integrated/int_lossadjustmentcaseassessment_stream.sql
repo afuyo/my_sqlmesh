@@ -15,8 +15,6 @@ with int_lossadjustmentcaseassessment as (
         else lossadjustmentcaseassessment_typename
         end as activity,
     {{ convert_string_to_timestamp('lossadjustmentcaseassessment_activityperiodstart') }} as ts,
-    --rank() over(partition by claim_identifier, lossadjustmentcaseassessment_activityperiodstartlocal  order by lossadjustmentcaseassessment_activityperiodstartlocal , lossadjustmentcaseassessment_id asc) as seq,
-    --date_add('millisecond', rank() over(partition by claim_identifier, lossadjustmentcaseassessment_activityperiodstartlocal  order by lossadjustmentcaseassessment_activityperiodstartlocal , lossadjustmentcaseassessment_id asc)-1, lossadjustmentcaseassessment_activityperiodstartlocal) as ts
     claim_source,
     claim_txstplevel,
     claim_typename,
@@ -30,9 +28,6 @@ with int_lossadjustmentcaseassessment as (
     lossadjustmentcaseassessment_claim_utilizingclaimbaseid,
     claim_lossoccurrence_initiatinglossoccurrenceid
     from {{ ref('int_lossadjustmentcaseassessment') }}
-    
-    where claim_identifier = 'N0500072'
-
 
 ), claimproduct as (
     select distinct
@@ -75,8 +70,6 @@ with int_lossadjustmentcaseassessment as (
     select 
     int_lossadjustmentcaseassessment.activity_id,
     int_lossadjustmentcaseassessment.ts,
-    --int_hist_claimlevelamounts.meta_valid_from_dts,
-    --int_hist_claimlevelamounts.meta_valid_to_dts,
     int_lossadjustmentcaseassessment.claim_number,
     int_lossadjustmentcaseassessment.activity,
     int_lossadjustmentcaseassessment.anonymous_claim_id,
