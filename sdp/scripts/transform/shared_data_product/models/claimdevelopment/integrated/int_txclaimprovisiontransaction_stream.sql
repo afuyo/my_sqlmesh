@@ -90,11 +90,11 @@ with int_txclaimprovisiontransaction as (
         '"productcode":'||'"'|| if(claimproduct.productspecification_productcode is not null, claimproduct.productspecification_productcode, '') || '",' ||
         '"productname":'||'"'|| if(claimproduct.productspecification_name is not null, claimproduct.productspecification_name, '') || '",' ||
         '"productgroupcode":'||'"'|| if(claimproduct.productgroupspecification_productcode is not null, claimproduct.productgroupspecification_productcode, '') || '",' ||
-        '"productgroupname":'||'"'|| if(claimproduct.productgroupspecification_name is not null, claimproduct.productgroupspecification_name, '') || '"' ||
+        '"productgroupname":'||'"'|| if(claimproduct.productgroupspecification_name is not null, claimproduct.productgroupspecification_name, '') || '",' ||
         '"costtypecode":'||'"'|| if(int_txclaimprovisiontransaction.txclaimprovisiontransaction_txcosttypecode is not null, int_txclaimprovisiontransaction.txclaimprovisiontransaction_txcosttypecode, '') || '",' ||
         '"costtypename":'||'"'|| if(int_txclaimprovisiontransaction.txclaimprovisiontransaction_txcosttypename is not null, int_txclaimprovisiontransaction.txclaimprovisiontransaction_txcosttypename, '') || '",' ||
         '"paymenttypecode":'||'"'|| if(int_txclaimprovisiontransaction.txclaimprovisiontransaction_txpaymenttypecode is not null, int_txclaimprovisiontransaction.txclaimprovisiontransaction_txpaymenttypecode, '') || '",' ||
-        '"paymenttypename":'||'"'|| if(int_txclaimprovisiontransaction.txclaimprovisiontransaction_txpaymenttypename is not null, int_txclaimprovisiontransaction.txclaimprovisiontransaction_txpaymenttypename, '') || '",' ||
+        '"paymenttypename":'||'"'|| if(int_txclaimprovisiontransaction.txclaimprovisiontransaction_txpaymenttypename is not null, int_txclaimprovisiontransaction.txclaimprovisiontransaction_txpaymenttypename, '') || '"' ||
         if(int_txclaimprovisiontransactioncategories.category_json is not null, ',', '') ||
         if(int_txclaimprovisiontransactioncategories.category_json is not null, int_lossoccurrencecategories.category_json, '')  
     ||'}' as feature_json
