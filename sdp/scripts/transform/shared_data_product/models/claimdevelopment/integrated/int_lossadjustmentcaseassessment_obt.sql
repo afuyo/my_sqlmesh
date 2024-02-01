@@ -25,6 +25,20 @@ models:
               exp: '=' #optional; default '='; '=','<>'
               to_field: enr_claim.claim_id
             #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
+        - to: enr_lossoccurrence
+          type: inner #inner, left, right, full
+          join_on: #allows for multiple columns
+            - from_field:  enr_claim.claim_lossoccurrence_initiatinglossoccurrenceid
+              exp: '=' #optional; default '='; '=','<>'
+              to_field: enr_lossoccurrence.lossoccurrence_id
+            #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
+        - to: enr_lossnotification
+          type: inner #inner, left, right, full
+          join_on: #allows for multiple columns
+            - from_field:  enr_lossoccurrence.lossoccurrence_id
+              exp: '=' #optional; default '='; '=','<>'
+              to_field: enr_lossnotification.lossnotification_lossoccurrence_describedlossoccurrenceid
+            #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
       predicate:
         - field: enr_lossadjustmentcaseassessment.lossadjustmentcaseassessment_txmetasource
           exp: '=' #optional; default '='; '=','<>','>','>'
@@ -41,6 +55,7 @@ models:
         - field: enr_claim.claim_txmetachange
           exp: '<>' #optional; default '='; '=','<>','>','>'
           value: "'Delete'"
+
 {% endset %}
 {% set yaml_dict = fromyaml(yaml_string) %}
 

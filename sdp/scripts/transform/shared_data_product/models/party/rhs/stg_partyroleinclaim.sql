@@ -14,7 +14,7 @@
      source_="dbo",
      table_="partyroleinclaim",
      use_window_=True,
-     columns_=['claim_involvingclaimbaseid', 'id', 'kafka_partition', 'kafka_timestamp', 'party_playingpartyid', 'partyroleinclaimkind', 'partyrolekind', 'rolekind', 'txmetachange', 'txmetasource', 'typename'],
+     columns_=['txclaimprovisiontransaction_involvingclaimbaseid','claim_involvingclaimbaseid', 'id', 'kafka_partition', 'kafka_timestamp', 'party_playingpartyid', 'partyroleinclaimkind', 'partyrolekind', 'rolekind', 'txmetachange', 'txmetasource', 'typename'],
      predicate_=" txmetasource in ('GWNO','PMS')",
      unique_key_=['id'])
        }}
