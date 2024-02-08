@@ -87,10 +87,14 @@
 
 
 
-{#- tsting testing original original  -#}
 
-{% macro create_joins(yaml_dict_) %}
-{#- Step1 set the base table name by travering yaml-dict. Get the firs element of yaml dict and then first -#}
+
+{% macro create_joins(yaml_dict_, column_metadata_={}) %}
+{#- Step 0 set the trasnformation metadata, provide the name of macros that will perform transformations on a given column -#}
+{% set column_metadata = column_metadata_%}
+{% set transformations = yaml_dict_['models'][0]['meta']['transformations'] %}
+{{ log('transformations: ' ~ transformations, info=True) }}
+{#- Step1 set the base table name by traversing yaml-dict. Get the firs element of yaml dict and then first -#}
 {#- element of the list and the name by the key -#}
 {#-  {'models': [{'name': 't_enr_insuranceagreement', ...] -#}
 {% set base = yaml_dict_['models'][0]['name'] %}
@@ -191,7 +195,14 @@ with {{base}} as (
     {% endif %}
 )
 
-select * from final_join
+select
+    *
+    {% if transformations %}
+     {{ log('Transformations', info=True) }}
+     ,  {{ column_metadata['calculate_date_add']['function'](*column_metadata['calculate_date_add']['arguments']) }} as {{column_metadata['calculate_date_add']['alias']}}
+    {% endif %}
+
+ from final_join
 
 {% endmacro %}
 

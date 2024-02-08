@@ -1,0 +1,3 @@
+tab_name,yaml_path,integrated_model_path
+int_product,yaml/int_product.yml,models/sales/integrated/domain/int_product2.sql
+int_product,yaml/int_product.yml,models/sales/integrated/domain/int_product4.sql

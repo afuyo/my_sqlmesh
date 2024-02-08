@@ -9,7 +9,7 @@
         m.ts as activity_ts,
         m.revenue_impact,
         m.activity,
-         json_extract_scalar(m.feature_json, '$.seller_group_id') as channel,
+        json_extract_scalar(m.feature_json, '$.seller_group_id') as channel,
         to_hex(md5(to_utf8(json_extract_scalar(m.feature_json, '$.seller_fullname')))) as segment
     from
         {{ ref('int_product_activity3') }} m
