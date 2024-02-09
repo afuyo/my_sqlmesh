@@ -93,7 +93,6 @@
 {#- Step 0 set the trasnformation metadata, provide the name of macros that will perform transformations on a given column -#}
 {% set column_metadata = column_metadata_%}
 {% set transformations = yaml_dict_['models'][0]['meta']['transformations'] %}
-{{ log('transformations: ' ~ transformations, info=True) }}
 {#- Step1 set the base table name by traversing yaml-dict. Get the firs element of yaml dict and then first -#}
 {#- element of the list and the name by the key -#}
 {#-  {'models': [{'name': 't_enr_insuranceagreement', ...] -#}
@@ -104,7 +103,6 @@
 {% set predicate_list = yaml_dict_['models'][0]['meta']['predicate']%}
 {#- Step 3 get list of join to tables [{'to': 'enr_txagreementadministrativeactivity',...}]}, {'to': 'enr_insuranceagreementstatus'...    -#}
 {#- will return join_to_tables , ['enr_txagreementadministrativeactivity', 'enr_insuranceagreementstatus']  -#}
-{{ log('predicate_list: ' ~ predicate_list, info=True) }}
 {% set list_of_joins = yaml_dict_['models'][0]['meta']['joins'] %}
 {% set join_to_tables = get_join_to_tables(list_of_joins) %}
 
@@ -198,7 +196,7 @@ with {{base}} as (
 select
     *
     {% if transformations %}
-     {{ log('Transformations', info=True) }}
+
      ,  {{ column_metadata['calculate_date_add']['function'](*column_metadata['calculate_date_add']['arguments']) }} as {{column_metadata['calculate_date_add']['alias']}}
     {% endif %}
 
@@ -218,7 +216,6 @@ select
 {% set predicate_list = yaml_dict_['models'][0]['meta']['predicate']%}
 {#- Step 3 get list of join to tables [{'to': 'enr_txagreementadministrativeactivity',...}]}, {'to': 'enr_insuranceagreementstatus'...    -#}
 {#- will return join_to_tables , ['enr_txagreementadministrativeactivity', 'enr_insuranceagreementstatus']  -#}
-{{ log('predicate_list: ' ~ predicate_list, info=True) }}
 {% set list_of_joins = yaml_dict_['models'][0]['meta']['joins'] %}
 {% set join_to_tables = get_join_to_tables(list_of_joins) %}
 
