@@ -21,7 +21,7 @@ spec:
     txMetaStartEventTime
     txMetaLoadTime
     txPrimaryKey
-    AssignedIdentifier_IdentifyingAssignedIdentifier{id}
+    AssignedIdentifier_IdentifyingAssignedIdentifierId
   }
 }
   '

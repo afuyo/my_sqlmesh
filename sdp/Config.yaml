@@ -51,7 +51,7 @@ spec:
     credentialsFromSecret:
       name: subscription-strimzi
   unstableTrinoConfig:
-    minMemory: 500Gi
+    minMemory: 900Gi
 
   database:
     deploy_docs: true
