@@ -74,9 +74,9 @@ with int_txclaimprovisiontransaction as (
     int_txclaimprovisiontransaction.activity,
     int_txclaimprovisiontransaction.anonymous_claim_id,
     int_txclaimprovisiontransaction._source_eventtype,
-    coalesce(int_hist_claimlevelamounts.total_amount_balance, 0) as total_amount_balance,
-    current_timestamp(6) as activity_repeated_at,
     coalesce(int_hist_claimlevelamounts.total_amount_balance, 0) as revenue_impact,
+    0 as activity_occurrence,
+    current_timestamp(6) as activity_repeated_at,
     '{'||
         '"activity_impact_level":'||'"'|| if(int_txclaimprovisiontransaction.txclaimprovisiontransaction_claimcoverage_comprisedclaimcomponentid is not null, 'Exposure', 'Claim') || '",' ||
         '"productname":'||'"'|| if(claimproduct.productspecification_name is not null, claimproduct.productspecification_name, '') || '",' ||
