@@ -74,7 +74,9 @@ with int_lossadjustmentcaseassessment as (
     int_lossadjustmentcaseassessment.activity,
     int_lossadjustmentcaseassessment.anonymous_claim_id,
     int_lossadjustmentcaseassessment._source_eventtype,
-    coalesce(int_hist_claimlevelamounts.total_amount_balance, 0) as total_amount_balance,
+    coalesce(int_hist_claimlevelamounts.total_amount_balance, 0) as revenue_impact,
+    0 as activity_occurence,
+    current_timestamp(6) as activity_repeated_at,
     '{'||
         '"activity_impact_level":'||'"'|| if(int_lossadjustmentcaseassessment.lossadjustmentcaseassessment_claimcoverage_utilizingclaimbaseid is not null, 'Exposure', 'Claim') || '",' ||
         '"productname":'||'"'|| if(claimproduct.productspecification_name is not null, claimproduct.productspecification_name, '') || '",' ||
