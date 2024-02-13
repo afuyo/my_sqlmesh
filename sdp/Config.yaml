@@ -12,7 +12,7 @@ spec:
         # agreement
         - name: coverage
         - name: coveragespecification
-        - name: insuranceagreement_premium
+        - name: insuranceagreementandpremium
         - name: insuranceagreementstatus
         - name: productassociation
         - name: productspecification
