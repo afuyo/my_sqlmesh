@@ -12,9 +12,8 @@ spec:
         # agreement
         - name: coverage
         - name: coveragespecification
-        - name: insuranceagreement
+        - name: insuranceagreement_premium
         - name: insuranceagreementstatus
-        - name: premium
         - name: productassociation
         - name: productspecification
         - name: structuralcomponent
@@ -68,10 +67,10 @@ spec:
       name: cron_package-deps
       schedule:
         priority: 2
-    - entrypoint: cd ./transform && dbt run agreement.rhs
+    - entrypoint: cd ./transform && dbt run --select agreement.rhs
       name: cron_rhs_agreement
       schedule:
-        cron: '0/120 * * * *'
+        cron: '*/60 * * * *'
 
 
 

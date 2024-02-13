@@ -7,7 +7,7 @@ spec:
 {
   Premium(where: {_and: [{txMetaSource: {_in : ["TOSCA","PMS"]}}, {txMetaChange: {_neq: "Delete"}}]})
   {
-     amount
+    amount
     amountCurrency
     Coverage_ProvidingAgreementBaseId
     financialProvisionKey
