@@ -67,7 +67,7 @@ spec:
       name: cron_package-deps
       schedule:
         priority: 2
-    - entrypoint: cd ./transform && dbt run --select agreement.rhs
+    - entrypoint: cd ./transform/shared_data_product && dbt run --select agreement.rhs
       name: cron_rhs_agreement
       schedule:
         cron: '*/60 * * * *'
