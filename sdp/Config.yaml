@@ -64,7 +64,7 @@ spec:
     - dimitrios.chantziaras@tryg.dk
     scripts:
     - entrypoint: cd ./transform/shared_data_product && dbt deps
-      name: cron_package-deps
+      name: cron_package_deps
       schedule:
         priority: 2
     - entrypoint: cd ./transform/shared_data_product && dbt run --select agreement.rhs
