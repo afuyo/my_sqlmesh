@@ -10,12 +10,11 @@
                 }
     ) }}
 
-{{ deduplicate_staging(
-     source_="dbo",
-     table_="jt_insuranceagreement_premium",
-     use_window_=True,
-     columns_=['insuranceagreement', 'premium','kafka_partition','kafka_timestamp'],
-     predicate_="  1=1",
-     unique_key_=['premium','insuranceagreement'])
+{{ deduplicate_reduced
+    (
+        table_="jt_insuranceagreement_premium",
+        source_="dbo",
+        filter_="  1=1"
+     )
        }}
 

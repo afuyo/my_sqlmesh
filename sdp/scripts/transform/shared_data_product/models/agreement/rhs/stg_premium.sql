@@ -10,12 +10,11 @@
                 }
     ) }}
 
-{{ deduplicate_staging(
-     source_="dbo",
-     table_="premium",
-     use_window_=True,
-     columns_=['txmetasourcekey','id','amountcurrency','txmetasource','typename','txtypecode','amount','kafka_partition','kafka_timestamp'],
-     predicate_="  txmetasource is not null",
-     unique_key_=['id'])
+{{ deduplicate_reduced
+    (
+        table_="premium",
+        source_="dbo",
+        filter_="  txmetasource is not null"
+     )
        }}
 
