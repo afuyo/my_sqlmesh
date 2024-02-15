@@ -66,6 +66,7 @@ for _, row in tab_names.iterrows():
 
     tab_name=row["tab_name"]
     schema= "dbo"
+    predicate=row["predicate"]
     predicate=f" {predicate}"
     dedup=row["dedup"]
     unique_key=row["unique_key"]
@@ -76,7 +77,6 @@ for _, row in tab_names.iterrows():
 
 
     if dedup=='Y':
-        print(columns)
         print(dedup)
 
         incremental_model_config = f"""
@@ -98,8 +98,8 @@ for _, row in tab_names.iterrows():
         {{{{ deduplicate_reduced
             (
                 table_="{tab_name}",
-                source_={schema},
-                predicate_="{predicate}"
+                source_="dbo",
+                filter_="{predicate}"
              )
                }}}}
 
