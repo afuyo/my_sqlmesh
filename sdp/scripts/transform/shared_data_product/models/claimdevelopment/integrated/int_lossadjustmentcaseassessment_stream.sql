@@ -87,7 +87,6 @@ with int_lossadjustmentcaseassessment as (
                     )
                 ) 
                 || '",' ||
-        '"productname":'||'"'|| if(claimproduct.productspecification_name is not null, claimproduct.productspecification_name, '') || '",' ||
         '"claim_source":'||'"'|| if(int_lossadjustmentcaseassessment.claim_source is not null, int_lossadjustmentcaseassessment.claim_source, '') || '",' ||
         '"line_of_business":'||'"'|| if(int_lossadjustmentcaseassessment.claim_typename is not null, int_lossadjustmentcaseassessment.claim_typename, '') || '",' ||
         '"claim_stplevel":'||'"'|| if(int_lossadjustmentcaseassessment.claim_txstplevel is not null, int_lossadjustmentcaseassessment.claim_txstplevel, '') || '",' ||
