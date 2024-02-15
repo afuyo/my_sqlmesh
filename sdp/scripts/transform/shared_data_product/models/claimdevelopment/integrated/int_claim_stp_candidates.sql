@@ -4,6 +4,7 @@
     )
 }}
 
+{% set digital_claims_notification_methods = "('Internett', 'Viking', 'DBS', 'Falck', 'External')" %}
 
 with int_claim_activity as (
     select
@@ -27,7 +28,8 @@ with int_claim_activity as (
     open_activity, 
     open_ts 
     from first_open_all_claims 
-	where lossnotification_method in ('Internett', 'Viking', 'DBS', 'Falck', 'External')
+	where lossnotification_method in {{ digital_claims_notification_methods }}
+	--where lossnotification_method in ('Internett', 'Viking', 'DBS', 'Falck', 'External')
 
 ), first_close_activity_options as (
 	select 
