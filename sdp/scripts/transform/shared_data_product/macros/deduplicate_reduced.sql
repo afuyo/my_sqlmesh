@@ -1,4 +1,4 @@
-{% macro deduplicate(table_,source_='dbo',filter_=' 1=1' ) %}
+{% macro deduplicate_reduced(table_,source_='dbo',filter_=' 1=1' ) %}
 
 
 with base as (
