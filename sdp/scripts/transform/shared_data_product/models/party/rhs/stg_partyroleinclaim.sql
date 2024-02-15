@@ -10,12 +10,11 @@
                 }
     ) }}
 
-{{ deduplicate_staging(
-     source_="dbo",
-     table_="partyroleinclaim",
-     use_window_=True,
-     columns_=['txclaimprovisiontransaction_involvingclaimbaseid','claim_involvingclaimbaseid', 'id', 'kafka_partition', 'kafka_timestamp', 'party_playingpartyid', 'partyroleinclaimkind', 'partyrolekind', 'rolekind', 'txmetachange', 'txmetasource', 'typename'],
-     predicate_=" txmetasource in ('GWNO','PMS')",
-     unique_key_=['id'])
+{{ deduplicate_reduced
+    (
+        table_="partyroleinclaim",
+        source_="dbo",
+        filter_=" txmetasource in ('GWNO','PMS')"
+     )
        }}
 

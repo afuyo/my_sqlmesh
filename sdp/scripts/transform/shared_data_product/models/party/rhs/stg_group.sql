@@ -10,12 +10,11 @@
                 }
     ) }}
 
-{{ deduplicate_staging(
-     source_="dbo",
-     table_="group",
-     use_window_=True,
-     columns_=['id', 'organizationkind','partykey', 'groupmembership_definingpartyrolerelationshipid','party_isid','kafka_key','kafka_partition','kafka_timestamp'],
-     predicate_=" id like 'SUCCESSFACTOR%'",
-     unique_key_=['id'])
+{{ deduplicate_reduced
+    (
+        table_="group",
+        source_="dbo",
+        filter_=" id like 'SUCCESSFACTOR%'"
+     )
        }}
 

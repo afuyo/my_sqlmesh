@@ -10,12 +10,11 @@
                 }
     ) }}
 
-{{ deduplicate_staging(
-     source_="dbo",
-     table_="party",
-     use_window_=True,
-     columns_=['id','creationdatetime','partykey' , 'partykind','txglobaltypename' ,'txmetachange', 'txmetasource' , 'txmetasourcekey','assignedidentifier_identifyingassignedidentifierid' , 'kafka_key','kafka_partition','kafka_timestamp'],
-     predicate_=" (txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR', 'PMS', 'KN')) or (txmetasource in ('GWNO'))",
-     unique_key_=['id'])
+{{ deduplicate_reduced
+    (
+        table_="party",
+        source_="dbo",
+        filter_=" (txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR', 'PMS', 'KN')) or (txmetasource in ('GWNO'))"
+     )
        }}
 

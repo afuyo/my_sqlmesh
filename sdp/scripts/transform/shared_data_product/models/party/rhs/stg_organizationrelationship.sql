@@ -10,12 +10,11 @@
                 }
     ) }}
 
-{{ deduplicate_staging(
-     source_="dbo",
-     table_="organizationrelationship",
-     use_window_=True,
-     columns_=['childorganization_childid', 'id', 'kafka_partition', 'kafka_timestamp', 'parentorganization_parentid', 'txmetachange', 'txmetasource'],
-     predicate_="  txmetasource is not null",
-     unique_key_=['id'])
+{{ deduplicate_reduced
+    (
+        table_="organizationrelationship",
+        source_="dbo",
+        filter_="  txmetasource is not null"
+     )
        }}
 

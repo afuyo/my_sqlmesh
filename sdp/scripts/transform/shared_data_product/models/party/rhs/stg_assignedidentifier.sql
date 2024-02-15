@@ -10,12 +10,11 @@
                 }
     ) }}
 
-{{ deduplicate_staging(
-     source_="dbo",
-     table_="assignedidentifier",
-     use_window_=True,
-     columns_=['id','identifier','kafka_key','kafka_partition','kafka_timestamp','kafka_topic','txmetachange','txmetasource'],
-     predicate_="  txmetasource is not null",
-     unique_key_=['id'])
+{{ deduplicate_reduced
+    (
+        table_="assignedidentifier",
+        source_="dbo",
+        filter_="  txmetasource is not null"
+     )
        }}
 

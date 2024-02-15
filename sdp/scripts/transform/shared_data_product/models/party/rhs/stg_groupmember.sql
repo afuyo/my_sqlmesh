@@ -10,12 +10,11 @@
                 }
     ) }}
 
-{{ deduplicate_staging(
-     source_="dbo",
-     table_="groupmember",
-     use_window_=True,
-     columns_=['id','typename','txmetachange', 'txmetasource','txmetasourcekey','groupmembership_groupid','party_playingpartyid','kafka_key', 'kafka_partition','kafka_timestamp'],
-     predicate_=" txmetasource in ('SUCCESSFACTOR') ",
-     unique_key_=['id'])
+{{ deduplicate_reduced
+    (
+        table_="groupmember",
+        source_="dbo",
+        filter_=" txmetasource in ('SUCCESSFACTOR') "
+     )
        }}
 
