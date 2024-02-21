@@ -66,6 +66,15 @@ with int_txclaimprovisiontransaction as (
     *
     from {{ ref('int_hist_claimlevelamounts') }}
 
+), claims_with_claimcoverages as (
+    select
+    claim_id,
+    count(*) as number_of_claimcoverages
+    from {{ ref('int_claimcoverage') }}
+    where claim_source = 'GWNO'
+    and claimcoverage_id is not null
+    group by 1   
+
 ), prepare_stream_feature_json as (
     select 
     int_txclaimprovisiontransaction.activity_id,
@@ -80,6 +89,7 @@ with int_txclaimprovisiontransaction as (
     '{'||
         '"activity_impact_level":'||'"'|| if(int_txclaimprovisiontransaction.txclaimprovisiontransaction_claimcoverage_comprisedclaimcomponentid is not null, 'Exposure', 'Claim') || '",' ||
         '"claim_source":'||'"'|| if(int_txclaimprovisiontransaction.claim_source is not null, int_txclaimprovisiontransaction.claim_source, '') || '",' ||
+        '"claim_number_of_exposures":'||'"'|| if(claims_with_claimcoverages.number_of_claimcoverages is not null, cast(claims_with_claimcoverages.number_of_claimcoverages as varchar), '0') || '",' ||        
         '"line_of_business":'||'"'|| if(int_txclaimprovisiontransaction.claim_typename is not null, int_txclaimprovisiontransaction.claim_typename, '') || '",' ||
         '"claim_stplevel":'||'"'|| if(int_txclaimprovisiontransaction.claim_txstplevel is not null, int_txclaimprovisiontransaction.claim_txstplevel, '') || '",' ||
         '"lossdate":'||'"'|| if(int_txclaimprovisiontransaction.lossoccurrence_datetime is not null, int_txclaimprovisiontransaction.lossoccurrence_datetime, '') || '",' ||
@@ -113,6 +123,9 @@ with int_txclaimprovisiontransaction as (
     left join
     claimproduct
     on int_txclaimprovisiontransaction.claim_id = claimproduct.claim_id
+        left join
+    claims_with_claimcoverages
+    on int_txclaimprovisiontransaction.claim_id = claims_with_claimcoverages.claim_id
     left join
     claimrole_assignedgroup
     on int_txclaimprovisiontransaction.claim_id = claimrole_assignedgroup.claim_id

@@ -67,6 +67,15 @@ with int_lossadjustmentcaseassessment as (
     *
     from {{ ref('int_hist_claimlevelamounts') }}
 
+), claims_with_claimcoverages as (
+    select
+    claim_id,
+    count(*) as number_of_claimcoverages
+    from {{ ref('int_claimcoverage') }}
+    where claim_source = 'GWNO'
+    and claimcoverage_id is not null
+    group by 1    
+
 ), prepare_stream_feature_json as (
     select 
     int_lossadjustmentcaseassessment.activity_id,
@@ -88,6 +97,7 @@ with int_lossadjustmentcaseassessment as (
                 ) 
                 || '",' ||
         '"claim_source":'||'"'|| if(int_lossadjustmentcaseassessment.claim_source is not null, int_lossadjustmentcaseassessment.claim_source, '') || '",' ||
+        '"claim_number_of_exposures":'||'"'|| if(claims_with_claimcoverages.number_of_claimcoverages is not null, cast(claims_with_claimcoverages.number_of_claimcoverages as varchar), '0') || '",' ||        
         '"line_of_business":'||'"'|| if(int_lossadjustmentcaseassessment.claim_typename is not null, int_lossadjustmentcaseassessment.claim_typename, '') || '",' ||
         '"claim_stplevel":'||'"'|| if(int_lossadjustmentcaseassessment.claim_txstplevel is not null, int_lossadjustmentcaseassessment.claim_txstplevel, '') || '",' ||
         '"lossdate":'||'"'|| if(int_lossadjustmentcaseassessment.lossoccurrence_datetime is not null, int_lossadjustmentcaseassessment.lossoccurrence_datetime, '') || '",' ||
@@ -120,6 +130,9 @@ with int_lossadjustmentcaseassessment as (
     left join
     claimproduct
     on int_lossadjustmentcaseassessment.claim_id = claimproduct.claim_id
+    left join
+    claims_with_claimcoverages
+    on int_lossadjustmentcaseassessment.claim_id = claims_with_claimcoverages.claim_id
     left join
     claimrole_assignedgroup
     on int_lossadjustmentcaseassessment.claim_id = claimrole_assignedgroup.claim_id

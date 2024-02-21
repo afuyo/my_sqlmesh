@@ -22,6 +22,7 @@ with int_claimbase as (
     claim_id,
     claim_lossoccurrence_initiatinglossoccurrenceid
     from {{ ref('int_claimbase') }}
+    where claim_source = 'GWNO'
 
 ), claimproduct as (
     select distinct
@@ -31,18 +32,13 @@ with int_claimbase as (
     productgroupspecification_productcode ,
     productgroupspecification_name 
     from {{ ref('int_claimcoverage') }}
-    where claim_source in ('GWNO', 'GWDK')
+    where claim_source = 'GWNO'
     and productgroupspecification_productcode is not null
 
 ), int_lossoccurrencecategories as (
     select
     *
     from {{ ref('int_lossoccurrencecategories') }}
-
-), int_documentcategories as (
-    select
-    *
-    from {{ ref('int_documentcategories') }}
 
 ), user as (
     select
@@ -59,6 +55,15 @@ with int_claimbase as (
     *
     from {{ ref('int_hist_claimlevelamounts') }}
 
+), claims_with_claimcoverages as (
+    select
+    claim_id,
+    count(*) as number_of_claimcoverages
+    from {{ ref('int_claimcoverage') }}
+    where claim_source = 'GWNO'
+    and claimcoverage_id is not null
+    group by 1
+
 ), prepare_stream_feature_json as (
     select 
     int_claimbase.claim_id,
@@ -73,12 +78,12 @@ with int_claimbase as (
     '{'||
         '"activity_impact_level":'||'"'|| 'Claim' || '",' ||
         '"claim_source":'||'"'|| if(int_claimbase.claim_source is not null, int_claimbase.claim_source, '') || '",' ||
+        '"claim_number_of_exposures":'||'"'|| if(claims_with_claimcoverages.number_of_claimcoverages is not null, cast(claims_with_claimcoverages.number_of_claimcoverages as varchar), '0') || '",' ||
         '"line_of_business":'||'"'|| if(int_claimbase.claim_typename is not null, int_claimbase.claim_typename, '') || '",' ||
         '"claim_stplevel":'||'"'|| if(int_claimbase.claim_txstplevel is not null, int_claimbase.claim_txstplevel, '') || '",' ||
         '"lossdate":'||'"'|| if(int_claimbase.lossoccurrence_datetime is not null, int_claimbase.lossoccurrence_datetime, '') || '",' ||
         '"notificationdate":'||'"'|| if(int_claimbase.lossnotification_receptiondatetime is not null, int_claimbase.lossnotification_receptiondatetime, '') || '",' ||
         '"lossnotification_method":'||'"'|| if(int_claimbase.lossnotification_method is not null, int_claimbase.lossnotification_method, '') || '",' ||
-        --'"subrogationname":'||'"'|| if(int_claimbase.lossadjustmentcaseassessment_txsubrogationtype is not null, int_claimbase.lossadjustmentcaseassessment_txsubrogationtype, '') || '",' ||
         '"activity_user_memoid":'||'"'|| if(user.assignedidentifier_identifier is not null, user.assignedidentifier_identifier, '') || '",' ||
         '"activity_user_fullname":'||'"'|| if(user.partyname_fullname is not null, user.partyname_fullname, '') || '",' ||
         '"claim_assigned_group":'||'"'|| if(claimrole_assignedgroup.partyname_fullname is not null, claimrole_assignedgroup.partyname_fullname, '') || '",' ||
@@ -100,6 +105,9 @@ with int_claimbase as (
     left join
     claimproduct
     on int_claimbase.claim_id = claimproduct.claim_id
+    left join
+    claims_with_claimcoverages
+    on int_claimbase.claim_id = claims_with_claimcoverages.claim_id
     left join
     claimrole_assignedgroup
     on int_claimbase.claim_id = claimrole_assignedgroup.claim_id

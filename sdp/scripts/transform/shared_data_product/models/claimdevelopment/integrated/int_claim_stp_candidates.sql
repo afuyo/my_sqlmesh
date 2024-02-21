@@ -13,23 +13,21 @@ with int_claim_activity as (
     *
     from {{ ref('int_claim_activity') }}    
 
-), first_open_all_claims as (
+), createtime_all_claims as (
 	select 
     claim_number, 
-    activity as open_activity, 
+    activity as create_activity, 
     json_extract_scalar(feature_json, '$.lossnotification_method') as lossnotification_method,
-	min(ts) as open_ts
+	ts as create_ts
     from int_claim_activity 
-	where activity = 'Åpnet'
-	and json_extract_scalar(feature_json, '$.activity_impact_level') = 'Claim'
-	group by 1,2,3
+	where activity = 'Skadeopprettelse'
 
-), first_open_digital_claims as (
+), createtime_digital_claims as (
 	select 
     claim_number, 
-    open_activity, 
-    open_ts 
-    from first_open_all_claims 
+    create_activity, 
+    create_ts 
+    from createtime_all_claims 
 	where lossnotification_method in {{ digital_claims_notification_methods }}
 
 ), first_close_activity_options as (
@@ -68,6 +66,7 @@ with int_claim_activity as (
 	from int_claim_activity 
 	where activity = 'Kundekorrespondanse' 
 	and json_extract_scalar(feature_json, '$.productcode') in {{ health_products_stp_override }}
+	and upper(json_extract_scalar(feature_json, '$.line_of_business')) like '%HEALTH%'
 	and json_extract_scalar(feature_json, '$.claim_stplevel') <> 'Manuell behandling'
 	and upper(json_extract_scalar(feature_json, '$.activity_user_memoid')) in {{automated_users}}
 	and json_extract_scalar(feature_json, '$.activity_impact_level') = 'Claim'
@@ -76,74 +75,65 @@ with int_claim_activity as (
 ), count_manual_activities_digital_claims as (
     select 
     ca.claim_number,
-    first_open_digital_claims.open_ts,
-    first_open_digital_claims.open_activity,
+    createtime_digital_claims.create_ts,
+    createtime_digital_claims.create_activity,
     first_close.close_ts,
     first_close.close_activity,
     sum(if(upper(json_extract_scalar(feature_json, '$.activity_user_memoid')) not in {{automated_users}}, 1, 0)) number_of_manual_activities 
     from 
     int_claim_activity ca
     inner join 
-    first_open_digital_claims
-    on ca.claim_number = first_open_digital_claims.claim_number
+    createtime_digital_claims
+    on ca.claim_number = createtime_digital_claims.claim_number
     inner join 
     first_close
     on ca.claim_number = first_close.claim_number
-    and ca.ts >= first_open_digital_claims.open_ts and ca.ts <= first_close.close_ts
+    and ca.ts >= createtime_digital_claims.create_ts and ca.ts <= first_close.close_ts
     where ca.activity <> 'Vist'
     group by 1,2,3,4,5
     
 ), claim_health_products_stp_override as (
 	select
 	claim_number,
-	health_close_activity,
-	health_close_ts, -- to be removed
-	date_diff('hour', open_ts, health_close_ts) as duration  --to be removed
+	health_close_activity
 	from
-	first_open_digital_claims 
+	createtime_digital_claims 
 	inner join
 	first_close_activity_health_products 
-	on first_open_digital_claims.claim_number = first_close_activity_health_products.health_claim_number
-	where date_diff('hour', open_ts, health_close_ts) < 12
+	on createtime_digital_claims.claim_number = first_close_activity_health_products.health_claim_number
+	where date_diff('hour', create_ts, health_close_ts) < 12
 
 ), all_claims as (
 	select 
 	distinct
 	ca.claim_number,
 	ca.feature_json,
-	first_open_all_claims.open_ts
+	createtime_all_claims.create_ts,
+	json_extract_scalar(feature_json, '$.notificationdate') as notificationdate
 	from 
-	first_open_all_claims 
+	createtime_all_claims 
 	inner join
 	int_claim_activity ca
-	on first_open_all_claims.claim_number = ca.claim_number
-	and first_open_all_claims.open_ts = ca.ts
-	and first_open_all_claims.open_activity = ca.activity
+	on createtime_all_claims.claim_number = ca.claim_number
+	and createtime_all_claims.create_ts = ca.ts
+	and createtime_all_claims.create_activity = ca.activity
 	and json_extract_scalar(ca.feature_json, '$.activity_impact_level') = 'Claim'
 
 
 ), all_claims_dc_stp_tagged as (
 	select
 	all_claims.claim_number,
-	all_claims.open_ts, --to be removed
-    --count_manual_activities_digital_claims.open_ts, --to be removed
-    count_manual_activities_digital_claims.open_activity, --to be removed
-    count_manual_activities_digital_claims.close_ts, --to be removed
-    count_manual_activities_digital_claims.close_activity, --to be removed
-	count_manual_activities_digital_claims.number_of_manual_activities, --to be removed
-	claim_health_products_stp_override.health_close_activity, --to be removed
-	claim_health_products_stp_override.health_close_ts, --to be removed
-	claim_health_products_stp_override.duration, --to be removed
+	{{ convert_string_to_timestamp('notificationdate') }} as notificationdate,
 	1 as claim_count,
-	if(first_open_digital_claims.claim_number is not null, 1, 0) as dc_indicator,
+	if(createtime_digital_claims.claim_number is not null, 1, 0) as dc_indicator,
 	if(claim_health_products_stp_override.claim_number is not null, 1, (if(count_manual_activities_digital_claims.number_of_manual_activities = 0, 1, 0))) as stp_indicator,
 	if(claim_health_products_stp_override.claim_number is not null, claim_health_products_stp_override.health_close_activity, (if(count_manual_activities_digital_claims.number_of_manual_activities = 0, count_manual_activities_digital_claims.close_activity, ''))) as stp_reason,
 	all_claims.feature_json
 	from 
 	all_claims
 	left join
-	first_open_digital_claims
-	on all_claims.claim_number = first_open_digital_claims.claim_number
+	createtime_digital_claims
+	on all_claims.claim_number = createtime_digital_claims.claim_number
 	left join
 	count_manual_activities_digital_claims
 	on all_claims.claim_number = count_manual_activities_digital_claims.claim_number
