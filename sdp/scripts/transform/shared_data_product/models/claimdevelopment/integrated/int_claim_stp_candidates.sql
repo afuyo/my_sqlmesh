@@ -5,6 +5,8 @@
 }}
 
 {% set digital_claims_notification_methods = "('Internett', 'Viking', 'DBS', 'Falck', 'External')" %}
+{% set health_products_stp_override = "('208', '540', '542', '557')" %}
+{% set automated_users = "('PU','SKADEHUB_USER','ELCARE_TECH_USER','EHFINVOICEFEE_USER','SOFUS_TECHUSER','TECHUSER','DOCUSER','EHFHEALTH_USER','UNILAB_TECH_USER','IN4MO_TECHUSER','MONITORUSER','SU','VIKING_TECHUSER','SKADEHUB_PERSONUSER','HEALTHNO_AUTOUSER','SOA_TECHUSER','SYS','FOSSUSER','FGATECHU','DBS_USER','ALERIS_TECH_USER','PORTALUSER','AVIS_TECHUSER','SP_TECHUSER')" %}
 
 with int_claim_activity as (
     select
@@ -29,7 +31,6 @@ with int_claim_activity as (
     open_ts 
     from first_open_all_claims 
 	where lossnotification_method in {{ digital_claims_notification_methods }}
-	--where lossnotification_method in ('Internett', 'Viking', 'DBS', 'Falck', 'External')
 
 ), first_close_activity_options as (
 	select 
@@ -66,9 +67,9 @@ with int_claim_activity as (
 	min(ts) as health_close_ts
 	from int_claim_activity 
 	where activity = 'Kundekorrespondanse' 
-	and json_extract_scalar(feature_json, '$.productcode') in ('208', '540', '542', '557')
+	and json_extract_scalar(feature_json, '$.productcode') in {{ health_products_stp_override }}
 	and json_extract_scalar(feature_json, '$.claim_stplevel') <> 'Manuell behandling'
-	and upper(json_extract_scalar(feature_json, '$.activity_user_memoid')) = 'SU'
+	and upper(json_extract_scalar(feature_json, '$.activity_user_memoid')) in {{automated_users}}
 	and json_extract_scalar(feature_json, '$.activity_impact_level') = 'Claim'
 	group by 1,2
 
@@ -79,7 +80,7 @@ with int_claim_activity as (
     first_open_digital_claims.open_activity,
     first_close.close_ts,
     first_close.close_activity,
-    sum(if(upper(json_extract_scalar(feature_json, '$.activity_user_memoid')) not in ('SYS', 'TECHUSER', 'MONITORUSER', 'FOSSUSER', 'DOCUSER', 'PORTALUSER', 'SU', 'SP_TECHUSER', 'DBS_USER', 'VIKING_TECHUSER', 'AVIS_TECHUSER'),1, 0)) number_of_manual_activities 
+    sum(if(upper(json_extract_scalar(feature_json, '$.activity_user_memoid')) not in {{automated_users}}, 1, 0)) number_of_manual_activities 
     from 
     int_claim_activity ca
     inner join 
@@ -109,7 +110,8 @@ with int_claim_activity as (
 	select 
 	distinct
 	ca.claim_number,
-	ca.feature_json
+	ca.feature_json,
+	first_open_all_claims.open_ts
 	from 
 	first_open_all_claims 
 	inner join
@@ -123,7 +125,8 @@ with int_claim_activity as (
 ), all_claims_dc_stp_tagged as (
 	select
 	all_claims.claim_number,
-    count_manual_activities_digital_claims.open_ts, --to be removed
+	all_claims.open_ts, --to be removed
+    --count_manual_activities_digital_claims.open_ts, --to be removed
     count_manual_activities_digital_claims.open_activity, --to be removed
     count_manual_activities_digital_claims.close_ts, --to be removed
     count_manual_activities_digital_claims.close_activity, --to be removed
@@ -131,6 +134,7 @@ with int_claim_activity as (
 	claim_health_products_stp_override.health_close_activity, --to be removed
 	claim_health_products_stp_override.health_close_ts, --to be removed
 	claim_health_products_stp_override.duration, --to be removed
+	1 as claim_count,
 	if(first_open_digital_claims.claim_number is not null, 1, 0) as dc_indicator,
 	if(claim_health_products_stp_override.claim_number is not null, 1, (if(count_manual_activities_digital_claims.number_of_manual_activities = 0, 1, 0))) as stp_indicator,
 	if(claim_health_products_stp_override.claim_number is not null, claim_health_products_stp_override.health_close_activity, (if(count_manual_activities_digital_claims.number_of_manual_activities = 0, count_manual_activities_digital_claims.close_activity, ''))) as stp_reason,
