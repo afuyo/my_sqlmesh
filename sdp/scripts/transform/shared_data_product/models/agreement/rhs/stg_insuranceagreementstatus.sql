@@ -10,12 +10,11 @@
                 }
     ) }}
 
-{{ deduplicate_staging(
-     source_="dbo",
-     table_="insuranceagreementstatus",
-     use_window_=True,
-     columns_=['id','code','name','reason','statuskey','statuskind','txmetachange','txmetaloadtime','txmetasource','insuranceagreement_owningagreementbaseid','kafka_partition', 'kafka_timestamp'],
-     predicate_="  txmetasource is not null",
-     unique_key_=['id'])
+{{ deduplicate_reduced
+    (
+        table_="insuranceagreementstatus",
+        source_="dbo",
+        filter_="  txmetasource is not null"
+     )
        }}
 
