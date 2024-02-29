@@ -10,12 +10,11 @@
                 }
     ) }}
 
-{{ deduplicate_staging(
-     source_="dbo",
-     table_="structuralcomponent",
-     use_window_=True,
-     columns_=['id', 'identifier', 'kafka_partition', 'kafka_timestamp', 'txmetachange', 'txmetasource', 'txmetastarteventtime', 'typename', 'structuralcomponent_includingagreementbaseid', 'insuranceagreement_includingagreementbaseid'],
-     predicate_="  txmetasource is not null",
-     unique_key_=['id'])
+{{ deduplicate_reduced
+    (
+        table_="structuralcomponent",
+        source_="dbo",
+        filter_="  txmetasource is not null"
+     )
        }}
 

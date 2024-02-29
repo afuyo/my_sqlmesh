@@ -14,7 +14,6 @@ spec:
         - name: coveragespecification
         - name: insuranceagreement
         - name: insuranceagreementstatus
-        - name: premium
         - name: productassociation
         - name: productspecification
         - name: structuralcomponent
@@ -63,7 +62,17 @@ spec:
     - svein.arne.lynge@tryg.no
     - artur.mrozowski@tryg.dk
     - dimitrios.chantziaras@tryg.dk
-    scripts: []
+    scripts:
+    - entrypoint: cd ./transform/shared_data_product && dbt deps
+      name: cron-package-deps
+      schedule:
+        priority: 2
+    - entrypoint: cd ./transform/shared_data_product && dbt run --select agreement.rhs
+      name: cron-rhs-agreement
+      schedule:
+        cron: '*/60 * * * *'
+
+
 
     # Note to user: this is how you can schedule recurring scripts
     # - entrypoint: echo placeholder_recurring  # replace for example with dbt run

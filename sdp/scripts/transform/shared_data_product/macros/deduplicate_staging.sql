@@ -47,5 +47,8 @@
      where last_kafka_offset = -1
     {% endif %}
 )
-    select * from final
+    select *,
+     '{{invocation_id}}' as meta_invocation_id,
+      current_timestamp(6) as meta_invocation_dts
+    from final
 {% endmacro %}

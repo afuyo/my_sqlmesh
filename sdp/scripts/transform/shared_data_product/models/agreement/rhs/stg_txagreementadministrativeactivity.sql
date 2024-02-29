@@ -10,12 +10,11 @@
                 }
     ) }}
 
-{{ deduplicate_staging(
-     source_="dbo",
-     table_="txagreementadministrativeactivity",
-     use_window_=True,
-     columns_=['id' ,'txmetasource' , 'creationDateTime','txtypecode' ,'name','insuranceagreement_subjectid' ,'typename' , 'kafka_partition','kafka_timestamp'],
-     predicate_="  txmetasource is not null",
-     unique_key_=['id'])
+{{ deduplicate_reduced
+    (
+        table_="txagreementadministrativeactivity",
+        source_="dbo",
+        filter_="  txmetasource is not null"
+     )
        }}
 

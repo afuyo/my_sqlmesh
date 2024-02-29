@@ -10,12 +10,11 @@
                 }
     ) }}
 
-{{ deduplicate_staging(
-     source_="dbo",
-     table_="coverage",
-     use_window_=True,
-     columns_=['coveragespecification_isbasedonspecificationid', 'effectiveperiodend', 'effectiveperiodstart', 'id', 'identifier', 'kafka_partition', 'kafka_timestamp', 'name', 'txmetachange', 'txmetasource', 'txmetastarteventtime', 'typename', 'version', 'structuralcomponent_includingagreementbaseid'],
-     predicate_="  txmetasource is not null",
-     unique_key_=['id'])
+{{ deduplicate_reduced
+    (
+        table_="coverage",
+        source_="dbo",
+        filter_="  txmetasource is not null"
+     )
        }}
 

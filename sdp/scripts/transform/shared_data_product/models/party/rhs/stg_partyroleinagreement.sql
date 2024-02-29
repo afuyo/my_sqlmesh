@@ -10,12 +10,11 @@
                 }
     ) }}
 
-{{ deduplicate_staging(
-     source_="dbo",
-     table_="partyroleinagreement",
-     use_window_=True,
-     columns_=['rolekey' ,'id','playingpartypartykey' ,'txmetachange','txmetasource' ,'partyrolekind','partyroleinagreementkind' ,'rolekind','typename','insuranceagreement_includingagreementbaseid' , 'party_playingpartyid','kafka_partition','kafka_timestamp'],
-     predicate_=" txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR','PMS')",
-     unique_key_=['id'])
+{{ deduplicate_reduced
+    (
+        table_="partyroleinagreement",
+        source_="dbo",
+        filter_=" txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR','PMS') and txmetachange <>'Delete'"
+     )
        }}
 

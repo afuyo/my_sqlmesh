@@ -19,9 +19,24 @@ spec:
     name
     originalInceptionDateTime
     originalInceptionDateTimeLocal
-    Premium_ProvidedFinancialProvision
+    Premium_ProvidedFinancialProvision(where: {_and: [{txMetaSource: {_in : ["TOSCA","PMS"]}}, {txMetaChange: {_neq: "Delete"}}]})
     {
-      id
+    	amount
+    	amountCurrency
+    	Coverage_ProvidingAgreementBaseId
+    	financialProvisionKey
+    	PremiumProvisionSpecification_IsBasedOnSpecificationId
+    	id
+    	InsuranceAgreement_ProvidingAgreementBaseId
+    	isBasedOnSpecificationSpecificationKey
+    	txMetaChange
+    	txMetaSource
+    	txMetaSourceKey
+    	txMetaStartEventTime
+    	txMetaLoadTime
+    	txPrimaryKey
+    	txTypeCode
+    	typeName
     }
     StructuralComponent_IncludedAgreementComponent
     {

@@ -10,12 +10,11 @@
                 }
     ) }}
 
-{{ deduplicate_staging(
-     source_="dbo",
-     table_="jt_assignedidentifier_party",
-     use_window_=True,
-     columns_=['assignedidentifier', 'kafka_partition', 'kafka_timestamp', 'party'],
-     predicate_="  1=1",
-     unique_key_=['assignedidentifier','party'])
+{{ deduplicate_reduced
+    (
+        table_="jt_assignedidentifier_party",
+        source_="dbo",
+        filter_="  1=1"
+     )
        }}
 

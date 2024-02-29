@@ -22,7 +22,7 @@ Author:
 Artur Mrozowski t01armr
 
 Date:
-15/08/2023
+15/02/2024
 """
 
 # %%
@@ -65,20 +65,18 @@ tab_names = tab_names.fillna(defaults)
 for _, row in tab_names.iterrows():
 
     tab_name=row["tab_name"]
-    window = row["window"]
+    schema= "dbo"
     predicate=row["predicate"]
     predicate=f" {predicate}"
     dedup=row["dedup"]
-    columns=row["columns"]
     unique_key=row["unique_key"]
     fileName="stg_"+tab_name+".sql"
-    schema= "dbo"
+
 
     staging_model_file = Path(PROJECT_PATH/args.staging_model_path) / f"stg_{tab_name}.sql"
 
 
     if dedup=='Y':
-        print(columns)
         print(dedup)
 
         incremental_model_config = f"""
@@ -97,13 +95,12 @@ for _, row in tab_names.iterrows():
 
         staging_model_code= f"""
         {incremental_model_config}
-        {{{{ deduplicate_staging(
-             source_="dbo",
-             table_="{tab_name}",
-             use_window_={window},
-             columns_={columns},
-             predicate_="{predicate}",
-             unique_key_={unique_key})
+        {{{{ deduplicate_reduced
+            (
+                table_="{tab_name}",
+                source_="dbo",
+                filter_="{predicate}"
+             )
                }}}}
 
             """

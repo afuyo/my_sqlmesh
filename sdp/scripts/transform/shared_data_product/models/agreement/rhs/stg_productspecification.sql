@@ -10,12 +10,11 @@
                 }
     ) }}
 
-{{ deduplicate_staging(
-     source_="dbo",
-     table_="productspecification",
-     use_window_=True,
-     columns_=['id', 'kafka_partition', 'kafka_timestamp', 'name', 'productcode', 'txmetachange', 'txmetasource', 'txmetastarteventtime', 'typename'],
-     predicate_="  txmetasource is not null",
-     unique_key_=['id'])
+{{ deduplicate_reduced
+    (
+        table_="productspecification",
+        source_="dbo",
+        filter_="  txmetasource is not null"
+     )
        }}
 
