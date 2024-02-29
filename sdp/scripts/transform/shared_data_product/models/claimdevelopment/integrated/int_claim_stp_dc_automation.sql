@@ -18,6 +18,12 @@ with int_claim_activity as (
 	from {{ ref('int_claim_stp_dc_classification') }}    
 
 ), stp_reopen_activity as (
+    /*
+     Look for occurrences where an STP claim later has been reopened
+     by checking for the activity 'Gjenåpnet' where its timestamp is greater
+     than the STP close/trigger activity.
+     Only consider activities on the Claim level.
+    */
 	select 
 	stp.claim_number,
 	min(ca.ts) as reopen_ts
@@ -33,6 +39,11 @@ with int_claim_activity as (
 	group by 1
 
 ), activity_count as (
+    /*
+    Count the number of automated activities perfomed on a claim as well as the
+    the total number of activities.
+    These will later be used to derive the degree of automation.
+    */
 	select 
     claim_number, 
 	sum(if(upper(json_extract_scalar(feature_json, '$.activity_user_memoid')) in {{automated_users}}, 1, 0)) number_of_automated_activities,
@@ -43,6 +54,11 @@ with int_claim_activity as (
 
 
 ), claim_stp_dc_automation as (
+    /* 
+    Add the information about STP reopen and number of activities to the 
+    final output, providing a record with complete set of information to
+    evaluate STP, DC and automation.
+    */
     select 
     int_claim_stp_dc_classification.*,
     if(stp_reopen_activity.claim_number is not null, 1, 0) as stp_reopen,
