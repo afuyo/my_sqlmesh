@@ -28,7 +28,7 @@ with int_claim_activity as (
 ), manual_activity_duration as (
     select 
     *,
-    coalesce(date_diff('second', start_ts, end_ts), 0) duration
+    coalesce(date_diff('minute', start_ts, end_ts), 0) activity_duration
     from manual_activity_start_and_end_ts
 
 ), final as (
