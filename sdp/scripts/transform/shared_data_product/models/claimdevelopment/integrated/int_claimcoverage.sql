@@ -7,8 +7,7 @@
 with claimcoveragebase as (
     select
     *
-    from {{ ref('int_claimcoveragebase') }}
-    where claimcoverage_change <> 'Delete'
+    from {{ ref('int_claimcoveragebase_obt') }}
 
 ), claimcoveragelevelamounts as (
     select
