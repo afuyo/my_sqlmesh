@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
 {
-  ProductAssociation(where: {_and: [{txMetaSource: {_in : ["TOSCA","PMS"]}}, {txMetaChange: {_neq: "Delete"}}]})
+  ProductAssociation(where: {txMetaSource: {_in : ["TOSCA","PMS"]}})
   {
     associatedProductSpecificationBaseSpecificationKey
     id

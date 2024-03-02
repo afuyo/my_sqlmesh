@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
   {
-  TxAgreementAdministrativeActivity(where: {_and: [{txMetaSource: {_in : ["TOSCA"]}}, {txMetaChange: {_neq: "Delete"}}]})
+  TxAgreementAdministrativeActivity(where: {txMetaSource: {_in : ["TOSCA"]}})
   {
     activityKey
     activityPeriodEnd
