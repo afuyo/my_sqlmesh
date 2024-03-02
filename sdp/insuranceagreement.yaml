@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
    {
-  InsuranceAgreement(where: {_and: [{txMetaSource: {_in : ["TOSCA","PMS"]}}, {txMetaChange: {_neq: "Delete"}}]})
+  InsuranceAgreement(where: {txMetaSource: {_in : ["TOSCA","PMS"]}})
   {
     agreementBaseKey
     creationDateTime
@@ -19,7 +19,7 @@ spec:
     name
     originalInceptionDateTime
     originalInceptionDateTimeLocal
-    Premium_ProvidedFinancialProvision(where: {_and: [{txMetaSource: {_in : ["TOSCA","PMS"]}}, {txMetaChange: {_neq: "Delete"}}]})
+    Premium_ProvidedFinancialProvision(where: {txMetaSource: {_in : ["TOSCA","PMS"]}})
     {
     	amount
     	amountCurrency

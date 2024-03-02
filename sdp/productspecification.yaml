@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
   {
-    ProductSpecification(where: {_and: [{txMetaSource: {_in : ["TOSCA","PMS"]}}, {txMetaChange: {_neq: "Delete"}}]})
+    ProductSpecification(where: {txMetaSource: {_in : ["TOSCA","PMS"]}})
   {
     description
     id

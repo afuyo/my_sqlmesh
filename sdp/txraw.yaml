@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
 {
-  TxRaw(where: {_and: [{txMetaSource: {_in : ["TOSCA"]}}, {txMetaChange: {_neq: "Delete"}}]}) {
+  TxRaw(where: {txMetaSource: {_in : ["TOSCA"]}}) {
     id
     content
     txMetaSource

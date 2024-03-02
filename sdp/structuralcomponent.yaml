@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
   {
-  StructuralComponent(where: {_and: [{txMetaSource: {_in : ["TOSCA","PMS"]}}, {txMetaChange: {_neq: "Delete"}}]})
+  StructuralComponent(where: {txMetaSource: {_in : ["TOSCA","PMS"]}})
   {
     agreementBaseKey
     Coverage_IncludedAgreementComponent{id}
