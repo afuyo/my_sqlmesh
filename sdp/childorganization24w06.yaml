@@ -1,0 +1,27 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: childorganization24w06
+spec:
+  gql: '
+{
+  ChildOrganization(where:{txMetaSource:{_in:["GWNO"]}})
+  {
+    id
+    namePartyNameKey
+    PartyName_NameId
+    Party_PlayingPartyId
+    playingPartyPartyKey
+    roleKey
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaLoadTime
+    txPrimaryKey
+  }
+}
+
+
+  '
+  mode: versioned

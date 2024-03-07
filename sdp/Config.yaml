@@ -10,47 +10,47 @@ spec:
     topics:
       fromSubscription:
         # agreement
-        - name: coverage
-        - name: coveragespecification
-        - name: insuranceagreement
-        - name: insuranceagreementstatus
+        - name: coverage24w06
+        - name: coveragespecification24w06
+        - name: insuranceagreement24w06
+        - name: insuranceagreementstatus24w06
         - name: limitcomponent24w06
         - name: limitspecification24w06
-        - name: productassociation
-        - name: productspecification
-        - name: structuralcomponent
-        - name: txagreementadministrativeactivity
+        - name: productassociation24w06
+        - name: productspecification24w06
+        - name: structuralcomponent24w06
+        - name: txagreementadministrativeactivity24w06
         #claim
-        - name: category
-        - name: categorymembership
-        - name: claim
-        - name: claimcoverage
-        - name: claimstatus
-        - name: lossnotification
-        - name: lossoccurrence
-        - name: txclaimcoveragespecification
-        - name: txclaimprovisionspecification
-        - name: txclaimprovisionsummary
-        - name: document
-        - name: lossadjustmentcaseassessment
-        - name: txclaimprovisiontransaction
-        - name: txdocumentstatus
-        - name: txfreetext
+        - name: category24w06
+        - name: categorymembership24w06
+        - name: claim24w06
+        - name: claimcoverage24w06
+        - name: claimstatus24w06
+        - name: lossnotification24w06
+        - name: lossoccurrence24w06
+        - name: txclaimcoveragespecification24w06
+        - name: txclaimprovisionspecification24w06
+        - name: txclaimprovisionsummary24w06
+        - name: document24w06
+        - name: lossadjustmentcaseassessment24w06
+        - name: txclaimprovisiontransaction24w06
+        - name: txdocumentstatus24w06
+        - name: txfreetext24w06
         #party
-        - name: assignedidentifier
-        - name: childorganization
-        - name: group
-        - name: groupmember
-        - name: groupmembership
-        - name: organizationrelationship
-        - name: party
-        - name: partyname
-        - name: partyroleinagreement
-        - name: partyroleinclaim
-        - name: person
-        - name: partyroleinactivity
+        - name: assignedidentifier24w06
+        - name: childorganization24w06
+        - name: group24w06
+        - name: groupmember24w06
+        - name: groupmembership24w06
+        - name: organizationrelationship24w06
+        - name: party24w06
+        - name: partyname24w06
+        - name: partyroleinagreement24w06
+        - name: partyroleinclaim24w06
+        - name: person24w06
+        - name: partyroleinactivity24w06
         #raw
-        - name: txraw
+        - name: txraw24w06
     credentialsFromSecret:
       name: subscription-strimzi
   unstableTrinoConfig:

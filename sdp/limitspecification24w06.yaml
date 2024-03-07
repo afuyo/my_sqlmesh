@@ -1,32 +1,24 @@
 apiVersion: subscription.tryg.com/v1alpha1
 kind: T360Subscription
 metadata:
-  name: limitcomponent24w06
+  name: limitspecification24w06
 spec:
   gql: '
    {
-  LimitComponent(where: {txMetaSource: {_in : ["TOSCA","PMS"]}})
+  LimitSpecification(where: {txMetaSource: {_in : ["TOSCA","PMS"]}})
   {
-    agreementBaseKey
-    agreementComponentKind
     description
-    durationValue
     id
-    includingAgreementBaseAgreementBaseKey
-    isBasedOnSpecificationSpecificationKey
-    maximumAmount
-    maximumAmountCurrency
+    kindOfElementName
     name
+    productCode
+    specificationKey
     txMetaChange
     txMetaSource
     txMetaSourceKey
     txMetaStartEventTime
     txMetaLoadTime
     txPrimaryKey
-    txTypeCode
-    valuationCode
-    Coverage_IncludingAgreementBaseId
-    LimitSpecification_IsBasedOnSpecificationId
 
   }
 }

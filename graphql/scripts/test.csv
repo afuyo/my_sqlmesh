@@ -1,9 +1,0 @@
-acord_entityproperties,acord_entityname,txmetasource,source_fieldname,source_field_translation,source_topicname,# Source Fields
-txMetaSourceKey,StructureComponent,Tosca,HJ,HJ: F230 -> OBJ -> OBJEKTNIVEAU1,RAW.tosca.v15.F230
-identifier,InsuranceAgreement,Tosca,AC,AC: F033 -> POLVAR -> POLICEVARIANTIDENT,RAW.tosca.v15.F033
-effectivePeriodStart,InsuranceAgreement,Tosca,BU,BU: F036 -> PREPOL -> PRMOPKRAEVETTILDATO,RAW.tosca.v15.F036
-effectivePeriodStart,InsuranceAgreement,Tosca,BU,BU: F241 -> POL_H -> PRMOPKREVETTILDATO,RAW.tosca.v15.F241
-id,Building,Tosca,HN,HN: F230 -> OBJ -> OBJEKTNIVEAU2,RAW.tosca.v15.F230
-effectivePeriodStart,InsuranceAgreement,Tosca,ZN,ZN: F036 -> PREPOL -> GAELDERFRADATO,RAW.tosca.v15.F036
-txMetaStartEventTime,StructureComponent,Tosca,ZN,,RAW.tosca.v15.F028
-,PartyRoleInAgreement,Tosca,A7,A7: F229 -> POL -> TEGNINGASSURANDORNR,RAW.tosca.v15.F229
