@@ -1,0 +1,21 @@
+{
+  LossNotification(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})
+  {
+    activityKey
+    creationDateTime
+    creationDateTimeLocal
+    declarationDateTime
+    declarationDateTimeLocal
+    describedLossOccurrenceLossOccurrenceKey
+    id
+    method
+    receptionDateTime
+    receptionDateTimeLocal
+    txMetaChange
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaStartEventTimeLocal
+    txPrimaryKey
+    txTypeCode
+  }
+}

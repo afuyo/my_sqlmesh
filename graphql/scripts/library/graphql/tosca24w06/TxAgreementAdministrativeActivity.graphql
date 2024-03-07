@@ -1,0 +1,25 @@
+{
+  TxAgreementAdministrativeActivity(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})
+  {
+    activityKey
+    activityPeriodEnd
+    activityPeriodEndLocal
+    activityPeriodStart
+    activityPeriodStartLocal
+    creationDateTime
+    creationDateTimeLocal
+    description
+    id
+    identifier
+    name
+    priority
+    subjectAgreementBaseKey
+    txMetaChange
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaStartEventTimeLocal
+    txPrimaryKey
+    txTypeCode
+    typeName
+  }
+}

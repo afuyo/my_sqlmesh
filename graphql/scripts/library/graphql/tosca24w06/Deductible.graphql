@@ -1,0 +1,16 @@
+{
+  Deductible(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})
+  {
+    agreementBaseKey
+    amount
+    amountCurrency
+    description
+    id
+    includingAgreementBaseAgreementBaseKey
+    isBasedOnSpecificationSpecificationKey
+    txMetaChange
+    txMetaSourceKey
+    txPrimaryKey
+    txTypeCode
+  }
+}

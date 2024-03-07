@@ -6,6 +6,9 @@ def generate_graphql_queries(csv_file_path, output_path):
     # Read the CSV file
     df = pd.read_csv(csv_file_path)
 
+    # Exclude rows where 'acord_entityproperties' is NaN
+    df = df.dropna(subset=['acord_entityproperties'])
+
     # Get unique acord_entitynames
     unique_entitynames = df['acord_entityname'].unique()
 

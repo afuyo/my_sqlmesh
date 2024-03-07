@@ -14,6 +14,8 @@ spec:
         - name: coveragespecification
         - name: insuranceagreement
         - name: insuranceagreementstatus
+        - name: limitcomponent24w06
+        - name: limitspecification24w06
         - name: productassociation
         - name: productspecification
         - name: structuralcomponent
