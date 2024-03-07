@@ -1,0 +1,20 @@
+{
+  PartyRoleInActivity(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})
+  {
+    creationDateTime
+    creationDateTimeLocal
+    id
+    includingActivityActivityKey
+    playingPartyPartyKey
+    roleKey
+    rolePlayerPeriodEnd
+    rolePlayerPeriodEndLocal
+    rolePlayerPeriodStart
+    rolePlayerPeriodStartLocal
+    txMetaChange
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaStartEventTimeLocal
+    txPrimaryKey
+  }
+}

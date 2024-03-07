@@ -1,0 +1,37 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: claim24w06
+spec:
+  gql: '
+{
+
+  Claim(where: {txMetaSource: {_in: ["GWNO", "PMS"]}})
+  {
+    claimBaseKey
+    creationDateTime
+    creationDateTimeLocal
+    decisionReasonDescription
+    effectivePeriodEnd
+    effectivePeriodEndLocal
+    effectivePeriodStart
+    effectivePeriodStartLocal
+    id
+    identifier
+    initiatingLossOccurrenceLossOccurrenceKey
+    LossOccurrence_InitiatingLossOccurrenceId
+    txBonusLossIndicator
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaLoadTime
+    txPrimaryKey
+    txStpLevel
+    txTypeCode
+    typeName
+  }
+}
+
+  '
+  mode: versioned

@@ -1,0 +1,12 @@
+{
+  FeeComponent(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})
+  {
+    agreementBaseKey
+    id
+    includingAgreementBaseAgreementBaseKey
+    txMetaSourceEventTime
+    txMetaSourceEventTimeLocal
+    txMetaSourceKey
+    txPrimaryKey
+  }
+}

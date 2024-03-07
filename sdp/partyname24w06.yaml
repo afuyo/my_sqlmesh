@@ -1,0 +1,32 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: partyname24w06
+spec:
+  gql: '
+  {
+    PartyName
+  {
+    description
+    fullName
+    givenName
+    id
+    middleName
+    OrganizationUnit_OwnerId
+    ownerPartyKey
+    Party_OwnerId
+    partyNameKey
+    partyNameKind
+    Person_OwnerId
+    surname
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaLoadTime
+    txPrimaryKey
+  }
+}
+
+  '
+  mode: versioned

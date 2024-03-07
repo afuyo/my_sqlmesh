@@ -1,0 +1,44 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: txfreetext24w06
+spec:
+  gql: '
+{
+  TxFreeText(where: {txMetaSource: {_eq: "GWNO"}}) {
+    basicDataCompleteCode
+    communicationContentKey
+    communicationContentKind
+    content
+    creationDateTime
+    creationDateTimeLocal
+    declaringPartyRoleRoleKey
+    description
+    id
+    includingCommunicationContentCommunicationContentKey
+    informationModelObjectKind
+    name
+    txAccess
+    txGlobalTypeName
+    txMetaAccessFilter
+    txMetaCaptureTime
+    txMetaCaptureTimeLocal
+    txMetaChange
+    txMetaCorrection
+    txMetaLoadTime
+    txMetaSource
+    txMetaSourceEventTime
+    txMetaSourceEventTimeLocal
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaStartEventTimeLocal
+    txPrimaryKey
+    txText
+    txTypeCode
+    typeName
+    unspecifiedContentKind
+    Document_IncludingDocumentId
+  }
+}
+'
+  mode: versioned

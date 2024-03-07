@@ -1,0 +1,22 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: txclaimprovisionspecification24w06
+spec:
+  gql: '
+{
+  TxClaimProvisionSpecification {
+    id
+    txTypeCode
+    typeName
+    specificationKind
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaLoadTime
+    txPrimaryKey
+  }
+}
+  '
+  mode: versioned
