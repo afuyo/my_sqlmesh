@@ -24,6 +24,8 @@ with int_claim_activity as (
 	select 
     claim_number, 
     activity as create_activity, 
+	feature_json,
+	json_extract_scalar(feature_json, '$.notificationdate') as notificationdate,
 	if(json_extract_scalar(feature_json, '$.lossnotification_method') in {{ digital_claims_notification_methods }}, 1, 0) as dc_indicator, -- If the claim was digitally reported, set dc_indicator = 1
 	ts as create_ts
     from int_claim_activity 
@@ -58,6 +60,9 @@ with int_claim_activity as (
 		4 - Lukket
 	*/
 	select 
+	claim_number,
+	close_activity,
+	close_ts,
 	rank() over (partition by claim_number order by 
 		case close_activity
 			when 'Avslagsbrev' then 1
@@ -65,18 +70,22 @@ with int_claim_activity as (
 			when 'Betaling' then 3
 			when 'Lukket' then 4
 			else 9
-		end) as seq,
-	* 
+		end) as seq
 	from first_close_activity_options
 
 ), first_close_activity as (
 	-- Pick the STP trigger activity available with highest priority
-	select * from first_close_activitiy_priority_order where seq = 1
+	select
+	claim_number,
+	close_activity,
+	close_ts
+	from first_close_activitiy_priority_order 
+	where seq = 1
 
 ), claim_activity_count as (
 	/* 
 	To be considered an STP claim there must be no manual activites performed between the
-   	create time and the STP trigger point/close time. 
+   	create time and the STP trigger point/close time (from first_close_activity).
    	Counting the number of manual activities in between disregarding any view-activities ('Vist').
 	*/
     select 
@@ -85,7 +94,7 @@ with int_claim_activity as (
     claim_creation_info.create_activity,
     first_close_activity.close_ts,
     first_close_activity.close_activity,
-    sum(if(upper(json_extract_scalar(feature_json, '$.activity_user_memoid')) not in {{automated_users}}, 1, 0)) number_of_manual_activities 
+    sum(if(upper(json_extract_scalar(ca.feature_json, '$.activity_user_memoid')) not in {{automated_users}}, 1, 0)) number_of_manual_activities 
     from 
     int_claim_activity ca
     inner join 
@@ -94,7 +103,7 @@ with int_claim_activity as (
     inner join 
     first_close_activity
     on ca.claim_number = first_close_activity.claim_number
-    and ca.ts >= digital_claims.create_ts and ca.ts <= first_close_activity.close_ts
+    and ca.ts >= claim_creation_info.create_ts and ca.ts <= first_close_activity.close_ts
     where ca.activity <> 'Vist'
     group by 1,2,3,4,5
 
@@ -131,70 +140,35 @@ with int_claim_activity as (
 	on claim_creation_info.claim_number = first_close_activity_health_products.health_claim_number
 	where date_diff('hour', create_ts, health_close_ts) < 12
 
-), all_claims as (
-	select 
-	ca.claim_number,
-	ca.feature_json,
-	claim_creation_info.create_ts,
-	json_extract_scalar(feature_json, '$.notificationdate') as notificationdate
-	from 
-	claim_creation_info 
-	inner join
-	int_claim_activity ca
-	on claim_creation_info.claim_number = ca.claim_number
-	and claim_creation_info.create_ts = ca.ts
-	and claim_creation_info.create_activity = ca.activity
-
 ), all_claims_dc_stp_tagged as (
 	select
-	all_claims.claim_number,
-
-    claim_activity_count.create_ts,
-    claim_activity_count.create_activity,
-    claim_activity_count.close_ts,
-    claim_activity_count.close_activity,
+	claim_creation_info.claim_number,
+	claim_creation_info.dc_indicator,
+	claim_creation_info.create_ts,
+	claim_creation_info.create_activity,
+	first_close_activity.close_ts,
+	first_close_activity.close_activity,
 	claim_activity_count.number_of_manual_activities,
-
-	if(claim_activity_count.claim_number is not null, -- If this is a digital claim
-			if(claim_health_products_stp_override.claim_number is not null,  -- If this is a digital claim, check first if the health product override is set
-				1, -- If the health product override is set the claim implicitly is stp and stp_indicator = 1
-				if(first_close_activity.claim_number is null, -- If the health product override is not set then check if the claim qualifies as stp based on the standard rules
-																--First check if the claim has reached an stp trigger point = has not been closed yet or not
-					-1, -- Claim has not been closed yet/no stp trigger point has been detected, set stp_indicator = -1 to indicate that an stp conclusion has not been reached
-					if(claim_activity_count.number_of_manual_activities = 0,	-- Given that the claim has been closed and no manual activities have been performed
-						1, -- This is stp, set stp_indicator = 1
-						0 -- Not stp, set stp_indicator = 0
-					)
-				)
-			),
-			0 -- If not a digital claim, stp_indicator is always 0
-	) as stp_indicator,
-
-	if(claim_health_products_stp_override.claim_number is not null, claim_health_products_stp_override.health_close_ts, first_close_activity.close_ts) as stp_close_ts,
-	{{ convert_string_to_timestamp('notificationdate') }} as notificationdate,
-	1 as claim_count,
-	if(digital_claims.claim_number is not null, 1, 0) as dc_indicator,
-	if(claim_health_products_stp_override.claim_number is not null, claim_health_products_stp_override.health_close_activity, (if(claim_activity_count.number_of_manual_activities = 0, claim_activity_count.close_activity, (if(claim_activity_count.claim_number is null, '', claim_activity_count.close_activity))))) as stp_reason,
-	all_claims.feature_json
+	claim_health_products_stp_override.health_close_ts,
+	claim_health_products_stp_override.health_close_activity,
+	claim_creation_info.feature_json,
+	if(first_close_activity.close_activity is null, 0, 1) as stp_close_detected,
+	if(claim_health_products_stp_override.health_close_activity is null, 0, 1) as stp_health_product_override
 	from 
-	all_claims
-	left join
-	digital_claims
-	on all_claims.claim_number = digital_claims.claim_number
-	left join
-	claim_activity_count
-	on all_claims.claim_number = claim_activity_count.claim_number
-	left join
-	claim_health_products_stp_override
-	on all_claims.claim_number = claim_health_products_stp_override.claim_number
+	claim_creation_info
 	left join
 	first_close_activity
-	on
-	all_claims.claim_number = first_close_activity.claim_number 
+	on claim_creation_info.claim_number = first_close_activity.claim_number
+	left join
+	claim_activity_count
+	on claim_creation_info.claim_number = claim_activity_count.claim_number
+	left join
+	claim_health_products_stp_override
+	on claim_creation_info.claim_number = claim_health_products_stp_override.claim_number
 
 ), final as (
     select * from all_claims_dc_stp_tagged
-	--select * from claim_creation_info
+	--select * from claim_activity_count
 )
 
 select * from final
