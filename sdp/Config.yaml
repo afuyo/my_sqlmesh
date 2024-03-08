@@ -19,7 +19,7 @@ spec:
         - name: productassociation24w06
         - name: productspecification24w06
         - name: structuralcomponent24w06
-        - name: txagreementadministrativeactivity24w06
+        - name: txagreementadministrativeactivity2
         #claim
         - name: category24w06
         - name: categorymembership24w06
