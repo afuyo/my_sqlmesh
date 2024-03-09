@@ -1,4 +1,4 @@
-{% macro deduplicate_staging(
+{% macro deduplicate_group_by(
     source_,
     table_,
     use_window_,
