@@ -95,7 +95,7 @@ for _, row in tab_names.iterrows():
 
         staging_model_code= f"""
         {incremental_model_config}
-        {{{{ deduplicate_reduced
+        {{{{ deduplicate_binded
             (
                 table_="{tab_name}",
                 source_="dbo",
