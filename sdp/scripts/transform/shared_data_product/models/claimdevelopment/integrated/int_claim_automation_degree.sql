@@ -41,7 +41,8 @@ with int_claim_activity as (
     select 
     int_claim_stp_classification.*,
     activity_count.number_of_automated_activities,
-    activity_count.total_number_of_activities
+    activity_count.total_number_of_activities,
+    cast(activity_count.number_of_automated_activities as decimal(10,2)) / cast(activity_count.total_number_of_activities as decimal(10,2)) as automation_degree
     from 
     int_claim_stp_classification
     left join 
