@@ -173,12 +173,42 @@ with int_claim_activity as (
 ), stp_decision as (
     select
 	*,
+	-- Set stp_indicator = 0 if confirmed not an STP, set_indicator = 1 if confirmed STP and stp_indicator = -1 if no conclusion yet (no close activity detected yet)
 	if(dc_indicator = 0, 0, if((health_close_activity is not null) or (close_activity is not null and number_of_manual_activities = 0), 1, if(close_activity is not null and number_of_manual_activities <> 0, 0, -1))) as stp_indicator,
 	stp_close_activity as stp_reason
 	from collect_stp_decision_base
 
+), stp_reopen_activity as (
+    /*
+     Look for occurrences where an STP claim later has been reopened
+     by checking for the activity 'Gjenåpnet' where its timestamp is greater
+     than the STP close/trigger activity.
+     Only consider activities on the Claim level.
+    */
+	select 
+	stp_decision.claim_number,
+	min(int_claim_activity.ts) as reopen_ts
+	from 
+	stp_decision
+	inner join
+	int_claim_activity
+	on stp_decision.claim_number = int_claim_activity.claim_number 
+	and stp_decision.stp_indicator = 1
+	and int_claim_activity.ts > stp_decision.stp_close_ts 
+	and int_claim_activity.activity = 'Gjenåpnet'
+	and json_extract_scalar(int_claim_activity.feature_json, '$.activity_impact_level') = 'Claim'
+	group by 1
+
 ), final as (
-    select * from stp_decision
+    select
+	stp_decision.*,
+	stp_reopen_activity.reopen_ts,
+	if(stp_reopen_activity.reopen_ts is not null, 1, 0) as stp_reopen
+	from 
+	stp_decision
+	left join
+	stp_reopen_activity
+	on stp_decision.claim_number = stp_reopen_activity.claim_number
 )
 
 select * from final

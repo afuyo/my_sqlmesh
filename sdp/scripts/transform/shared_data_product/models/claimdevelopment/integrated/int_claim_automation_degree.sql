@@ -12,31 +12,10 @@ with int_claim_activity as (
     *
     from {{ ref('int_claim_activity') }}    
 
-), int_claim_stp_dc_classification as (
+), int_claim_stp_classification as (
 	select
 	*
-	from {{ ref('int_claim_stp_dc_classification') }}    
-
-), stp_reopen_activity as (
-    /*
-     Look for occurrences where an STP claim later has been reopened
-     by checking for the activity 'Gjenåpnet' where its timestamp is greater
-     than the STP close/trigger activity.
-     Only consider activities on the Claim level.
-    */
-	select 
-	stp.claim_number,
-	min(ca.ts) as reopen_ts
-	from 
-	int_claim_stp_dc_classification stp
-	inner join
-	int_claim_activity ca
-	on stp.claim_number = ca.claim_number 
-	and stp.stp_indicator = 1
-	and ca.ts > stp.stp_close_ts 
-	and ca.activity = 'Gjenåpnet'
-	and json_extract_scalar(ca.feature_json, '$.activity_impact_level') = 'Claim'
-	group by 1
+	from {{ ref('int_claim_stp_classification') }}    
 
 ), activity_count as (
     /*
@@ -60,19 +39,14 @@ with int_claim_activity as (
     evaluate STP, DC and automation.
     */
     select 
-    int_claim_stp_dc_classification.*,
-    if(stp_reopen_activity.claim_number is not null, 1, 0) as stp_reopen,
-    stp_reopen_activity.reopen_ts as stp_reopen_ts,
+    int_claim_stp_classification.*,
     activity_count.number_of_automated_activities,
     activity_count.total_number_of_activities
     from 
-    int_claim_stp_dc_classification
-    left join
-    stp_reopen_activity
-    on int_claim_stp_dc_classification.claim_number = stp_reopen_activity.claim_number
+    int_claim_stp_classification
     left join 
     activity_count
-    on int_claim_stp_dc_classification.claim_number = activity_count.claim_number 
+    on int_claim_stp_classification.claim_number = activity_count.claim_number 
 
 ), final as (
     select * from claim_stp_dc_automation
