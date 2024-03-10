@@ -17,6 +17,8 @@ with int_claim_activity as (
     claim_number,
     activity_id,
     activity,
+    _source_eventtype,
+    json_extract_scalar(feature_json, '$.notificationdate') as notificationdate,
     lag(ts,1) over (partition by claim_number order by ts, activity_id) as start_ts,
     ts end_ts,
     json_extract_scalar(feature_json, '$.activity_user_memoid') as user,
