@@ -140,7 +140,7 @@ with int_claim_activity as (
 	on claim_creation_info.claim_number = first_close_activity_health_products.health_claim_number
 	where date_diff('hour', create_ts, health_close_ts) < 12
 
-), all_claims_dc_stp_tagged as (
+), collect_stp_decision_base as (
 	select
 	claim_creation_info.claim_number,
 	claim_creation_info.dc_indicator,
@@ -152,8 +152,12 @@ with int_claim_activity as (
 	claim_health_products_stp_override.health_close_ts,
 	claim_health_products_stp_override.health_close_activity,
 	claim_creation_info.feature_json,
+	{{ convert_string_to_timestamp('notificationdate') }} as notificationdate,
+	1 as claim_count,
 	if(first_close_activity.close_activity is null, 0, 1) as stp_close_detected,
-	if(claim_health_products_stp_override.health_close_activity is null, 0, 1) as stp_health_product_override
+	if(claim_health_products_stp_override.health_close_activity is null, 0, 1) as stp_health_product_override,
+	if(claim_health_products_stp_override.health_close_activity is not null, claim_health_products_stp_override.health_close_ts, first_close_activity.close_ts) as stp_close_ts,
+	if(claim_health_products_stp_override.health_close_activity is not null, claim_health_products_stp_override.health_close_activity, first_close_activity.close_activity) as stp_close_activity
 	from 
 	claim_creation_info
 	left join
@@ -166,9 +170,15 @@ with int_claim_activity as (
 	claim_health_products_stp_override
 	on claim_creation_info.claim_number = claim_health_products_stp_override.claim_number
 
+), stp_decision as (
+    select
+	*,
+	if(dc_indicator = 0, 0, if((health_close_activity is not null) or (close_activity is not null and number_of_manual_activities = 0), 1, if(close_activity is not null and number_of_manual_activities <> 0, 0, -1))) as stp_indicator,
+	stp_close_activity as stp_reason
+	from collect_stp_decision_base
+
 ), final as (
-    select * from all_claims_dc_stp_tagged
-	--select * from claim_activity_count
+    select * from stp_decision
 )
 
 select * from final
