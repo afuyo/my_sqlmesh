@@ -1,7 +1,8 @@
 {#- All three dedu methods we've been using so far -#}
 
+{#- completely removing window functions, seems to be the most efficient one -#}
 
-{% macro deduplicate_binded(table_,source_='dbo',filter_=' 1=1' ) %}
+{% macro deduplicate_binded(table_,column_,source_='dbo',filter_=' 1=1' ) %}
 
 
 with base as (
@@ -17,7 +18,7 @@ with base as (
             select max(kafka_offset) as kafka_offset
             from {{ source(source_, table_) }} dedup_at --at point in time snapshot
             where
-                dedup_at.kafka_key = dedup_sub.kafka_key
+                dedup_at.{{column_}} = dedup_sub.{{column_}}
             and
                 {{filter_}}
 
@@ -25,7 +26,7 @@ with base as (
                 and  kafka_offset > (select max(kafka_offset) from {{ this }} where kafka_partition = dedup_at.kafka_partition)
             {% endif %}
 
-            group by dedup_at.kafka_key
+            group by dedup_at.{{column_}}
         )
 
     {% if is_incremental() %}
@@ -39,6 +40,8 @@ select
     cast(current_timestamp as timestamp(6)) as invocation_dts
 from base
 {% endmacro %}
+
+{#- using combination of group by and window functions, because Trino may have problems with spilll to disk when windows become to large -#}
 
 {% macro deduplicate_group_by(
     source_,
@@ -96,7 +99,7 @@ from base
 {% endmacro %}
 
 
-
+{#- deduplicate bounded using window function, by far slowest one -#}
 
 {% macro deduplicate_bounded(table_name, partition_offset_delta=10000000) %}
 {% if is_incremental() %}
