@@ -54,7 +54,6 @@ tab_names = pd.read_csv(csv_path)
 
 # Populate empty values with default values
 defaults = {
-    "window": "false",
     "predicate": " 1=1",
     "dedup": "N",
     "unique_key": "['id']"
@@ -65,10 +64,12 @@ tab_names = tab_names.fillna(defaults)
 for _, row in tab_names.iterrows():
 
     tab_name=row["tab_name"]
+    print(tab_name)
     schema= "dbo"
     predicate=row["predicate"]
     predicate=f" {predicate}"
     dedup=row["dedup"]
+    column=row["column"]
     unique_key=row["unique_key"]
     fileName="stg_"+tab_name+".sql"
 
@@ -95,9 +96,10 @@ for _, row in tab_names.iterrows():
 
         staging_model_code= f"""
         {incremental_model_config}
-        {{{{ deduplicate_reduced
+        {{{{ deduplicate_binded
             (
                 table_="{tab_name}",
+                column_="{column}",
                 source_="dbo",
                 filter_="{predicate}"
              )
