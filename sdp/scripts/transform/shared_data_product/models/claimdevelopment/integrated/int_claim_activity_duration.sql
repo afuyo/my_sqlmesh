@@ -66,7 +66,7 @@ with int_claim_activity as (
     awd.start_ts,
     awd.end_ts,
     awd.activity_duration_sec,
-    amad.average_duration_sec as equivalent_duration_sec
+    coalesce(amad.average_duration_sec,0) as equivalent_duration_sec
     from activity_with_duration awd
     left join
     average_manual_activity_duration amad
