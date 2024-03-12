@@ -5,17 +5,12 @@
 }}
 
 -- Identify which users are automated users (and not an actual claim handler)
-{% set automated_users = "('PU','SKADEHUB_USER','ELCARE_TECH_USER','EHFINVOICEFEE_USER','SOFUS_TECHUSER','TECHUSER','DOCUSER','EHFHEALTH_USER','UNILAB_TECH_USER','IN4MO_TECHUSER','MONITORUSER','SU','VIKING_TECHUSER','SKADEHUB_PERSONUSER','HEALTHNO_AUTOUSER','SOA_TECHUSER','SYS','FOSSUSER','FGATECHU','DBS_USER','ALERIS_TECH_USER','PORTALUSER','AVIS_TECHUSER','SP_TECHUSER')" %}
+{% set automated_users = gw_claim_automated_users() %}
 
 with int_claim_activity as (
     select
     *
     from {{ ref('int_claim_activity') }}    
-
-), int_claim_stp_classification as (
-	select
-	*
-	from {{ ref('int_claim_stp_classification') }}    
 
 ), activity_count as (
     /*
@@ -32,25 +27,20 @@ with int_claim_activity as (
     group by 1
 
 
-), claim_stp_dc_automation as (
+), automation_degree as (
     /* 
-    Add the information about STP reopen and number of activities to the 
-    final output, providing a record with complete set of information to
-    evaluate STP, DC and automation.
+    Calculate automation degree
     */
     select 
-    int_claim_stp_classification.*,
+    claim_number,
     activity_count.number_of_automated_activities,
     activity_count.total_number_of_activities,
     cast(activity_count.number_of_automated_activities as decimal(10,2)) / cast(activity_count.total_number_of_activities as decimal(10,2)) as automation_degree
     from 
-    int_claim_stp_classification
-    left join 
     activity_count
-    on int_claim_stp_classification.claim_number = activity_count.claim_number 
 
 ), final as (
-    select * from claim_stp_dc_automation
+    select * from automation_degree
 )
 
 select * from final

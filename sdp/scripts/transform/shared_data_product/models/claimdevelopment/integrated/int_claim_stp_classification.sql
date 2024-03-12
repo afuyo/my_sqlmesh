@@ -5,13 +5,13 @@
 }}
 
 -- Identify which notification methods qualify a claim as digital reported (= digital claim)
-{% set digital_claims_notification_methods = "('Internett', 'Viking', 'DBS', 'Falck', 'External')" %}
+{% set digital_claims_notification_methods = gw_digital_claims_notification_methods() %}
 
 -- STP calculations for some health products deviates from the ordinary approach. These are the product codes:
 {% set health_products_stp_override = "('208', '540', '542', '557')" %}
 
 -- Identify which users are automated users (and not an actual claim handler)
-{% set automated_users = "('PU','SKADEHUB_USER','ELCARE_TECH_USER','EHFINVOICEFEE_USER','SOFUS_TECHUSER','TECHUSER','DOCUSER','EHFHEALTH_USER','UNILAB_TECH_USER','IN4MO_TECHUSER','MONITORUSER','SU','VIKING_TECHUSER','SKADEHUB_PERSONUSER','HEALTHNO_AUTOUSER','SOA_TECHUSER','SYS','FOSSUSER','FGATECHU','DBS_USER','ALERIS_TECH_USER','PORTALUSER','AVIS_TECHUSER','SP_TECHUSER')" %}
+{% set automated_users = gw_claim_automated_users() %}
 
 with int_claim_activity as (
     select
@@ -94,7 +94,7 @@ with int_claim_activity as (
     claim_creation_info.create_activity,
     first_close_activity.close_ts,
     first_close_activity.close_activity,
-    sum(if(upper(json_extract_scalar(ca.feature_json, '$.activity_user_memoid')) not in {{automated_users}}, 1, 0)) number_of_manual_activities 
+    sum(if(upper(json_extract_scalar(ca.feature_json, '$.activity_user_memoid')) not in {{automated_users}}, 1, 0)) number_of_manual_activities_in_stp_window 
     from 
     int_claim_activity ca
     inner join 
@@ -148,15 +148,16 @@ with int_claim_activity as (
 	claim_creation_info.create_activity,
 	first_close_activity.close_ts,
 	first_close_activity.close_activity,
-	claim_activity_count.number_of_manual_activities,
+	claim_activity_count.number_of_manual_activities_in_stp_window,
 	claim_health_products_stp_override.health_close_ts,
 	claim_health_products_stp_override.health_close_activity,
 	claim_creation_info.feature_json,
 	{{ convert_string_to_timestamp('notificationdate') }} as notificationdate,
 	1 as claim_count,
-	if(first_close_activity.close_activity is null, 0, 1) as stp_close_detected,
+	if(first_close_activity.close_activity is null, 0, 1) as stp_normal_close_detected,
 	if(claim_health_products_stp_override.health_close_activity is null, 0, 1) as stp_health_product_override,
-	if(claim_health_products_stp_override.health_close_activity is not null, claim_health_products_stp_override.health_close_ts, first_close_activity.close_ts) as stp_close_ts,
+	if(claim_health_products_stp_override.health_close_activity is null, 0, 1) as stp_health_product_close_detected,
+	if(claim_creation_info.dc_indicator = 1, if(claim_health_products_stp_override.health_close_activity is not null, claim_health_products_stp_override.health_close_ts, first_close_activity.close_ts), claim_creation_info.create_ts) as stp_close_ts,
 	if(claim_health_products_stp_override.health_close_activity is not null, claim_health_products_stp_override.health_close_activity, first_close_activity.close_activity) as stp_close_activity
 	from 
 	claim_creation_info
@@ -174,8 +175,8 @@ with int_claim_activity as (
     select
 	*,
 	-- Set stp_indicator = 0 if confirmed not an STP, set_indicator = 1 if confirmed STP and stp_indicator = -1 if no conclusion yet (no close activity detected yet)
-	if(dc_indicator = 0, 0, if((health_close_activity is not null) or (close_activity is not null and number_of_manual_activities = 0), 1, if(close_activity is not null and number_of_manual_activities <> 0, 0, -1))) as stp_indicator,
-	stp_close_activity as stp_reason
+	if(dc_indicator = 0, 0, if((health_close_activity is not null) or (close_activity is not null and number_of_manual_activities_in_stp_window = 0), 1, if(close_activity is not null and number_of_manual_activities_in_stp_window <> 0, 0, -1))) as stp_indicator,
+	if(dc_indicator = 0, 'Ikke meldt digitalt', stp_close_activity) as stp_reason
 	from collect_stp_decision_base
 
 ), stp_reopen_activity as (
