@@ -3,9 +3,9 @@ kind: T360Subscription
 metadata:
   name: activitystatus24w06
 spec:
-  gql: '
-  {
-  ActivityStatus(where: {txMetaSource: {_in: ["GWNO","GWDK"]}}gig) {
+  gql: ' 
+   {
+  ActivityStatus(where: {txMetaSource: {_in: ["GWDK","GWNO"]}}) {
     ActuarialAnalysis_OwningActivityId
     AdministrativeActivity_OwningActivityId
     AgreementActivity_OwningActivityId
@@ -90,5 +90,7 @@ spec:
     typeName
   }
 }
-'
-mode: versioned
+
+ ' 
+  mode: versioned
+#
