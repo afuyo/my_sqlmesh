@@ -10,11 +10,12 @@
                 }
     ) }}
 
-{{ deduplicate_reduced
+{{ deduplicate_binded
     (
         table_="insuranceagreement",
+        column_="id",
         source_="dbo",
-        filter_="  typename not in ('MASTER','POLICYHISTORY') and identifier  not like '%0000000000%' and txmetasource is not null"
+        filter_="  typename not in ('MASTER','POLICYHISTORY') and identifier  not like '%0000000000%' "
      )
        }}
 

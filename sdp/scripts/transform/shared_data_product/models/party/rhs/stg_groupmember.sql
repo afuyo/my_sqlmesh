@@ -10,9 +10,10 @@
                 }
     ) }}
 
-{{ deduplicate_reduced
+{{ deduplicate_binded
     (
         table_="groupmember",
+        column_="id",
         source_="dbo",
         filter_=" txmetasource in ('SUCCESSFACTOR') "
      )

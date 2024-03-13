@@ -10,7 +10,7 @@ shared_data_product:
       port: 443
       database: iceberg
       schema: sdp
-      threads: 20
+      threads: 4
       http_scheme: https
     dwh:
       type: trino

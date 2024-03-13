@@ -10,9 +10,10 @@
                 }
     ) }}
 
-{{ deduplicate_reduced
+{{ deduplicate_binded
     (
         table_="partyroleinclaim",
+        column_="id",
         source_="dbo",
         filter_=" txmetasource in ('GWNO','PMS')"
      )

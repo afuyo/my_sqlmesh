@@ -10,9 +10,10 @@
                 }
     ) }}
 
-{{ deduplicate_reduced
+{{ deduplicate_binded
     (
         table_="group",
+        column_="id",
         source_="dbo",
         filter_=" id like 'SUCCESSFACTOR%'"
      )
