@@ -10,11 +10,12 @@
                 }
     ) }}
 
-{{ deduplicate_reduced
+{{ deduplicate_binded
     (
         table_="partyroleinagreement",
+        column_="id",
         source_="dbo",
-        filter_=" txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR','PMS') and txmetachange <>'Delete'"
+        filter_=" txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR','PMS') "
      )
        }}
 
