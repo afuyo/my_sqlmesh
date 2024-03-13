@@ -23,6 +23,7 @@ with int_claim_activity as (
 	-- and check if claim has been digitally reported.
 	select 
     claim_number, 
+	anonymous_claim_id as claim_id,
     activity as create_activity, 
 	feature_json,
 	json_extract_scalar(feature_json, '$.notificationdate') as notificationdate,
@@ -143,6 +144,7 @@ with int_claim_activity as (
 ), collect_stp_decision_base as (
 	select
 	claim_creation_info.claim_number,
+	claim_creation_info.claim_id,
 	claim_creation_info.dc_indicator,
 	claim_creation_info.create_ts,
 	claim_creation_info.create_activity,

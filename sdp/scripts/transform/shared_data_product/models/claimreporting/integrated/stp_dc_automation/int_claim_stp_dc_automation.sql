@@ -19,6 +19,12 @@ with int_claim_stp_classification as (
     *
     from {{ ref('int_claim_weighted_automation') }}    
 
+), int_claimlevelamounts as (
+    select
+    *
+    from {{ ref('int_claimlevelamounts') }}    
+
+
 ), join_all as (
     select
     stp.claim_number,
@@ -46,6 +52,13 @@ with int_claim_stp_classification as (
     int_claim_weighted_automation.sum_automated_equivalent_duration_sec,
     int_claim_weighted_automation.sum_manual_activity_duration_sec,
     int_claim_weighted_automation.weighted_automation,
+    int_claimlevelamounts.subrogation_reserve,
+    int_claimlevelamounts.subrogation_payment,
+    int_claimlevelamounts.claim_reserve,
+    int_claimlevelamounts.claim_payment,
+    int_claimlevelamounts.expense_reserve,
+    int_claimlevelamounts.expense_payment,
+    int_claimlevelamounts.total_amount_balance,
     json_extract_scalar(stp.feature_json, '$.claim_source') as claim_source,
     cast(json_extract_scalar(stp.feature_json, '$.claim_number_of_exposures') as bigint) as claim_number_of_exposures,
     json_extract_scalar(stp.feature_json, '$.line_of_business') as line_of_business,
@@ -81,6 +94,9 @@ with int_claim_stp_classification as (
     left join
     int_claim_weighted_automation
     on stp.claim_number = int_claim_weighted_automation.claim_number
+    left join
+    int_claimlevelamounts
+    on stp.claim_id = int_claimlevelamounts.txclaimprovisionsummary_claim_includingclaimid
 
 ), final as (
     select * from join_all
