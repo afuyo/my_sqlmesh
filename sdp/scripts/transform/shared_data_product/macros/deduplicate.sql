@@ -20,6 +20,8 @@ with base as (
             where
                 dedup_at.{{column_}} = dedup_sub.{{column_}}
             and
+                dedup_at.kafka_partition = dedup_sub.kafka_partition
+            and
                 {{filter_}}
 
             {% if is_incremental() %}
