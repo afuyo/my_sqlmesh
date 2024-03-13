@@ -8,7 +8,7 @@
 {% set digital_claims_notification_methods = gw_digital_claims_notification_methods() %}
 
 -- STP calculations for some health products deviates from the ordinary approach. These are the product codes:
-{% set health_products_stp_override = "('208', '540', '542', '557')" %}
+{% set health_products_stp_override = gw_health_products_stp_override() %}
 
 -- Identify which users are automated users (and not an actual claim handler)
 {% set automated_users = gw_claim_automated_users() %}
@@ -120,7 +120,7 @@ with int_claim_activity as (
 	from int_claim_activity 
 	where activity = 'Kundekorrespondanse' 
 	and json_extract_scalar(feature_json, '$.productcode') in {{ health_products_stp_override }}
-	and upper(json_extract_scalar(feature_json, '$.line_of_business')) like '%HEALTH%'
+	and upper(json_extract_scalar(feature_json, '$.line_of_business')) like {{ gw_health_lob_stp_override() }} 
 	and json_extract_scalar(feature_json, '$.claim_stplevel') <> 'Manuell behandling'
 	and upper(json_extract_scalar(feature_json, '$.activity_user_memoid')) in {{automated_users}}
 	and json_extract_scalar(feature_json, '$.activity_impact_level') = 'Claim'
@@ -138,7 +138,7 @@ with int_claim_activity as (
 	inner join
 	first_close_activity_health_products 
 	on claim_creation_info.claim_number = first_close_activity_health_products.health_claim_number
-	where date_diff('hour', create_ts, health_close_ts) < 12
+	where date_diff('hour', create_ts, health_close_ts) < {{ gw_health_products_create_close_limit() }}
 
 ), collect_stp_decision_base as (
 	select
@@ -200,7 +200,7 @@ with int_claim_activity as (
 	and json_extract_scalar(int_claim_activity.feature_json, '$.activity_impact_level') = 'Claim'
 	group by 1
 
-), final as (
+), stp_reopen_indicator as (
     select
 	stp_decision.*,
 	stp_reopen_activity.reopen_ts,
@@ -210,6 +210,11 @@ with int_claim_activity as (
 	left join
 	stp_reopen_activity
 	on stp_decision.claim_number = stp_reopen_activity.claim_number
+
+), final as (
+    select
+	*
+	from stp_reopen_indicator
 )
 
 select * from final

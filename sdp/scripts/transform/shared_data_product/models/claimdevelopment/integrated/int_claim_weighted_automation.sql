@@ -23,7 +23,7 @@ with int_claim_activity_duration as (
     claim_number,
     sum_automated_equivalent_duration_sec,
     sum_manual_activity_duration_sec,
-    coalesce(try(sum_automated_equivalent_duration_sec / (sum_automated_equivalent_duration_sec + sum_manual_activity_duration_sec)), 0) as weighted_automation
+    coalesce(try(cast(sum_automated_equivalent_duration_sec as decimal(20,4)) / cast((sum_automated_equivalent_duration_sec + sum_manual_activity_duration_sec) as decimal(20,4))), 0) as weighted_automation
     from weighted_automation_fraction_components
 
 ), final as (
