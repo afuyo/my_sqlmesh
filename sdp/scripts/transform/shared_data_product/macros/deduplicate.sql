@@ -131,7 +131,7 @@ from base
 
 {#- deduplicate bounded using window function, by far slowest one -#}
 
-{% macro deduplicate_bounded(table_name, partition_offset_delta=10000000) %}
+{% macro deduplicate_bounded(table_,source_='dbo', partition_offset_delta=10000000) %}
 {% if is_incremental() %}
 WITH bounds AS (
     SELECT
@@ -145,7 +145,7 @@ WITH bounds AS (
     SELECT
         0 AS max_wm,
         kafka_partition
-    FROM {{table_name}}
+    FROM {{source(source_,table_)}}
     GROUP BY kafka_partition
 ),
 {% endif %}
@@ -153,7 +153,7 @@ base AS (
     SELECT *
     FROM (SELECT t.*,
           LAG(kafka_offset, 1, -1) OVER(PARTITION BY id ORDER BY kafka_offset DESC) AS rn
-            FROM {{table_name}} t
+            FROM {{source(source_,table_)}} t
           INNER JOIN
             bounds
           ON
