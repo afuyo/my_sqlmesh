@@ -44,7 +44,7 @@ from base
 {% endmacro %}
 
 {#- variant suggested by Philip usin explicit join, works on very large tables-#}
-{%- macro deduplicate_by_id(table_,column_,source_='dbo',filter_=' 1=1' ) -%}
+{%- macro deduplicate_binded2(table_,column_,source_='dbo',filter_=' 1=1' ) -%}
 
 with point_in_time as (
     select
