@@ -39,7 +39,8 @@ with base as (
 select
      *,
     '{{invocation_id}}' as invocation_id,
-    cast(current_timestamp as timestamp(6)) as invocation_dts
+    cast(current_timestamp as timestamp(6)) as invocation_dts,
+     cast(from_unixtime(kafka_timestamp/1000) as timestamp(6)) as meta_load_dts
 from base
 {% endmacro %}
 
@@ -80,7 +81,8 @@ base as (
 select
      *,
     '{{invocation_id}}' as invocation_id,
-    cast(current_timestamp as timestamp(6)) as invocation_dts
+    cast(current_timestamp as timestamp(6)) as invocation_dts,
+     cast(from_unixtime(kafka_timestamp/1000) as timestamp(6)) as meta_load_dts
 from base
 {% endmacro %}
 
