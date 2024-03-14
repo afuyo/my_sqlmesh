@@ -10,12 +10,12 @@
                 }
     ) }}
 
-{{ deduplicate_staging(
-     source_="dbo",
-     table_="lossadjustmentcaseassessment",
-     use_window_=True,
-     columns_=['activityKey','activityKind','activityPeriodEnd','activityPeriodEndLocal','activityPeriodStart','activityPeriodStartLocal','actualCostAmount','actualCostAmountCurrency','assessmentActivityKind','basicDataCompleteCode','completedDateTime','completedDateTimeLocal','coveringCoverageAgreementBaseKey','creationDateTime','creationDateTimeLocal','description','effectiveDateTime','effectiveDateTimeLocal','estimationAcceptedByBeneficiaryIndicator','estimationAmount','estimationAmountCurrency','followUpDateTime','followUpDateTimeLocal','frequencyCode','id','identifier','informationModelObjectKind','issueMode','methodCode','name','performingPhysicalObjectPhysicalObjectKey','plannedPeriodEndLocal','plannedPeriodEnd','plannedPeriodStart','plannedPeriodStartLocal','priority','reasonForEndingCode','producingAssessmentResultAssessmentResultKey','requestDateTime','requestDateTimeLocal','txAccess','txCustomTypeName','txGlobalTypeName','txMetaAccessFilter','txMetaCaptureTime','txMetaCaptureTimeLocal','txMetaChange','txMetaCorrection','txMetaLoadTime','txMetaSource','txMetaSourceEventTime','txMetaSourceEventTimeLocal','txMetaSourceKey','txMetaStartEventTime','txMetaStartEventTimeLocal','txPrimaryKey','txSubrogationType','txTypeCode','typeName','ClaimCoverage_UtilizingClaimBaseId','Claim_UtilizingClaimBaseId','Document_UtilizedDocumentId','TxClaimProvisionTransaction_UtilizingClaimBaseId','kafka_partition', 'kafka_timestamp'],
-     predicate_="  txmetasource is not null",
-     unique_key_=['id'])
+{{ deduplicate_binded
+    (
+        table_="lossadjustmentcaseassessment",
+        column_="id",
+        source_="dbo",
+        filter_="  txmetasource is not null"
+     )
        }}
 

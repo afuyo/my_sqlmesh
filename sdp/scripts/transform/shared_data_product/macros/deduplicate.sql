@@ -28,12 +28,53 @@ with base as (
                 and  kafka_offset > (select max(kafka_offset) from {{ this }} where kafka_partition = dedup_at.kafka_partition)
             {% endif %}
 
-            group by dedup_at.{{column_}}
+            group by dedup_at.{{column_}}, dedup_at.kafka_partition
         )
 
     {% if is_incremental() %}
       and  kafka_offset > (select max(kafka_offset) from {{ this }} where kafka_partition = dedup_sub.kafka_partition)
     {% endif %}
+
+)
+select
+     *,
+    '{{invocation_id}}' as invocation_id,
+    cast(current_timestamp as timestamp(6)) as invocation_dts
+from base
+{% endmacro %}
+
+{#- variant suggested by Philip usin explicit join, works on very large tables-#}
+{%- macro deduplicate_binded2(table_,column_,source_='dbo',filter_=' 1=1' ) -%}
+
+with point_in_time as (
+    select
+        max(kafka_offset) as kafka_offset,
+        kafka_partition,
+        dedup_at.{{column_}}
+    from
+        {{ source(source_, table_) }} dedup_at --at point in time snapshot
+    where
+        {{ filter_ }}
+
+    {% if is_incremental() %}
+      and  dedup_at.kafka_offset > (select max(kafka_offset) from {{ this }} where kafka_partition = dedup_at.kafka_partition)
+    {% endif %}
+
+    group by 2,3
+),
+base as (
+    select dedup_sub.*
+    from (
+        select *
+        from
+            {{ source(source_, table_) }}
+        where
+            {{filter_}}
+        ) dedup_sub
+    inner join point_in_time
+    on dedup_sub.kafka_partition = point_in_time.kafka_partition and dedup_sub.{{column_}} = point_in_time.{{column_}} and dedup_sub.kafka_offset = point_in_time.kafka_offset
+
+
 
 )
 select
@@ -103,7 +144,7 @@ from base
 
 {#- deduplicate bounded using window function, by far slowest one -#}
 
-{% macro deduplicate_bounded(table_name, partition_offset_delta=10000000) %}
+{% macro deduplicate_bounded(table_,source_='dbo', partition_offset_delta=10000000) %}
 {% if is_incremental() %}
 WITH bounds AS (
     SELECT
@@ -117,7 +158,7 @@ WITH bounds AS (
     SELECT
         0 AS max_wm,
         kafka_partition
-    FROM {{table_name}}
+    FROM {{source(source_,table_)}}
     GROUP BY kafka_partition
 ),
 {% endif %}
@@ -125,7 +166,7 @@ base AS (
     SELECT *
     FROM (SELECT t.*,
           LAG(kafka_offset, 1, -1) OVER(PARTITION BY id ORDER BY kafka_offset DESC) AS rn
-            FROM {{table_name}} t
+            FROM {{source(source_,table_)}} t
           INNER JOIN
             bounds
           ON

@@ -10,12 +10,12 @@
                 }
     ) }}
 
-{{ deduplicate_staging(
-     source_="dbo",
-     table_="claim",
-     use_window_=True,
-     columns_=['creationdatetime', 'decisionreasondescription', 'effectiveperiodend', 'effectiveperiodstart', 'id', 'identifier', 'kafka_partition', 'kafka_timestamp', 'lossoccurrence_initiatinglossoccurrenceid', 'txmetachange', 'txmetasource', 'txmetastarteventtime', 'txstplevel', 'txtypecode', 'typename'],
-     predicate_="  lossoccurrence_initiatinglossoccurrenceid is not null and txmetasource is not null",
-     unique_key_=['id'])
+{{ deduplicate_binded
+    (
+        table_="claim",
+        column_="id",
+        source_="dbo",
+        filter_="  lossoccurrence_initiatinglossoccurrenceid is not null and txmetasource is not null"
+     )
        }}
 

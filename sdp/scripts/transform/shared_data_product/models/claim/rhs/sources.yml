@@ -5,11 +5,15 @@ sources:
     - name: dbo
       database: iceberg
       tables:
+       - name: activitydependency
+       - name: activitystatus
        - name: category
        - name: categorymembership
        - name: claim
+       - name: claimactivity
        - name: claimcoverage
        - name: claimstatus
+       - name: goal
        - name: lossnotification
        - name: lossoccurrence
        - name: txclaimcoveragespecification
