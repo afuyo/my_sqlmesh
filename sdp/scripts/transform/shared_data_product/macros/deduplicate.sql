@@ -44,13 +44,13 @@ from base
 {% endmacro %}
 
 {#- variant suggested by Philip usin explicit join, works on very large tables-#}
-{%- macro deduplicate_by_id(table_,source_='dbo',filter_=' 1=1' ) -%}
+{%- macro deduplicate_by_id(table_,column_,source_='dbo',filter_=' 1=1' ) -%}
 
 with point_in_time as (
     select
         max(kafka_offset) as kafka_offset,
         kafka_partition,
-        dedup_at.id
+        dedup_at.{{column_}}
     from
         {{ source(source_, table_) }} dedup_at --at point in time snapshot
     where
@@ -72,7 +72,7 @@ base as (
             {{filter_}}
         ) dedup_sub
     inner join point_in_time
-    on dedup_sub.kafka_partition = point_in_time.kafka_partition and dedup_sub.id = point_in_time.id and dedup_sub.kafka_offset = point_in_time.kafka_offset
+    on dedup_sub.kafka_partition = point_in_time.kafka_partition and dedup_sub.{{column_}} = point_in_time.{{column_}} and dedup_sub.kafka_offset = point_in_time.kafka_offset
 
 
 
