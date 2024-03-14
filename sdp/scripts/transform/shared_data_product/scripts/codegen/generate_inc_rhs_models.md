@@ -40,8 +40,7 @@ python script_name.py csv_path staging_model_path
 eg., `python generate_inc_models.py "data/Agreement/staging_tables.csv" "models/agreement/rhs" `
 ### **Notes:**
 
-- The models have the `incremental` materi
-alization and are partitioned by `kafka_partition`.
+- The models have the `incremental` materialization and are partitioned by `kafka_partition`.
 - The `unique_key` is set to the `id` by default if no other value/list of values is provided.
 - The models use the `merge` incremental strategy.
 - When the `dedup` column in the metadata has the value 'Y', the script uses the `generate_max_staging` macro; otherwise, it falls back to the generic `generate_staging` macro (not shown in the provided script).
