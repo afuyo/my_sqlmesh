@@ -10,12 +10,12 @@
                 }
     ) }}
 
-{{ deduplicate_staging(
-     source_="dbo",
-     table_="txdocumentstatus",
-     use_window_=True,
-     columns_=['Document_OwningDocumentId','basicDataCompleteCode','creationDateTime','creationDateTimeLocal','effectiveDateTime','effectiveDateTimeLocal','id','informationModelObjectKind','name','reason','statusKind','statusKey','txAccess','txGlobalTypeName','txMetaAccessFilter','txMetaCaptureTime','txMetaCaptureTimeLocal','txMetaChange','txMetaCorrection','txMetaLoadTime','txMetaSource','txMetaSourceEventTime','txMetaSourceEventTimeLocal','txMetaSourceKey','txMetaStartEventTime','txMetaStartEventTimeLocal','txPrimaryKey','txTypeCode','typeName','kafka_partition', 'kafka_timestamp'],
-     predicate_="  txmetasource is not null",
-     unique_key_=['id'])
+{{ deduplicate_binded
+    (
+        table_="txdocumentstatus",
+        column_="id",
+        source_="dbo",
+        filter_="  txmetasource is not null"
+     )
        }}
 

@@ -10,12 +10,12 @@
                 }
     ) }}
 
-{{ deduplicate_staging(
-     source_="dbo",
-     table_="document",
-     use_window_=True,
-     columns_=['basicDataCompleteCode','creationDateTime','creationDateTimeLocal','documentKey','documentKind','effectivePeriodEnd','effectivePeriodEndLocal','effectivePeriodStart','effectivePeriodStartLocal','emissionDateTime','emissionDateTimeLocal','freeContentIndicator','id','identifier','includingDocumentDocumentKey','informationModelObjectKind','modifiableIndicator','name','receptionDateTime','replacingDocumentDocumentKey','receptionDateTimeLocal','signatureRequiredIndicator','signedIndicator','storageLocation','targetingActivityActivityKey','txAccess','txAuthor','txDescription','txDocumentSecurity','txGlobalTypeName','txMetaAccessFilter','txMetaCaptureTime','txMetaCaptureTimeLocal','txMetaChange','txMetaCorrection','txMetaLoadTime','txMetaSource','txMetaSourceEventTime','txMetaSourceEventTimeLocal','txMetaSourceKey','txMetaStartEventTime','txMetaStartEventTimeLocal','txMimeType','txPrimaryKey','txTemplateId','txTypeCode','typeCode','typeName','utilizedLanguageLanguageKey','utilizingAgreementBaseAgreementBaseKey','utilizingClaimBaseClaimBaseKey','utilizingLossOccurrenceLossOccurrenceKey','version','ClaimActivity_UtilizingActivityId','ClaimCoverage_UtilizingClaimBaseId','Claim_UtilizingClaimBaseId','LossAdjustmentCaseAssessment_UtilizingActivityId','TxFreeText_IncludedCommunicationContentId','kafka_partition', 'kafka_timestamp'],
-     predicate_="  txmetasource is not null",
-     unique_key_=['id'])
+{{ deduplicate_binded
+    (
+        table_="document",
+        column_="id",
+        source_="dbo",
+        filter_="  txmetasource is not null"
+     )
        }}
 

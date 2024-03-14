@@ -10,12 +10,12 @@
                 }
     ) }}
 
-{{ deduplicate_staging(
-     source_="dbo",
-     table_="txclaimprovisionsummary",
-     use_window_=True,
-     columns_=['claim_includingclaimid', 'claimcoverage_comprisedclaimcomponentid', 'id', 'kafka_partition', 'kafka_timestamp', 'txamount', 'txamountcurrency', 'txclaimprovisionspecification_basedonid', 'txmetachange', 'txmetasource', 'txmetastarteventtime', 'typename'],
-     predicate_="  txmetasource is not null",
-     unique_key_=['id'])
+{{ deduplicate_binded
+    (
+        table_="txclaimprovisionsummary",
+        column_="id",
+        source_="dbo",
+        filter_="  txmetasource is not null"
+     )
        }}
 

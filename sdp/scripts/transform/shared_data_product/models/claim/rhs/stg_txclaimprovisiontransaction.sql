@@ -10,12 +10,12 @@
                 }
     ) }}
 
-{{ deduplicate_staging(
-     source_="dbo",
-     table_="txclaimprovisiontransaction",
-     use_window_=True,
-     columns_=['authorizingAgreementComponentAgreementBaseKey','basicDataCompleteCode','claimBaseKey','claimBaseKind','claimComponentKind','comprisedClaimComponentClaimBaseKey','creationDateTime','creationDateTimeLocal','effectivePeriodEnd','effectivePeriodEndLocal','effectivePeriodStart','effectivePeriodStartLocal','id','identifier','includingClaimClaimBaseKey','informationModelObjectKind','replacingClaimBaseClaimBaseKey','resultingClaimClaimBaseKey','txAccess','txAmount','txAmountCurrency','txCalculationBaseAmount','txCalculationBaseAmountCurrency','txCostTypeCode','txCostTypeName','txDoesNotErodeReservesIndicator','txGlobalTypeName','txLifeCycleStateCode','txLifeCycleStateName','txMetaAccessFilter','txMetaCaptureTime','txMetaCaptureTimeLocal','txMetaChange','txMetaCorrection','txMetaLoadTime','txMetaSource','txMetaSourceEventTime','txMetaSourceEventTimeLocal','txMetaSourceKey','txMetaStartEventTime','txMetaStartEventTimeLocal','txPaymentTypeCode','txPaymentTypeName','txPrimaryKey','txQuantityUnitCode','txQuantityValue','txRemark','txTransactionStatus','txTypeCode','typeName','TxClaimProvisionTransaction_ComprisedClaimComponentId','TxClaimProvisionSummary_ComprisedClaimComponentId','TxClaimProvisionSpecification_BasedOnId','LossAdjustmentCaseAssessment_UtilizedActivityId','Claim_IncludingClaimId','ClaimCoverage_ComprisedClaimComponentId','ClaimComponent_ComprisedClaimComponentId','ClaimActivity_UtilizedActivityId','kafka_partition', 'kafka_timestamp'],
-     predicate_="  txmetasource is not null",
-     unique_key_=['id'])
+{{ deduplicate_binded
+    (
+        table_="txclaimprovisiontransaction",
+        column_="id",
+        source_="dbo",
+        filter_="  txmetasource is not null"
+     )
        }}
 
