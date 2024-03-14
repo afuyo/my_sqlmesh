@@ -43,6 +43,34 @@ select
 from base
 {% endmacro %}
 
+{#- variant suggested by Philip usin explicit join, works on very large tables-#}
+{%- macro deduplicate_by_id(table_,source_='dbo',filter_=' 1=1' ) -%}
+
+with point_in_time as (
+    select max(kafka_offset) as kafka_offset, kafka_partition, dedup_at.id
+    from {{ source(source_, table_) }} dedup_at --at point in time snapshot
+    where {{ filter_ }}
+    {% if is_incremental() %}
+      and  dedup_at.kafka_offset > (select max(kafka_offset) from {{ this }} where kafka_partition = dedup_at.kafka_partition)
+    {% endif %}
+    group by 2,3
+),
+base as (
+    select dedup_sub.*
+    from (select * from {{ source(source_, table_) }} where {{filter_}}) dedup_sub
+    inner join point_in_time
+    on dedup_sub.kafka_partition = point_in_time.kafka_partition and dedup_sub.id = point_in_time.id and dedup_sub.kafka_offset = point_in_time.kafka_offset
+
+
+
+)
+select
+     *,
+    '{{invocation_id}}' as invocation_id,
+    cast(current_timestamp as timestamp(6)) as invocation_dts
+from base
+{% endmacro %}
+
 {#- using combination of group by and window functions, because Trino may have problems with spilll to disk when windows become to large -#}
 
 {% macro deduplicate_group_by(
