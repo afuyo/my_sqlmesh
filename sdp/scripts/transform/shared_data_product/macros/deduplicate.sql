@@ -28,7 +28,7 @@ with base as (
                 and  kafka_offset > (select max(kafka_offset) from {{ this }} where kafka_partition = dedup_at.kafka_partition)
             {% endif %}
 
-            group by dedup_at.{{column_}}
+            group by dedup_at.{{column_}}, dedup_at.kafka_partition
         )
 
     {% if is_incremental() %}
