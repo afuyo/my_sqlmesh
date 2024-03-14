@@ -13,7 +13,7 @@ sources:
        - name: claimactivity
        - name: claimcoverage
        - name: claimstatus
-       - name: goals
+       - name: goal
        - name: lossnotification
        - name: lossoccurrence
        - name: txclaimcoveragespecification
