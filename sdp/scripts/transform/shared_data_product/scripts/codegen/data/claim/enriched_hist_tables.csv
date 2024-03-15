@@ -1,9 +1,13 @@
 tab_name,config,historized,partition_key
+activitydependency,view,N,
+activitystatus,view,N,
 category,view,N,
 categorymembership,view,N,
 claim,view,N,
+claimactivity,view,N,
 claimcoverage,view,N,
 claimstatus,view,N,
+goal,view,N,
 lossnotification,view,N,
 lossoccurrence,view,N,
 txclaimcoveragespecification,view,N,
