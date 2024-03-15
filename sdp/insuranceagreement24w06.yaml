@@ -46,6 +46,37 @@ spec:
     ProductSpecification_IsBasedOnSpecificationId
     purposeCode
     typeName
+    TxAgreementIdentifier_IdentifyingAssignedIdentifier
+    {
+     id
+     assignorCode
+     assignedIdentifierKey
+     assignedIdentifierKind
+     txAccess
+     typeName
+     creationDateTime
+     creationDateTimeLocal
+     identifiedObject
+     identifier
+     informationModelObjectKind
+     txMetaAccessFilter
+     txMetaCorrection
+     txMetaLoadTime
+     txMetaSource
+     txMetaSourceEventTime
+     txMetaSourceEventTimeLocal
+     txMetaSourceKey
+     txPrimaryKey
+     InsuranceAgreement_IdentifiedObjectId
+     InsuranceAgreement_IdentifiedObject{id}
+     txGlobalTypeName
+     txMetaChange
+     txMetaSource
+     txMetaSourceKey
+     txMetaStartEventTime
+     txMetaLoadTime
+     txPrimaryKey
+    }
     txGlobalTypeName
     txMetaChange
     txMetaSource
