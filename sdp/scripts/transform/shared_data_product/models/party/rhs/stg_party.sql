@@ -10,10 +10,10 @@
                 }
     ) }}
 
-{{ deduplicate_binded
+{{ deduplicate_binded1
     (
         table_="party",
-        column_="id",
+        column_=['id'],
         source_="dbo",
         filter_=" (txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR', 'PMS', 'KN')) or (txmetasource in ('GWNO'))"
      )
