@@ -4,7 +4,7 @@
 
 {% macro deduplicate_binded(table_,column_,source_='dbo',filter_=' 1=1' ) %}
 
-
+{#- DEPRECATED  -#}
 with base as (
 
     select *
@@ -29,6 +29,64 @@ with base as (
             {% endif %}
 
             group by dedup_at.{{column_}}, dedup_at.kafka_partition
+        )
+
+    {% if is_incremental() %}
+      and  kafka_offset > (select max(kafka_offset) from {{ this }} where kafka_partition = dedup_sub.kafka_partition)
+    {% endif %}
+
+)
+select
+     *,
+    '{{invocation_id}}' as invocation_id,
+    cast(current_timestamp as timestamp(6)) as invocation_dts,
+     cast(from_unixtime(kafka_timestamp/1000) as timestamp(6)) as meta_load_dts
+from base
+{% endmacro %}
+
+{% macro deduplicate_binded1(table_,column_,source_='dbo',filter_=' 1=1' ) %}
+
+
+with base as (
+
+    select *
+    from {{ source(source_, table_) }} dedup_sub
+    where
+        {{filter_}}
+    and
+        dedup_sub.kafka_offset =
+        (
+
+            select max(kafka_offset) as kafka_offset
+            from {{ source(source_, table_) }} dedup_at --at point in time snapshot
+            where
+            {% for column in column_ %}
+
+                dedup_at.{{column}} = dedup_sub.{{column}}
+                 {%- if not loop.last %}
+                 and
+                 {% endif -%}
+
+            {% endfor %}
+
+            and
+                dedup_at.kafka_partition = dedup_sub.kafka_partition
+            and
+                {{filter_}}
+
+            {% if is_incremental() %}
+                and  kafka_offset > (select max(kafka_offset) from {{ this }} where kafka_partition = dedup_at.kafka_partition)
+            {% endif %}
+
+            group by
+             {% for column in column_ %}
+
+                dedup_at.{{column}}
+                 {%- if not loop.last %},
+                 {% endif -%}
+
+            {% endfor %}
+            , dedup_at.kafka_partition
         )
 
     {% if is_incremental() %}

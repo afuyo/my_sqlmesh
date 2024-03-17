@@ -10,10 +10,10 @@
                 }
     ) }}
 
-{{ deduplicate_binded
+{{ deduplicate_binded1
     (
         table_="jt_assignedidentifier_party",
-        column_="id",
+        column_=['assignedidentifier','party'],
         source_="dbo",
         filter_="  1=1"
      )
