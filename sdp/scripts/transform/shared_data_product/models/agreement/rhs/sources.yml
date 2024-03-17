@@ -18,6 +18,8 @@ sources:
        - name: structuralcomponentspecification
        - name: txagreementadministrativeactivity
        - name: jt_insuranceagreement_premium
+       - name: jt_insuranceagreement_txagreementidentifier
+       - name: txagreementidentifier
        - name: all_cols_reduced
 
 
