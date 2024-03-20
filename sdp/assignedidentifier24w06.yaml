@@ -13,7 +13,7 @@ spec:
     id
     identifier
     Party_IdentifiedObjectId
-    Party_IdentifiedObject{id}
+    Party_IdentifiedObjectId{id}
     txMetaChange
     txMetaSource
     txMetaSourceKey

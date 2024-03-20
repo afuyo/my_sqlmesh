@@ -10,10 +10,10 @@
                 }
     ) }}
 
-{{ deduplicate_binded
+{{ deduplicate_binded1
     (
         table_="insuranceagreement",
-        column_="id",
+        column_=['id'],
         source_="dbo",
         filter_="  typename not in ('MASTER','POLICYHISTORY') and identifier  not like '%0000000000%' "
      )

@@ -10,10 +10,10 @@
                 }
     ) }}
 
-{{ deduplicate_binded
+{{ deduplicate_binded1
     (
         table_="jt_insuranceagreement_premium",
-        column_="premium",
+        column_=['premium','insuranceagreement'],
         source_="dbo",
         filter_="  1=1"
      )
