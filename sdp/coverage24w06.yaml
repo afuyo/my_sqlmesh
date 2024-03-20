@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
   {
-    Coverage(where: {_and: [{txMetaSource: {_in : ["TOSCA","PMS"]}}, {txMetaChange: {_neq: "Delete"}}]})
+    Coverage(where:{txMetaSource: {_in : ["TOSCA","PMS"]}} )
   {
      agreementBaseKey
     effectivePeriodEnd
