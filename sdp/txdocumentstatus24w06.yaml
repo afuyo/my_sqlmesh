@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
 {
-  TxDocumentStatus(where: {txMetaSource: {_eq: "GWNO"}}) {
+  TxDocumentStatus(where: {txMetaSource: {_in: ["GWNO", "GWDK"]}}) {
     Document_OwningDocumentId
     basicDataCompleteCode
     creationDateTime

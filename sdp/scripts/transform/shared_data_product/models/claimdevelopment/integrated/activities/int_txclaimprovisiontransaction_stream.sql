@@ -94,6 +94,7 @@ with int_txclaimprovisiontransaction as (
         '"claim_stplevel":'||'"'|| if(int_txclaimprovisiontransaction.claim_txstplevel is not null, int_txclaimprovisiontransaction.claim_txstplevel, '') || '",' ||
         '"lossdate":'||'"'|| if(int_txclaimprovisiontransaction.lossoccurrence_datetime is not null, int_txclaimprovisiontransaction.lossoccurrence_datetime, '') || '",' ||
         '"notificationdate":'||'"'|| if(int_txclaimprovisiontransaction.lossnotification_receptiondatetime is not null, int_txclaimprovisiontransaction.lossnotification_receptiondatetime, '') || '",' ||
+        '"closedate":'||'"'|| if(int_txclaimprovisiontransaction.claim_effectiveperiodend is not null, int_txclaimprovisiontransaction.claim_effectiveperiodend, '') || '",' ||                
         '"lossnotification_method":'||'"'|| if(int_txclaimprovisiontransaction.lossnotification_method is not null, int_txclaimprovisiontransaction.lossnotification_method, '') || '",' ||
         '"activity_user_memoid":'||'"'|| if(user.assignedidentifier_identifier is not null, user.assignedidentifier_identifier, '') || '",' ||
         '"activity_user_fullname":'||'"'|| if(user.partyname_fullname is not null, user.partyname_fullname, '') || '",' ||

@@ -10,7 +10,7 @@
 
         {# rename schema when oracle #}
 
-        {%- if custom_schema_name == "no_rep_srno" -%}
+        {%- if custom_schema_name == "sdp_access" -%}
 
             {{ custom_schema_name | trim }}
 

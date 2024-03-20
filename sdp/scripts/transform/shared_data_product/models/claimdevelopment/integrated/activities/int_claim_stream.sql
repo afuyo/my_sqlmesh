@@ -16,6 +16,9 @@ with int_claimbase as (
     claim_txstplevel,
     claim_typename,
     lossnotification_method,
+    claimstatus_txtypecode,
+    claimstatus_typename,
+    claim_decisionreasondescription,
     cast({{ convert_string_to_timestamp('claim_effectiveperiodend') }} as varchar) as claim_effectiveperiodend,
     cast({{ convert_string_to_timestamp('lossnotification_receptiondatetime') }} as varchar) as lossnotification_receptiondatetime,
     cast({{ convert_string_to_timestamp('lossoccurrence_datetime') }} as varchar) as lossoccurrence_datetime,
@@ -83,7 +86,11 @@ with int_claimbase as (
         '"claim_stplevel":'||'"'|| if(int_claimbase.claim_txstplevel is not null, int_claimbase.claim_txstplevel, '') || '",' ||
         '"lossdate":'||'"'|| if(int_claimbase.lossoccurrence_datetime is not null, int_claimbase.lossoccurrence_datetime, '') || '",' ||
         '"notificationdate":'||'"'|| if(int_claimbase.lossnotification_receptiondatetime is not null, int_claimbase.lossnotification_receptiondatetime, '') || '",' ||
+        '"closedate":'||'"'|| if(int_claimbase.claim_effectiveperiodend is not null, int_claimbase.claim_effectiveperiodend, '') || '",' ||                
         '"lossnotification_method":'||'"'|| if(int_claimbase.lossnotification_method is not null, int_claimbase.lossnotification_method, '') || '",' ||
+        '"claim_closedoutcome":'||'"'|| if(int_claimbase.claim_decisionreasondescription  is not null, int_claimbase.claim_decisionreasondescription , '') || '",' ||
+        '"claimstatus_typecode":'||'"'|| if(int_claimbase.claimstatus_txtypecode   is not null, int_claimbase.claimstatus_txtypecode  , '') || '",' ||
+        '"claimstatus_name":'||'"'|| if(int_claimbase.claimstatus_typename   is not null, int_claimbase.claimstatus_typename  , '') || '",' ||
         '"activity_user_memoid":'||'"'|| if(user.assignedidentifier_identifier is not null, user.assignedidentifier_identifier, '') || '",' ||
         '"activity_user_fullname":'||'"'|| if(user.partyname_fullname is not null, user.partyname_fullname, '') || '",' ||
         '"claim_assigned_group":'||'"'|| if(claimrole_assignedgroup.partyname_fullname is not null, claimrole_assignedgroup.partyname_fullname, '') || '",' ||

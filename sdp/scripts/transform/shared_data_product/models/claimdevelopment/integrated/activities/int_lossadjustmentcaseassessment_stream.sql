@@ -20,6 +20,9 @@ with int_lossadjustmentcaseassessment as (
     claim_typename,
     lossnotification_method,
     lossadjustmentcaseassessment_txsubrogationtype,
+    claimstatus_txtypecode,
+    claimstatus_typename,
+    claim_decisionreasondescription,
     cast({{ convert_string_to_timestamp('claim_effectiveperiodend') }} as varchar) as claim_effectiveperiodend,
     cast({{ convert_string_to_timestamp('lossnotification_receptiondatetime') }} as varchar) as lossnotification_receptiondatetime,
     cast({{ convert_string_to_timestamp('lossoccurrence_datetime') }} as varchar) as lossoccurrence_datetime,
@@ -102,7 +105,13 @@ with int_lossadjustmentcaseassessment as (
         '"claim_stplevel":'||'"'|| if(int_lossadjustmentcaseassessment.claim_txstplevel is not null, int_lossadjustmentcaseassessment.claim_txstplevel, '') || '",' ||
         '"lossdate":'||'"'|| if(int_lossadjustmentcaseassessment.lossoccurrence_datetime is not null, int_lossadjustmentcaseassessment.lossoccurrence_datetime, '') || '",' ||
         '"notificationdate":'||'"'|| if(int_lossadjustmentcaseassessment.lossnotification_receptiondatetime is not null, int_lossadjustmentcaseassessment.lossnotification_receptiondatetime, '') || '",' ||
+        '"closedate":'||'"'|| if(int_lossadjustmentcaseassessment.claim_effectiveperiodend is not null, int_lossadjustmentcaseassessment.claim_effectiveperiodend, '') || '",' ||        
         '"lossnotification_method":'||'"'|| if(int_lossadjustmentcaseassessment.lossnotification_method is not null, int_lossadjustmentcaseassessment.lossnotification_method, '') || '",' ||
+
+        '"claim_closedoutcome":'||'"'|| if(int_lossadjustmentcaseassessment.claim_decisionreasondescription  is not null, int_lossadjustmentcaseassessment.claim_decisionreasondescription , '') || '",' ||
+        '"claimstatus_typecode":'||'"'|| if(int_lossadjustmentcaseassessment.claimstatus_txtypecode   is not null, int_lossadjustmentcaseassessment.claimstatus_txtypecode  , '') || '",' ||
+        '"claimstatus_name":'||'"'|| if(int_lossadjustmentcaseassessment.claimstatus_typename   is not null, int_lossadjustmentcaseassessment.claimstatus_typename  , '') || '",' ||
+
         '"subrogationname":'||'"'|| if(int_lossadjustmentcaseassessment.lossadjustmentcaseassessment_txsubrogationtype is not null, int_lossadjustmentcaseassessment.lossadjustmentcaseassessment_txsubrogationtype, '') || '",' ||
         '"activity_user_memoid":'||'"'|| if(user.assignedidentifier_identifier is not null, user.assignedidentifier_identifier, '') || '",' ||
         '"activity_user_fullname":'||'"'|| if(user.partyname_fullname is not null, user.partyname_fullname, '') || '",' ||

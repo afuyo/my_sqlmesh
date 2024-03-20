@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
 {
-  Category(where: {txMetaSource: {_in: ["GWNO", "PMS"]}})
+  Category(where: {txMetaSource: {_in: ["GWNO", "GWDK", "PMS"]}})
   {
     categoryKey
     description

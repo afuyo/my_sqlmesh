@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
 {
-  LossOccurrence(where: {txMetaSource: {_in: ["GWNO", "PMS"]}})
+  LossOccurrence(where: {txMetaSource: {_in: ["GWNO", "GWDK", "PMS"]}})
   {
 
     creationDateTime

@@ -25,6 +25,13 @@ models:
               exp: '=' #optional; default '='; '=','<>'
               to_field: enr_claim.claim_id
             #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
+        - to: enr_claimstatus
+          type: inner #inner, left, right, full
+          join_on: #allows for multiple columns
+            - from_field: enr_claim.claim_id
+              exp: '=' #optional; default '='; '=','<>'
+              to_field: enr_claimstatus.claimstatus_claim_owningclaimid
+            #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping            
         - to: enr_lossoccurrence
           type: inner #inner, left, right, full
           join_on: #allows for multiple columns
@@ -44,9 +51,17 @@ models:
           exp: '=' #optional; default '='; '=','<>','>','>'
           value: "'GWNO'"
           optional: 'AND'
+        - field: enr_claimstatus.claimstatus_txmetasource
+          exp: 'in' #optional; default '='; '=','<>','>','>'
+          value: "('GWNO','PMS')"
+          optional: 'AND'          
         - field: enr_txclaimprovisiontransaction.txclaimprovisiontransaction_txmetachange
           exp: '<>' #optional; default '='; '=','<>','>','>'
           value: "'Delete'"
+          optional: 'AND'          
+        - field: enr_claimstatus.claimstatus_txmetachange
+          exp: '<>' #optional; default '='; '=','<>','>','>'
+          value: "'Delete'"          
 
 {% endset %}
 {% set yaml_dict = fromyaml(yaml_string) %}

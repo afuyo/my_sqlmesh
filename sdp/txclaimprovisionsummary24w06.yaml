@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
 {
-  TxClaimProvisionSummary(where: {txMetaSource: {_in: ["GWNO", "PMS"]}})
+  TxClaimProvisionSummary(where: {txMetaSource: {_in: ["GWNO", "GWDK", "PMS"]}})
   {
     claimBaseKey
     Claim_IncludingClaimId
