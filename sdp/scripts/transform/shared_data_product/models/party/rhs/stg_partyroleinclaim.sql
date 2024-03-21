@@ -15,7 +15,7 @@
         table_="partyroleinclaim",
         column_=['id'],
         source_="dbo",
-        filter_=" txmetasource in ('GWNO','PMS')"
+        filter_=" txmetasource in ('GWNO','GWDK','PMS')"
      )
        }}
 
