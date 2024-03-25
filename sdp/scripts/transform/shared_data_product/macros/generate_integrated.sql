@@ -307,7 +307,9 @@ with {{base}} as (
 
 )
 
-select *
+select *,
+    '{{invocation_id}}' as invocation_id,
+    cast(current_timestamp as timestamp(6)) as invocation_dts
 from final_join
 
 {% if is_incremental() %}
