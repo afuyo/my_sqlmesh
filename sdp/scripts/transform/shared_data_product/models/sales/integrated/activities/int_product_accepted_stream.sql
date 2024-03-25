@@ -12,11 +12,8 @@ with activity_premium_beda as (
 
     select * from {{ ref('int_product_obt') }}
     where premium_typename in ('Policy_Level_Coverage_Net_Premium', 'HELÅRLIG-IALT-PRM')
-    --and insuranceagreementstatus_code = 'In Force'
     and insuranceagreement_txtypecode in  ('NYTG','ÆNDR')
     and agreement_activity = 'BEDA'
-  --  and insuranceagreement_id = 'TOSCA.ZB|A6:6055003903894|993'
-   -- and product_nr = '6055003903894'
 
 
 
