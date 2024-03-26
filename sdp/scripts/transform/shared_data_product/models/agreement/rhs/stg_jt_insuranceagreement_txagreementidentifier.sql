@@ -15,7 +15,7 @@
         table_="jt_insuranceagreement_txagreementidentifier",
         column_=['insuranceagreement','txagreementidentifier'],
         source_="dbo",
-        filter_="  1=1"
+        filter_="  txagreementidentifier <> 'TOSCA.AC:'"
      )
        }}
 

@@ -4,7 +4,7 @@ coveragespecification,,Y,"['id']",
 insuranceagreement," typename not in ('MASTER','POLICYHISTORY') and identifier  not like '%0000000000%' ",Y,"['id']",
 insuranceagreementstatus,,Y,"['id']",
 jt_insuranceagreement_premium,,Y,"['premium','insuranceagreement']","['premium','insuranceagreement']"
-jt_insuranceagreement_txagreementidentifier,,Y,"['insuranceagreement','txagreementidentifier']","['insuranceagreement','txagreementidentifier']"
+jt_insuranceagreement_txagreementidentifier," txagreementidentifier <> 'TOSCA.AC:'",Y,"['insuranceagreement','txagreementidentifier']","['insuranceagreement','txagreementidentifier']"
 productassociation,,Y,"['id']",
 productspecification,,Y,"['id']",
 structuralcomponent,,Y,"['id']",
