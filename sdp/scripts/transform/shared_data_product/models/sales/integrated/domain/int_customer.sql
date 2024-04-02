@@ -21,7 +21,7 @@ with enr_insuranceagreement as (
 
     productspecification_fk,
 
-    txmetasource,
+    'txmetasource' as txmetasource,
 
     insuranceagreement_starteventtime,
 
