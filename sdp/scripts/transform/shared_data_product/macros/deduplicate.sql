@@ -44,6 +44,8 @@ select
 from base
 {% endmacro %}
 
+{#- getting rid off window functions all together, because Trino may have problems with spilll to disk when windows become to large -#}
+
 {% macro deduplicate_binded1(table_,column_,source_='dbo',filter_=' 1=1' ) %}
 
 
@@ -102,7 +104,7 @@ select
 from base
 {% endmacro %}
 
-{#- variant suggested by Philip usin explicit join, works on very large tables-#}
+{#- variant using explicit join -#}
 {%- macro deduplicate_binded2(table_,column_,source_='dbo',filter_=' 1=1' ) -%}
 
 with point_in_time as (

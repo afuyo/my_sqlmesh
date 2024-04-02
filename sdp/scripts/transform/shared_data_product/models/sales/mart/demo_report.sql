@@ -29,8 +29,9 @@ with base as (
     lag(revenue_impact) over(partition by activity,product order by ts desc) as next_revenue,
     lag(revenue_impact) over(partition by activity,product order by ts ) as prev_revenue
 
-  from {{ ref('int_product_activity3') }}
-  where product = '6530000967235'
+  from {{ ref('int_product_activity') }}
+  --where product = '6530000967235'
+  where product = '6055003903894'
 
 ), base_json as (
 select

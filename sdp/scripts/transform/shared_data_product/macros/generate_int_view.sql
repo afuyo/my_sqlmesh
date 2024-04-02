@@ -38,6 +38,7 @@ final as (
 
 {% set columns = get_renamed_columns(table_) %}
 
+
 with source as (
 select * from {{ref('int_'+table_)}}
 
@@ -47,7 +48,6 @@ renamed as(
 select
      {% for col in columns %}
           {{col[0]}} as {{col[1]}}
-
           {%- if not loop.last %},
           {% endif -%}
 

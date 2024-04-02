@@ -15,7 +15,7 @@
         table_="jt_insuranceagreement_premium",
         column_=['premium','insuranceagreement'],
         source_="dbo",
-        filter_="  1=1"
+        filter_="  from_unixtime(kafka_timestamp/1000) > cast('2022-07-01 00:00' as timestamp) "
      )
        }}
 
