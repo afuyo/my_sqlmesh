@@ -5,9 +5,9 @@ metadata:
 spec:
   gql: '
   {
-    Coverage(where:{txMetaSource: {_in : ["TOSCA","PMS"]}} )
+    Coverage(where: {_and: [{txMetaSource: {_in : ["TOSCA","PMS"]}}, {txMetaChange: {_neq: "Delete"}}]})
   {
-     agreementBaseKey
+    agreementBaseKey
     effectivePeriodEnd
     effectivePeriodStart
     CoverageSpecification_IsBasedOnSpecificationId
@@ -26,31 +26,6 @@ spec:
     txPrimaryKey
     txTypeCode
     version
-    StructuralComponent_IncludingAgreementBase {
-    agreementBaseKey
-    governingPlacePlaceKey
-    id
-    identifier
-    includingAgreementBaseAgreementBaseKey
-    InsuranceAgreement_IncludingAgreementBaseId
-    StructuralComponentSpecification_IsBasedOnSpecificationId
-    StructuralComponent_IncludingAgreementBaseId
-    typeName
-    txMetaChange
-    txMetaSource
-    txMetaSourceKey
-    txMetaStartEventTime
-    txMetaLoadTime
-    txPrimaryKey
-    txTypeCode
-
-      StructuralComponent_IncludingAgreementBase {
-        id
-         StructuralComponentSpecification_IsBasedOnSpecificationId
-        InsuranceAgreement_IncludingAgreementBaseId
-
-      }
-    }
   }
 }
     '

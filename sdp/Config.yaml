@@ -19,6 +19,7 @@ spec:
         - name: productassociation24w06
         - name: productspecification24w06
         - name: txagreementadministrativeactivity2
+        - name: structuralcomponent24w06
         #claim
         - name: activitydependency24w06
         - name: activitystatus24w06
