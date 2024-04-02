@@ -18,8 +18,8 @@ spec:
         - name: limitspecification24w06
         - name: productassociation24w06
         - name: productspecification24w06
-        - name: structuralcomponent24w06
         - name: txagreementadministrativeactivity2
+        - name: structuralcomponent24w06
         #claim
         - name: activitydependency24w06
         - name: activitystatus24w06
@@ -29,7 +29,7 @@ spec:
         - name: claimactivity24w06
         - name: claimcoverage24w06
         - name: claimstatus24w06
-        - name: goal24w06 
+        - name: goal24w06
         - name: lossnotification24w06
         - name: lossoccurrence24w06
         - name: txclaimcoveragespecification24w06
@@ -40,6 +40,8 @@ spec:
         - name: txclaimprovisiontransaction24w06
         - name: txdocumentstatus24w06
         - name: txfreetext24w06
+        #customer
+        - name: txsurvery24w06
         #party
         - name: assignedidentifier24w06
         - name: childorganization24w06
