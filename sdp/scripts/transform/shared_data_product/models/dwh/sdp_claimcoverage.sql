@@ -4,6 +4,7 @@
     )
 }}
 
+
 with claimcoverage as (
     select
     cast(claimcoverage_id as varchar(255)) claimcoverage_id,
@@ -31,16 +32,16 @@ with claimcoverage as (
     claim_payment,
     expense_reserve,
     cast(claim_assigned_group as varchar(255)) claim_assigned_group,
-    cast(losscause_typecode as varchar(255)) losscause_typecode,
-    cast(losscause_name as varchar(255)) losscause_name,
-    cast(losscausereason_typecode as varchar(255)) losscausereason_typecode,
-    cast(losscausereason_name as varchar(255)) losscausereason_name,
-    cast(losstype_typecode as varchar(255)) losstype_typecode,
-    cast(losstype_name as varchar(255)) losstype_name,
-    cast(accidenttype_typecode as varchar(255)) accidenttype_typecode,
-    cast(accidenttype_name as varchar(255)) accidenttype_name,
-    cast(claimtier_typecode as varchar(255)) claimtier_typecode,
-    cast(claimtier_name as varchar(255)) claimtier_name,
+    cast(loss_cause_typecode as varchar(255)) loss_cause_typecode,
+    cast(loss_cause_name as varchar(255)) loss_cause_name,
+    cast(loss_cause_reason_typecode as varchar(255)) loss_cause_reason_typecode,
+    cast(loss_cause_reason_name as varchar(255)) loss_cause_reason_name,
+    cast(loss_type_typecode as varchar(255)) loss_type_typecode,
+    cast(loss_type_name as varchar(255)) loss_type_name,
+    cast(accident_type_typecode as varchar(255)) accident_type_typecode,
+    cast(accident_type_name as varchar(255)) accident_type_name,
+    cast(claim_tier_typecode as varchar(255)) claim_tier_typecode,
+    cast(claim_tier_name as varchar(255)) claim_tier_name,
     cast(coverage_id as varchar(255)) coverage_id,
     cast(coverage_effectiveperiodstart as timestamp(3)) coverage_effectiveperiodstart,
     cast(coverage_effectiveperiodend as timestamp(3)) coverage_effectiveperiodend,

@@ -4,10 +4,10 @@
     )
 }}
 
-with int_claim_stp_classification as (
+with int_claim_stp_assessment as (
     select
     *
-    from {{ ref('int_claim_stp_classification') }}    
+    from {{ ref('int_claim_stp_assessment') }}    
 
 ), int_claim_automation_degree as (
     select
