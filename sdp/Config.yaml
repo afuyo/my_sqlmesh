@@ -41,7 +41,7 @@ spec:
         - name: txdocumentstatus24w06
         - name: txfreetext24w06
         #customer
-        - name: txsurvery24w06
+        - name: txsurvey24w06
         #party
         - name: assignedidentifier24w06
         - name: childorganization24w06
