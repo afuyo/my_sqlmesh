@@ -38,11 +38,6 @@ spec:
     	txTypeCode
     	typeName
     }
-    StructuralComponent_IncludedAgreementComponent
-    {
-      id
-    }
-
     ProductSpecification_IsBasedOnSpecificationId
     purposeCode
     typeName
