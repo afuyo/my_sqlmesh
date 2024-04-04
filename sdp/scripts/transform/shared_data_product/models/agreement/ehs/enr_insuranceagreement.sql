@@ -28,9 +28,9 @@ models:
               to_field: enr_jt_insuranceagreement_txagreementidentifier.jt_insuranceagreement_fk
             #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
     #  predicate:
-     #   - field: enr_premium.premium_typename
+     #   - field: enr_identifier_insuranceagreement.typename
       #    exp: 'in' #optional; default '='; '=','<>','>','>'
-       #   value: "('Policy_Level_Coverage_Net_Premium','HELÅRLIG-IALT-PRM')"
+       #   value: "('PREPOLICY','POLICY')"
 {% endset %}
 {% set yaml_dict = fromyaml(yaml_string) %}
 
