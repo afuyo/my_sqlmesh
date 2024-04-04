@@ -1,0 +1,35 @@
+MODEL (
+  name sqlmesh_example.assert_agreement_ident,
+  kind FULL,
+  grain agreement_id,
+
+);
+
+with agreement as (
+
+    select
+        id as agreement_id,
+        meta_load_dts as agreement_ts,
+        identifier as agreement_identifier,
+        typename as agreement_typename,
+        'z' as z1
+    from iceberg.sdp.stg_insuranceagreement_all3
+    where typename <> 'MASTER'
+
+), ident as (
+
+    select
+        insuranceagreement,
+        txagreementidentifier,
+        meta_load_dts as ident_ts,
+    from iceberg.sdp.stg_jt_insuranceagreement_txagreementidentifier
+), final as (
+
+    select
+        agreement.*,
+        ident.*,
+    from agreement
+    left join ident
+    on agreement.agreement_id = ident.insuranceagreement
+
+) select * from final
