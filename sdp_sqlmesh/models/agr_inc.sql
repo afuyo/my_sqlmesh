@@ -12,7 +12,7 @@ SELECT
     txagreementidentifier ,
     cnt,
     kafka_timestamp,
-    'z' as z1,
+    'z' as z,
     cast(from_unixtime(kafka_timestamp/1000) as timestamp(6))as meta_load_dts,
 FROM
     sqlmesh_example.agr_seed
