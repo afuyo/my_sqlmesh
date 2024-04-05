@@ -13,10 +13,10 @@ with rtp_claim_activity as (
     cast(activity as varchar(255)) activity,
     cast(anonymous_claim_id as varchar(255)) anonymous_claim_id,
     cast(_source_eventtype as varchar(255)) _source_eventtype,
-    cast(revenue_impact as varchar(255)) revenue_impact,
+    revenue_impact,
     cast(activity_occurrence as varchar(255)) activity_occurrence,
     cast(activity_repeated_at as timestamp(3)) activity_repeated_at,
-    cast(feature_json as varchar(3000)) feature_json
+    cast(feature_json as varchar(2000)) feature_json
     from {{ ref('rpt_claim_activity') }}
 
 ), final as (
