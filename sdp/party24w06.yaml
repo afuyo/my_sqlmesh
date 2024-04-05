@@ -7,7 +7,6 @@ spec:
     {
   Party
   {
-    AssignedIdentifier_IdentifyingAssignedIdentifierId
     id
     creationDateTime
     partyKey
@@ -21,7 +20,6 @@ spec:
     txMetaStartEventTime
     txMetaLoadTime
     txPrimaryKey
-    AssignedIdentifier_IdentifyingAssignedIdentifierId
   }
 }
   '

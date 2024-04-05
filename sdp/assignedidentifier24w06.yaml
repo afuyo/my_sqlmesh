@@ -12,7 +12,6 @@ spec:
     assignorCode
     id
     identifier
-    Party_IdentifiedObjectId
     Party_IdentifiedObjectId{id}
     txMetaChange
     txMetaSource
