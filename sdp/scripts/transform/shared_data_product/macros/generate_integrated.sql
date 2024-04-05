@@ -125,10 +125,6 @@
 {% do dts_tables.append(base) %}
 
 
-{% for key, value in join_on_dict.items() %}
-
-{% endfor %}
-
 with {{base}} as (
     select
      {% for column_ in extract_values_from_list_of_dicts(get_renamed_columns(extract_last_segment(base))) %}
@@ -165,12 +161,14 @@ with {{base}} as (
     {% for key, value in join_on_dict.items() %}
         {{join_types_dict[key]}} join {{key}} on
 
+        {% for join_dict_item in value %}
 
-        {% for item in value %}
 
+            {% for key, value in join_dict_item.items() -%}
 
-            {%- if not loop.first %} {{item.operator}} {% endif %}
-            {{item.from_field}} {{item.exp}} {{item.to_field}}
+          {{value}}
+        {% endfor %}
+
 
          {% endfor %}
 
@@ -187,6 +185,7 @@ with {{base}} as (
             {% for key, value in predicate_dict.items() -%}
 
                 {{value}}
+
             {% endfor -%}
 
         {% endfor %}
@@ -238,10 +237,6 @@ select
 {% do dts_tables.append(base) %}
 
 
-{% for key, value in join_on_dict.items() %}
-
-{% endfor %}
-
 with {{base}} as (
     select
      {% for column_ in extract_values_from_list_of_dicts(get_renamed_columns(extract_last_segment(base))) %}
@@ -279,11 +274,14 @@ with {{base}} as (
         {{join_types_dict[key]}} join {{key}} on
 
 
-        {% for item in value %}
+     {% for join_dict_item in value %}
 
 
-            {%- if not loop.first %} {{item.operator}} {% endif %}
-            {{item.from_field}} {{item.exp}} {{item.to_field}}
+            {% for key, value in join_dict_item.items() -%}
+
+          {{value}}
+        {% endfor %}
+
 
          {% endfor %}
 
@@ -307,11 +305,13 @@ with {{base}} as (
 
 )
 
-select *
+select *,
+    '{{invocation_id}}' as invocation_id,
+    cast(current_timestamp as timestamp(6)) as invocation_dts
 from final_join
 
 {% if is_incremental() %}
-  where date_diff('day',meta_load_dts,current_date) <= 2
+  where date_diff('day',meta_load_dts,current_date) <= 10
       --date_diff('hour',meta_load_dts,current_timestamp) <= 2867
 {% endif %}
 

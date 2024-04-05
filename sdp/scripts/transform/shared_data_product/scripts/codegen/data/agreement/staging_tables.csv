@@ -1,13 +1,13 @@
 tab_name,predicate,dedup,column,unique_key
-coverage,,Y,"['id']",
-coveragespecification,,Y,"['id']",
-insuranceagreement," typename not in ('MASTER','POLICYHISTORY') and identifier  not like '%0000000000%' ",Y,"['id']",
-insuranceagreementstatus,,Y,"['id']",
-jt_insuranceagreement_premium,,Y,"['premium','insuranceagreement']","['premium','insuranceagreement']"
-jt_insuranceagreement_txagreementidentifier,,Y,"['insuranceagreement','txagreementidentifier']","['insuranceagreement','txagreementidentifier']"
-productassociation,,Y,"['id']",
-productspecification,,Y,"['id']",
-structuralcomponent,,Y,"['id']",
-premium,,Y,"['id']",
-txagreementadministrativeactivity,,Y,"['id']",
+coverage," from_unixtime(kafka_timestamp/1000) > cast('2022-07-01 00:00' as timestamp) and txmetasource='TOSCA'",Y,"['id']",
+coveragespecification," from_unixtime(kafka_timestamp/1000) > cast('2022-07-01 00:00' as timestamp) and txmetasource='TOSCA'",Y,"['id']",
+insuranceagreement,"  typename not in ('MASTER','POLICYHISTORY') and identifier  not like '%0000000000%' and from_unixtime(kafka_timestamp/1000) > cast('2022-07-01 00:00' as timestamp) and txmetasource='TOSCA' ",Y,"['id']",
+insuranceagreementstatus," from_unixtime(kafka_timestamp/1000) > cast('2022-07-01 00:00' as timestamp) and txmetasource='TOSCA'",Y,"['id']",
+jt_insuranceagreement_premium," from_unixtime(kafka_timestamp/1000) > cast('2022-07-01 00:00' as timestamp) ",Y,"['premium','insuranceagreement']","['premium','insuranceagreement']"
+jt_insuranceagreement_txagreementidentifier," txagreementidentifier <> 'TOSCA.AC:'",Y,"['insuranceagreement','txagreementidentifier']","['insuranceagreement','txagreementidentifier']"
+productassociation," from_unixtime(kafka_timestamp/1000) > cast('2022-07-01 00:00' as timestamp) and txmetasource='TOSCA'",Y,"['id']",
+productspecification," from_unixtime(kafka_timestamp/1000) > cast('2022-07-01 00:00' as timestamp) and txmetasource='TOSCA'",Y,"['id']",
+structuralcomponent," from_unixtime(kafka_timestamp/1000) > cast('2022-07-01 00:00' as timestamp) and txmetasource='TOSCA'",Y,"['id']",
+premium," from_unixtime(kafka_timestamp/1000) > cast('2022-07-01 00:00' as timestamp) and txmetasource='TOSCA'",Y,"['id']",
+txagreementadministrativeactivity," from_unixtime(kafka_timestamp/1000) > cast('2022-07-01 00:00' as timestamp) and txmetasource='TOSCA' and typename not in ('DOPA','DOPP') ",Y,"['id']",
 txagreementidentifier,,Y,"['id']",

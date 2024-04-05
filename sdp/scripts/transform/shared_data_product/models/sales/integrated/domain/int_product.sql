@@ -5,48 +5,20 @@
     config
     (
         materialized = 'table',
+        properties = {
+                    "partitioning": "ARRAY['month(meta_load_dts)']",
+                    "sorted_by": "ARRAY['meta_load_dts']"
+                            }
     )
 }}
--- depends_on: {{ ref('all_cols_renamed') }}
 
 
-{% set column_metadata =  {
-    'calculate_date_add': {
-        'function': calculate_date_add,
-        'arguments': ['product_nr', 'meta_load_dts'],
-        'alias': 'product_ts'
-    }
 
-} %}
+with base as (
 
-{% set yaml_string %}
-version: 2
-models:
-  - name: enr_insuranceagreement
-    meta:
-      hidden: false
-      transformations: true
-      # these joins are only to demonstrate the possibilities; the stg models will be hidden in BI tool;
-      joins:
-        - to: enr_txagreementadministrativeactivity
-          type: left #inner, left, right, full
-          join_on: #allows for multiple columns
-            - from_field:  enr_insuranceagreement.insuranceagreement_id
-              exp: '=' #optional; default '='; '=','<>'
-              to_field: enr_txagreementadministrativeactivity.insuranceagreement_fk
-            #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
-        - to: enr_insuranceagreementstatus
-          type: left
-          join_on:
-            - from_field: enr_insuranceagreement.insuranceagreement_id
-              exp: '='
-              to_field: enr_insuranceagreementstatus.insuranceagreementstatus_id
-      predicate:
-        - field: enr_insuranceagreement.txmetasource
-          exp: '=' #optional; default '='; '=','<>','>','>'
-          value: "'TOSCA'"
-
-{% endset %}
-{% set yaml_dict = fromyaml(yaml_string) %}
-
-{{create_joins(yaml_dict,column_metadata)}}
+  select * from {{ ref('int_pol_product') }}
+ -- where product_nr in ('6530000967235','6055003903894')
+  union all
+  select * from {{ ref('int_prepol_product') }}
+  --where product_nr in ('6530000967235','6055003903894')
+) select * from base

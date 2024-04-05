@@ -8,20 +8,12 @@ spec:
   StructuralComponent(where: {txMetaSource: {_in : ["TOSCA","PMS"]}})
   {
     agreementBaseKey
-    Coverage_IncludedAgreementComponent{id}
     governingPlacePlaceKey
     id
     identifier
     includingAgreementBaseAgreementBaseKey
     InsuranceAgreement_IncludingAgreementBaseId
-    StructuralComponent_IncludedAgreementComponent
-    {
-      id
-      Coverage_IncludedAgreementComponent{id}
-
-    }
     StructuralComponentSpecification_IsBasedOnSpecificationId
-    StructuralComponent_IncludingAgreementBaseId
     typeName
     txMetaChange
     txMetaSource
