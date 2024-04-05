@@ -68,6 +68,7 @@ with int_claim_activity as (
     awd.end_ts,
     awd.activity_duration_sec,
     coalesce(amad.average_duration_sec,0) as equivalent_duration_sec,
+    json_extract_scalar(feature_json, '$.activity_impact_level') as activity_impact_level,
     json_extract_scalar(awd.feature_json, '$.claim_source') as claim_source,
     cast(json_extract_scalar(awd.feature_json, '$.claim_number_of_exposures') as bigint) as claim_number_of_exposures,
     json_extract_scalar(awd.feature_json, '$.line_of_business') as line_of_business,

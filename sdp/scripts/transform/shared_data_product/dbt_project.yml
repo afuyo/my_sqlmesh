@@ -85,7 +85,7 @@ models:
             - 'mart'
     dwh:
       +materialized: table
-      +schema: no_rep_srno
+      +schema: sdp_access
       +pre-hook:
           - "{{ session_retry_policy() }}"
       +tags:
