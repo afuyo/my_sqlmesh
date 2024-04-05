@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
 {
-  PartyRoleInActivity(where: {txMetaSource: {_eq: "GWNO"}}) {
+  PartyRoleInActivity(where: {txMetaSource: {_in: ["GWNO", "GWDK"]}}) {
     basicDataCompleteCode
     creationDateTime
     creationDateTimeLocal
