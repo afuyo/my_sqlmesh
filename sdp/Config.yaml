@@ -21,11 +21,11 @@ spec:
         - name: txagreementadministrativeactivity2
         - name: structuralcomponent24w06
         #claim
-        #- name: activitydependency24w06
-        #- name: activitystatus24w06
-        #- name: category24w06
-        #- name: categorymembership24w06
-        #- name: claim24w06
+        - name: activitydependency24w06
+        - name: activitystatus24w06
+        - name: category24w06
+        - name: categorymembership24w06
+        - name: claim24w06
         - name: claimactivity24w06
         - name: claimcoverage24w06
         - name: claimstatus24w06
