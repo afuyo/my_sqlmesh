@@ -25,7 +25,6 @@ spec:
     txMetaStartEventTime
     txPrimaryKey
   }
-
 }
   '
   mode: versioned

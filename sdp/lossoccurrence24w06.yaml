@@ -7,7 +7,6 @@ spec:
 {
   LossOccurrence(where: {txMetaSource: {_in: ["GWNO", "GWDK", "PMS"]}})
   {
-
     creationDateTime
     creationDateTimeLocal
     dateTime

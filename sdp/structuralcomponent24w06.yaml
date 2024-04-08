@@ -24,6 +24,5 @@ spec:
     txTypeCode
   }
 }
-
   '
   mode: versioned

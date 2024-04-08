@@ -120,6 +120,5 @@ spec:
     Claim_UtilizingClaimBaseId
   }
 }
-
     '
   mode: versioned

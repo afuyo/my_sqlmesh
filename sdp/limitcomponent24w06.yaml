@@ -27,7 +27,6 @@ spec:
     valuationCode
     Coverage_IncludingAgreementBaseId
     LimitSpecification_IsBasedOnSpecificationId
-
   }
 }
   '

@@ -19,7 +19,6 @@ spec:
     txMetaStartEventTime
     txMetaLoadTime
     txPrimaryKey
-
   }
 }
   '
