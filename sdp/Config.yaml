@@ -13,12 +13,12 @@ spec:
         - name: coverage24w06
         - name: coveragespecification24w06
         - name: insuranceagreement24w06
-        - name: insuranceagreementstatus24w06
-        - name: limitcomponent24w06
-        - name: limitspecification24w06
+        #- name: insuranceagreementstatus24w06
+        #- name: limitcomponent24w06
+        #- name: limitspecification24w06
         - name: productassociation24w06
         - name: productspecification24w06
-        - name: txagreementadministrativeactivity2
+        #- name: txagreementadministrativeactivity2
         - name: structuralcomponent24w06
         #claim
         - name: activitydependency24w06
@@ -41,7 +41,7 @@ spec:
         - name: txdocumentstatus24w06
         - name: txfreetext24w06
         #customer
-        - name: txsurvey24w06
+        #- name: txsurvey24w06
         #party
         - name: assignedidentifier24w06
         - name: childorganization24w06
@@ -56,7 +56,7 @@ spec:
         - name: person24w06
         - name: partyroleinactivity24w06
         #raw
-        - name: txraw24w06
+        #- name: txraw24w06
     credentialsFromSecret:
       name: subscription-strimzi
   unstableTrinoConfig:
