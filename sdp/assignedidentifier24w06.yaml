@@ -20,7 +20,6 @@ spec:
     txPrimaryKey
     typeName
   }
-
 }
   '
   mode: versioned
