@@ -10,53 +10,53 @@ spec:
     topics:
       fromSubscription:
         # agreement
-        - name: coverage24w06
-        - name: coveragespecification24w06
-        - name: insuranceagreement24w06
-        - name: insuranceagreementstatus24w06
-        - name: limitcomponent24w06
-        - name: limitspecification24w06
-        - name: productassociation24w06
-        - name: productspecification24w06
-        - name: txagreementadministrativeactivity2
-        - name: structuralcomponent24w06
+        #- name: coverage24w06
+        #- name: coveragespecification24w06
+        #- name: insuranceagreement24w06
+        #- name: insuranceagreementstatus24w06
+        #- name: limitcomponent24w06
+        #- name: limitspecification24w06
+        #- name: productassociation24w06
+        #- name: productspecification24w06
+        #- name: txagreementadministrativeactivity2
+        #- name: structuralcomponent24w06
         #claim
-        - name: activitydependency24w06
-        - name: activitystatus24w06
-        - name: category24w06
-        - name: categorymembership24w06
+        #- name: activitydependency24w06
+        #- name: activitystatus24w06
+        #- name: category24w06
+        #- name: categorymembership24w06
         - name: claim24w06
-        - name: claimactivity24w06
-        - name: claimcoverage24w06
-        - name: claimstatus24w06
-        - name: goal24w06
-        - name: lossnotification24w06
-        - name: lossoccurrence24w06
-        - name: txclaimcoveragespecification24w06
-        - name: txclaimprovisionspecification24w06
-        - name: txclaimprovisionsummary24w06
-        - name: document24w06
-        - name: lossadjustmentcaseassessment24w06
-        - name: txclaimprovisiontransaction24w06
-        - name: txdocumentstatus24w06
-        - name: txfreetext24w06
+        #- name: claimactivity24w06
+        #- name: claimcoverage24w06
+        #- name: claimstatus24w06
+        #- name: goal24w06
+        #- name: lossnotification24w06
+        #- name: lossoccurrence24w06
+        #- name: txclaimcoveragespecification24w06
+        #- name: txclaimprovisionspecification24w06
+        #- name: txclaimprovisionsummary24w06
+        #- name: document24w06
+        #- name: lossadjustmentcaseassessment24w06
+        #- name: txclaimprovisiontransaction24w06
+        #- name: txdocumentstatus24w06
+        #- name: txfreetext24w06
         #customer
-        - name: txsurvey24w06
+        #- name: txsurvey24w06
         #party
         - name: assignedidentifier24w06
-        - name: childorganization24w06
-        - name: group24w06
-        - name: groupmember24w06
-        - name: groupmembership24w06
-        - name: organizationrelationship24w06
+        #- name: childorganization24w06
+        #- name: group24w06
+        #- name: groupmember24w06
+        #- name: groupmembership24w06
+        #- name: organizationrelationship24w06
         - name: party24w06
-        - name: partyname24w06
-        - name: partyroleinagreement24w06
-        - name: partyroleinclaim24w06
-        - name: person24w06
-        - name: partyroleinactivity24w06
+        #- name: partyname24w06
+        #- name: partyroleinagreement24w06
+        #- name: partyroleinclaim24w06
+        #- name: person24w06
+        #- name: partyroleinactivity24w06
         #raw
-        - name: txraw24w06
+        #- name: txraw24w06
     credentialsFromSecret:
       name: subscription-strimzi
   unstableTrinoConfig:
