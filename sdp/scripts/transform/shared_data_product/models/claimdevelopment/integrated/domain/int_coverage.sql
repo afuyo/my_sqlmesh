@@ -10,7 +10,7 @@ with object as (
     structuralcomponent_identifier object_identifier,
     structuralcomponent_txmetachange object_txmetachange,
     structuralcomponent_txmetasource object_txmetasource,
-    structuralcomponent_txmetastarteventtime object_txmetastarteventtime,
+    --structuralcomponent_txmetastarteventtime object_txmetastarteventtime,
     structuralcomponent_typename object_typename,
     structuralcomponent_structuralcomponent_includingagreementbaseid object_includingagreementbaseid
     from {{ ref('enr_structuralcomponent') }}
@@ -24,7 +24,7 @@ with object as (
     structuralcomponent_identifier product_agreement_location_identifier,
     structuralcomponent_txmetachange product_agreement_txmetachange,
     structuralcomponent_txmetasource product_agreement_txmetasource,
-    structuralcomponent_txmetastarteventtime product_agreement_location_txmetastarteventtime,
+    --structuralcomponent_txmetastarteventtime product_agreement_location_txmetastarteventtime,
     structuralcomponent_typename product_agreement_location_typename,
     structuralcomponent_insuranceagreement_includingagreementbaseid
     from {{ ref('enr_structuralcomponent') }}

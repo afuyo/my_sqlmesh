@@ -13,7 +13,7 @@ with versionedagreement as (
     insuranceagreement_name versioned_insuranceagreement_name,
     insuranceagreement_txmetachange versioned_insuranceagreement_txmetachange,
     insuranceagreement_txmetasource versioned_insuranceagreement_txmetasource,
-    insuranceagreement_txmetastarteventtime versioned_insuranceagreement_txmetastarteventtime,
+    --insuranceagreement_txmetastarteventtime versioned_insuranceagreement_txmetastarteventtime,
     insuranceagreement_typename versioned_insuranceagreement_typename,
     insuranceagreement_version versioned_insuranceagreement_version
     from {{ ref('enr_insuranceagreement') }}
@@ -33,7 +33,7 @@ with versionedagreement as (
     insuranceagreement_productspecification_isbasedonspecificationid productspecification_isbasedonspecificationid,
     insuranceagreement_txmetachange product_insuranceagreement_txmetachange,
     insuranceagreement_txmetasource product_insuranceagreement_txmetasource,
-    insuranceagreement_txmetastarteventtime product_insuranceagreement_txmetastarteventtime,
+    --insuranceagreement_txmetastarteventtime product_insuranceagreement_txmetastarteventtime,
     insuranceagreement_typename product_insuranceagreement_typename,
     insuranceagreement_version product_insuranceagreement_version
     from {{ ref('enr_insuranceagreement') }}
