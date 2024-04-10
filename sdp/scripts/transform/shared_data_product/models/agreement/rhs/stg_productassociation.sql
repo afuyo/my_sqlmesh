@@ -15,7 +15,7 @@
         table_="productassociation",
         column_=['id'],
         source_="dbo",
-        filter_="  from_unixtime(kafka_timestamp/1000) > cast('2022-07-01 00:00' as timestamp) and txmetasource='TOSCA'"
+        filter_="  1=1"
      )
        }}
 

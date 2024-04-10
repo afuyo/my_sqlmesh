@@ -10,10 +10,10 @@
                 }
     ) }}
 
-{{ deduplicate_binded
+{{ deduplicate_binded1
     (
         table_="claim",
-        column_="id",
+        column_=['id'],
         source_="dbo",
         filter_="  lossoccurrence_initiatinglossoccurrenceid is not null and txmetasource is not null"
      )
