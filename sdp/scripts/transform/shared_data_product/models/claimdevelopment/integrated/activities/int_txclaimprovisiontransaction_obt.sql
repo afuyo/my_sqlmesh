@@ -48,12 +48,12 @@ models:
             #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping            
       predicate:
         - field: enr_txclaimprovisiontransaction.txclaimprovisiontransaction_txmetasource
-          exp: '=' #optional; default '='; '=','<>','>','>'
-          value: "'GWNO'"
+          exp: 'in' #optional; default '='; '=','<>','>','>'
+          value: "('GWNO','GWDK')"
           optional: 'AND'
         - field: enr_claimstatus.claimstatus_txmetasource
           exp: 'in' #optional; default '='; '=','<>','>','>'
-          value: "('GWNO','PMS')"
+          value: "('GWNO','GWDK')"
           optional: 'AND'          
         - field: enr_txclaimprovisiontransaction.txclaimprovisiontransaction_txmetachange
           exp: '<>' #optional; default '='; '=','<>','>','>'

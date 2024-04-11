@@ -8,7 +8,7 @@ with txclaimprovisionsummary as (
     select
     *
     from {{ ref('enr_txclaimprovisionsummary') }}
-    where txclaimprovisionsummary_txmetasource in ('PMS','GWNO')
+    where txclaimprovisionsummary_txmetasource in ('PMS','GWDK','GWNO')
     and txclaimprovisionsummary_txmetachange != 'Delete'
 
 ), txclaimprovisionspecification as (

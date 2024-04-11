@@ -28,11 +28,11 @@ models:
       predicate:
         - field: enr_categorymembership.categorymembership_txmetasource
           exp: 'in' #optional; default '='; '=','<>','>','>'
-          value: "('GWNO', 'PMS')"
+          value: "('GWNO', 'GWDK', 'PMS')"
           optional: 'AND'
         - field: enr_category.category_txmetasource
           exp: 'in' #optional; default '='; '=','<>','>','>'
-          value: "('GWNO', 'PMS')"
+          value: "('GWNO', 'GWDK', 'PMS')"
           optional: 'AND'
         - field: enr_categorymembership.categorymembership_txmetachange
           exp: '<>' #optional; default '='; '=','<>','>','>'

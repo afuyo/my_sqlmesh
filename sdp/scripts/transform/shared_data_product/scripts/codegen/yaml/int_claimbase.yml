@@ -29,19 +29,19 @@ models:
       predicate:
         - field: enr_lossnotification.lossnotification_txmetasource
           exp: 'in' #optional; default '='; '=','<>','>','>'
-          value: "('GWNO','PMS')"
+          value: "('GWNO','GWDK', 'PMS')"
           optional: 'AND'
         - field: enr_lossoccurrence.lossoccurrence_txmetasource
           exp: 'in' #optional; default '='; '=','<>','>','>'
-          value: "('GWNO','PMS')"
+          value: "('GWNO','GWDK', 'PMS')"
           optional: 'AND'
         - field: enr_claim.claim_txmetasource
           exp: 'in' #optional; default '='; '=','<>','>','>'
-          value: "('GWNO','PMS')"
+          value: "('GWNO','GWDK', 'PMS')"
           optional: 'AND'
         - field: enr_claimstatus.claimstatus_txmetasource
           exp: 'in' #optional; default '='; '=','<>','>','>'
-          value: "('GWNO','PMS')"
+          value: "('GWNO','GWDK', 'PMS')"
           optional: 'AND'
         - field: enr_lossnotification.lossnotification_txmetachange
           exp: '<>' #optional; default '='; '=','<>','>','>'

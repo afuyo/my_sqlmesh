@@ -48,8 +48,8 @@ models:
             #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
       predicate:
         - field: enr_partyroleinclaim.partyroleinclaim_txmetasource
-          exp: '=' #optional; default '='; '=','<>','>','>'
-          value: "'GWNO'"
+          exp: 'in' #optional; default '='; '=','<>','>','>'
+          value: "('GWNO','GWDK', 'PMS')"
           optional: 'AND'          
         - field: enr_partyroleinclaim.partyroleinclaim_txmetachange
           exp: '<>' #optional; default '='; '=','<>','>','>'

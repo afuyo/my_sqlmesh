@@ -8,7 +8,7 @@ with enr_claim as (
     select
     *
     from {{ ref('enr_claim') }}
-    where claim_txmetasource in ('PMS','GWNO')
+    where claim_txmetasource in ('PMS','GWDK','GWNO')
     and claim_txmetachange <> 'Delete'
 
 ), int_partyroleinclaim_obt as (

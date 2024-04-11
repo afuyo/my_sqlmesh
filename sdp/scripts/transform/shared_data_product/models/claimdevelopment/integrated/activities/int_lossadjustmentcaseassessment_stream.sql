@@ -75,7 +75,7 @@ with int_lossadjustmentcaseassessment as (
     claim_id,
     count(*) as number_of_claimcoverages
     from {{ ref('int_claimcoverage') }}
-    where claim_source = 'GWNO'
+    where claim_source in ('GWNO','GWDK')
     and claimcoverage_id is not null
     group by 1    
 

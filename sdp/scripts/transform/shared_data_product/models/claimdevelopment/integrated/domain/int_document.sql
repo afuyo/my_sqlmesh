@@ -34,8 +34,8 @@ models:
             #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
       predicate:
         - field: enr_document.document_txmetasource
-          exp: '=' #optional; default '='; '=','<>','>','>'
-          value: "'GWNO'"
+          exp: 'in' #optional; default '='; '=','<>','>','>'
+          value: "('GWNO','GWDK')"
           optional: 'AND'
         - field: enr_document.document_txmetachange
           exp: '<>' #optional; default '='; '=','<>','>','>'

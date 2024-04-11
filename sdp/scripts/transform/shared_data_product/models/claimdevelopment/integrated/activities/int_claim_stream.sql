@@ -25,7 +25,7 @@ with int_claimbase as (
     claim_id,
     claim_lossoccurrence_initiatinglossoccurrenceid
     from {{ ref('int_claimbase') }}
-    where claim_source = 'GWNO'
+    where claim_source in ('GWNO','GWDK')
 
 ), claimproduct as (
     select distinct
@@ -35,7 +35,7 @@ with int_claimbase as (
     productgroupspecification_productcode ,
     productgroupspecification_name 
     from {{ ref('int_claimcoverage') }}
-    where claim_source = 'GWNO'
+    where claim_source in ('GWNO','GWDK')
     and productgroupspecification_productcode is not null
 
 ), int_lossoccurrencecategories as (
@@ -63,7 +63,7 @@ with int_claimbase as (
     claim_id,
     count(*) as number_of_claimcoverages
     from {{ ref('int_claimcoverage') }}
-    where claim_source = 'GWNO'
+    where claim_source in ('GWNO','GWDK')
     and claimcoverage_id is not null
     group by 1
 
