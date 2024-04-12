@@ -17,13 +17,15 @@ with enr_insuranceagreement  as (
     *
     from {{ ref('int_partyroleinagreement_obt') }}
     -- Captures only the Owner role from partyroleinagreement
-    where partyroleinagreement_partyroleinagreementkind = 'Owner'
+    where partyroleinagreement_partyroleinagreementkind = 'Agreement Holder'
+    --where partyroleinagreement_partyroleinagreementkind = 'Owner'
     and jt_assignedidentifier_party_assignedidentifier like 'KN.VN_KUNDENR%'
 
 ), final as (
     select
     enr_insuranceagreement.insuranceagreement_id,
-    int_partyroleinagreement_obt.partyroleinagreement_typename,
+    --int_partyroleinagreement_obt.partyroleinagreement_typename,
+    int_partyroleinagreement_obt.partyroleinagreement_partyroleinagreementkind,
     int_partyroleinagreement_obt.party_partykind,
     int_partyroleinagreement_obt.partyname_fullname,
     int_partyroleinagreement_obt.partyname_givenname,

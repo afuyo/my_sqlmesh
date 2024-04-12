@@ -12,7 +12,7 @@ with sc_productagreementlocation as (
     structuralcomponent_txmetasource product_agreement_txmetasource,
     --structuralcomponent_txmetastarteventtime product_agreement_location_txmetastarteventtime,
     structuralcomponent_typename product_agreement_location_typename,
-    structuralcomponent_insuranceagreement_includingagreementbaseid
+    structuralcomponent_includingagreementbaseagreementbasekey
     from {{ ref('enr_structuralcomponent') }}
     where structuralcomponent_typename = 'PRODUCT AGREEMENT LOCATION'
     and structuralcomponent_txmetasource = 'PMS'

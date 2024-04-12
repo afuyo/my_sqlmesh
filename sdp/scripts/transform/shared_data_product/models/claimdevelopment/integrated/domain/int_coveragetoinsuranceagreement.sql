@@ -43,19 +43,20 @@ with coverage as (
     versioned_insuranceagreement_effectiveperiodstart,
     versioned_insuranceagreement_identifier,
     versioned_insuranceagreement_version,
-    --partyroleinagreement_partyroleinagreementkind,
-    partyroleinagreement_typename,
+    partyroleinagreement_partyroleinagreementkind,
+    --partyroleinagreement_typename,
     --party_id,
     --partyname_txmetasource,
     partyname_givenname,
     partyname_surname,
     partyname_fullname,
-    assignedidentifier_identifier
+    assignedidentifier_identifier,
+    versioned_insuranceagreement_id
     from
     coverage
     left join
     insuranceagreement
-    on coverage.structuralcomponent_insuranceagreement_includingagreementbaseid = insuranceagreement.product_insuranceagreement_id
+    on coverage.structuralcomponent_includingagreementbaseagreementbasekey = insuranceagreement.product_insuranceagreement_id
     left join
     insuranceagreementrole_owner
     on insuranceagreement.versioned_insuranceagreement_id = insuranceagreementrole_owner.insuranceagreement_id
