@@ -55,7 +55,6 @@ with claimcoverage as (
     versioned_insuranceagreement_version insuranceagreement_version,
     {{ convert_string_to_timestamp('versioned_insuranceagreement_effectiveperiodstart') }} as insuranceagreement_effectiveperiodstart,
     {{ convert_string_to_timestamp('versioned_insuranceagreement_effectiveperiodend') }} as insuranceagreement_effectiveperiodend,
-    partyroleinagreement_typename owner_typename,
     partyname_givenname owner_givenname,
     partyname_surname owner_surname,
     partyname_fullname owner_fullname,

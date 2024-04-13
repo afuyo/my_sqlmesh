@@ -16,7 +16,7 @@
 with int_claim_activity as (
     select
     *
-    from {{ ref('int_claim_activity') }}    
+    from {{ ref('int_claim_activity_no') }}
 
 ), claim_creation_info as (
 	-- Identify the create time for all claims, given by the activity 'Skadeopprettelse',

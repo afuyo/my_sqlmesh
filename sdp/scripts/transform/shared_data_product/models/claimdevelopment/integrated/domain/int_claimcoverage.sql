@@ -80,7 +80,7 @@ with claimcoveragebase as (
     coveragetoinsuranceagreement.versioned_insuranceagreement_version,
     coveragetoinsuranceagreement.versioned_insuranceagreement_effectiveperiodend,
     coveragetoinsuranceagreement.versioned_insuranceagreement_effectiveperiodstart,
-    coveragetoinsuranceagreement.partyroleinagreement_typename,
+    coveragetoinsuranceagreement.partyroleinagreement_partyroleinagreementkind,
     coveragetoinsuranceagreement.partyname_givenname,
     coveragetoinsuranceagreement.partyname_surname,
     coveragetoinsuranceagreement.partyname_fullname,

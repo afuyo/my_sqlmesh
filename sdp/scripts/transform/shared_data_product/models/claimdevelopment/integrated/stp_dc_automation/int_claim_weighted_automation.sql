@@ -7,7 +7,7 @@
 with int_claim_activity_duration as (
     select
     *
-    from {{ ref('int_claim_activity_duration') }}    
+    from {{ ref('int_claim_activity_duration') }}
 
 
 ), weighted_automation_fraction_components as (

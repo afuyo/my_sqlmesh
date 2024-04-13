@@ -56,7 +56,6 @@ with claimcoverage as (
     cast(insuranceagreement_version as varchar(255)) insuranceagreement_version,
     cast(insuranceagreement_effectiveperiodstart as timestamp(3)) insuranceagreement_effectiveperiodstart,
     cast(insuranceagreement_effectiveperiodend as timestamp(3)) insuranceagreement_effectiveperiodend,
-    cast(owner_typename as varchar(255)) owner_typename,
     cast(owner_givenname as varchar(255)) owner_givenname,
     cast(owner_surname as varchar(255)) owner_surname,
     cast(owner_fullname as varchar(255)) owner_fullname,
