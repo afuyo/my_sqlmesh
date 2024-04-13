@@ -30,7 +30,7 @@ with claimcoverage as (
     claim_reserve,
     claim_payment,
     expense_reserve,
-    group_name  claim_assigned_group,
+    claim_assigned_group claim_assigned_group,
     json_value(feature_json, 'strict $.loss_cause_typecode') as loss_cause_typecode,
     json_value(feature_json, 'strict $.loss_cause_name') as loss_cause_name,
     json_value(feature_json, 'strict $.loss_cause_reason_typecode') as loss_cause_reason_typecode,
