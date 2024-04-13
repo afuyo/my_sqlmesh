@@ -10,7 +10,6 @@ with sc_productagreementlocation as (
     structuralcomponent_identifier product_agreement_location_identifier,
     structuralcomponent_txmetachange product_agreement_txmetachange,
     structuralcomponent_txmetasource product_agreement_txmetasource,
-    --structuralcomponent_txmetastarteventtime product_agreement_location_txmetastarteventtime,
     structuralcomponent_typename product_agreement_location_typename,
     structuralcomponent_includingagreementbaseagreementbasekey
     from {{ ref('enr_structuralcomponent') }}

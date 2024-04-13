@@ -13,7 +13,6 @@ with versionedagreement as (
     insuranceagreement_name versioned_insuranceagreement_name,
     insuranceagreement_txmetachange versioned_insuranceagreement_txmetachange,
     insuranceagreement_txmetasource versioned_insuranceagreement_txmetasource,
-    --insuranceagreement_txmetastarteventtime versioned_insuranceagreement_txmetastarteventtime,
     insuranceagreement_typename versioned_insuranceagreement_typename,
     insuranceagreement_version versioned_insuranceagreement_version
     from {{ ref('enr_insuranceagreement') }}
@@ -33,7 +32,6 @@ with versionedagreement as (
     insuranceagreement_productspecification_isbasedonspecificationid productspecification_isbasedonspecificationid,
     insuranceagreement_txmetachange product_insuranceagreement_txmetachange,
     insuranceagreement_txmetasource product_insuranceagreement_txmetasource,
-    --insuranceagreement_txmetastarteventtime product_insuranceagreement_txmetastarteventtime,
     insuranceagreement_typename product_insuranceagreement_typename,
     insuranceagreement_version product_insuranceagreement_version
     from {{ ref('enr_insuranceagreement') }}
@@ -48,6 +46,7 @@ with versionedagreement as (
     productspecification_productcode
     from {{ ref('enr_productspecification') }}
     where productspecification_txmetasource = 'PMS'
+    and productspecification_typename = 'PRODUKTNR'
 
 ), productgroupspecification as (
     select
@@ -56,6 +55,7 @@ with versionedagreement as (
     productspecification_productcode productgroupspecification_productcode
     from {{ ref('enr_productspecification') }}
     where productspecification_txmetasource = 'PMS'
+    and productspecification_typename = 'PRODUKTGRUPPE'
 
 ), productassociation as (
     select
@@ -88,10 +88,10 @@ with versionedagreement as (
     on productagreement.productspecification_isbasedonspecificationid = productspecification.productspecification_id
     left join
     productassociation
-    on productspecification.productspecification_id = productassociation.productassociation_productspecification_associatedproductspecificationbaseid
+    on productspecification.productspecification_id = productassociation.productassociation_associatedproductspecificationbasespecificationkey
     left join
     productgroupspecification
-    on productassociation.productassociation_productspecification_includingproductspecificationbaseid = productgroupspecification.productgroupspecification_id
+    on productassociation.productassociation_includingproductspecificationbasespecificationkey = productgroupspecification.productgroupspecification_id
     left join
     versionedagreement
     on productagreement.product_insuranceagreement_includingagreementid = versionedagreement.versioned_insuranceagreement_id

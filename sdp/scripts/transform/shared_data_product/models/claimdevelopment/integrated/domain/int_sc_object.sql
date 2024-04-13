@@ -10,7 +10,6 @@ with sc_object as (
     structuralcomponent_identifier object_identifier,
     structuralcomponent_txmetachange object_txmetachange,
     structuralcomponent_txmetasource object_txmetasource,
-    --structuralcomponent_txmetastarteventtime object_txmetastarteventtime,
     structuralcomponent_typename object_typename,
     structuralcomponent_includingagreementbaseagreementbasekey object_includingagreementbaseagreementbasekey
     from {{ ref('enr_structuralcomponent') }}

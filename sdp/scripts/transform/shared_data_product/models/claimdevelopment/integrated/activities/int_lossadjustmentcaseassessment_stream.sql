@@ -42,7 +42,7 @@ with int_lossadjustmentcaseassessment as (
     productgroupspecification_name 
     from {{ ref('int_claimcoverage') }}
     where claim_source in ('GWNO', 'GWDK')
-    and productgroupspecification_productcode is not null
+    and productspecification_productcode is not null
 
 ), int_lossoccurrencecategories as (
     select

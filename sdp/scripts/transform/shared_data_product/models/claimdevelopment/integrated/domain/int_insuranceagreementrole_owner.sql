@@ -24,7 +24,6 @@ with enr_insuranceagreement  as (
 ), final as (
     select
     enr_insuranceagreement.insuranceagreement_id,
-    --int_partyroleinagreement_obt.partyroleinagreement_typename,
     int_partyroleinagreement_obt.partyroleinagreement_partyroleinagreementkind,
     int_partyroleinagreement_obt.party_partykind,
     int_partyroleinagreement_obt.partyname_fullname,
