@@ -88,10 +88,10 @@ with versionedagreement as (
     on productagreement.productspecification_isbasedonspecificationid = productspecification.productspecification_id
     left join
     productassociation
-    on productspecification.productspecification_id = productassociation.productassociation_associatedproductspecificationbasespecificationkey
+    on productspecification.productspecification_id = productassociation.productassociation_productspecification_associatedproductspecificationbaseid
     left join
     productgroupspecification
-    on productassociation.productassociation_includingproductspecificationbasespecificationkey = productgroupspecification.productgroupspecification_id
+    on productassociation.productassociation_productspecification_includingproductspecificationbaseid = productgroupspecification.productgroupspecification_id
     left join
     versionedagreement
     on productagreement.product_insuranceagreement_includingagreementid = versionedagreement.versioned_insuranceagreement_id
