@@ -19,6 +19,16 @@ with claimcoveragebase as (
     *
     from {{ ref('int_claimrole_assignedgroup') }}
 
+), claimrole_assigneduser as (
+    select
+    *
+    from {{ ref('int_claimrole_assigneduser') }}
+
+), claimrole_createuser as (
+    select
+    *
+    from {{ ref('int_claimrole_createuser') }}
+
 ), lossoccurrencecategories as (
     select
     *
@@ -59,10 +69,11 @@ with claimcoveragebase as (
     claimcoveragelevelamounts.claim_reserve,
     claimcoveragelevelamounts.claim_payment,
     claimcoveragelevelamounts.expense_reserve,
-    --claimrole_assignedgroup.partyroleinclaim_partyroleinclaimkind,
-    --claimrole_assignedgroup.partyroleinclaim_typename,
-    --claimrole_assignedgroup.party_partykind,
     claimrole_assignedgroup.partyname_fullname claim_assigned_group,
+    claimrole_assigneduser.partyname_fullname claim_assigned_user_fullname,
+    claimrole_assigneduser.assignedidentifier_identifier claim_assigned_user_username,
+    claimrole_createuser.partyname_fullname claim_create_user_fullname,
+    claimrole_createuser.assignedidentifier_identifier claim_create_user_username,
     '{'||lossoccurrencecategories.category_json||'}' as feature_json,
     coveragetoinsuranceagreement.coverage_id,
     coveragetoinsuranceagreement.coverage_identifier,
@@ -93,6 +104,13 @@ with claimcoveragebase as (
     left join
     claimrole_assignedgroup
     on claimcoveragebase.claim_id = claimrole_assignedgroup.claim_id
+    left join
+    claimrole_assigneduser
+    on claimcoveragebase.claim_id = claimrole_assigneduser.claim_id
+    left join
+    claimrole_createuser
+    on claimcoveragebase.claim_id = claimrole_createuser.claim_id
+
     left join
     lossoccurrencecategories
     on claimcoveragebase.lossoccurrence_id = lossoccurrencecategories.lossoccurrence_id
