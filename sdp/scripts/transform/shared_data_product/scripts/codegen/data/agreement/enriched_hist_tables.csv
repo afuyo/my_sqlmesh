@@ -1,8 +1,8 @@
 tab_name,config,historized,partition_key
 coverage,view,N,
 coveragespecification,view,N,
-insuranceagreement,view,N,
 insuranceagreementstatus,,,
+insuranceagreement,,,
 jt_insuranceagreement_premium,,,
 jt_insuranceagreement_txagreementidentifier,,,
 premium,,,
