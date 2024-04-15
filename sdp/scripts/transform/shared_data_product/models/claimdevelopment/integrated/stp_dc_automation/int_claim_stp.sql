@@ -87,7 +87,7 @@ with int_claim_stp_assessment as (
     json_extract_scalar(stp.feature_json, '$.loss_subcause_typecode') as accident_type_typecode,
     json_extract_scalar(stp.feature_json, '$.loss_subcause_name') as accident_type_name
     from
-    int_claim_stp_classification stp
+    int_claim_stp_assessment stp
     left join
     int_claim_automation_degree
     on stp.claim_number = int_claim_automation_degree.claim_number

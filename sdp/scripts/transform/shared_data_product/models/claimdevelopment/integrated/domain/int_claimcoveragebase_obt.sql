@@ -8,35 +8,35 @@ with enr_lossnotification as (
     select
     *
     from {{ ref('enr_lossnotification') }}
-    where lossnotification_txmetasource in ('GWNO','PMS')
+    where lossnotification_txmetasource in ('GWNO','GWDK','PMS')
     and lossnotification_txmetachange <> 'Delete'
 
 ), enr_lossoccurrence as (
     select
     *
     from {{ ref('enr_lossoccurrence') }}
-    where lossoccurrence_txmetasource in ('GWNO','PMS')
+    where lossoccurrence_txmetasource in ('GWNO','GWDK','PMS')
     and lossoccurrence_txmetachange <> 'Delete'
 
 ), enr_claim as (
     select
     *
     from {{ ref('enr_claim') }}
-    where claim_txmetasource in ('GWNO','PMS')
+    where claim_txmetasource in ('GWNO','GWDK','PMS')
     and claim_txmetachange <> 'Delete'
 
 ), enr_claimstatus as (
     select
     *
     from {{ ref('enr_claimstatus') }}
-    where claimstatus_txmetasource in ('GWNO','PMS')
+    where claimstatus_txmetasource in ('GWNO','GWDK','PMS')
     and claimstatus_txmetachange <> 'Delete'
 
 ), enr_claimcoverage as (
     select
     *
     from {{ ref('enr_claimcoverage') }}
-    where claimcoverage_txmetasource in ('GWNO','PMS')
+    where claimcoverage_txmetasource in ('GWNO','GWDK','PMS')
     and claimcoverage_txmetachange <> 'Delete'
 
 ), enr_txclaimcoveragespecification  as (

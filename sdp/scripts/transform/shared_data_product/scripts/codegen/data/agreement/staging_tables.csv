@@ -5,7 +5,7 @@ insuranceagreement,,Y,"['id']",
 insuranceagreementstatus,,Y,"['id']",
 jt_insuranceagreement_premium,,Y,"['premium','insuranceagreement']","['premium','insuranceagreement']"
 jt_insuranceagreement_txagreementidentifier," txagreementidentifier <> 'TOSCA.AC:'",Y,"['insuranceagreement','txagreementidentifier']","['insuranceagreement','txagreementidentifier']"
-productassociation,,Y,"['id']",
+productassociation," txmetasource is not null",Y,"['id']",
 productspecification,,Y,"['id']",
 structuralcomponent,,Y,"['id']",
 premium,,Y,"['id']",

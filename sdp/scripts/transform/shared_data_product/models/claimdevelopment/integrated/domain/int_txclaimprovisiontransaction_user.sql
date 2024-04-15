@@ -8,7 +8,7 @@ with enr_txclaimprovisiontransaction as (
     select
     *
     from {{ ref('enr_txclaimprovisiontransaction') }}
-    where txclaimprovisiontransaction_txmetasource = 'GWNO'
+    where txclaimprovisiontransaction_txmetasource in ('GWNO','GWDK')
     and txclaimprovisiontransaction_txmetachange <> 'Delete'
 
 ), int_partyroleinclaim_obt as (
@@ -18,6 +18,7 @@ with enr_txclaimprovisiontransaction as (
     -- Captures only the User role from partyroleinclaim
     where partyroleinclaim_typename = 'User'
     and jt_assignedidentifier_party_assignedidentifier like 'GWNO.CredentialID%'
+    or jt_assignedidentifier_party_assignedidentifier like 'GWDK.CredentialID%'
 
 ), final as (
     select

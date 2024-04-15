@@ -8,7 +8,7 @@ with enr_lossadjustmentcaseassessment as (
     select
     *
     from {{ ref('enr_lossadjustmentcaseassessment') }}
-    where lossadjustmentcaseassessment_txmetasource = 'GWNO'
+    where lossadjustmentcaseassessment_txmetasource in ('GWNO','GWDK')
     and lossadjustmentcaseassessment_txmetachange <> 'Delete'
 
 ), int_partyroleinactivity_obt as (
@@ -18,6 +18,7 @@ with enr_lossadjustmentcaseassessment as (
     -- Captures only the User role from partyroleinactvity
     where partyroleinactivity_typename = 'User'
     and jt_assignedidentifier_party_assignedidentifier like 'GWNO.CredentialID%'
+    or jt_assignedidentifier_party_assignedidentifier like 'GWDK.CredentialID%'
 
 ), final as (
     select

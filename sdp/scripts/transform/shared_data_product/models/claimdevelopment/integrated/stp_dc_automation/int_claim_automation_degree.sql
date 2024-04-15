@@ -10,7 +10,7 @@
 with int_claim_activity as (
     select
     *
-    from {{ ref('int_claim_activity') }}    
+    from {{ ref('int_claim_activity_no') }}
 
 ), activity_count as (
     /*

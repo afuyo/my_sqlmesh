@@ -38,7 +38,7 @@ with int_txclaimprovisiontransaction as (
     productgroupspecification_name 
     from {{ ref('int_claimcoverage') }}
     where claim_source in ('GWNO', 'GWDK')
-    and productgroupspecification_productcode is not null
+    and productspecification_productcode is not null
 
 ), int_lossoccurrencecategories as (
     select
@@ -71,7 +71,7 @@ with int_txclaimprovisiontransaction as (
     claim_id,
     count(*) as number_of_claimcoverages
     from {{ ref('int_claimcoverage') }}
-    where claim_source = 'GWNO'
+    where claim_source in ('GWNO', 'GWDK')
     and claimcoverage_id is not null
     group by 1   
 

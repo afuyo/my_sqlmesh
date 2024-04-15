@@ -11,15 +11,14 @@ with versionedagreement as (
     insuranceagreement_id versioned_insuranceagreement_id,
     insuranceagreement_identifier versioned_insuranceagreement_identifier,
     insuranceagreement_name versioned_insuranceagreement_name,
-    insuranceagreement_txmetachange versioned_insuranceagreement_txmetachange,
-    insuranceagreement_txmetasource versioned_insuranceagreement_txmetasource,
-    --insuranceagreement_txmetastarteventtime versioned_insuranceagreement_txmetastarteventtime,
+    insuranceagreement_txchange versioned_insuranceagreement_txmetachange,
+    insuranceagreement_txsource versioned_insuranceagreement_txmetasource,
     insuranceagreement_typename versioned_insuranceagreement_typename,
     insuranceagreement_version versioned_insuranceagreement_version
-    from {{ ref('enr_insuranceagreement') }}
+    from {{ ref('enr_identifier_insuranceagreement') }}
     where insuranceagreement_typename = 'Versioned Agreement'
-    and insuranceagreement_txmetasource = 'PMS'
-    and insuranceagreement_txmetachange != 'Delete'
+    and insuranceagreement_txsource = 'PMS'
+    and insuranceagreement_txchange != 'Delete'
 
 
 ), productagreement as (
@@ -31,15 +30,14 @@ with versionedagreement as (
     insuranceagreement_insuranceagreement_includingagreementid product_insuranceagreement_includingagreementid,
     insuranceagreement_name product_insuranceagreement_name,
     insuranceagreement_productspecification_isbasedonspecificationid productspecification_isbasedonspecificationid,
-    insuranceagreement_txmetachange product_insuranceagreement_txmetachange,
-    insuranceagreement_txmetasource product_insuranceagreement_txmetasource,
-    --insuranceagreement_txmetastarteventtime product_insuranceagreement_txmetastarteventtime,
+    insuranceagreement_txchange product_insuranceagreement_txmetachange,
+    insuranceagreement_txsource product_insuranceagreement_txmetasource,
     insuranceagreement_typename product_insuranceagreement_typename,
     insuranceagreement_version product_insuranceagreement_version
-    from {{ ref('enr_insuranceagreement') }}
+    from {{ ref('enr_identifier_insuranceagreement') }}
     where insuranceagreement_typename = 'PRODUCT AGREEMENT'
-    and insuranceagreement_txmetasource = 'PMS'
-    and insuranceagreement_txmetachange != 'Delete'
+    and insuranceagreement_txsource = 'PMS'
+    and insuranceagreement_txchange != 'Delete'
 
 ), productspecification as (
     select
@@ -48,6 +46,7 @@ with versionedagreement as (
     productspecification_productcode
     from {{ ref('enr_productspecification') }}
     where productspecification_txmetasource = 'PMS'
+    and productspecification_typename = 'PRODUKTNR'
 
 ), productgroupspecification as (
     select
@@ -56,6 +55,7 @@ with versionedagreement as (
     productspecification_productcode productgroupspecification_productcode
     from {{ ref('enr_productspecification') }}
     where productspecification_txmetasource = 'PMS'
+    and productspecification_typename = 'PRODUKTGRUPPE'
 
 ), productassociation as (
     select

@@ -35,16 +35,16 @@ models:
             #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
       predicate:
         - field: enr_lossadjustmentcaseassessment.lossadjustmentcaseassessment_txmetasource
-          exp: '=' #optional; default '='; '=','<>','>','>'
-          value: "'GWNO'"
+          exp: 'in' #optional; default '='; '=','<>','>','>'
+          value: "('GWNO','GWDK')"
           optional: 'AND'
         - field: enr_claim.claim_txmetasource
-          exp: '=' #optional; default '='; '=','<>','>','>'
-          value: "'GWNO'"
+          exp: 'in' #optional; default '='; '=','<>','>','>'
+          value: "('GWNO','GWDK')"
           optional: 'AND'      
         - field: enr_claimstatus.claimstatus_txmetasource
           exp: 'in' #optional; default '='; '=','<>','>','>'
-          value: "('GWNO','PMS')"
+          value: "('GWNO','GWDK')"
           optional: 'AND'              
         - field: enr_lossadjustmentcaseassessment.lossadjustmentcaseassessment_txmetachange
           exp: '<>' #optional; default '='; '=','<>','>','>'

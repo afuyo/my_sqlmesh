@@ -8,7 +8,7 @@ with enr_claim as (
     select
     *
     from {{ ref('enr_claim') }}
-    where claim_txmetasource in ('PMS','GWNO')
+    where claim_txmetasource in ('PMS','GWDK','GWNO')
     and claim_txmetachange <> 'Delete'
 
 ), int_partyroleinclaim_obt as (
@@ -17,7 +17,8 @@ with enr_claim as (
     from {{ ref('int_partyroleinclaim_obt') }}
     -- Captures only the Create User role from partyroleinclaim
     where partyroleinclaim_typename = 'Create User'
-    and jt_assignedidentifier_party_assignedidentifier like 'GWNO.CredentialID%'
+    and (jt_assignedidentifier_party_assignedidentifier like 'GWNO.CredentialID%'
+    or jt_assignedidentifier_party_assignedidentifier like 'GWDK.CredentialID%')
 
 ), final as (
     select
