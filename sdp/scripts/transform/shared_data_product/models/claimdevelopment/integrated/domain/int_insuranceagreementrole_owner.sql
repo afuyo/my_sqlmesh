@@ -7,9 +7,9 @@
 with enr_insuranceagreement  as (
     select
     *
-    from {{ ref('enr_insuranceagreement') }}
-    where insuranceagreement_txmetasource = 'PMS'
-    and insuranceagreement_txmetachange != 'Delete'
+    from {{ ref('enr_identifier_insuranceagreement') }}
+    where insuranceagreement_txsource = 'PMS'
+    and insuranceagreement_txchange != 'Delete'
     and insuranceagreement_typename = 'Versioned Agreement'
 
 ), int_partyroleinagreement_obt as (
