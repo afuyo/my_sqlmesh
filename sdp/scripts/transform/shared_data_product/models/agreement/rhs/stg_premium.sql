@@ -3,11 +3,7 @@
    {{ config(
     materialized = 'incremental',
     unique_key = ['id'],
-    incremental_strategy = 'merge',
-    properties= {
-        "partitioning": "ARRAY['kafka_partition']",
-        "sorted_by": "ARRAY['kafka_offset']"
-                }
+    incremental_strategy = 'merge'
     ) }}
 
 {{ deduplicate_binded1
@@ -15,7 +11,7 @@
         table_="premium",
         column_=['id'],
         source_="dbo",
-        filter_=" from_unixtime(kafka_timestamp/1000) > cast('2022-07-01 00:00' as timestamp) and txmetasource='TOSCA'"
+        filter_="  1=1"
      )
        }}
 
