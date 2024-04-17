@@ -34,7 +34,7 @@ build_project_image_{app}:
     - *init_kubeconfig
     - echo $ACR_USERNAME
     - echo $DOCKER_REGISTRY
-    - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}')
+    - export NAMESPACE=$(kubectl --kubeconfig $k8sconf config view --output 'jsonpath={{..namespace}}')
     - echo $NAMESPACE
     - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
     - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app_standardized} 
@@ -55,23 +55,16 @@ deploy_{env}_{app}:
   environment:
     name: {env} 
   script:
-   - export ENV={env}
    - *init_kubeconfig
    - *apply_kafka_secret
    - *apply_gitlab_token
-   - *apply_snapshooter_secret
    
    - export PYTHONPATH="$PYTHONPATH:."
-   - export NAMESPACE=$(kubectl --kubeconfig kubeconfig config view --output 'jsonpath={{..namespace}}') && echo $NAMESPACE
+   - export NAMESPACE=$(kubectl --kubeconfig $k8sconf config view --output 'jsonpath={{..namespace}}') && echo $NAMESPACE
    - image="$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/{app_standardized}:$CI_COMMIT_SHA"
    - python3 framework/pipeline/template_config.py {app} $image
    
-   - kubectl apply -f {app}/
-   
-   - while [[ $(kubectl get pods trino-coord-{app}-0 -o 'jsonpath={{..status.conditions[?(@.type=="Ready")].status}}') != "True" ]]; do echo "waiting..." && sleep 10; done
-   - | 
-     kubectl patch configmap trino-catalog-{app} --type=merge -p '{{"data": {{"oracle.properties": "connector.name=oracle\\n connection-url=jdbc:oracle:thin:@//'$ORA_STG_HOST':1521/'$ORA_STG_DSVC'\\n connection-user='$ORA_STG_USER'\\n connection-password='$ORA_STG_PASS'\\n oracle.number.default-scale=0\\n"}}}}'
-   - kubectl delete pod -l bicomponent_cr={app} -l deployment_type=trino
+   - kubectl --kubeconfig $k8sconf apply -f {app}/
   artifacts:
     paths:
       - {app}/*.yaml
@@ -90,7 +83,7 @@ delete_{env}_{app}: # cleans up everything
     name: {env}
   script:
     - *init_kubeconfig
-    - kubectl delete -f {app}/
+    - kubectl --kubeconfig $k8sconf delete -f {app}/
   when: manual
 """
         build_spec += job

@@ -19,9 +19,7 @@ services:
 
 
 .init_k8s: &init_kubeconfig
-  - az login --service-principal -u=$CLIENT_ID -p=$CLIENT_SECRET --tenant=$KV_TENANT_ID
-  - az keyvault secret show --vault-name $KEYVAULT_NAME --name aks-kubeconfig | jq '.value' --raw-output > kubeconfig
-  - export KUBECONFIG=$KUBECONFIG:kubeconfig
+  - sh framework/pipeline/init_kubeconfig.sh
 
 .job_template: &job_definition
   image: $RUNNER_IMAGE
@@ -29,20 +27,12 @@ services:
     - cap
     - docker-pool
 
-# Applies kafka secrets into a secret named bf-kafka if it can. CICD variables are prioritized, keyvault will be checked otherwise.
+# Applies kafka secrets into a secret named bf-kafka if CICD variables are set.
 .apply_kafka_secret: &apply_kafka_secret
-  - if [ -z $KAFKA_USER ]; then KAFKA_USER=$(az keyvault secret show --vault-name $KEYVAULT_NAME --name kafka-username | jq .value --raw-output); fi
-  - if [ -z $KAFKA_PASSWORD ]; then KAFKA_PASSWORD=$(az keyvault secret show --vault-name $KEYVAULT_NAME --name kafka-password | jq .value --raw-output); fi
-  - if [ -z $BOOTSTRAP_SERVERS ]; then BOOTSTRAP_SERVERS=$(bash framework/pipeline/convert_group_to_env_bootstrap.sh); fi # will attempt to infer from group variables
-  - echo "using BOOTSTRAP_SERVERS=$BOOTSTRAP_SERVERS"
-  - if [ ! -z $KAFKA_USER ] && [ ! -z $KAFKA_PASSWORD ]; then kubectl create secret generic bf-kafka --from-literal=sasl_username=$KAFKA_USER --from-literal=sasl_password=$KAFKA_PASSWORD --from-literal=bootstrap_servers=$BOOTSTRAP_SERVERS --from-literal=schema_registry_url=$SCHEMA_REGISTRY_URL --dry-run=client -o yaml | kubectl apply -f - ; fi
+  - if [ ! -n $KAFKA_USER ] && [ ! -n $KAFKA_PASSWORD ] && [ ! -n $BOOTSTRAP_SERVERS ] ; then  echo "using BOOTSTRAP_SERVERS=$BOOTSTRAP_SERVERS" && kubectl --kubeconfig $k8sconf create secret generic bf-kafka --from-literal=sasl_username=$KAFKA_USER --from-literal=sasl_password=$KAFKA_PASSWORD --from-literal=bootstrap_servers=$BOOTSTRAP_SERVERS --dry-run=client -o yaml | kubectl --kubeconfig $k8sconf apply -f - ; fi
 
 .apply_gitlab_token: &apply_gitlab_token
   - sh framework/pipeline/apply_gitlab.sh
-
-# Unused in current version, but we can keep this around as we'd likely want these variables for subscription auth in the future
-.apply_snapshooter_secret: &apply_snapshooter_secret
-  - kubectl create secret generic snapshooter --from-literal=CLIENT_ID=${TRYG360_CLIENT_ID} --from-literal=CLIENT_SECRET=${TRYG360_CLIENT_SECRET} --from-literal=SCOPE=${SCOPE} --from-literal=TOKEN_URL=${TOKEN_URL} --from-literal=API_URL=${API_URL} --from-literal=BATCH_SIZE=${BATCH_SIZE} --dry-run=client -o yaml | kubectl apply -f -
 
 
 stages:
