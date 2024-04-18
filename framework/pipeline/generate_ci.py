@@ -65,6 +65,13 @@ deploy_{env}_{app}:
    - python3 framework/pipeline/template_config.py {app} $image
    
    - kubectl --kubeconfig $k8sconf apply -f {app}/
+
+   - while [[ $(kubectl get pods trino-coord-{app}-0 -o 'jsonpath={{..status.conditions[?(@.type=="Ready")].status}}') != "True" ]]; do echo "waiting..." && sleep 10; done
+   - | 
+     kubectl patch configmap trino-catalog-{app} --type=merge -p '{{"data": {{"oracle.properties": "connector.name=oracle\\n connection-url=jdbc:oracle:thin:@//'$ORA_STG_HOST':1521/'$ORA_STG_DSVC'\\n connection-user='$ORA_STG_USER'\\n connection-password='$ORA_STG_PASS'\\n oracle.number.default-scale=0\\n"}}}}'
+   - kubectl delete pod -l bicomponent_cr={app} -l deployment_type=trino
+
+
   artifacts:
     paths:
       - {app}/*.yaml
