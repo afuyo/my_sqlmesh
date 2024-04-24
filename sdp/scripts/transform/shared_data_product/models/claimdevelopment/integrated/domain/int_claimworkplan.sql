@@ -23,7 +23,8 @@ with int_claimworkplan_obt as (
 
 ), final as (
     select
-    *
+    int_claimworkplan_obt.*,
+    int_claimworkplan_template_obt.*
     from
     int_claimworkplan_obt
     left join
