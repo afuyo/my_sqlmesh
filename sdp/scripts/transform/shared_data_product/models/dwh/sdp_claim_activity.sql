@@ -17,7 +17,7 @@ with rtp_claim_activity as (
     cast(activity_occurrence as varchar(255)) activity_occurrence,
     cast(activity_repeated_at as timestamp(3)) activity_repeated_at,
     cast(feature_json as varchar(2000)) feature_json
-    from {{ ref('rpt_claim_activity') }}
+    from {{ ref('rpt_claim_activity_dk') }}
 
 ), final as (
     select * from rtp_claim_activity
