@@ -1,2 +1,2 @@
 tab_name,predicate,dedup,column,unique_key
-insuranceagreement," typename not in ('MASTER','POLICYHISTORY') and identifier  not like '%0000000000%' and  id = 'TOSCA.AC:15541049193049232037' ",Y,"['id','kafka_partition']",
+insuranceagreement," typename not in ('MASTER') and identifier  not like '%0000000000%' and  identifier = '6055004064870' ",Y,"['id','kafka_partition']",

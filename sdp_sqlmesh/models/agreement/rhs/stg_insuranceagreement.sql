@@ -6,14 +6,14 @@
          time_column meta_load_dts
         ),
     start '2024-01-17',
-    cron '@daily',
+    cron '*/5 * * * *',
     grain (id),
     depends_on [agreement.stg_insuranceagreement],
     partitioned_by month(meta_load_dts)
      );
 
 
-@DEF(filter_ ,    typename not in ('MASTER','POLICYHISTORY') and identifier  not like '%0000000000%' and  id = 'TOSCA.AC:15541049193049232037' );
+@DEF(filter_ ,    typename not in ('MASTER') and identifier  not like '%0000000000%' and  identifier = '6055004064870' );
 @DEf(column_ , ['id','kafka_partition']);
 
 
