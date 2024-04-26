@@ -10,6 +10,7 @@ with int_partyroleinactivity_obt as (
     from {{ ref('int_partyroleinactivity_obt') }}
     -- Captures only specific role from partyroleinactvity
     where partyroleinactivity_typename = 'AssignedUser'
+    and partyroleinactivity_claimactivity_includingactivityid is not null
     and (jt_assignedidentifier_party_assignedidentifier like 'GWNO.CredentialID%'
     or jt_assignedidentifier_party_assignedidentifier like 'GWDK.CredentialID%')
 
