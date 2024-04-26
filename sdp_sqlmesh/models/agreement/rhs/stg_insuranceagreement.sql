@@ -5,15 +5,15 @@
      kind INCREMENTAL_BY_TIME_RANGE (
          time_column meta_load_dts
         ),
-    start '2019-01-17',
-    cron '*/5 * * * *',
+    start '2024-01-17',
+    cron '@daily',
     grain (id),
     depends_on [agreement.stg_insuranceagreement],
     partitioned_by month(meta_load_dts)
      );
 
 
-@DEF(filter_ ,    typename not in ('MASTER') and identifier  not like '%0000000000%' and  identifier = '6055004064870' );
+@DEF(filter_ ,    typename not in ('MASTER') and  identifier in ('6055004064870','6566009125769') );
 @DEf(column_ , ['id','kafka_partition']);
 
 

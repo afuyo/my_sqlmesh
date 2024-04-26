@@ -1,0 +1,9 @@
+MODEL (
+  name agreement.enr_insuranceagreement,
+  kind VIEW
+);
+
+select 
+    @STAR(iceberg.sdp.stg_insuranceagreement,stg_insuranceagreement,[txmetasource],'insuranceagreement_','')
+from
+    iceberg.sdp.stg_insuranceagreement
