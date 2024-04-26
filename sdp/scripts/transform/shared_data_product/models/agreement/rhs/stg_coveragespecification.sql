@@ -3,11 +3,7 @@
    {{ config(
     materialized = 'incremental',
     unique_key = ['id'],
-    incremental_strategy = 'merge',
-    properties= {
-        "partitioning": "ARRAY['kafka_partition']",
-        "sorted_by": "ARRAY['kafka_offset']"
-                }
+    incremental_strategy = 'merge'
     ) }}
 
 {{ deduplicate_binded1

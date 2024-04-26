@@ -86,11 +86,7 @@ for _, row in tab_names.iterrows():
            {{{{ config(
             materialized = 'incremental',
             unique_key = {unique_key},
-            incremental_strategy = 'merge',
-            properties= {{
-                "partitioning": "ARRAY['kafka_partition']",
-                "sorted_by": "ARRAY['kafka_offset']"
-                        }}
+            incremental_strategy = 'merge'
             ) }}}}
             """
 

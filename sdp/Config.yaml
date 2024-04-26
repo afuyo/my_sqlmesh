@@ -8,6 +8,7 @@ spec:
 
   kafka:
     topics:
+      subscriptionVersion: "2406"     
       fromSubscription:
         # agreement
         - name: coverage24w06
@@ -88,6 +89,11 @@ spec:
     #   schedule:
     #     cron: '*/30 * * * *'
     #
+    #
+    #
+  
+
+
 
 
 
