@@ -76,7 +76,7 @@ for _, row in tab_names.iterrows():
     modelName="enr_"+tab_name
 
 
-    staging_model_file = Path(PROJECT_PATH/args.staging_model_path) / f"stg_{tab_name}.sql"
+    enriched_model_file = Path(PROJECT_PATH/args.staging_model_path) / f"stg_{tab_name}.sql"
     domain= "agreement"
 
 
@@ -91,11 +91,13 @@ for _, row in tab_names.iterrows():
             );
             """
     macro_variables = f""" 
+
+
     @DEF(prefix, '{tab_name}_');
     """
     staging_model_code= f"""
         {incremental_model_config}
-
+        {macro_variables}
        select 
             @prefix_columns(iceberg.agreement.stg_insuranceagreement, @prefix),
             meta_load_dts,
@@ -106,7 +108,7 @@ for _, row in tab_names.iterrows():
 
     
 
-    with staging_model_file.open("w") as f:
+    with enriched_model_file.open("w") as f:
         f.write(dedent(staging_model_code).lstrip())
 
 print("Done generating staging models")

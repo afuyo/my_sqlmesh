@@ -1,5 +1,5 @@
 MODEL (
-  name agreement.enr_insuranceagreement,
+  name agreement.enr_insuranceagreement_star,
   kind VIEW
 );
 

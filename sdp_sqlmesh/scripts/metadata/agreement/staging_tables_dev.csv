@@ -1,0 +1,4 @@
+tab_name,predicate,dedup,column,unique_key,domain
+insuranceagreement," typename not in ('MASTER') and  identifier in ('6055004064870','6566009125769') ",Y,"[id,kafka_partition]",,agreement
+
+
