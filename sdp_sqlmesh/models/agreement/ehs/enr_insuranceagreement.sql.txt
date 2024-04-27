@@ -1,0 +1,18 @@
+MODEL (
+  name agreement.enr_insuranceagreement,
+  kind VIEW
+);
+
+
+@DEF(relation,iceberg.agreement.stg_insuranceagreement);
+@DEf(alias,stg_insuranceagreement);
+@DEF(except,[meta_load_dts]);
+@DEF(prefix,'insuranceagreement_');
+@DEF(suffix,'');
+
+select 
+
+     @STAR(@relation,@alias,@except,@prefix,@suffix),    
+    meta_load_dts,
+from
+    iceberg.agreement.stg_insuranceagreement

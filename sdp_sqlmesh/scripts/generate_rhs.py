@@ -1,7 +1,7 @@
 """
 Generate Staging Models
 
-This script generates dbt (data build tool) staging models based on the information provided in a CSV file.
+This script generates SQLMesh staging models based on the information provided in a CSV file.
 It takes two command-line arguments:
 - Path to the staging CSV file containing information about staging tables.
 - Path for the directory where the staging model files will be generated.
@@ -57,7 +57,7 @@ tab_names = pd.read_csv(csv_path)
 defaults = {
     "predicate": " 1=1",
     "dedup": "N",
-    "unique_key": "['id']"
+    "unique_key": "[id]"
 }
 
 tab_names = tab_names.fillna(defaults)
@@ -66,18 +66,20 @@ for _, row in tab_names.iterrows():
 
     tab_name=row["tab_name"]
     print(tab_name)
+    catalog= "iceberg"
     schema= "dbo"
     predicate=row["predicate"]
     predicate=f" {predicate}"
     dedup=row["dedup"]
     column=row["column"]
     unique_key=row["unique_key"]
+    domain=row["domain"]
     fileName="stg_"+tab_name+".sql"
     modelName="stg_"+tab_name
 
 
     staging_model_file = Path(PROJECT_PATH/args.staging_model_path) / f"stg_{tab_name}.sql"
-    domain= "agreement"
+    #domain= "agreement"
 
 
   
@@ -110,7 +112,7 @@ for _, row in tab_names.iterrows():
        *,
        cast(from_unixtime(kafka_timestamp/1000) as timestamp(6)) as meta_load_dts,
     from 
-        iceberg.dbo.insuranceagreement dedup_sub
+        {catalog}.{schema}.{tab_name} dedup_sub
     where 
        cast(from_unixtime(kafka_timestamp/1000) as timestamp(6)) between @start_dt and @end_dt
     and  
@@ -122,13 +124,11 @@ for _, row in tab_names.iterrows():
             select 
                 max(kafka_offset) as kafka_offset
             from
-                iceberg.dbo.insuranceagreement dedup_at 
+                {catalog}.{schema}.{tab_name} dedup_at 
             where
                 cast(from_unixtime(kafka_timestamp/1000) as timestamp(6)) between @start_dt and @end_dt
             and 
-                dedup_at.id = dedup_sub.id
-            and
-                dedup_at.kafka_partition = dedup_sub.kafka_partition
+                @generate_dedup_where_clause(@column_)
             and 
                @filter_
             group by 

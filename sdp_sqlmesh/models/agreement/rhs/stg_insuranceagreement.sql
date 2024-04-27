@@ -14,7 +14,7 @@
 
 
 @DEF(filter_ ,    typename not in ('MASTER') and  identifier in ('6055004064870','6566009125769') );
-@DEf(column_ , ['id','kafka_partition']);
+@DEf(column_ , [id,kafka_partition]);
 
 
 with base as (
@@ -38,9 +38,7 @@ and
         where
             cast(from_unixtime(kafka_timestamp/1000) as timestamp(6)) between @start_dt and @end_dt
         and 
-            dedup_at.id = dedup_sub.id
-        and
-            dedup_at.kafka_partition = dedup_sub.kafka_partition
+            @generate_dedup_where_clause(@column_)
         and 
            @filter_
         group by 
