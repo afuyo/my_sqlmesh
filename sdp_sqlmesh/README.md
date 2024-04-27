@@ -18,3 +18,36 @@ CAST("stg_insuranceagreement"."kafka_topic" AS VARCHAR) AS "insuranceagreement_k
 ```
 Unforutnaly documenation is a bit nebulous atm, (@STAR macro)(https://sqlmesh.readthedocs.io/en/stable/concepts/macros/sqlmesh_macros/#star)
 
+Another way could be to simply use this macro
+```
+@macro()
+def prefix_columns(evaluator, model_name, prefix):
+    prefix = prefix.name
+    renamed_projections = []
+
+    # The following converts `model_name`, which is a SQLGlot expression, into a lookup key,
+    # assuming that it does not contain quotes. If it did, we would have to generate SQL for
+    # each part of `model_name` separately and then concatenate these parts, because in that
+    # case `model_name.sql()` would produce an invalid lookup key.
+    model_name_sql = model_name.sql()
+
+    for name in evaluator.columns_to_types(model_name_sql):
+        new_name = prefix + name
+        renamed_projections.append(exp.column(name).as_(new_name))
+
+    return renamed_projections
+```
+
+Use it in the model
+
+```
+@DEF(prefix, 'insuranceagreement_');
+
+select 
+    @prefix_columns(iceberg.agreement.stg_insuranceagreement, @prefix),
+    meta_load_dts,
+from
+    iceberg.agreement.stg_insuranceagreement
+```
+
+Either way, it is way more convenienent compared to the way we managed this with dbt. 

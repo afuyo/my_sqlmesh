@@ -7,7 +7,7 @@
         ),
     start '2024-01-17',
     cron '@daily',
-    grain (id),
+    grain (premium,insuranceagreement),
     depends_on [agreement.stg_jt_insuranceagreement_premium],
     partitioned_by month(meta_load_dts)
      );

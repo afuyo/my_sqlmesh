@@ -57,7 +57,7 @@ tab_names = pd.read_csv(csv_path)
 defaults = {
     "predicate": " 1=1",
     "dedup": "N",
-    "unique_key": "[id]"
+    "unique_key": "id"
 }
 
 tab_names = tab_names.fillna(defaults)
@@ -65,9 +65,6 @@ tab_names = tab_names.fillna(defaults)
 for _, row in tab_names.iterrows():
 
     tab_name=row["tab_name"]
-    print(tab_name)
-    catalog= "iceberg"
-    schema= "dbo"
     predicate=row["predicate"]
     predicate=f" {predicate}"
     dedup=row["dedup"]
@@ -76,10 +73,11 @@ for _, row in tab_names.iterrows():
     domain=row["domain"]
     fileName="stg_"+tab_name+".sql"
     modelName="stg_"+tab_name
-
+    catalog= "iceberg"
+    schema= "dbo"
 
     staging_model_file = Path(PROJECT_PATH/args.staging_model_path) / f"stg_{tab_name}.sql"
-    #domain= "agreement"
+    
 
 
   
@@ -94,7 +92,7 @@ for _, row in tab_names.iterrows():
             ),
         start '2024-01-17',
         cron '@daily',
-        grain (id),
+        grain ({unique_key}),
         depends_on [{domain}.{modelName}],
         partitioned_by month(meta_load_dts)
          );
@@ -148,5 +146,6 @@ for _, row in tab_names.iterrows():
 
     with staging_model_file.open("w") as f:
         f.write(dedent(staging_model_code).lstrip())
+        print(staging_model_file)
 
 print("Done generating staging models")
