@@ -50,6 +50,18 @@ def prefix_columns(evaluator, model_name, prefix):
     # assuming that it does not contain quotes. If it did, we would have to generate SQL for
     # each part of `model_name` separately and then concatenate these parts, because in that
     # case `model_name.sql()` would produce an invalid lookup key.
+    """
+    Generates a list of renamed column projections with the specified prefix.
+
+    Args:
+        model_name (str): The name of the model to prefix.
+        prefix (str): The prefix to add to the column names.
+    
+    Returns:
+        list: A list of renamed column projections.
+
+    """
+
     model_name_sql = model_name.sql()
 
     for name in evaluator.columns_to_types(model_name_sql):
