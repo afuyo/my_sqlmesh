@@ -62,6 +62,11 @@ spec:
       name: subscription-strimzi
   unstableTrinoConfig:
     minMemory: 900Gi
+  unstableFlinkConfig:    
+    jobMemory: 5Gi    
+    taskMemory: 84Gi    
+    parallelism: 2
+  
 
   database:
     deploy_docs: true
