@@ -76,7 +76,7 @@ for _, row in tab_names.iterrows():
     modelName="enr_"+tab_name
 
 
-    enriched_model_file = Path(PROJECT_PATH/args.staging_model_path) / f"stg_{tab_name}.sql"
+    enriched_model_file = Path(PROJECT_PATH/args.staging_model_path) / f"enr_{tab_name}.sql"
     domain= "agreement"
 
 

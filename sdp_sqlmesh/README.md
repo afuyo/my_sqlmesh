@@ -16,7 +16,7 @@ The result will be something like this:
 ....
 CAST("stg_insuranceagreement"."kafka_topic" AS VARCHAR) AS "insuranceagreement_kafka_topic", CAST("stg_insuranceagreement"."meta_load_dts" AS TIMESTAMP(6)) AS "insuranceagreement_meta_load_dts", CAST("stg_insuranceagreement"."invocation_id" AS VARCHAR) AS "insuranceagreement_invocation_id", CAST("stg_insuranceagreement"."invocation_ts" AS TIMESTAMP(6)) AS "insuranceagreement_invocation_ts" FROM "iceberg"."sqlmesh__agreement"."agreement__stg_insuranceagreement__3462752366" AS "stg_insuranceagreement"
 ```
-Unforutnaly documenation is a bit nebulous atm, (@STAR macro)(https://sqlmesh.readthedocs.io/en/stable/concepts/macros/sqlmesh_macros/#star)
+Unfortunaly documenation is a bit nebulous atm, (@STAR macro)(https://sqlmesh.readthedocs.io/en/stable/concepts/macros/sqlmesh_macros/#star)
 
 Another way could be to simply use this macro
 ```
