@@ -8,7 +8,7 @@ spec:
 
   kafka:
     topics:
-      subscriptionVersion: "2406"     
+      subscriptionVersion: "2417"     
       fromSubscription:
         # agreement
         - name: coverage24w06
@@ -62,6 +62,11 @@ spec:
       name: subscription-strimzi
   unstableTrinoConfig:
     minMemory: 900Gi
+  unstableFlinkConfig:    
+    jobMemory: 5Gi    
+    taskMemory: 84Gi    
+    parallelism: 2
+  
 
   database:
     deploy_docs: true
@@ -90,7 +95,7 @@ spec:
     #     cron: '*/30 * * * *'
     #
     #
-    #
+
   
 
 

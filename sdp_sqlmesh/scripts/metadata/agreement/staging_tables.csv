@@ -1,0 +1,15 @@
+tab_name,predicate,dedup,column,unique_key,domain
+insuranceagreement," typename not in ('MASTER') and  identifier in ('6055004064870','6566009125769') ",Y,"[id,kafka_partition]",,agreement
+coverage,,Y,"[id]",,agreement
+coveragespecification,,Y,"[id]",,agreement
+insuranceagreementstatus,,Y,"[id]",,agreement
+jt_insuranceagreement_premium,,Y,"[premium,insuranceagreement,kafka_partition]","premium,insuranceagreement",agreement
+jt_insuranceagreement_txagreementidentifier," txagreementidentifier <> 'TOSCA.AC:'",Y,"[insuranceagreement,txagreementidentifier]","insuranceagreement,txagreementidentifier",agreement
+productassociation," txmetasource is not null",Y,"[id]",,agreement
+productspecification,,Y,"[id]",,agreement
+structuralcomponent,,Y,"[id]",,agreement
+premium,,Y,"[id]",,agreement
+txagreementadministrativeactivity," txmetasource='TOSCA' and typename not in ('DOPA','DOPP') ",Y,"[id]",,agreement
+txagreementidentifier,,Y,"[id]",,agreement
+
+

@@ -61,8 +61,6 @@ with enr_insuranceagreement as (
  enr_party as (
     select
 
-    assignedidentifier_fk,
-
     party_creationdatetime,
 
     party_id,
@@ -144,7 +142,7 @@ with enr_insuranceagreement as (
             ,
 
 
-                    enr_party.assignedidentifier_fk,
+            
 
                     enr_party.party_creationdatetime,
 
