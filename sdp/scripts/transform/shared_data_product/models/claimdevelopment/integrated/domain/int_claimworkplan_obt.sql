@@ -48,6 +48,8 @@ with claim as (
     claim_id,
     claim_identifier,
     claim_txmetasource,
+    claimactivity_claimcoverage_utilizingclaimbaseid,
+    claimactivity_claim_utilizingclaimbaseid,
     claimactivity_id,
     claimactivity_completeddatetime,
     claimactivity_creationdatetime,
