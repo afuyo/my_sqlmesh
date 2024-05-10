@@ -10,7 +10,7 @@
     start '2022-07-01',
     cron '@daily',
     grain (id),
-    --depends_on [agreement.stg_premium1],
+    depends_on [agreement.stg_premium_day],
     partitioned_by day(meta_load_dts)
      );
 
