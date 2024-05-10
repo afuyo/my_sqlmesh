@@ -1,0 +1,25 @@
+project: repo_sqlmesh1
+gateways:
+    trino_gateway:
+        connection:
+            type: trino
+            method: ldap
+            user: ws_sdp_nordic_group_sdp
+            password: aA_1mx0ERMi73rsSYWNTzgW3
+            host: ws-sdp-nordic-group-trino-sdp-dev-aks-morana.k8s.tryg.net
+            catalog: iceberg
+            http_scheme: https
+            port: 443
+        state_connection:
+            type: postgres
+            host: 10.100.224.125
+            user: postgres
+            password: postgres
+            port: 8443
+            database: sqlmesh_plan
+
+
+default_gateway: trino_gateway
+
+model_defaults:
+    dialect: trino
