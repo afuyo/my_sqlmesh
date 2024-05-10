@@ -2,7 +2,7 @@ apiVersion: postgres-ingress.tryg.com/v1
 kind: PostgresIngress
 metadata:
   name: postgres-ingress
-  namespace: bimod-sdp  # Change this to the namespace where your PostgreSQL is deployed
+  namespace: ws-sdp-nordic-group  # Change this to the namespace where your PostgreSQL is deployed
 spec:
   databaseName: sqlmesh_plan
   serviceName: postgres-service
