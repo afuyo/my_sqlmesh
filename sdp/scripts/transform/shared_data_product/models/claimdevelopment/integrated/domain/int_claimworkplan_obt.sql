@@ -67,7 +67,7 @@ with claim as (
     category_txtypecode
     from
     claim
-    left join
+    inner join
     claimactivity
     on claim.claim_id = claimactivity.claimactivity_claim_utilizingclaimbaseid
     left join
