@@ -12,7 +12,7 @@
 
 {% set column_metadata =  {
     'calculate_date_add': {
-        'function': calculate_date_add,
+        'function': calculate_date_add_by_version,
         'arguments': ['product_nr', 'meta_load_dts'],
         'alias': 'product_ts'
     }
