@@ -1,0 +1,212 @@
+{{
+  config(
+    materialized = 'table',
+    )
+}}
+
+with int_claimworkplan as (
+    select
+    *
+    from {{ ref('int_claimworkplan') }}
+
+), int_claimbase as (
+    select
+    *
+    from {{ ref('int_claimbase') }}
+
+), claimproduct as (
+    select distinct
+    claim_id,
+    productspecification_productcode ,
+    productspecification_name ,
+    productgroupspecification_productcode ,
+    productgroupspecification_name 
+    from {{ ref('int_claimcoverage') }}
+    where claim_source in ('GWNO', 'GWDK')
+    and productspecification_productcode is not null
+
+), int_lossoccurrencecategories as (
+    select
+    *
+    from {{ ref('int_lossoccurrencecategories') }}
+
+), int_workplancategories as (
+    select
+    *
+    from {{ ref('int_workplancategories') }}
+
+), user as (
+    select
+    *
+    from {{ ref('int_txclaimprovisiontransaction_user') }}
+
+), claimrole_assignedgroup as (
+    select
+    *
+    from {{ ref('int_claimrole_assignedgroup') }}
+
+
+), int_hist_claimlevelamounts as (
+    select
+    *
+    from {{ ref('int_hist_claimlevelamounts') }}
+
+), claims_with_claimcoverages as (
+    select
+    claim_id,
+    count(*) as number_of_claimcoverages
+    from {{ ref('int_claimcoverage') }}
+    where claim_source in ('GWNO', 'GWDK')
+    and claimcoverage_id is not null
+    group by 1   
+
+), preparations as (
+    select 
+    int_claimworkplan.claim_id,
+    int_claimworkplan.claim_identifier,
+    int_claimworkplan.claim_txmetasource,
+    int_claimworkplan.claimactivity_claimcoverage_utilizingclaimbaseid,
+    int_claimworkplan.claimactivity_claim_utilizingclaimbaseid,
+    int_claimworkplan.claimactivity_id,
+    {{ convert_string_to_timestamp('int_claimworkplan.claimactivity_completeddatetime') }} as claimactivity_completeddatetime,
+    {{ convert_string_to_timestamp('int_claimworkplan.claimactivity_creationdatetime') }} as claimactivity_creationdatetime,
+    int_claimworkplan.claimactivity_description,
+    cast({{ convert_string_to_timestamp('int_claimworkplan.claimactivity_followupdatetime') }} as varchar) as claimactivity_followupdatetime,
+    int_claimworkplan.claimactivity_name,
+    cast({{ convert_string_to_timestamp('int_claimworkplan.claimactivity_plannedperiodstart') }} as varchar) as claimactivity_plannedperiodstart,
+    cast({{ convert_string_to_timestamp('int_claimworkplan.claimactivity_txmetastarteventtime') }} as varchar) as claimactivity_txmetastarteventtime,
+    int_claimworkplan.claimactivity_priority,
+    cast({{ convert_string_to_timestamp('int_claimworkplan.claimactivity_requestdatetime') }} as varchar) as claimactivity_requestdatetime,
+    int_claimworkplan.claimactivity_typename,
+    int_claimworkplan.activitystatus_typename,
+    int_claimworkplan.activitystatus_txtypecode,
+    int_claimworkplan.category_name,
+    int_claimworkplan.category_txtypecode,
+    int_claimworkplan.claimactivitytemplate_id,
+    cast({{ convert_string_to_timestamp('int_claimworkplan.claimactivitytemplate_creationdatetime') }} as varchar) as claimactivitytemplate_creationdatetime,
+    int_claimworkplan.claimactivitytemplate_description,
+    int_claimworkplan.claimactivitytemplate_name,
+    cast({{ convert_string_to_timestamp('int_claimworkplan.claimactivitytemplate_txmetastarteventtime') }} as varchar) as claimactivitytemplate_txmetastarteventtime,
+    int_claimworkplan.claimactivitytemplate_priority,
+    int_claimworkplan.claimactivitytemplate_typename,
+    int_claimworkplan.claimactivitytemplate_txtypecode,
+    int_claimworkplan.claimactivitytemplate_category_name,
+    int_claimworkplan.claimactivitytemplate_category_txtypecode,
+    int_claimworkplan.goal_escalation_name,
+    int_claimworkplan.goal_escalation_goal_targetqualification,
+    int_claimworkplan.goal_escalation_quantity,
+    int_claimworkplan.goal_target_name,
+    int_claimworkplan.goal_target_goal_targetqualification,
+    int_claimworkplan.goal_target_quantity,
+
+    int_claimbase.lossnotification_id,
+    int_claimbase.lossnotification_lossoccurrence_describedlossoccurrenceid,
+    int_claimbase.lossnotification_method,
+    cast({{ convert_string_to_timestamp('int_claimbase.lossnotification_receptiondatetime') }} as varchar) as lossnotification_receptiondatetime,
+    cast({{ convert_string_to_timestamp('int_claimbase.lossoccurrence_datetime') }} as varchar) as lossoccurrence_datetime,
+    int_claimbase.lossoccurrence_id,
+    cast({{ convert_string_to_timestamp('int_claimbase.claim_creationdatetime') }} as varchar) as claim_creationdatetime,
+    int_claimbase.claim_decisionreasondescription,
+    cast({{ convert_string_to_timestamp('int_claimbase.claim_effectiveperiodend') }} as varchar) as claim_effectiveperiodend,
+    cast({{ convert_string_to_timestamp('int_claimbase.claim_effectiveperiodstart') }} as varchar) as claim_effectiveperiodstart,
+    --int_claimbase.claim_id,
+    --int_claimbase.claim_identifier,
+    int_claimbase.claim_lossoccurrence_initiatinglossoccurrenceid,
+    int_claimbase.claim_source,
+    int_claimbase.claim_txstplevel,
+    int_claimbase.claim_txtypecode,
+    int_claimbase.claim_typename,
+    int_claimbase.claimstatus_claim_owningclaimid,
+    int_claimbase.claimstatus_code,
+    int_claimbase.claimstatus_id,
+    int_claimbase.claimstatus_name,
+    int_claimbase.claimstatus_txtypecode,
+    int_claimbase.claimstatus_typename,
+
+    claimproduct.productspecification_productcode,
+    claimproduct.productspecification_name,
+    claimproduct.productgroupspecification_productcode,
+    claimproduct.productgroupspecification_name,
+    
+    claims_with_claimcoverages.number_of_claimcoverages,
+
+    int_workplancategories.category_json workplancategories_category_json,
+    int_lossoccurrencecategories.category_json lossoccurrencecategories_category_json
+
+    from int_claimworkplan
+    left join 
+    int_claimbase
+    on int_claimworkplan.claim_id = int_claimbase.claim_id
+    left join
+    claimproduct
+    on int_claimbase.claim_id = claimproduct.claim_id
+    left join
+    claims_with_claimcoverages
+    on int_claimbase.claim_id = claims_with_claimcoverages.claim_id
+    left join
+    int_workplancategories
+    on int_claimworkplan.claimactivity_id = int_workplancategories.claimactivity_id
+    left join
+    int_lossoccurrencecategories
+    on int_claimbase.lossoccurrence_id = int_lossoccurrencecategories.lossoccurrence_id
+
+), prepare_stream_feature_json as (
+    select
+    claim_identifier as claim_number,
+    claim_id as anonymous_claim_id,
+    claimactivity_id as activity_id,
+    'Workplan' AS _source_eventtype,
+    --'Create workplan activity' as activity,
+    claimactivity_creationdatetime as create_ts,
+    claimactivity_completeddatetime as close_ts,
+    0 as revenue_impact,
+    0 as activity_occurrence,
+    current_timestamp(6) as activity_repeated_at,
+        '{'||
+            '"activity_impact_level":'||'"'|| if(claimactivity_claimcoverage_utilizingclaimbaseid is not null, 'Exposure', 'Claim') || '",' ||
+            '"claim_source":'||'"'|| if(claim_txmetasource is not null, claim_txmetasource, '') || '",' ||
+            '"claim_number_of_exposures":'||'"'|| if(number_of_claimcoverages is not null, cast(number_of_claimcoverages as varchar), '0') || '",' ||        
+            '"line_of_business":'||'"'|| if(claim_typename is not null, claim_typename, '') || '",' ||
+            '"claim_stplevel":'||'"'|| if(claim_txstplevel is not null, claim_txstplevel, '') || '",' ||
+            '"lossdate":'||'"'|| if(lossoccurrence_datetime is not null, lossoccurrence_datetime, '') || '",' ||
+            '"notificationdate":'||'"'|| if(lossnotification_receptiondatetime is not null, lossnotification_receptiondatetime, '') || '",' ||
+            '"closedate":'||'"'|| if(claim_effectiveperiodend is not null, claim_effectiveperiodend, '') || '",' ||                
+            '"lossnotification_method":'||'"'|| if(lossnotification_method is not null, lossnotification_method, '') || '",' ||
+            --'"activity_user_memoid":'||'"'|| if(user.assignedidentifier_identifier is not null, user.assignedidentifier_identifier, '') || '",' ||
+            --'"activity_user_fullname":'||'"'|| if(user.partyname_fullname is not null, user.partyname_fullname, '') || '",' ||
+            --'"claim_assigned_group":'||'"'|| if(claimrole_assignedgroup.partyname_fullname is not null, claimrole_assignedgroup.partyname_fullname, '') || '",' ||
+            '"productcode":'||'"'|| if(productspecification_productcode is not null, productspecification_productcode, '') || '",' ||
+            '"productname":'||'"'|| if(productspecification_name is not null, productspecification_name, '') || '",' ||
+            '"productgroupcode":'||'"'|| if(productgroupspecification_productcode is not null, productgroupspecification_productcode, '') || '",' ||
+            '"productgroupname":'||'"'|| if(productgroupspecification_name is not null, productgroupspecification_name, '') || '",' ||
+
+            '"activity_escalationdate":'||'"'|| if(claimactivity_followupdatetime is not null, claimactivity_followupdatetime, '') || '",' ||
+            --'"activity_closedate":'||'"'|| if(claimactivity_completeddatetime is not null, claimactivity_completeddatetime, '') || '",' ||
+            --'"activity_createtime":'||'"'|| if(claimactivity_creationdatetime is not null, claimactivity_creationdatetime, '') || '",' ||
+            '"activity_assignmentdate":'||'"'|| if(claimactivity_requestdatetime is not null, claimactivity_requestdatetime, '') || '",' ||
+            '"activity_targetdate":'||'"'|| if(claimactivity_plannedperiodstart is not null, claimactivity_plannedperiodstart, '') || '",' ||
+            '"activity_priority":'||'"'|| if(claimactivity_priority is not null, claimactivity_priority, '') || '",' ||
+            '"activity_subject":'||'"'|| if(claimactivity_name is not null, claimactivity_name, '') || '",' ||
+            '"activity_description":'||'"'|| if(claimactivity_description is not null, claimactivity_description, '') || '",' ||
+
+            '"activitypattern_subject":'||'"'|| if(claimactivitytemplate_name is not null, claimactivitytemplate_name, '') || '",' ||
+            '"activitypattern_targetdays":'||'"'|| if(goal_target_quantity is not null, cast(cast(goal_target_quantity as int) as varchar), '') || '",' ||
+            '"activitypattern_escalationdays":'||'"'|| if(goal_escalation_quantity is not null, cast(cast(goal_escalation_quantity as int) as varchar), '') || '",' ||
+            '"activitypattern_code":'||'"'|| if(claimactivitytemplate_txtypecode is not null, claimactivitytemplate_txtypecode, '') || '"' ||
+
+            --'"costtypecode":'||'"'|| if(int_txclaimprovisiontransaction.txclaimprovisiontransaction_txcosttypecode is not null, int_txclaimprovisiontransaction.txclaimprovisiontransaction_txcosttypecode, '') || '",' ||
+            --'"costtypename":'||'"'|| if(int_txclaimprovisiontransaction.txclaimprovisiontransaction_txcosttypename is not null, int_txclaimprovisiontransaction.txclaimprovisiontransaction_txcosttypename, '') || '",' ||
+            --'"paymenttypecode":'||'"'|| if(int_txclaimprovisiontransaction.txclaimprovisiontransaction_txpaymenttypecode is not null, int_txclaimprovisiontransaction.txclaimprovisiontransaction_txpaymenttypecode, '') || '",' ||
+            --'"paymenttypename":'||'"'|| if(int_txclaimprovisiontransaction.txclaimprovisiontransaction_txpaymenttypename is not null, int_txclaimprovisiontransaction.txclaimprovisiontransaction_txpaymenttypename, '') || '"' ||
+            if(workplancategories_category_json is not null, ',', '') ||
+            if(workplancategories_category_json is not null, workplancategories_category_json, '')  ||
+            if(lossoccurrencecategories_category_json is not null, ',', '') ||
+            if(lossoccurrencecategories_category_json is not null, lossoccurrencecategories_category_json, '')  
+        ||'}' as feature_json
+    from preparations
+
+), final as (
+    select * from prepare_stream_feature_json
+)
+
+select * from final
