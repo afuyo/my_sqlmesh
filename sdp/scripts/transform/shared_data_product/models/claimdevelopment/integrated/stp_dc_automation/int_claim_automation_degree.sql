@@ -20,7 +20,7 @@ with int_claim_activity as (
     */
 	select 
     claim_number, 
-	sum(if(upper(json_extract_scalar(feature_json, '$.activity_user_memoid')) in {{automated_users}}, 1, 0)) number_of_automated_activities,
+	sum(if(upper(json_extract_scalar(feature_json, '$.activity_createuser_username')) in {{automated_users}}, 1, 0)) number_of_automated_activities,
 	sum(1) total_number_of_activities
     from int_claim_activity 
 	where activity <> 'Vist'

@@ -21,37 +21,69 @@ with int_claimworkplan_obt as (
     where activitydependency_txmetasource in ('GWNO','GWDK')
     and activitydependency_txmetachange != 'Delete'
 
-), int_claimworkplanactivity_assignedbyuser as (
+), claimworkplanactivityrole_assignedbyuser as (
     select
     *
-    from {{ ref('int_claimworkplanactivity_assignedbyuser') }}
+    from {{ ref('int_claimworkplanactivityrole_assignedbyuser') }}
 
-), int_claimworkplanactivity_assigneduser as (
+), claimworkplanactivityrole_assigneduser as (
     select
     *
-    from {{ ref('int_claimworkplanactivity_assigneduser') }}
+    from {{ ref('int_claimworkplanactivityrole_assigneduser') }}
 
-), int_claimworkplanactivity_closeuser as (
+), claimworkplanactivityrole_closeuser as (
     select
     *
-    from {{ ref('int_claimworkplanactivity_closeuser') }}
+    from {{ ref('int_claimworkplanactivityrole_closeuser') }}
 
-), int_claimworkplanactivity_createuser as (
+), claimworkplanactivityrole_createuser as (
     select
     *
-    from {{ ref('int_claimworkplanactivity_createuser') }}
+    from {{ ref('int_claimworkplanactivityrole_createuser') }}
 
-), int_claimworkplanactivity_updateuser as (
+), claimworkplanactivityrole_updateuser as (
     select
     *
-    from {{ ref('int_claimworkplanactivity_updateuser') }}
+    from {{ ref('int_claimworkplanactivityrole_updateuser') }}
 
 ), final as (
     select
     int_claimworkplan_obt.*,
-    int_claimworkplan_template_obt.*
+    int_claimworkplan_template_obt.*,
+
+    claimworkplanactivityrole_createuser.assignedidentifier_identifier claimworkplanactivityrole_createuser_username,
+    claimworkplanactivityrole_createuser.partyname_fullname claimworkplanactivityrole_createuser_fullname,
+
+    claimworkplanactivityrole_closeuser.assignedidentifier_identifier claimworkplanactivityrole_closeuser_username,
+    claimworkplanactivityrole_closeuser.partyname_fullname claimworkplanactivityrole_closeuser_fullname,
+
+    claimworkplanactivityrole_updateuser.assignedidentifier_identifier claimworkplanactivityrole_updateuser_username,
+    claimworkplanactivityrole_updateuser.partyname_fullname claimworkplanactivityrole_updateuser_fullname,
+    
+    claimworkplanactivityrole_assigneduser.assignedidentifier_identifier claimworkplanactivityrole_assigneduser_username,
+    claimworkplanactivityrole_assigneduser.partyname_fullname claimworkplanactivityrole_assigneduser_fullname,
+
+    claimworkplanactivityrole_assignedbyuser.assignedidentifier_identifier claimworkplanactivityrole_assignedbyuser_username,
+    claimworkplanactivityrole_assignedbyuser.partyname_fullname claimworkplanactivityrole_assignedbyuser_fullname
+
     from
     int_claimworkplan_obt
+
+    left join
+    claimworkplanactivityrole_createuser
+    on int_claimworkplan_obt.claimactivity_id = claimworkplanactivityrole_createuser.claimactivity_id
+    left join
+    claimworkplanactivityrole_closeuser
+    on int_claimworkplan_obt.claimactivity_id = claimworkplanactivityrole_closeuser.claimactivity_id
+    left join
+    claimworkplanactivityrole_updateuser
+    on int_claimworkplan_obt.claimactivity_id = claimworkplanactivityrole_updateuser.claimactivity_id
+    left join
+    claimworkplanactivityrole_assigneduser
+    on int_claimworkplan_obt.claimactivity_id = claimworkplanactivityrole_assigneduser.claimactivity_id
+    left join
+    claimworkplanactivityrole_assignedbyuser
+    on int_claimworkplan_obt.claimactivity_id = claimworkplanactivityrole_assignedbyuser.claimactivity_id
     left join
     activitydependency
     on int_claimworkplan_obt.claimactivity_id = activitydependency.activitydependency_claimactivity_fulfillingactivityid

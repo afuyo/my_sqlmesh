@@ -69,7 +69,7 @@ with int_claim_stp_assessment as (
     json_extract_scalar(stp.feature_json, '$.claim_closedoutcome') as claim_closedoutcome,
     json_extract_scalar(stp.feature_json, '$.claimstatus_typecode') as claimstatus_typecode,
     json_extract_scalar(stp.feature_json, '$.claimstatus_name') as claimstatus_name,
-    json_extract_scalar(stp.feature_json, '$.activity_user_memoid') as activity_user_memoid,
+    json_extract_scalar(stp.feature_json, '$.activity_createuser_username') as activity_createuser_username,
     json_extract_scalar(stp.feature_json, '$.activity_user_fullname') as activity_user_fullname,
     json_extract_scalar(stp.feature_json, '$.claim_assigned_group') as claim_assigned_group,
     json_extract_scalar(stp.feature_json, '$.productcode') as productcode,

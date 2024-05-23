@@ -35,16 +35,25 @@ with int_claimworkplan as (
     *
     from {{ ref('int_workplancategories') }}
 
-), user as (
+), claimrole_createuser as (
     select
     *
-    from {{ ref('int_txclaimprovisiontransaction_user') }}
+    from {{ ref('int_claimrole_createuser') }}
+
+), claimrole_assigneduser as (
+    select
+    *
+    from {{ ref('int_claimrole_assigneduser') }}    
 
 ), claimrole_assignedgroup as (
     select
     *
     from {{ ref('int_claimrole_assignedgroup') }}
 
+), claimworkplanactivity as (
+    select
+    *
+    from {{ ref('int_claimrole_assignedgroup') }}
 
 ), int_hist_claimlevelamounts as (
     select
@@ -98,6 +107,16 @@ with int_claimworkplan as (
     int_claimworkplan.goal_target_name,
     int_claimworkplan.goal_target_goal_targetqualification,
     int_claimworkplan.goal_target_quantity,
+    int_claimworkplan.claimworkplanactivityrole_createuser_username,
+    int_claimworkplan.claimworkplanactivityrole_createuser_fullname,
+    int_claimworkplan.claimworkplanactivityrole_closeuser_username,
+    int_claimworkplan.claimworkplanactivityrole_closeuser_fullname,
+    int_claimworkplan.claimworkplanactivityrole_updateuser_username,
+    int_claimworkplan.claimworkplanactivityrole_updateuser_fullname,
+    int_claimworkplan.claimworkplanactivityrole_assigneduser_username,
+    int_claimworkplan.claimworkplanactivityrole_assigneduser_fullname,
+    int_claimworkplan.claimworkplanactivityrole_assignedbyuser_username,
+    int_claimworkplan.claimworkplanactivityrole_assignedbyuser_fullname,
 
     int_claimbase.lossnotification_id,
     int_claimbase.lossnotification_lossoccurrence_describedlossoccurrenceid,
@@ -130,6 +149,12 @@ with int_claimworkplan as (
     
     claims_with_claimcoverages.number_of_claimcoverages,
 
+    claimrole_createuser.assignedidentifier_identifier claimrole_createuser_username,
+    claimrole_createuser.partyname_fullname claimrole_createuser_fullname,
+    claimrole_assigneduser.assignedidentifier_identifier claimrole_assigneduser_username,
+    claimrole_assigneduser.partyname_fullname claimrole_assigneduser_fullname,
+    claimrole_assignedgroup.partyname_fullname claimrole_assignedgroup,
+
     int_workplancategories.category_json workplancategories_category_json,
     int_lossoccurrencecategories.category_json lossoccurrencecategories_category_json
 
@@ -137,6 +162,17 @@ with int_claimworkplan as (
     left join 
     int_claimbase
     on int_claimworkplan.claim_id = int_claimbase.claim_id
+
+    left join
+    claimrole_createuser
+    on int_claimworkplan.claim_id = claimrole_createuser.claim_id
+    left join
+    claimrole_assigneduser
+    on int_claimworkplan.claim_id = claimrole_assigneduser.claim_id
+    left join
+    claimrole_assignedgroup
+    on int_claimworkplan.claim_id = claimrole_assignedgroup.claim_id
+
     left join
     claimproduct
     on int_claimbase.claim_id = claimproduct.claim_id
@@ -158,7 +194,7 @@ with int_claimworkplan as (
     'Workplan' AS _source_eventtype,
     --'Create workplan activity' as activity,
     claimactivity_creationdatetime as create_ts,
-    claimactivity_completeddatetime as close_ts,
+    if(claimactivity_completeddatetime > claimactivity_creationdatetime, claimactivity_completeddatetime, date_add('millisecond', 1, claimactivity_creationdatetime)) close_ts,
     0 as revenue_impact,
     0 as activity_occurrence,
     current_timestamp(6) as activity_repeated_at,
@@ -170,11 +206,30 @@ with int_claimworkplan as (
             '"claim_stplevel":'||'"'|| if(claim_txstplevel is not null, claim_txstplevel, '') || '",' ||
             '"lossdate":'||'"'|| if(lossoccurrence_datetime is not null, lossoccurrence_datetime, '') || '",' ||
             '"notificationdate":'||'"'|| if(lossnotification_receptiondatetime is not null, lossnotification_receptiondatetime, '') || '",' ||
-            '"closedate":'||'"'|| if(claim_effectiveperiodend is not null, claim_effectiveperiodend, '') || '",' ||                
+            '"claim_closedate":'||'"'|| if(claim_effectiveperiodend is not null, claim_effectiveperiodend, '') || '",' ||                
             '"lossnotification_method":'||'"'|| if(lossnotification_method is not null, lossnotification_method, '') || '",' ||
-            --'"activity_user_memoid":'||'"'|| if(user.assignedidentifier_identifier is not null, user.assignedidentifier_identifier, '') || '",' ||
-            --'"activity_user_fullname":'||'"'|| if(user.partyname_fullname is not null, user.partyname_fullname, '') || '",' ||
-            --'"claim_assigned_group":'||'"'|| if(claimrole_assignedgroup.partyname_fullname is not null, claimrole_assignedgroup.partyname_fullname, '') || '",' ||
+
+            '"claim_createuser_username":'||'"'|| if(claimrole_createuser_username is not null, claimrole_createuser_username, '') || '",' ||
+            '"claim_createuser_fullname":'||'"'|| if(claimrole_createuser_fullname is not null, claimrole_createuser_fullname, '') || '",' ||
+            '"claim_assigneduser_username":'||'"'|| if(claimrole_assigneduser_username is not null, claimrole_assigneduser_username, '') || '",' ||
+            '"claim_assigneduser_fullname":'||'"'|| if(claimrole_assigneduser_fullname is not null, claimrole_assigneduser_fullname, '') || '",' ||
+            '"claim_assigned_group":'||'"'|| if(claimrole_assignedgroup is not null, claimrole_assignedgroup, '') || '",' ||
+
+            '"activity_createuser_username":'||'"'|| if(claimworkplanactivityrole_createuser_username is not null, claimworkplanactivityrole_createuser_username, '') || '",' ||
+            '"activity_createuser_fullname":'||'"'|| if(claimworkplanactivityrole_createuser_fullname is not null, claimworkplanactivityrole_createuser_fullname, '') || '",' ||
+
+--claimworkplanactivityrole_createuser_username
+--claimworkplanactivityrole_createuser_fullname
+--claimworkplanactivityrole_closeuser_username
+--claimworkplanactivityrole_closeuser_fullname
+--claimworkplanactivityrole_updateuser_username
+--claimworkplanactivityrole_updateuser_fullname
+--claimworkplanactivityrole_assigneduser_username
+--claimworkplanactivityrole_assigneduser_fullname
+--claimworkplanactivityrole_assignedbyuser_username
+--claimworkplanactivityrole_assignedbyuser_fullname
+
+
             '"productcode":'||'"'|| if(productspecification_productcode is not null, productspecification_productcode, '') || '",' ||
             '"productname":'||'"'|| if(productspecification_name is not null, productspecification_name, '') || '",' ||
             '"productgroupcode":'||'"'|| if(productgroupspecification_productcode is not null, productgroupspecification_productcode, '') || '",' ||

@@ -17,7 +17,7 @@ with int_partyroleinactivity_obt as (
 
 ), final as (
     select
-    int_partyroleinactivity_obt.partyroleinactivity_claimactivity_includingactivityid,
+    int_partyroleinactivity_obt.partyroleinactivity_claimactivity_includingactivityid as claimactivity_id,
     int_partyroleinactivity_obt.partyroleinactivity_typename,
     int_partyroleinactivity_obt.party_partykind,
     int_partyroleinactivity_obt.partyname_fullname,

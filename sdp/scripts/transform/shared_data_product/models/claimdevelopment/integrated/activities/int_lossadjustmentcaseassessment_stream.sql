@@ -54,16 +54,25 @@ with int_lossadjustmentcaseassessment as (
     *
     from {{ ref('int_documentcategories') }}
 
-), user as (
+), lossadjustmentcaseassessmentrole_createuser as (
     select
     *
-    from {{ ref('int_lossadjustmentcaseassessmentrole_user') }}
+    from {{ ref('int_lossadjustmentcaseassessmentrole_createuser') }}
+
+), claimrole_createuser as (
+    select
+    *
+    from {{ ref('int_claimrole_createuser') }}
+
+), claimrole_assigneduser as (
+    select
+    *
+    from {{ ref('int_claimrole_assigneduser') }}
 
 ), claimrole_assignedgroup as (
     select
     *
     from {{ ref('int_claimrole_assignedgroup') }}
-
 
 ), int_hist_claimlevelamounts as (
     select
@@ -105,17 +114,25 @@ with int_lossadjustmentcaseassessment as (
         '"claim_stplevel":'||'"'|| if(int_lossadjustmentcaseassessment.claim_txstplevel is not null, int_lossadjustmentcaseassessment.claim_txstplevel, '') || '",' ||
         '"lossdate":'||'"'|| if(int_lossadjustmentcaseassessment.lossoccurrence_datetime is not null, int_lossadjustmentcaseassessment.lossoccurrence_datetime, '') || '",' ||
         '"notificationdate":'||'"'|| if(int_lossadjustmentcaseassessment.lossnotification_receptiondatetime is not null, int_lossadjustmentcaseassessment.lossnotification_receptiondatetime, '') || '",' ||
-        '"closedate":'||'"'|| if(int_lossadjustmentcaseassessment.claim_effectiveperiodend is not null, int_lossadjustmentcaseassessment.claim_effectiveperiodend, '') || '",' ||        
+        '"claim_closedate":'||'"'|| if(int_lossadjustmentcaseassessment.claim_effectiveperiodend is not null, int_lossadjustmentcaseassessment.claim_effectiveperiodend, '') || '",' ||        
         '"lossnotification_method":'||'"'|| if(int_lossadjustmentcaseassessment.lossnotification_method is not null, int_lossadjustmentcaseassessment.lossnotification_method, '') || '",' ||
 
         '"claim_closedoutcome":'||'"'|| if(int_lossadjustmentcaseassessment.claim_decisionreasondescription  is not null, int_lossadjustmentcaseassessment.claim_decisionreasondescription , '') || '",' ||
         '"claimstatus_typecode":'||'"'|| if(int_lossadjustmentcaseassessment.claimstatus_txtypecode   is not null, int_lossadjustmentcaseassessment.claimstatus_txtypecode  , '') || '",' ||
         '"claimstatus_name":'||'"'|| if(int_lossadjustmentcaseassessment.claimstatus_typename   is not null, int_lossadjustmentcaseassessment.claimstatus_typename  , '') || '",' ||
-
         '"subrogationname":'||'"'|| if(int_lossadjustmentcaseassessment.lossadjustmentcaseassessment_txsubrogationtype is not null, int_lossadjustmentcaseassessment.lossadjustmentcaseassessment_txsubrogationtype, '') || '",' ||
-        '"activity_user_memoid":'||'"'|| if(user.assignedidentifier_identifier is not null, user.assignedidentifier_identifier, '') || '",' ||
-        '"activity_user_fullname":'||'"'|| if(user.partyname_fullname is not null, user.partyname_fullname, '') || '",' ||
+
+        '"activity_createuser_username":'||'"'|| if(lossadjustmentcaseassessmentrole_createuser.assignedidentifier_identifier is not null, lossadjustmentcaseassessmentrole_createuser.assignedidentifier_identifier, '') || '",' ||
+        '"activity_createuser_fullname":'||'"'|| if(lossadjustmentcaseassessmentrole_createuser.partyname_fullname is not null, lossadjustmentcaseassessmentrole_createuser.partyname_fullname, '') || '",' ||
+        '"activity_doer_username":'||'"'|| if(lossadjustmentcaseassessmentrole_createuser.assignedidentifier_identifier is not null, lossadjustmentcaseassessmentrole_createuser.assignedidentifier_identifier, '') || '",' ||
+        '"activity_doer_fullname":'||'"'|| if(lossadjustmentcaseassessmentrole_createuser.partyname_fullname is not null, lossadjustmentcaseassessmentrole_createuser.partyname_fullname, '') || '",' ||
+        '"claim_createuser_username":'||'"'|| if(claimrole_createuser.assignedidentifier_identifier is not null, claimrole_createuser.assignedidentifier_identifier, '') || '",' ||
+        '"claim_createuser_fullname":'||'"'|| if(claimrole_createuser.partyname_fullname is not null, claimrole_createuser.partyname_fullname, '') || '",' ||
+        '"claim_assigneduser_username":'||'"'|| if(claimrole_assigneduser.assignedidentifier_identifier is not null, claimrole_assigneduser.assignedidentifier_identifier, '') || '",' ||
+        '"claim_assigneduser_fullname":'||'"'|| if(claimrole_assigneduser.partyname_fullname is not null, claimrole_assigneduser.partyname_fullname, '') || '",' ||
+
         '"claim_assigned_group":'||'"'|| if(claimrole_assignedgroup.partyname_fullname is not null, claimrole_assignedgroup.partyname_fullname, '') || '",' ||
+
         '"productcode":'||'"'|| if(claimproduct.productspecification_productcode is not null, claimproduct.productspecification_productcode, '') || '",' ||
         '"productname":'||'"'|| if(claimproduct.productspecification_name is not null, claimproduct.productspecification_name, '') || '",' ||
         '"productgroupcode":'||'"'|| if(claimproduct.productgroupspecification_productcode is not null, claimproduct.productgroupspecification_productcode, '') || '",' ||
@@ -134,8 +151,14 @@ with int_lossadjustmentcaseassessment as (
     int_documentcategories
     on int_lossadjustmentcaseassessment.lossadjustmentcaseassessment_document_utilizeddocumentid = int_documentcategories.document_id
     left join
-    user
-    on int_lossadjustmentcaseassessment.activity_id = user.lossadjustmentcaseassessment_id
+    lossadjustmentcaseassessmentrole_createuser
+    on int_lossadjustmentcaseassessment.activity_id = lossadjustmentcaseassessmentrole_createuser.lossadjustmentcaseassessment_id
+    left join
+    claimrole_createuser
+    on int_lossadjustmentcaseassessment.claim_id = claimrole_createuser.claim_id
+    left join
+    claimrole_assigneduser
+    on int_lossadjustmentcaseassessment.claim_id = claimrole_assigneduser.claim_id
     left join
     claimproduct
     on int_lossadjustmentcaseassessment.claim_id = claimproduct.claim_id

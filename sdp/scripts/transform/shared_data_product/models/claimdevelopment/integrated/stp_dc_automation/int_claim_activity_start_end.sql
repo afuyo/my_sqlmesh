@@ -10,7 +10,7 @@
 with int_claim_activity as (
     select
     *,
-    if(upper(json_extract_scalar(feature_json, '$.activity_user_memoid')) not in {{automated_users}}, 1, 0) as manual_activity,
+    if(upper(json_extract_scalar(feature_json, '$.activity_createuser_username')) not in {{automated_users}}, 1, 0) as manual_activity,
     if(activity = 'Vist', 1, 0) as view_activity
     from {{ ref('int_claim_activity_no') }}    
 
@@ -22,7 +22,7 @@ with int_claim_activity as (
     -- if automatic activity or manual activity 'Vist', set start_ts = end_ts
     if(manual_activity = 0 or activity = 'Vist', ts, coalesce(lag(ts,1) over (partition by claim_number order by ts, activity_id), ts)) as start_ts,
     ts end_ts,
-    json_extract_scalar(feature_json, '$.activity_user_memoid') as user,
+    json_extract_scalar(feature_json, '$.activity_createuser_username') as user,
     json_extract_scalar(feature_json, '$.activity_impact_level') as activity_impact_level,
     json_extract_scalar(feature_json, '$.loss_type_name') as loss_type_name
     from int_claim_activity 

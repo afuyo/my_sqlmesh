@@ -95,7 +95,7 @@ with int_claim_activity as (
     claim_creation_info.create_activity,
     first_close_activity.close_ts,
     first_close_activity.close_activity,
-    sum(if(upper(json_extract_scalar(ca.feature_json, '$.activity_user_memoid')) not in {{automated_users}}, 1, 0)) number_of_manual_activities_in_stp_window 
+    sum(if(upper(json_extract_scalar(ca.feature_json, '$.activity_createuser_username')) not in {{automated_users}}, 1, 0)) number_of_manual_activities_in_stp_window 
     from 
     int_claim_activity ca
     inner join 
@@ -123,7 +123,7 @@ with int_claim_activity as (
 	and json_extract_scalar(feature_json, '$.productcode') in {{ health_products_stp_override }}
 	and upper(json_extract_scalar(feature_json, '$.line_of_business')) like {{ gw_health_lob_stp_override() }} 
 	and json_extract_scalar(feature_json, '$.claim_stplevel') <> 'Manuell behandling'
-	and upper(json_extract_scalar(feature_json, '$.activity_user_memoid')) in {{automated_users}}
+	and upper(json_extract_scalar(feature_json, '$.activity_createuser_username')) in {{automated_users}}
 	and json_extract_scalar(feature_json, '$.activity_impact_level') = 'Claim'
 	group by 1,2
 
