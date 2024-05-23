@@ -43,6 +43,11 @@ with int_claimbase as (
     *
     from {{ ref('int_lossoccurrencecategories') }}
 
+), claimrole_webfnolcreateuser as (
+    select
+    *
+    from {{ ref('int_claimrole_webfnolcreateuser') }}
+
 ), claimrole_createuser as (
     select
     *
@@ -100,6 +105,10 @@ with int_claimbase as (
         '"activity_createuser_fullname":'||'"'|| if(claimrole_createuser.partyname_fullname is not null, claimrole_createuser.partyname_fullname, '') || '",' ||
         '"activity_doer_username":'||'"'|| if(claimrole_createuser.assignedidentifier_identifier is not null, claimrole_createuser.assignedidentifier_identifier, '') || '",' ||
         '"activity_doer_fullname":'||'"'|| if(claimrole_createuser.partyname_fullname is not null, claimrole_createuser.partyname_fullname, '') || '",' ||
+
+        '"claim_csruser_username":'||'"'|| if(claimrole_webfnolcreateuser.assignedidentifier_identifier is not null, claimrole_webfnolcreateuser.assignedidentifier_identifier, '') || '",' ||
+        '"claim_csruser_fullname":'||'"'|| if(claimrole_webfnolcreateuser.partyname_fullname is not null, claimrole_webfnolcreateuser.partyname_fullname, '') || '",' ||
+
         '"claim_createuser_username":'||'"'|| if(claimrole_createuser.assignedidentifier_identifier is not null, claimrole_createuser.assignedidentifier_identifier, '') || '",' ||
         '"claim_createuser_fullname":'||'"'|| if(claimrole_createuser.partyname_fullname is not null, claimrole_createuser.partyname_fullname, '') || '",' ||
         '"claim_assigneduser_username":'||'"'|| if(claimrole_assigneduser.assignedidentifier_identifier is not null, claimrole_assigneduser.assignedidentifier_identifier, '') || '",' ||
@@ -118,11 +127,14 @@ with int_claimbase as (
     int_lossoccurrencecategories
     on int_claimbase.claim_lossoccurrence_initiatinglossoccurrenceid = int_lossoccurrencecategories.lossoccurrence_id
     left join
+    claimrole_webfnolcreateuser
+    on int_claimbase.claim_id = claimrole_webfnolcreateuser.claim_id    
+    left join
     claimrole_createuser
-    on int_claimbase.activity_id = claimrole_createuser.claim_id
+    on int_claimbase.claim_id = claimrole_createuser.claim_id
     left join
     claimrole_assigneduser
-    on int_claimbase.activity_id = claimrole_assigneduser.claim_id
+    on int_claimbase.claim_id = claimrole_assigneduser.claim_id
     left join
     claimproduct
     on int_claimbase.claim_id = claimproduct.claim_id

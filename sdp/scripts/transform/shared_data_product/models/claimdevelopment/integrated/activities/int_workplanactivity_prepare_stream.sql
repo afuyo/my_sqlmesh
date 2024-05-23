@@ -218,17 +218,17 @@ with int_claimworkplan as (
             '"activity_createuser_username":'||'"'|| if(claimworkplanactivityrole_createuser_username is not null, claimworkplanactivityrole_createuser_username, '') || '",' ||
             '"activity_createuser_fullname":'||'"'|| if(claimworkplanactivityrole_createuser_fullname is not null, claimworkplanactivityrole_createuser_fullname, '') || '",' ||
 
---claimworkplanactivityrole_createuser_username
---claimworkplanactivityrole_createuser_fullname
---claimworkplanactivityrole_closeuser_username
---claimworkplanactivityrole_closeuser_fullname
---claimworkplanactivityrole_updateuser_username
---claimworkplanactivityrole_updateuser_fullname
---claimworkplanactivityrole_assigneduser_username
---claimworkplanactivityrole_assigneduser_fullname
---claimworkplanactivityrole_assignedbyuser_username
---claimworkplanactivityrole_assignedbyuser_fullname
+            '"activity_closeuser_username":'||'"'|| if(claimworkplanactivityrole_closeuser_username is not null, claimworkplanactivityrole_closeuser_username, '') || '",' ||
+            '"activity_closeuser_fullname":'||'"'|| if(claimworkplanactivityrole_closeuser_fullname is not null, claimworkplanactivityrole_closeuser_fullname, '') || '",' ||
 
+            '"activity_updateuser_username":'||'"'|| if(claimworkplanactivityrole_updateuser_username is not null, claimworkplanactivityrole_updateuser_username, '') || '",' ||
+            '"activity_updateuser_fullname":'||'"'|| if(claimworkplanactivityrole_updateuser_fullname is not null, claimworkplanactivityrole_updateuser_fullname, '') || '",' ||
+
+            '"activity_assigneduser_username":'||'"'|| if(claimworkplanactivityrole_assigneduser_username is not null, claimworkplanactivityrole_assigneduser_username, '') || '",' ||
+            '"activity_assigneduser_fullname":'||'"'|| if(claimworkplanactivityrole_assigneduser_fullname is not null, claimworkplanactivityrole_assigneduser_fullname, '') || '",' ||
+
+            '"activity_assignedbyuser_username":'||'"'|| if(claimworkplanactivityrole_assignedbyuser_username is not null, claimworkplanactivityrole_assignedbyuser_username, '') || '",' ||
+            '"activity_assignedbyuser_fullname":'||'"'|| if(claimworkplanactivityrole_assignedbyuser_fullname is not null, claimworkplanactivityrole_assignedbyuser_fullname, '') || '",' ||
 
             '"productcode":'||'"'|| if(productspecification_productcode is not null, productspecification_productcode, '') || '",' ||
             '"productname":'||'"'|| if(productspecification_name is not null, productspecification_name, '') || '",' ||
@@ -249,10 +249,6 @@ with int_claimworkplan as (
             '"activitypattern_escalationdays":'||'"'|| if(goal_escalation_quantity is not null, cast(cast(goal_escalation_quantity as int) as varchar), '') || '",' ||
             '"activitypattern_code":'||'"'|| if(claimactivitytemplate_txtypecode is not null, claimactivitytemplate_txtypecode, '') || '"' ||
 
-            --'"costtypecode":'||'"'|| if(int_txclaimprovisiontransaction.txclaimprovisiontransaction_txcosttypecode is not null, int_txclaimprovisiontransaction.txclaimprovisiontransaction_txcosttypecode, '') || '",' ||
-            --'"costtypename":'||'"'|| if(int_txclaimprovisiontransaction.txclaimprovisiontransaction_txcosttypename is not null, int_txclaimprovisiontransaction.txclaimprovisiontransaction_txcosttypename, '') || '",' ||
-            --'"paymenttypecode":'||'"'|| if(int_txclaimprovisiontransaction.txclaimprovisiontransaction_txpaymenttypecode is not null, int_txclaimprovisiontransaction.txclaimprovisiontransaction_txpaymenttypecode, '') || '",' ||
-            --'"paymenttypename":'||'"'|| if(int_txclaimprovisiontransaction.txclaimprovisiontransaction_txpaymenttypename is not null, int_txclaimprovisiontransaction.txclaimprovisiontransaction_txpaymenttypename, '') || '"' ||
             if(workplancategories_category_json is not null, ',', '') ||
             if(workplancategories_category_json is not null, workplancategories_category_json, '')  ||
             if(lossoccurrencecategories_category_json is not null, ',', '') ||

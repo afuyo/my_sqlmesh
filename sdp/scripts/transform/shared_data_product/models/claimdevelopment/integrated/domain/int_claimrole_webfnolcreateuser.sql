@@ -17,8 +17,9 @@ with enr_claim as (
     from {{ ref('int_partyroleinclaim_obt') }}
     -- Captures only the WebFNOL Create Username User role from partyroleinclaim
     where partyroleinclaim_typename = 'WebFNOL Create Username'
-    and (jt_assignedidentifier_party_assignedidentifier like 'GWNO.CredentialID%'
-    or jt_assignedidentifier_party_assignedidentifier like 'GWDK.CredentialID%')
+    and jt_assignedidentifier_party_assignedidentifier <> 'SUCCESSFACTOR.USERNAME:NULL'
+    --and (jt_assignedidentifier_party_assignedidentifier like 'GWNO.CredentialID%'
+    --or jt_assignedidentifier_party_assignedidentifier like 'GWDK.CredentialID%')
 
 ), final as (
     select
@@ -30,7 +31,8 @@ with enr_claim as (
     int_partyroleinclaim_obt.partyname_fullname,
     int_partyroleinclaim_obt.partyname_givenname,
     int_partyroleinclaim_obt.partyname_surname,
-    int_partyroleinclaim_obt.assignedidentifier_identifier
+    substring(int_partyroleinclaim_obt.jt_assignedidentifier_party_assignedidentifier, 24) assignedidentifier_identifier
+    --int_partyroleinclaim_obt.assignedidentifier_identifier
     from
     enr_claim
     inner join
