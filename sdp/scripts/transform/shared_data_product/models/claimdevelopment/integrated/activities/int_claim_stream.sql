@@ -79,7 +79,7 @@ with int_claimbase as (
 
 ), prepare_stream_feature_json as (
     select 
-    int_claimbase.claim_id,
+    int_claimbase.claim_id activity_id,
     int_claimbase.ts,
     int_claimbase.claim_number,
     int_claimbase.activity,
@@ -87,7 +87,7 @@ with int_claimbase as (
     int_claimbase._source_eventtype,
     coalesce(int_hist_claimlevelamounts.total_amount_balance, 0) as revenue_impact,
     0 as activity_occurrence,
-    current_timestamp(6) as activity_repeated_at,
+    int_claimbase.ts as activity_repeated_at,
     '{'||
         '"activity_impact_level":'||'"'|| 'Claim' || '",' ||
         '"claim_source":'||'"'|| if(int_claimbase.claim_source is not null, int_claimbase.claim_source, '') || '",' ||
@@ -101,19 +101,17 @@ with int_claimbase as (
         '"claim_closedoutcome":'||'"'|| if(int_claimbase.claim_decisionreasondescription  is not null, int_claimbase.claim_decisionreasondescription , '') || '",' ||
         '"claimstatus_typecode":'||'"'|| if(int_claimbase.claimstatus_txtypecode   is not null, int_claimbase.claimstatus_txtypecode  , '') || '",' ||
         '"claimstatus_name":'||'"'|| if(int_claimbase.claimstatus_typename   is not null, int_claimbase.claimstatus_typename  , '') || '",' ||
-        '"activity_createuser_username":'||'"'|| if(claimrole_createuser.assignedidentifier_identifier is not null, claimrole_createuser.assignedidentifier_identifier, '') || '",' ||
-        '"activity_createuser_fullname":'||'"'|| if(claimrole_createuser.partyname_fullname is not null, claimrole_createuser.partyname_fullname, '') || '",' ||
-        '"activity_doer_username":'||'"'|| if(claimrole_createuser.assignedidentifier_identifier is not null, claimrole_createuser.assignedidentifier_identifier, '') || '",' ||
-        '"activity_doer_fullname":'||'"'|| if(claimrole_createuser.partyname_fullname is not null, claimrole_createuser.partyname_fullname, '') || '",' ||
-
         '"claim_csruser_username":'||'"'|| if(claimrole_webfnolcreateuser.assignedidentifier_identifier is not null, claimrole_webfnolcreateuser.assignedidentifier_identifier, '') || '",' ||
         '"claim_csruser_fullname":'||'"'|| if(claimrole_webfnolcreateuser.partyname_fullname is not null, claimrole_webfnolcreateuser.partyname_fullname, '') || '",' ||
-
         '"claim_createuser_username":'||'"'|| if(claimrole_createuser.assignedidentifier_identifier is not null, claimrole_createuser.assignedidentifier_identifier, '') || '",' ||
         '"claim_createuser_fullname":'||'"'|| if(claimrole_createuser.partyname_fullname is not null, claimrole_createuser.partyname_fullname, '') || '",' ||
         '"claim_assigneduser_username":'||'"'|| if(claimrole_assigneduser.assignedidentifier_identifier is not null, claimrole_assigneduser.assignedidentifier_identifier, '') || '",' ||
         '"claim_assigneduser_fullname":'||'"'|| if(claimrole_assigneduser.partyname_fullname is not null, claimrole_assigneduser.partyname_fullname, '') || '",' ||
         '"claim_assigned_group":'||'"'|| if(claimrole_assignedgroup.partyname_fullname is not null, claimrole_assignedgroup.partyname_fullname, '') || '",' ||
+        '"activity_createuser_username":'||'"'|| if(claimrole_createuser.assignedidentifier_identifier is not null, claimrole_createuser.assignedidentifier_identifier, '') || '",' ||
+        '"activity_createuser_fullname":'||'"'|| if(claimrole_createuser.partyname_fullname is not null, claimrole_createuser.partyname_fullname, '') || '",' ||
+        '"activity_performer_username":'||'"'|| if(claimrole_createuser.assignedidentifier_identifier is not null, claimrole_createuser.assignedidentifier_identifier, '') || '",' ||
+        '"activity_performer_fullname":'||'"'|| if(claimrole_createuser.partyname_fullname is not null, claimrole_createuser.partyname_fullname, '') || '",' ||
         '"productcode":'||'"'|| if(claimproduct.productspecification_productcode is not null, claimproduct.productspecification_productcode, '') || '",' ||
         '"productname":'||'"'|| if(claimproduct.productspecification_name is not null, claimproduct.productspecification_name, '') || '",' ||
         '"productgroupcode":'||'"'|| if(claimproduct.productgroupspecification_productcode is not null, claimproduct.productgroupspecification_productcode, '') || '",' ||

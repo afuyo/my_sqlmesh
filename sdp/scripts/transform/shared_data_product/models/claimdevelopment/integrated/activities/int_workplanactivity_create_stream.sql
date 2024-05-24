@@ -128,8 +128,7 @@ with int_claimworkplan as (
     int_claimbase.claim_decisionreasondescription,
     cast({{ convert_string_to_timestamp('int_claimbase.claim_effectiveperiodend') }} as varchar) as claim_effectiveperiodend,
     cast({{ convert_string_to_timestamp('int_claimbase.claim_effectiveperiodstart') }} as varchar) as claim_effectiveperiodstart,
-    --int_claimbase.claim_id,
-    --int_claimbase.claim_identifier,
+
     int_claimbase.claim_lossoccurrence_initiatinglossoccurrenceid,
     int_claimbase.claim_source,
     int_claimbase.claim_txstplevel,
@@ -186,18 +185,17 @@ with int_claimworkplan as (
     int_lossoccurrencecategories
     on int_claimbase.lossoccurrence_id = int_lossoccurrencecategories.lossoccurrence_id
 
-), prepare_stream_feature_json as (
+), build_feature_json as (
     select
-    claim_identifier as claim_number,
-    claim_id as anonymous_claim_id,
     claimactivity_id as activity_id,
+    claimactivity_creationdatetime as ts,
+    claim_identifier as claim_number,
+    if(claim_txmetasource = 'GWNO', 'Opprett workplan aktivitet', 'Opret workplan aktivitet') as activity,
+    claim_id as anonymous_claim_id,
     'Workplan' AS _source_eventtype,
-    --'Create workplan activity' as activity,
-    claimactivity_creationdatetime as create_ts,
-    if(claimactivity_completeddatetime > claimactivity_creationdatetime, claimactivity_completeddatetime, date_add('millisecond', 1, claimactivity_creationdatetime)) close_ts,
     0 as revenue_impact,
     0 as activity_occurrence,
-    current_timestamp(6) as activity_repeated_at,
+    claimactivity_creationdatetime as activity_repeated_at,
         '{'||
             '"activity_impact_level":'||'"'|| if(claimactivity_claimcoverage_utilizingclaimbaseid is not null, 'Exposure', 'Claim') || '",' ||
             '"claim_source":'||'"'|| if(claim_txmetasource is not null, claim_txmetasource, '') || '",' ||
@@ -208,7 +206,9 @@ with int_claimworkplan as (
             '"notificationdate":'||'"'|| if(lossnotification_receptiondatetime is not null, lossnotification_receptiondatetime, '') || '",' ||
             '"claim_closedate":'||'"'|| if(claim_effectiveperiodend is not null, claim_effectiveperiodend, '') || '",' ||                
             '"lossnotification_method":'||'"'|| if(lossnotification_method is not null, lossnotification_method, '') || '",' ||
-
+            '"claim_closedoutcome":'||'"'|| if(claim_decisionreasondescription  is not null, claim_decisionreasondescription , '') || '",' ||
+            '"claimstatus_typecode":'||'"'|| if(claimstatus_txtypecode   is not null, claimstatus_txtypecode  , '') || '",' ||
+            '"claimstatus_name":'||'"'|| if(claimstatus_typename   is not null, claimstatus_typename  , '') || '",' ||
             '"claim_createuser_username":'||'"'|| if(claimrole_createuser_username is not null, claimrole_createuser_username, '') || '",' ||
             '"claim_createuser_fullname":'||'"'|| if(claimrole_createuser_fullname is not null, claimrole_createuser_fullname, '') || '",' ||
             '"claim_assigneduser_username":'||'"'|| if(claimrole_assigneduser_username is not null, claimrole_assigneduser_username, '') || '",' ||
@@ -217,27 +217,19 @@ with int_claimworkplan as (
 
             '"activity_createuser_username":'||'"'|| if(claimworkplanactivityrole_createuser_username is not null, claimworkplanactivityrole_createuser_username, '') || '",' ||
             '"activity_createuser_fullname":'||'"'|| if(claimworkplanactivityrole_createuser_fullname is not null, claimworkplanactivityrole_createuser_fullname, '') || '",' ||
-
             '"activity_closeuser_username":'||'"'|| if(claimworkplanactivityrole_closeuser_username is not null, claimworkplanactivityrole_closeuser_username, '') || '",' ||
             '"activity_closeuser_fullname":'||'"'|| if(claimworkplanactivityrole_closeuser_fullname is not null, claimworkplanactivityrole_closeuser_fullname, '') || '",' ||
-
             '"activity_updateuser_username":'||'"'|| if(claimworkplanactivityrole_updateuser_username is not null, claimworkplanactivityrole_updateuser_username, '') || '",' ||
             '"activity_updateuser_fullname":'||'"'|| if(claimworkplanactivityrole_updateuser_fullname is not null, claimworkplanactivityrole_updateuser_fullname, '') || '",' ||
-
             '"activity_assigneduser_username":'||'"'|| if(claimworkplanactivityrole_assigneduser_username is not null, claimworkplanactivityrole_assigneduser_username, '') || '",' ||
             '"activity_assigneduser_fullname":'||'"'|| if(claimworkplanactivityrole_assigneduser_fullname is not null, claimworkplanactivityrole_assigneduser_fullname, '') || '",' ||
-
             '"activity_assignedbyuser_username":'||'"'|| if(claimworkplanactivityrole_assignedbyuser_username is not null, claimworkplanactivityrole_assignedbyuser_username, '') || '",' ||
             '"activity_assignedbyuser_fullname":'||'"'|| if(claimworkplanactivityrole_assignedbyuser_fullname is not null, claimworkplanactivityrole_assignedbyuser_fullname, '') || '",' ||
 
-            '"productcode":'||'"'|| if(productspecification_productcode is not null, productspecification_productcode, '') || '",' ||
-            '"productname":'||'"'|| if(productspecification_name is not null, productspecification_name, '') || '",' ||
-            '"productgroupcode":'||'"'|| if(productgroupspecification_productcode is not null, productgroupspecification_productcode, '') || '",' ||
-            '"productgroupname":'||'"'|| if(productgroupspecification_name is not null, productgroupspecification_name, '') || '",' ||
+            '"activity_performer_username":'||'"'|| if(claimworkplanactivityrole_createuser_username is not null, claimworkplanactivityrole_createuser_username, '') || '",' ||
+            '"activity_performer_fullname":'||'"'|| if(claimworkplanactivityrole_createuser_fullname is not null, claimworkplanactivityrole_createuser_fullname, '') || '",' ||
 
             '"activity_escalationdate":'||'"'|| if(claimactivity_followupdatetime is not null, claimactivity_followupdatetime, '') || '",' ||
-            --'"activity_closedate":'||'"'|| if(claimactivity_completeddatetime is not null, claimactivity_completeddatetime, '') || '",' ||
-            --'"activity_createtime":'||'"'|| if(claimactivity_creationdatetime is not null, claimactivity_creationdatetime, '') || '",' ||
             '"activity_assignmentdate":'||'"'|| if(claimactivity_requestdatetime is not null, claimactivity_requestdatetime, '') || '",' ||
             '"activity_targetdate":'||'"'|| if(claimactivity_plannedperiodstart is not null, claimactivity_plannedperiodstart, '') || '",' ||
             '"activity_priority":'||'"'|| if(claimactivity_priority is not null, claimactivity_priority, '') || '",' ||
@@ -247,7 +239,12 @@ with int_claimworkplan as (
             '"activitypattern_subject":'||'"'|| if(claimactivitytemplate_name is not null, claimactivitytemplate_name, '') || '",' ||
             '"activitypattern_targetdays":'||'"'|| if(goal_target_quantity is not null, cast(cast(goal_target_quantity as int) as varchar), '') || '",' ||
             '"activitypattern_escalationdays":'||'"'|| if(goal_escalation_quantity is not null, cast(cast(goal_escalation_quantity as int) as varchar), '') || '",' ||
-            '"activitypattern_code":'||'"'|| if(claimactivitytemplate_txtypecode is not null, claimactivitytemplate_txtypecode, '') || '"' ||
+            '"activitypattern_code":'||'"'|| if(claimactivitytemplate_txtypecode is not null, claimactivitytemplate_txtypecode, '') || '",' ||
+
+            '"productcode":'||'"'|| if(productspecification_productcode is not null, productspecification_productcode, '') || '",' ||
+            '"productname":'||'"'|| if(productspecification_name is not null, productspecification_name, '') || '",' ||
+            '"productgroupcode":'||'"'|| if(productgroupspecification_productcode is not null, productgroupspecification_productcode, '') || '",' ||
+            '"productgroupname":'||'"'|| if(productgroupspecification_name is not null, productgroupspecification_name, '') || '"' ||
 
             if(workplancategories_category_json is not null, ',', '') ||
             if(workplancategories_category_json is not null, workplancategories_category_json, '')  ||
@@ -257,7 +254,7 @@ with int_claimworkplan as (
     from preparations
 
 ), final as (
-    select * from prepare_stream_feature_json
+    select * from build_feature_json
 )
 
 select * from final
