@@ -61,7 +61,7 @@ spec:
     credentialsFromSecret:
       name: subscription-strimzi
   unstableTrinoConfig:
-    minMemory: 900Gi
+    minMemory: 1200Gi
   unstableFlinkConfig:    
     jobMemory: 5Gi    
     taskMemory: 84Gi    

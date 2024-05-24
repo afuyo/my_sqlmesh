@@ -6,12 +6,12 @@
     incremental_strategy = 'merge'
     ) }}
 
-{{ deduplicate_binded1
+{{ deduplicate_premium
     (
         table_="premium",
         column_=['id'],
         source_="dbo",
-        filter_="  1=1"
+        filter_="  txmetasource = 'TOSCA'"
      )
        }}
 
