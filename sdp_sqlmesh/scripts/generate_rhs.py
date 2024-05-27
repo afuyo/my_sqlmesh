@@ -87,8 +87,8 @@ for _, row in tab_names.iterrows():
 
          MODEL (
          name  {domain}.{modelName},
-         kind INCREMENTAL_BY_TIME_RANGE (
-             time_column meta_load_dts
+         kind INCREMENTAL_BY_UNIQUE_KEY (
+            unique_key {unique_key},
             ),
         start '2024-01-17',
         cron '@daily',

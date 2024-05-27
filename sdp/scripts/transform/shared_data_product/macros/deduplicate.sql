@@ -25,14 +25,14 @@ with base as (
                 {{filter_}}
 
             {% if is_incremental() %}
-                and  kafka_offset > (select max(kafka_offset) from {{ this }} where kafka_partition = dedup_at.kafka_partition)
+                and  kafka_offset > (select max(kafka_offset) from {{ this }} where id = dedup_at.id)
             {% endif %}
 
             group by dedup_at.{{column_}}, dedup_at.kafka_partition
         )
 
     {% if is_incremental() %}
-      and  kafka_offset > (select max(kafka_offset) from {{ this }} where kafka_partition = dedup_sub.kafka_partition)
+      and  kafka_offset >= (select max(kafka_offset) from {{ this }} where id = dedup_sub.id)
     {% endif %}
 
 )
@@ -66,7 +66,7 @@ with base as (
 
                 dedup_at.{{column}} = dedup_sub.{{column}}
                  {%- if not loop.last %}
-                 and
+                     and
                  {% endif -%}
 
             {% endfor %}
@@ -77,7 +77,17 @@ with base as (
                 {{filter_}}
 
             {% if is_incremental() %}
-                and  kafka_offset > (select max(kafka_offset) from {{ this }} where kafka_partition = dedup_at.kafka_partition)
+                and  kafka_offset > (select coalesce(max(kafka_offset),0) from {{ this }}  
+                where 
+                {% for column in column_ %}
+
+                    {{column}} = dedup_at.{{column}}
+                    {%- if not loop.last %}
+                         and
+                     {% endif -%}
+
+                {% endfor %}
+                )
             {% endif %}
 
             group by
@@ -92,7 +102,19 @@ with base as (
         )
 
     {% if is_incremental() %}
-      and  kafka_offset > (select max(kafka_offset) from {{ this }} where kafka_partition = dedup_sub.kafka_partition)
+      and  kafka_offset > (select coalesce(max(kafka_offset),0) from {{ this }}
+       where 
+
+       {% for column in column_ %}
+
+            {{column}} = dedup_sub.{{column}}
+                 {%- if not loop.last %}
+                    and
+                 {% endif -%}
+
+        {% endfor %}
+       
+       )
     {% endif %}
 
 )

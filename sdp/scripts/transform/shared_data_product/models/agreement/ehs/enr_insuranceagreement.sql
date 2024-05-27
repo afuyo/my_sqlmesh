@@ -27,10 +27,10 @@ models:
               exp: '=' #optional; default '='; '=','<>'
               to_field: enr_jt_insuranceagreement_txagreementidentifier.jt_insuranceagreement_fk
             #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
-    #  predicate:
-     #   - field: enr_premium.premium_typename
-      #    exp: 'in' #optional; default '='; '=','<>','>','>'
-       #   value: "('Policy_Level_Coverage_Net_Premium','HELÅRLIG-IALT-PRM')"
+      predicate:
+        - field: enr_identifier_insuranceagreement.insuranceagreement_id
+          exp: '<>' #optional; default '='; '=','<>','>','>'
+          value: "'TOSCA.ZB|A6:8200015218765|998'"
 {% endset %}
 {% set yaml_dict = fromyaml(yaml_string) %}
 

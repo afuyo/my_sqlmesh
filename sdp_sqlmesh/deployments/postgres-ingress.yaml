@@ -1,0 +1,9 @@
+apiVersion: postgres-ingress.tryg.com/v1
+kind: PostgresIngress
+metadata:
+  name: postgres-ingress
+  namespace: ws-sdp-nordic-group  # Change this to the namespace where your PostgreSQL is deployed
+spec:
+  databaseName: sqlmesh_plan
+  serviceName: postgres-service
+  servicePort: 5432
