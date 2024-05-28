@@ -6,7 +6,7 @@
     incremental_strategy = 'merge'
     ) }}
 
-{{ deduplicate_premium
+{{ deduplicate_binded1
     (
         table_="premium",
         column_=['id'],
