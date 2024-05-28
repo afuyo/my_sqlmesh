@@ -16,6 +16,9 @@ with int_txclaimprovisiontransaction as (
     claim_txstplevel,
     claim_typename,
     lossnotification_method,
+    claimstatus_txtypecode,
+    claimstatus_typename,
+    claim_decisionreasondescription,
     cast({{ convert_string_to_timestamp('claim_effectiveperiodend') }} as varchar) as claim_effectiveperiodend,
     cast({{ convert_string_to_timestamp('lossnotification_receptiondatetime') }} as varchar) as lossnotification_receptiondatetime,
     cast({{ convert_string_to_timestamp('lossoccurrence_datetime') }} as varchar) as lossoccurrence_datetime,
@@ -50,10 +53,20 @@ with int_txclaimprovisiontransaction as (
     *
     from {{ ref('int_txclaimprovisiontransactioncategories') }}
 
-), user as (
+), txclaimprovisiontransactionrole_createuser as (
     select
     *
-    from {{ ref('int_txclaimprovisiontransaction_user') }}
+    from {{ ref('int_txclaimprovisiontransactionrole_createuser') }}
+
+), claimrole_createuser as (
+    select
+    *
+    from {{ ref('int_claimrole_createuser') }}
+
+), claimrole_assigneduser as (
+    select
+    *
+    from {{ ref('int_claimrole_assigneduser') }}
 
 ), claimrole_assignedgroup as (
     select
@@ -85,7 +98,7 @@ with int_txclaimprovisiontransaction as (
     int_txclaimprovisiontransaction._source_eventtype,
     coalesce(int_hist_claimlevelamounts.total_amount_balance, 0) as revenue_impact,
     0 as activity_occurrence,
-    current_timestamp(6) as activity_repeated_at,
+    int_txclaimprovisiontransaction.ts as activity_repeated_at,
     '{'||
         '"activity_impact_level":'||'"'|| if(int_txclaimprovisiontransaction.txclaimprovisiontransaction_claimcoverage_comprisedclaimcomponentid is not null, 'Exposure', 'Claim') || '",' ||
         '"claim_source":'||'"'|| if(int_txclaimprovisiontransaction.claim_source is not null, int_txclaimprovisiontransaction.claim_source, '') || '",' ||
@@ -94,11 +107,20 @@ with int_txclaimprovisiontransaction as (
         '"claim_stplevel":'||'"'|| if(int_txclaimprovisiontransaction.claim_txstplevel is not null, int_txclaimprovisiontransaction.claim_txstplevel, '') || '",' ||
         '"lossdate":'||'"'|| if(int_txclaimprovisiontransaction.lossoccurrence_datetime is not null, int_txclaimprovisiontransaction.lossoccurrence_datetime, '') || '",' ||
         '"notificationdate":'||'"'|| if(int_txclaimprovisiontransaction.lossnotification_receptiondatetime is not null, int_txclaimprovisiontransaction.lossnotification_receptiondatetime, '') || '",' ||
-        '"closedate":'||'"'|| if(int_txclaimprovisiontransaction.claim_effectiveperiodend is not null, int_txclaimprovisiontransaction.claim_effectiveperiodend, '') || '",' ||                
+        '"claim_closedate":'||'"'|| if(int_txclaimprovisiontransaction.claim_effectiveperiodend is not null, int_txclaimprovisiontransaction.claim_effectiveperiodend, '') || '",' ||                
         '"lossnotification_method":'||'"'|| if(int_txclaimprovisiontransaction.lossnotification_method is not null, int_txclaimprovisiontransaction.lossnotification_method, '') || '",' ||
-        '"activity_user_memoid":'||'"'|| if(user.assignedidentifier_identifier is not null, user.assignedidentifier_identifier, '') || '",' ||
-        '"activity_user_fullname":'||'"'|| if(user.partyname_fullname is not null, user.partyname_fullname, '') || '",' ||
-        '"claim_assigned_group":'||'"'|| if(claimrole_assignedgroup.partyname_fullname is not null, claimrole_assignedgroup.partyname_fullname, '') || '",' ||
+        '"claim_closedoutcome":'||'"'|| if(int_txclaimprovisiontransaction.claim_decisionreasondescription  is not null, int_txclaimprovisiontransaction.claim_decisionreasondescription , '') || '",' ||
+        '"claimstatus_typecode":'||'"'|| if(int_txclaimprovisiontransaction.claimstatus_txtypecode   is not null, int_txclaimprovisiontransaction.claimstatus_txtypecode  , '') || '",' ||
+        '"claimstatus_name":'||'"'|| if(int_txclaimprovisiontransaction.claimstatus_typename   is not null, int_txclaimprovisiontransaction.claimstatus_typename  , '') || '",' ||
+        '"claim_createuser_username":'||'"'|| if(claimrole_createuser.assignedidentifier_identifier is not null, claimrole_createuser.assignedidentifier_identifier, '') || '",' ||
+        '"claim_createuser_fullname":'||'"'|| if(claimrole_createuser.partyname_fullname is not null, claimrole_createuser.partyname_fullname, '') || '",' ||
+        '"claim_assigneduser_username":'||'"'|| if(claimrole_assigneduser.assignedidentifier_identifier is not null, claimrole_assigneduser.assignedidentifier_identifier, '') || '",' ||
+        '"claim_assigneduser_fullname":'||'"'|| if(claimrole_assigneduser.partyname_fullname is not null, claimrole_assigneduser.partyname_fullname, '') || '",' ||
+        '"claim_assigned_group":'||'"'|| if(claimrole_assignedgroup.partyname_fullname is not null, claimrole_assignedgroup.partyname_fullname, '') || '",' ||        
+        '"activity_createuser_username":'||'"'|| if(txclaimprovisiontransactionrole_createuser.assignedidentifier_identifier is not null, txclaimprovisiontransactionrole_createuser.assignedidentifier_identifier, '') || '",' ||
+        '"activity_createuser_fullname":'||'"'|| if(txclaimprovisiontransactionrole_createuser.partyname_fullname is not null, txclaimprovisiontransactionrole_createuser.partyname_fullname, '') || '",' ||
+        '"activity_performer_username":'||'"'|| if(txclaimprovisiontransactionrole_createuser.assignedidentifier_identifier is not null, txclaimprovisiontransactionrole_createuser.assignedidentifier_identifier, '') || '",' ||
+        '"activity_performer_fullname":'||'"'|| if(txclaimprovisiontransactionrole_createuser.partyname_fullname is not null, txclaimprovisiontransactionrole_createuser.partyname_fullname, '') || '",' ||
         '"productcode":'||'"'|| if(claimproduct.productspecification_productcode is not null, claimproduct.productspecification_productcode, '') || '",' ||
         '"productname":'||'"'|| if(claimproduct.productspecification_name is not null, claimproduct.productspecification_name, '') || '",' ||
         '"productgroupcode":'||'"'|| if(claimproduct.productgroupspecification_productcode is not null, claimproduct.productgroupspecification_productcode, '') || '",' ||
@@ -119,12 +141,18 @@ with int_txclaimprovisiontransaction as (
     int_txclaimprovisiontransactioncategories
     on int_txclaimprovisiontransaction.activity_id = int_txclaimprovisiontransactioncategories.txclaimprovisiontransaction_id
     left join
-    user
-    on int_txclaimprovisiontransaction.activity_id = user.txclaimprovisiontransaction_id
+    txclaimprovisiontransactionrole_createuser
+    on int_txclaimprovisiontransaction.activity_id = txclaimprovisiontransactionrole_createuser.txclaimprovisiontransaction_id
+    left join
+    claimrole_createuser
+    on int_txclaimprovisiontransaction.claim_id = claimrole_createuser.claim_id
+    left join
+    claimrole_assigneduser
+    on int_txclaimprovisiontransaction.claim_id = claimrole_assigneduser.claim_id
     left join
     claimproduct
     on int_txclaimprovisiontransaction.claim_id = claimproduct.claim_id
-        left join
+    left join
     claims_with_claimcoverages
     on int_txclaimprovisiontransaction.claim_id = claims_with_claimcoverages.claim_id
     left join

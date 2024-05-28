@@ -17,8 +17,8 @@ with enr_txclaimprovisiontransaction as (
     from {{ ref('int_partyroleinclaim_obt') }}
     -- Captures only the User role from partyroleinclaim
     where partyroleinclaim_typename = 'User'
-    and jt_assignedidentifier_party_assignedidentifier like 'GWNO.CredentialID%'
-    or jt_assignedidentifier_party_assignedidentifier like 'GWDK.CredentialID%'
+    and (jt_assignedidentifier_party_assignedidentifier like 'GWNO.CredentialID%'
+    or jt_assignedidentifier_party_assignedidentifier like 'GWDK.CredentialID%')
 
 ), final as (
     select

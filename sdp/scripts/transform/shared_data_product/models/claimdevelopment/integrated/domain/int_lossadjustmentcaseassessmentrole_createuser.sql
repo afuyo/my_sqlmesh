@@ -17,8 +17,8 @@ with enr_lossadjustmentcaseassessment as (
     from {{ ref('int_partyroleinactivity_obt') }}
     -- Captures only the User role from partyroleinactvity
     where partyroleinactivity_typename = 'User'
-    and jt_assignedidentifier_party_assignedidentifier like 'GWNO.CredentialID%'
-    or jt_assignedidentifier_party_assignedidentifier like 'GWDK.CredentialID%'
+    and (jt_assignedidentifier_party_assignedidentifier like 'GWNO.CredentialID%'
+    or jt_assignedidentifier_party_assignedidentifier like 'GWDK.CredentialID%')
 
 ), final as (
     select

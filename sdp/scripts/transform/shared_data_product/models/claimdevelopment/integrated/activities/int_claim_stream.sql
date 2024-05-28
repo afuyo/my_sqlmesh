@@ -43,10 +43,20 @@ with int_claimbase as (
     *
     from {{ ref('int_lossoccurrencecategories') }}
 
-), user as (
+), claimrole_webfnolcreateuser as (
+    select
+    *
+    from {{ ref('int_claimrole_webfnolcreateuser') }}
+
+), claimrole_createuser as (
     select
     *
     from {{ ref('int_claimrole_createuser') }}
+
+), claimrole_assigneduser as (
+    select
+    *
+    from {{ ref('int_claimrole_assigneduser') }}
 
 ), claimrole_assignedgroup as (
     select
@@ -69,7 +79,7 @@ with int_claimbase as (
 
 ), prepare_stream_feature_json as (
     select 
-    int_claimbase.claim_id,
+    int_claimbase.claim_id activity_id,
     int_claimbase.ts,
     int_claimbase.claim_number,
     int_claimbase.activity,
@@ -77,7 +87,7 @@ with int_claimbase as (
     int_claimbase._source_eventtype,
     coalesce(int_hist_claimlevelamounts.total_amount_balance, 0) as revenue_impact,
     0 as activity_occurrence,
-    current_timestamp(6) as activity_repeated_at,
+    int_claimbase.ts as activity_repeated_at,
     '{'||
         '"activity_impact_level":'||'"'|| 'Claim' || '",' ||
         '"claim_source":'||'"'|| if(int_claimbase.claim_source is not null, int_claimbase.claim_source, '') || '",' ||
@@ -86,14 +96,22 @@ with int_claimbase as (
         '"claim_stplevel":'||'"'|| if(int_claimbase.claim_txstplevel is not null, int_claimbase.claim_txstplevel, '') || '",' ||
         '"lossdate":'||'"'|| if(int_claimbase.lossoccurrence_datetime is not null, int_claimbase.lossoccurrence_datetime, '') || '",' ||
         '"notificationdate":'||'"'|| if(int_claimbase.lossnotification_receptiondatetime is not null, int_claimbase.lossnotification_receptiondatetime, '') || '",' ||
-        '"closedate":'||'"'|| if(int_claimbase.claim_effectiveperiodend is not null, int_claimbase.claim_effectiveperiodend, '') || '",' ||                
+        '"claim_closedate":'||'"'|| if(int_claimbase.claim_effectiveperiodend is not null, int_claimbase.claim_effectiveperiodend, '') || '",' ||                
         '"lossnotification_method":'||'"'|| if(int_claimbase.lossnotification_method is not null, int_claimbase.lossnotification_method, '') || '",' ||
         '"claim_closedoutcome":'||'"'|| if(int_claimbase.claim_decisionreasondescription  is not null, int_claimbase.claim_decisionreasondescription , '') || '",' ||
         '"claimstatus_typecode":'||'"'|| if(int_claimbase.claimstatus_txtypecode   is not null, int_claimbase.claimstatus_txtypecode  , '') || '",' ||
         '"claimstatus_name":'||'"'|| if(int_claimbase.claimstatus_typename   is not null, int_claimbase.claimstatus_typename  , '') || '",' ||
-        '"activity_user_memoid":'||'"'|| if(user.assignedidentifier_identifier is not null, user.assignedidentifier_identifier, '') || '",' ||
-        '"activity_user_fullname":'||'"'|| if(user.partyname_fullname is not null, user.partyname_fullname, '') || '",' ||
+        '"claim_csruser_username":'||'"'|| if(claimrole_webfnolcreateuser.assignedidentifier_identifier is not null, claimrole_webfnolcreateuser.assignedidentifier_identifier, '') || '",' ||
+        '"claim_csruser_fullname":'||'"'|| if(claimrole_webfnolcreateuser.partyname_fullname is not null, claimrole_webfnolcreateuser.partyname_fullname, '') || '",' ||
+        '"claim_createuser_username":'||'"'|| if(claimrole_createuser.assignedidentifier_identifier is not null, claimrole_createuser.assignedidentifier_identifier, '') || '",' ||
+        '"claim_createuser_fullname":'||'"'|| if(claimrole_createuser.partyname_fullname is not null, claimrole_createuser.partyname_fullname, '') || '",' ||
+        '"claim_assigneduser_username":'||'"'|| if(claimrole_assigneduser.assignedidentifier_identifier is not null, claimrole_assigneduser.assignedidentifier_identifier, '') || '",' ||
+        '"claim_assigneduser_fullname":'||'"'|| if(claimrole_assigneduser.partyname_fullname is not null, claimrole_assigneduser.partyname_fullname, '') || '",' ||
         '"claim_assigned_group":'||'"'|| if(claimrole_assignedgroup.partyname_fullname is not null, claimrole_assignedgroup.partyname_fullname, '') || '",' ||
+        '"activity_createuser_username":'||'"'|| if(claimrole_createuser.assignedidentifier_identifier is not null, claimrole_createuser.assignedidentifier_identifier, '') || '",' ||
+        '"activity_createuser_fullname":'||'"'|| if(claimrole_createuser.partyname_fullname is not null, claimrole_createuser.partyname_fullname, '') || '",' ||
+        '"activity_performer_username":'||'"'|| if(claimrole_createuser.assignedidentifier_identifier is not null, claimrole_createuser.assignedidentifier_identifier, '') || '",' ||
+        '"activity_performer_fullname":'||'"'|| if(claimrole_createuser.partyname_fullname is not null, claimrole_createuser.partyname_fullname, '') || '",' ||
         '"productcode":'||'"'|| if(claimproduct.productspecification_productcode is not null, claimproduct.productspecification_productcode, '') || '",' ||
         '"productname":'||'"'|| if(claimproduct.productspecification_name is not null, claimproduct.productspecification_name, '') || '",' ||
         '"productgroupcode":'||'"'|| if(claimproduct.productgroupspecification_productcode is not null, claimproduct.productgroupspecification_productcode, '') || '",' ||
@@ -107,8 +125,14 @@ with int_claimbase as (
     int_lossoccurrencecategories
     on int_claimbase.claim_lossoccurrence_initiatinglossoccurrenceid = int_lossoccurrencecategories.lossoccurrence_id
     left join
-    user
-    on int_claimbase.activity_id = user.claim_id
+    claimrole_webfnolcreateuser
+    on int_claimbase.claim_id = claimrole_webfnolcreateuser.claim_id    
+    left join
+    claimrole_createuser
+    on int_claimbase.claim_id = claimrole_createuser.claim_id
+    left join
+    claimrole_assigneduser
+    on int_claimbase.claim_id = claimrole_assigneduser.claim_id
     left join
     claimproduct
     on int_claimbase.claim_id = claimproduct.claim_id
