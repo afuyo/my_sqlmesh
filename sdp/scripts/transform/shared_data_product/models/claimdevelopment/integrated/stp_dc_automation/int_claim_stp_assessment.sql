@@ -27,7 +27,8 @@ with int_claim_activity as (
     activity as create_activity, 
 	feature_json,
 	json_extract_scalar(feature_json, '$.notificationdate') as notificationdate,
-	if(json_extract_scalar(feature_json, '$.lossnotification_method') in {{ digital_claims_notification_methods }}, 1, 0) as dc_indicator, -- If the claim was digitally reported, set dc_indicator = 1
+	-- If the claim was digitally reported and CSRuser is not involved, set dc_indicator = 1:
+	if(json_extract_scalar(feature_json, '$.lossnotification_method') in {{ digital_claims_notification_methods }} and json_extract_scalar(feature_json, '$.claim_csruser_username') = '', 1, 0) as dc_indicator, 
 	ts as create_ts
     from int_claim_activity 
 	where activity = 'Skadeopprettelse'
@@ -83,7 +84,7 @@ with int_claim_activity as (
 	from first_close_activitiy_priority_order 
 	where seq = 1
 
-), claim_activity_count as (
+), claim_activity_count_between_triggerevents as (
 	/* 
 	To be considered an STP claim there must be no manual activites performed between the
    	create time and the STP trigger point/close time (from first_close_activity).
@@ -95,7 +96,7 @@ with int_claim_activity as (
     claim_creation_info.create_activity,
     first_close_activity.close_ts,
     first_close_activity.close_activity,
-    sum(if(upper(json_extract_scalar(ca.feature_json, '$.activity_user_memoid')) not in {{automated_users}}, 1, 0)) number_of_manual_activities_in_stp_window 
+    sum(if(upper(json_extract_scalar(ca.feature_json, '$.activity_performer_username')) not in {{automated_users}}, 1, 0)) number_of_manual_activities_in_stp_window 
     from 
     int_claim_activity ca
     inner join 
@@ -107,6 +108,26 @@ with int_claim_activity as (
     and ca.ts >= claim_creation_info.create_ts and ca.ts <= first_close_activity.close_ts
     where ca.activity <> 'Vist'
     group by 1,2,3,4,5
+
+), manual_claim_activity_count_occuring as (
+	/* 
+	Even though the final/closing STP trigger event has not occured it is possible to classify a claim
+	as non-STP by the occurrence of manual activity
+	*/
+    select 
+    ca.claim_number,
+    claim_creation_info.create_ts,
+    claim_creation_info.create_activity,
+    sum(if(upper(json_extract_scalar(ca.feature_json, '$.activity_performer_username')) not in {{automated_users}}, 1, 0)) number_of_manual_activities 
+    from 
+    int_claim_activity ca
+    inner join 
+    claim_creation_info
+    on ca.claim_number = claim_creation_info.claim_number
+    and ca.ts >= claim_creation_info.create_ts
+    where ca.activity <> 'Vist'
+    group by 1,2,3
+
 
 ), first_close_activity_health_products as (
 	/* 
@@ -123,7 +144,7 @@ with int_claim_activity as (
 	and json_extract_scalar(feature_json, '$.productcode') in {{ health_products_stp_override }}
 	and upper(json_extract_scalar(feature_json, '$.line_of_business')) like {{ gw_health_lob_stp_override() }} 
 	and json_extract_scalar(feature_json, '$.claim_stplevel') <> 'Manuell behandling'
-	and upper(json_extract_scalar(feature_json, '$.activity_user_memoid')) in {{automated_users}}
+	and upper(json_extract_scalar(feature_json, '$.activity_performer_username')) in {{automated_users}}
 	and json_extract_scalar(feature_json, '$.activity_impact_level') = 'Claim'
 	group by 1,2
 
@@ -150,7 +171,8 @@ with int_claim_activity as (
 	claim_creation_info.create_activity,
 	first_close_activity.close_ts,
 	first_close_activity.close_activity,
-	claim_activity_count.number_of_manual_activities_in_stp_window,
+	claim_activity_count_between_triggerevents.number_of_manual_activities_in_stp_window,
+	manual_claim_activity_count_occuring.number_of_manual_activities,
 	claim_health_products_stp_override.health_close_ts,
 	claim_health_products_stp_override.health_close_activity,
 	claim_creation_info.feature_json,
@@ -167,8 +189,11 @@ with int_claim_activity as (
 	first_close_activity
 	on claim_creation_info.claim_number = first_close_activity.claim_number
 	left join
-	claim_activity_count
-	on claim_creation_info.claim_number = claim_activity_count.claim_number
+	claim_activity_count_between_triggerevents
+	on claim_creation_info.claim_number = claim_activity_count_between_triggerevents.claim_number
+	left join
+	manual_claim_activity_count_occuring
+	on claim_creation_info.claim_number = manual_claim_activity_count_occuring.claim_number
 	left join
 	claim_health_products_stp_override
 	on claim_creation_info.claim_number = claim_health_products_stp_override.claim_number
@@ -177,8 +202,11 @@ with int_claim_activity as (
     select
 	*,
 	-- Set stp_indicator = 0 if confirmed not an STP, set_indicator = 1 if confirmed STP and stp_indicator = -1 if no conclusion yet (no close activity detected yet)
-	if(dc_indicator = 0, 0, if((health_close_activity is not null) or (close_activity is not null and number_of_manual_activities_in_stp_window = 0), 1, if(close_activity is not null and number_of_manual_activities_in_stp_window <> 0, 0, -1))) as stp_indicator,
-	if(dc_indicator = 0, 'Ikke meldt digitalt', stp_close_activity) as stp_reason
+	if(dc_indicator = 0, 0, 
+		if((health_close_activity is not null) or (close_activity is not null and number_of_manual_activities_in_stp_window = 0) , 1, 
+			if((close_activity is not null and number_of_manual_activities_in_stp_window <> 0) or (close_activity is null and number_of_manual_activities <> 0), 0, -1))) 
+				as stp_indicator,
+	if(dc_indicator = 0, 'Ikke meldt digitalt', if(close_activity is null and number_of_manual_activities <> 0, 'Manuell aktivitet detektert', stp_close_activity)) as stp_reason
 	from collect_stp_decision_base
 
 ), stp_reopen_activity as (
