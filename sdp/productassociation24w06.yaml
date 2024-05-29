@@ -10,10 +10,13 @@ spec:
     associatedProductSpecificationBaseSpecificationKey
     id
     includingProductSpecificationBaseSpecificationKey
+    informationModelObjectKind
     productAssociationKey
+    productAssociationKind
     ProductSpecification_IncludingProductSpecificationBaseId
     ProductSpecification_AssociatedProductSpecificationBaseId
     typeName
+    txAccess
     txMetaChange
     txMetaSource
     txMetaSourceKey

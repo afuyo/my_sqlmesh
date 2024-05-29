@@ -17,7 +17,9 @@ spec:
         - name: insuranceagreementstatus24w06
         - name: limitcomponent24w06
         - name: limitspecification24w06
+        - name: premiumprovisionspecification
         - name: productassociation24w06
+        - name: productattributespecification
         - name: productspecification24w06
         - name: txagreementadministrativeactivity2
         - name: structuralcomponent24w06

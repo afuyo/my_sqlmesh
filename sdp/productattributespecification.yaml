@@ -1,0 +1,32 @@
+  
+  
+  apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: productattributespecification
+spec:
+  gql: '
+{
+   ProductAttributeSpecification {
+        id
+        kindOfElementName
+        internalName
+        informationModelObjectKind
+        description
+        productCode
+        name
+        productSpecificationBaseKind
+        productSpecificationKind
+        specificationKey
+        specificationKind
+        txAccess
+        typeName
+        txPrimaryKey
+        shortName
+        }
+}
+  '
+  mode: versioned
+
+  
+ 
