@@ -13,6 +13,8 @@ spec:
         # agreement
         - name: coverage24w06
         - name: coveragespecification24w06
+        - name: fee
+        - name: feecomponent
         - name: insuranceagreement24w06
         - name: insuranceagreementstatus24w06
         - name: limitcomponent24w06
