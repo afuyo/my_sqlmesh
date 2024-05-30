@@ -15,6 +15,7 @@ spec:
     txMetaSource
     txMetaSourceKey
     txMetaStartEventTime
+    txMetaSourceEventTime
     txMetaLoadTime
     txPrimaryKey
     txTypeCode

@@ -48,9 +48,10 @@ with int_claim_activity as (
 	min(ts) as close_ts
 	from int_claim_activity 
 	where (
-			(activity in ('Konklusjonsbrev', 'Avslagsbrev', 'Lukket') or (activity = 'Betaling' and json_extract_scalar(feature_json, '$.paymenttypecode') = 'final'))
+			(activity in ('Konklusjonsbrev', 'Avslagsbrev', 'Lukket') and json_extract_scalar(feature_json, '$.activity_impact_level') = 'Claim')
+			or 
+			(activity = 'Betaling')
 		  )
-	and json_extract_scalar(feature_json, '$.activity_impact_level') = 'Claim'
 	group by 1,2
 
 ), first_close_activitiy_priority_order as (
