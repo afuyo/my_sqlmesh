@@ -1,0 +1,34 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: premiumprovisionspecification
+spec:
+  gql: '
+  {
+     PremiumProvisionSpecification {
+        id
+        name
+        shortName
+        productCode
+        currencyCode
+        productComponentSpecificationKind
+        productSpecificationBaseKind
+        productSpecificationKind
+        financialProvisionSpecificationKind
+        informationModelObjectKind
+        internalName
+        kindOfElementName
+        specificationKey
+        specificationKind
+        txAccess
+        txMetaChange
+        txMetaSource
+        txMetaSourceKey
+        txMetaStartEventTime
+        txMetaLoadTime
+        txPrimaryKey
+        txTypeCode
+      }
+}
+    '
+  mode: versioned

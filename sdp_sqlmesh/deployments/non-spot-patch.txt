@@ -1,0 +1,5 @@
+kubectl --kubeconfig <your-kubeconfig> -n ws-sdp-nordic-group patch sts trino-worker-sdp  --type='json' -p='[{"op": "replace", "path": "/spec/template/spec/tolerations", "value":[{"effect": "NoSchedule", "key": "arturonly", "operator": "Equal", "value": "true"}]}]'
+
+kubectl --kubeconfig <your-kubeconfig> -n ws-sdp-nordic-group patch sts trino-coord-sdp  --type='json' -p='[{"op": "replace", "path": "/spec/template/spec/tolerations", "value":[{"effect": "NoSchedule", "key": "arturonly", "operator": "Equal", "value": "true"}]}]'
+
+kubectl --kubeconfig <your-kubeconfig> -n ws-sdp-nordic-group patch sts minio-sdp  --type='json' -p='[{"op": "replace", "path": "/spec/template/spec/tolerations", "value":[{"effect": "NoSchedule", "key": "arturonly", "operator": "Equal", "value": "true"}]}]'
