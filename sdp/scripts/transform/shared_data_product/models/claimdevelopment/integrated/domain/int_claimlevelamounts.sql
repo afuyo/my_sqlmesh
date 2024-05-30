@@ -19,17 +19,17 @@ with txclaimprovisionsummary as (
 ), amounts as (
     select
     txclaimprovisionsummary.txclaimprovisionsummary_claim_includingclaimid ,
-    sum(case when txclaimprovisionsummary.txclaimprovisionsummary_typename = 'Subrogation' and txclaimprovisionspecification.txclaimprovisionspecification_typename = 'Reserve'
+    sum(case when txclaimprovisionsummary.txclaimprovisionsummary_txtypecode = 'Subrogation' and txclaimprovisionspecification.txclaimprovisionspecification_typename = 'Reserve'
         then txclaimprovisionsummary_txamount else 0 end) as subrogation_reserve,
-    sum(case when txclaimprovisionsummary.txclaimprovisionsummary_typename = 'Subrogation' and txclaimprovisionspecification.txclaimprovisionspecification_typename = 'Payment'
+    sum(case when txclaimprovisionsummary.txclaimprovisionsummary_txtypecode = 'Subrogation' and txclaimprovisionspecification.txclaimprovisionspecification_typename = 'Payment'
         then txclaimprovisionsummary_txamount else 0 end) as subrogation_payment,
-    sum(case when txclaimprovisionsummary.txclaimprovisionsummary_typename = 'Claim' and txclaimprovisionspecification.txclaimprovisionspecification_typename = 'Reserve'
+    sum(case when txclaimprovisionsummary.txclaimprovisionsummary_txtypecode = 'Claim' and txclaimprovisionspecification.txclaimprovisionspecification_typename = 'Reserve'
         then txclaimprovisionsummary_txamount else 0 end) as claim_reserve,
-    sum(case when txclaimprovisionsummary.txclaimprovisionsummary_typename = 'Claim' and txclaimprovisionspecification.txclaimprovisionspecification_typename = 'Payment'
+    sum(case when txclaimprovisionsummary.txclaimprovisionsummary_txtypecode = 'Claim' and txclaimprovisionspecification.txclaimprovisionspecification_typename = 'Payment'
         then txclaimprovisionsummary_txamount else 0 end) as claim_payment,
-    sum(case when txclaimprovisionsummary.txclaimprovisionsummary_typename = 'Expense' and txclaimprovisionspecification.txclaimprovisionspecification_typename = 'Reserve'
+    sum(case when txclaimprovisionsummary.txclaimprovisionsummary_txtypecode = 'Expense' and txclaimprovisionspecification.txclaimprovisionspecification_typename = 'Reserve'
         then txclaimprovisionsummary_txamount else 0 end) as expense_reserve,
-    sum(case when txclaimprovisionsummary.txclaimprovisionsummary_typename = 'Expense' and txclaimprovisionspecification.txclaimprovisionspecification_typename = 'Payment'
+    sum(case when txclaimprovisionsummary.txclaimprovisionsummary_txtypecode = 'Expense' and txclaimprovisionspecification.txclaimprovisionspecification_typename = 'Payment'
         then txclaimprovisionsummary_txamount else 0 end) as expense_payment
     from
     txclaimprovisionsummary
