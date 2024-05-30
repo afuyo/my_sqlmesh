@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
 {
-  TxRaw(where: {txMetaSource: {_in : ["TOSCA"]}}) {
+  TxRaw(where: {txMetaSource: {_in : ["TOSCA","EARNIX"]}}) {
     id
     content
     txMetaSource
