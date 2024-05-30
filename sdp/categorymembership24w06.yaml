@@ -29,6 +29,7 @@ spec:
     txMetaChange
     txMetaLoadTime
     txMetaStartEventTime
+    txMetaSourceEventTime
     txMetaSource
     txMetaSourceKey
   }

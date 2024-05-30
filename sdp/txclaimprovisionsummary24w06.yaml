@@ -16,6 +16,7 @@ spec:
     creationDateTimeLocal
     id
     includingClaimClaimBaseKey
+    txTypeCode
     typeName
     txAmount
     txAmountCurrency
@@ -24,6 +25,7 @@ spec:
     txMetaSource
     txMetaSourceKey
     txMetaStartEventTime
+    txMetaSourceEventTime
     txMetaLoadTime
     txPrimaryKey
   }
