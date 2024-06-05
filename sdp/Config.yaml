@@ -95,6 +95,7 @@ spec:
     # Note to user: this is how you can schedule recurring scripts
     # - entrypoint: echo placeholder_recurring  # replace for example with dbt run
     #   name: my-recurring-script
+    #
     #   schedule:
     #     cron: '*/30 * * * *'
     #
