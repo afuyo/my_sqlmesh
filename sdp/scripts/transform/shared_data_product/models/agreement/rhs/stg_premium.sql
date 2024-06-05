@@ -11,7 +11,7 @@
         table_="premium",
         column_=['id'],
         source_="dbo",
-        filter_="  txmetasource = 'TOSCA'"
+        filter_="  txmetasource = 'TOSCA' and 1=2 "
      )
        }}
 
