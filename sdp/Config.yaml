@@ -83,7 +83,7 @@ spec:
     scripts:
     - entrypoint: cd ./transform/shared_data_product && dbt deps
       name: initial-package-deps
-      schedule: 
+      schedule:
         priority: 2
     - entrypoint: cd ./transform/shared_data_product && dbt seed
       name: initial-seeds
@@ -91,13 +91,13 @@ spec:
         priority: 3
     - entrypoint: cd ./transform/shared_data_product && dbt docs generate
       name: initial-docs-generate
-      schedule: 
+      schedule:
         priority: 4
-    # Cron '0 2 * * *' means "At 02:00 AM all week"     
+    # Cron '0 2 * * *' means "At 02:00 AM all week"
     - entrypoint: cd ./transform/shared_data_product && dbt run --models claim.rhs && dbt run --models party.rhs && dbt run --models agreement.rhs && dbt run --models claim.ehs && dbt run --models party.ehs && dbt run --models agreement.ehs && dbt run --models claimdevelopment
 		  #&& dbt run --models dwh --target dwh
       name: running-cronjobs
-      schedule: 
+      schedule:
         cron: '0 8 * * *'      
         #cron: '0 2 * * *'
 
