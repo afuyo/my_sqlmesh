@@ -97,7 +97,7 @@ spec:
     - entrypoint: cd ./transform/shared_data_product && dbt run --models claim.rhs && dbt run --models party.rhs && dbt run --models agreement.rhs && dbt run --models claim.ehs && dbt run --models party.ehs && dbt run --models agreement.ehs && dbt run --models claimdevelopment
       name: running-cronjobs
       schedule:
-        cron: '20 11 * * *'      
+        cron: '30 10 * * *'      
         #cron: '0 2 * * *'
 
 
