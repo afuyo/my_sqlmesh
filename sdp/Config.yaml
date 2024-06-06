@@ -105,7 +105,8 @@ spec:
 		            #&& dbt run --models dwh --target dwh
       name: running-cronjobs
       schedule: 
-        cron: '0 2 * * *'
+        cron: '45 7 * * *'      
+        #cron: '0 2 * * *'
 
 
 #    scripts:
