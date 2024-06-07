@@ -82,9 +82,9 @@ spec:
     - dimitrios.chantziaras@tryg.dk
     scripts:
      - entrypoint: cd ./transform/shared_data_product && dbt run --select stg_claim
-      name: running-cronjobs
-      schedule:
-        cron: '50 10 * * *'      
+       name: running-cronjobs
+       schedule:
+         cron: '50 10 * * *'      
 
 
 #    scripts:
