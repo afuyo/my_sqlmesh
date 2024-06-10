@@ -15,7 +15,7 @@
         table_="party",
         column_=['id'],
         source_="dbo",
-        filter_=" txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR', 'PMS', 'KN', 'GWNO', 'GWDK') and id <> 'CVR.Enhedsnummer:4003799093' "
+        filter_=" txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR', 'PMS', 'KN', 'GWNO', 'GWDK') and id not in ('CVR.Enhedsnummer:4003799093','CVR.Enhedsnummer:4000506855') "
      )
        }}
 
