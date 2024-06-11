@@ -64,16 +64,16 @@ build_and_push_sdp_image:
   rules:
     - if: $CI_COMMIT_BRANCH  == "master"
       changes:
-        - shared_data_product/**/*
+        - sdp/**/*
   environment:
     name: dev
   script:
     - sh framework/pipeline/init_kubeconfig.sh
     - export NAMESPACE=$(kubectl --kubeconfig $k8sconf config view --output 'jsonpath={..namespace}')
     - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
-    - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/shared_data_product
+    - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/sdp
     - IMG_TAG=$CI_COMMIT_SHA
-    - docker build --build-arg APP=shared_data_product -f framework/project_wrapper/Dockerfile -t "$imageName:$IMG_TAG" .
+    - docker build --build-arg APP=sdp -f framework/project_wrapper/Dockerfile -t "$imageName:$IMG_TAG" .
     - docker push "$imageName"
 
 include:
