@@ -3,53 +3,86 @@ variables:
   DOCKER_HOST: tcp://docker:2375/
   DOCKER_DRIVER: overlay2
   DOCKER_REGISTRY: "capcr.azurecr.io"
-
   PROJECT_PREFIX: "bi-factory"
-
-services:
-    - name: docker:18.09.7-dind
-      command:
-        - /bin/sh
-        - -c
-        - |
-            apk update && apk add openssl
-            mkdir -p /etc/docker/certs.d/capcr.azurecr.io
-            openssl s_client -connect capcr.azurecr.io:443 -showcerts </dev/null 2>/dev/null | openssl x509 -outform PEM > /etc/docker/certs.d/capcr.azurecr.io/ca.crt
-            dockerd-entrypoint.sh || exit
+  NAMESPACE: "ws-sdp-nordic-group"
 
 stages:
-  - pre_build
   - build
+  - deploy
+  - delete
 
-.job_template: &job_definition
-  image: $RUNNER_IMAGE
+.tags:
   tags:
     - cap
     - docker-pool
 
-generate_project_pipelines:
-  <<: *job_definition
-  stage: pre_build
-  only:
-    refs:
-      - master
-  script:
-    - export PYTHONPATH="$PYTHONPATH:."
-    - python3 framework/pipeline/generate_ci.py
-  artifacts:
-    paths:
-      - generated-config.yml
+services:
+  - name: docker:18.09.7-dind
+    command:
+      - /bin/sh
+      - -c
+      - |
+          apk update && apk add openssl
+          mkdir -p /etc/docker/certs.d/capcr.azurecr.io
+          openssl s_client -connect capcr.azurecr.io:443 -showcerts </dev/null 2>/dev/null | openssl x509 -outform PEM > /etc/docker/certs.d/capcr.azurecr.io/ca.crt
+          dockerd-entrypoint.sh || exit
 
-
-trigger_child_pipelines:
+build_and_push_sqlmesh_image:
+  extends: .tags
+  image: docker:25.0.5
   stage: build
-  only:
-    refs:
-      - master
-  needs:
-    - generate_project_pipelines
-  trigger:
-    include:
-      - artifact: generated-config.yml
-        job: generate_project_pipelines
-    strategy: depend
+  rules:
+    - if: $CI_COMMIT_BRANCH  == "master"
+      changes:
+        - framework/sqlmesh/**/*
+  environment:
+    name: dev
+  script:
+    - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
+    - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/sqlmesh
+    - IMG_TAG=0.1
+    - docker build --push --build-arg APP=sqlmesh -f framework/sqlmesh/Dockerfile -t "$imageName:$IMG_TAG" .
+
+sqlmesh_plan:
+  extends: .tags
+  image: $DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/sqlmesh:0.1
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH  == "master"
+      changes:
+        - sdp_sqlmesh/**/*
+  environment:
+    name: dev
+  script:
+    - cd sdp_sqlmesh
+    - make apply-prod
+
+build_and_push_sdp_image:
+  extends: .tags
+  image: $RUNNER_IMAGE
+  stage: build
+  rules:
+    - if: $CI_COMMIT_BRANCH  == "master"
+      changes:
+        - shared_data_product/**/*
+  environment:
+    name: dev
+  script:
+    - sh framework/pipeline/init_kubeconfig.sh
+    - export NAMESPACE=$(kubectl --kubeconfig $k8sconf config view --output 'jsonpath={..namespace}')
+    - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
+    - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/shared_data_product
+    - IMG_TAG=$CI_COMMIT_SHA
+    - docker build --build-arg APP=shared_data_product -f framework/project_wrapper/Dockerfile -t "$imageName:$IMG_TAG" .
+    - docker push "$imageName"
+
+include:
+  - local: framework/gitlab_template/deploy.yml
+    inputs:
+      environment: dev
+  - local: framework/gitlab_template/deploy.yml
+    inputs:
+      environment: test
+  - local: framework/gitlab_template/deploy.yml
+    inputs:
+      environment: prod
