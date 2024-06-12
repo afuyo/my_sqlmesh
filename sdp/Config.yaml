@@ -84,7 +84,7 @@ spec:
      - entrypoint: cd ./transform/shared_data_product && dbt run --select stg_claim
        name: running-cronjobs
        schedule:
-         cron: '40 16 * * *'      
+         cron: '45 7 * * *'      
 
 
 #    scripts:
