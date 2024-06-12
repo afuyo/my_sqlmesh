@@ -18,9 +18,7 @@ gateways:
             port: 5432
             database: sqlmesh_plan
 
-
 default_gateway: trino_gateway
 
 model_defaults:
-    dialect: trino
-
+  dialect: trino
