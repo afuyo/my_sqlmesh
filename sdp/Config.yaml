@@ -85,10 +85,10 @@ spec:
        name: initial-package-deps
        schedule:
          priority: 2    
-     - entrypoint: cd ./transform/shared_data_product && dbt run --select stg_claim
+     - entrypoint: cd ./transform/shared_data_product && dbt deps && dbt run --select stg_claim
        name: running-cronjobs
        schedule:
-         cron: '50 17 * * *'      
+         cron: '10 18 * * *'      
 
 
 #    scripts:
