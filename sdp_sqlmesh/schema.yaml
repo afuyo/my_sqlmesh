@@ -1,3 +1,45 @@
+- name: '"iceberg"."dbo"."insuranceagreement"'
+  columns:
+    id: VARCHAR
+    agreementbasekey: VARCHAR
+    creationdatetime: VARCHAR
+    effectiveperiodend: VARCHAR
+    effectiveperiodstart: VARCHAR
+    identifier: VARCHAR
+    includingagreementagreementbasekey: VARCHAR
+    isbasedonspecificationspecificationkey: VARCHAR
+    name: VARCHAR
+    originalinceptiondatetime: VARCHAR
+    originalinceptiondatetimelocal: TIMESTAMP(6)
+    purposecode: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetachange: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txprimarykey: VARCHAR
+    txtypecode: VARCHAR
+    typename: VARCHAR
+    version: VARCHAR
+    insuranceagreement_includingagreementid: VARCHAR
+    productspecification_isbasedonspecificationid: VARCHAR
+    premium_providedfinancialprovisionid: VARCHAR
+    txagreementidentifier_identifyingassignedidentifierid: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"iceberg"."dbo"."jt_insuranceagreement_premium"'
+  columns:
+    insuranceagreement: VARCHAR
+    premium: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
 - name: '"iceberg"."dbo"."premium"'
   columns:
     id: VARCHAR

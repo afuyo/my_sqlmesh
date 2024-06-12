@@ -12,7 +12,7 @@ gateways:
             port: 443
         state_connection:
             type: postgres
-            host: pg-dev-aks-morana.cap.tryg.net
+            host: {{ env_var('postgres_service') }}
             user: {{ env_var('state_db_user') }}
             password: {{ env_var('state_db_pass') }}
             port: 5432
