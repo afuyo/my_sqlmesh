@@ -96,7 +96,7 @@ spec:
      - entrypoint: cd ./transform/shared_data_product && dbt deps && dbt run --select stg_claim
        name: running-cronjobs
        schedule:
-         cron: '10 6 * * *'      
+         cron: '25 6 * * *'      
 
 
 #    scripts:
