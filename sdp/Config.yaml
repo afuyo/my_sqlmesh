@@ -85,10 +85,18 @@ spec:
        name: initial-package-deps
        schedule:
          priority: 2    
+     - entrypoint: cd ./transform/shared_data_product && dbt deps && dbt seed
+       name: initial-seeds
+       schedule: 
+         priority: 3
+     - entrypoint: cd ./transform/shared_data_product && dbt deps && dbt docs generate
+       name: initial-docs-generate
+       schedule:
+         priority: 4
      - entrypoint: cd ./transform/shared_data_product && dbt deps && dbt run --select stg_claim
        name: running-cronjobs
        schedule:
-         cron: '30 18 * * *'      
+         cron: '10 6 * * *'      
 
 
 #    scripts:
