@@ -93,10 +93,11 @@ spec:
        name: initial-docs-generate
        schedule:
          priority: 4
-     - entrypoint: cd ./transform/shared_data_product && dbt deps && dbt run --select stg_claim
+     # Cron '0 0 * * *' means "At 00:00 UTC all week", which is 02:00 local time
+     - entrypoint: cd ./transform/shared_data_product && dbt deps && dbt run --models claim.rhs && dbt run --models party.rhs && dbt run --models agreement.rhs && dbt run --models claim.ehs && dbt run --models party.ehs && dbt run --models agreement.ehs && dbt run --models claimdevelopment
        name: running-cronjobs
        schedule:
-         cron: '25 6 * * *'      
+         cron: '45 8 * * *'      
 
 
 #    scripts:
