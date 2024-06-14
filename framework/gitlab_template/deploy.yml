@@ -1,0 +1,59 @@
+spec:
+  inputs:
+    environment:
+---
+
+.init_k8s: &init_kubeconfig
+  - sh framework/pipeline/init_kubeconfig.sh
+
+.job_template: &job_definition
+  image: $RUNNER_IMAGE
+  tags:
+    - cap
+    - docker-pool
+
+# Applies kafka secrets into a secret named bf-kafka if CICD variables are set.
+.apply_kafka_secret: &apply_kafka_secret
+  - if [ ! -n $KAFKA_USER ] && [ ! -n $KAFKA_PASSWORD ] && [ ! -n $BOOTSTRAP_SERVERS ] ; then  echo "using BOOTSTRAP_SERVERS=$BOOTSTRAP_SERVERS" && kubectl --kubeconfig $k8sconf create secret generic bf-kafka --from-literal=sasl_username=$KAFKA_USER --from-literal=sasl_password=$KAFKA_PASSWORD --from-literal=bootstrap_servers=$BOOTSTRAP_SERVERS --dry-run=client -o yaml | kubectl --kubeconfig $k8sconf apply -f - ; fi
+
+.apply_gitlab_token: &apply_gitlab_token
+  - sh framework/pipeline/apply_gitlab.sh
+
+deploy_$[[ inputs.environment ]]_sdp:
+  <<: *job_definition
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH  == "master"
+  environment:
+    name: $[[ inputs.environment ]]
+  script:
+   - *init_kubeconfig
+   - *apply_kafka_secret
+   - *apply_gitlab_token
+   - export PYTHONPATH="$PYTHONPATH:."
+   - export NAMESPACE=$(kubectl --kubeconfig $k8sconf config view --output 'jsonpath={..namespace}') && echo $NAMESPACE
+   - image="$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/sdp:$CI_COMMIT_SHA"
+   - python3 framework/pipeline/template_config.py sdp $image
+   - kubectl --kubeconfig $k8sconf apply -f sdp/
+   - while [[ $(kubectl --kubeconfig $k8sconf get pods trino-coord-sdp-0 -o 'jsonpath={..status.conditions[?(@.type=="Ready")].status}') != "True" ]]; do echo "waiting..." && sleep 10; done
+   - |
+     kubectl --kubeconfig $k8sconf patch configmap trino-catalog-sdp --type=merge -p '{"data": {"oracle.properties": "connector.name=oracle\n connection-url=jdbc:oracle:thin:@//'$ORA_STG_HOST':1521/'$ORA_STG_DSVC'\n connection-user='$ORA_STG_USER'\n connection-password='$ORA_STG_PASS'\n oracle.number.default-scale=0\n"}}'
+   - kubectl --kubeconfig $k8sconf delete pod -l bicomponent_cr=sdp -l deployment_type=trino
+
+  artifacts:
+    paths:
+      - sdp/*.yaml
+    expire_in: 1 week
+  when: manual
+
+delete_$[[ inputs.environment ]]_sdp: # cleans up everything
+  <<: *job_definition
+  stage: delete
+  rules:
+    - if: $CI_COMMIT_BRANCH  == "master"
+  environment:
+    name: $[[ inputs.environment ]]
+  script:
+    - *init_kubeconfig
+    - kubectl --kubeconfig $k8sconf delete -f sdp/
+  when: manual

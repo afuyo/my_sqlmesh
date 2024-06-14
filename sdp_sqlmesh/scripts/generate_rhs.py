@@ -90,11 +90,11 @@ for _, row in tab_names.iterrows():
          kind INCREMENTAL_BY_UNIQUE_KEY (
             unique_key {unique_key},
             ),
-        start '2024-01-17',
+        start '2020-06-01',
         cron '@daily',
         grain ({unique_key}),
         depends_on [{domain}.{modelName}],
-        partitioned_by month(meta_load_dts)
+        partitioned_by day(meta_load_dts)
          );
             """
     macro_variables = f""" 

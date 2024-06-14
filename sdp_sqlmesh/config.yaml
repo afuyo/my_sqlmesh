@@ -12,15 +12,13 @@ gateways:
             port: 443
         state_connection:
             type: postgres
-            host: {{ env_var('POSTGRES_HOST') }}
+            host: {{ env_var('postgres_service') }}
             user: {{ env_var('state_db_user') }}
             password: {{ env_var('state_db_pass') }}
             port: 8443
             database: sqlmesh_plan
 
-
 default_gateway: trino_gateway
 
 model_defaults:
-    dialect: trino
-
+  dialect: trino

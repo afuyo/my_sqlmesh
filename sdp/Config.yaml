@@ -81,29 +81,49 @@ spec:
     - artur.mrozowski@tryg.dk
     - dimitrios.chantziaras@tryg.dk
     scripts:
-    - entrypoint: cd ./transform/shared_data_product && dbt deps
-      name: cron-package-deps
-      schedule:
-        priority: 2
-    - entrypoint: cd ./transform/shared_data_product && dbt run --select agreement.rhs
-      name: cron-rhs-agreement
-      schedule:
-        cron: '*/60 * * * *'
+     - entrypoint: cd ./transform/shared_data_product && dbt deps && dbt seed
+       name: initial-seeds
+       schedule: 
+         priority: 2
+     - entrypoint: cd ./transform/shared_data_product && dbt deps && dbt docs generate
+       name: initial-docs-generate
+       schedule:
+         priority: 3
+     # Cron '0 0 * * *' means "At 00:00 UTC all week", which is 02:00 local time
+     - entrypoint: cd ./transform/shared_data_product && dbt deps && dbt run --models claim.rhs && dbt run --models party.rhs && dbt run --models agreement.rhs && dbt run --models claim.ehs && dbt run --models party.ehs && dbt run --models agreement.ehs && dbt run --models claimdevelopment && dbt run --models dwh --target dwh
+       name: running-cronjobs
+       schedule:
+         cron: '00 0 * * *'      
 
 
+#    scripts:
+#    - entrypoint: cd ./transform/shared_data_product && dbt deps
+#      name: initial-package-deps
+#      schedule:
+#        priority: 2
+#    - entrypoint: cd ./transform/shared_data_product && dbt seed
+#      name: initial-seeds
+#      schedule: 
+#        priority: 3
+#    - entrypoint: cd ./transform/shared_data_product && dbt docs generate
+#      name: initial-docs-generate
+#      schedule:
+#        priority: 4
+#    # Cron '0 2 * * *' means "At 02:00 AM all week"
+#    - entrypoint: cd ./transform/shared_data_product && dbt run --models claim.rhs && dbt run --models party.rhs && dbt run --models agreement.rhs && dbt run --models claim.ehs && dbt run --models party.ehs && dbt run --models agreement.ehs && dbt run --models claimdevelopment
+#      name: running-cronjobs
+#      schedule:
+#        cron: '45 10 * * *'      
+#        #cron: '0 2 * * *'
 
-    # Note to user: this is how you can schedule recurring scripts
-    # - entrypoint: echo placeholder_recurring  # replace for example with dbt run
-    #   name: my-recurring-script
-    #
-    #   schedule:
-    #     cron: '*/30 * * * *'
-    #
-    #
 
-  
-
-
-
-
+#    scripts:
+#    - entrypoint: cd ./transform/shared_data_product && dbt deps
+#      name: cron-package-deps
+#      schedule:
+#        priority: 2
+#    - entrypoint: cd ./transform/shared_data_product && dbt run --select agreement.rhs
+#      name: cron-rhs-agreement
+#      schedule:
+#        cron: '*/60 * * * *'
 

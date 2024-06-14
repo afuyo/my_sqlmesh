@@ -4,8 +4,9 @@
      name  agreement.stg_insuranceagreement,
      kind INCREMENTAL_BY_UNIQUE_KEY (
         unique_key id,
+        batch_size 60,
         ),
-    start '2024-01-17',
+    start '2020-06-01',
     cron '@daily',
     grain (id),
     depends_on [agreement.stg_insuranceagreement],
@@ -13,7 +14,7 @@
      );
 
 
-@DEF(filter_ ,    typename not in ('MASTER') and  identifier in ('6055004064870','6566009125769') );
+@DEF(filter_ ,    typename not in ('MASTER') );
 @DEf(column_ , [id,kafka_partition]);
 
 
