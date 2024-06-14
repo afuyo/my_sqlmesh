@@ -11,6 +11,13 @@ with claim as (
     where claim_txmetasource in ('GWNO','GWDK')
     and claim_txmetachange != 'Delete'
 
+), claimcoverage as (
+    select
+    *
+    from {{ ref('enr_claimcoverage') }}
+    where claimcoverage_txmetasource in ('GWNO','GWDK')
+    and claimcoverage_txmetasource != 'Delete'
+
 ), claimactivity as (
     select
     *
@@ -43,7 +50,7 @@ with claim as (
     and category_txmetachange != 'Delete'
     and category_typename = 'Activity Type'
 
-), final as (
+), claim_workplan_activities as (
     select
     claim_id,
     claim_identifier,
@@ -70,6 +77,7 @@ with claim as (
     inner join
     claimactivity
     on claim.claim_id = claimactivity.claimactivity_claim_utilizingclaimbaseid
+        and claimactivity.claimactivity_claimcoverage_utilizingclaimbaseid is null
     left join
     claimactivity_status
     on claimactivity.claimactivity_id = claimactivity_status.activitystatus_claimactivity_owningactivityid
@@ -79,6 +87,52 @@ with claim as (
     left join
     category
     on categorymembership.categorymembership_category_includingcategoryid = category.category_id
+
+), claimcoverage_workplan_activities as (
+    select
+    claim_id,
+    claim_identifier,
+    claim_txmetasource,
+    claimactivity_claimcoverage_utilizingclaimbaseid,
+    claimactivity_claim_utilizingclaimbaseid,
+    claimactivity_id,
+    claimactivity_completeddatetime,
+    claimactivity_creationdatetime,
+    claimactivity_description,
+    claimactivity_followupdatetime,
+    claimactivity_name,
+    claimactivity_plannedperiodstart,
+    claimactivity_txmetastarteventtime,
+    claimactivity_priority,
+    claimactivity_requestdatetime,
+    claimactivity_typename,
+    activitystatus_typename,
+    activitystatus_txtypecode,
+    category_name,
+    category_txtypecode
+    from
+    claim
+    inner join
+    claimcoverage
+    on claim.claim_id = claimcoverage.claimcoverage_claim_includingclaimid
+    inner join
+    claimactivity
+    on claimcoverage.claimcoverage_id = claimactivity.claimactivity_claimcoverage_utilizingclaimbaseid
+        and claimactivity.claimactivity_claim_utilizingclaimbaseid is null
+    left join
+    claimactivity_status
+    on claimactivity.claimactivity_id = claimactivity_status.activitystatus_claimactivity_owningactivityid
+    left join
+    categorymembership
+    on claimactivity.claimactivity_id = categorymembership.categorymembership_claimactivity_categorizedsubjectid
+    left join
+    category
+    on categorymembership.categorymembership_category_includingcategoryid = category.category_id
+
+), final as (
+    select * from claim_workplan_activities
+    union all
+    select * from claimcoverage_workplan_activities
 )
 
 select * from final
