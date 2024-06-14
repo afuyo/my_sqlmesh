@@ -10,3 +10,4 @@ logs/
 .cache
 workspace
 secret.env
+.env_sqlmesh
