@@ -81,14 +81,19 @@ spec:
     - artur.mrozowski@tryg.dk
     - dimitrios.chantziaras@tryg.dk
     scripts:
-     - entrypoint: cd ./transform/shared_data_product && dbt deps
-       name: initial-package-deps
+     - entrypoint: cd ./transform/shared_data_product && dbt deps && dbt seed
+       name: initial-seeds
+       schedule: 
+         priority: 2
+     - entrypoint: cd ./transform/shared_data_product && dbt deps && dbt docs generate
+       name: initial-docs-generate
        schedule:
-         priority: 2    
-     - entrypoint: cd ./transform/shared_data_product && dbt run --select stg_claim
+         priority: 3
+     # Cron '0 0 * * *' means "At 00:00 UTC all week", which is 02:00 local time
+     - entrypoint: cd ./transform/shared_data_product && dbt deps && dbt run --models claim.rhs && dbt run --models party.rhs && dbt run --models agreement.rhs && dbt run --models claim.ehs && dbt run --models party.ehs && dbt run --models agreement.ehs && dbt run --models claimdevelopment && dbt run --models dwh --target dwh
        name: running-cronjobs
        schedule:
-         cron: '35 11 * * *'      
+         cron: '00 0 * * *'      
 
 
 #    scripts:
