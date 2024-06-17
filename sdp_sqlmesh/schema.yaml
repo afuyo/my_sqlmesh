@@ -1,3 +1,43 @@
+- name: '"iceberg"."dbo"."assignedidentifier"'
+  columns:
+    id: VARCHAR
+    assignedidentifierkey: VARCHAR
+    assignorcode: VARCHAR
+    identifier: VARCHAR
+    txmetachange: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txprimarykey: VARCHAR
+    typename: VARCHAR
+    party_identifiedobjectid: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"iceberg"."dbo"."childorganization"'
+  columns:
+    id: VARCHAR
+    namepartynamekey: VARCHAR
+    playingpartypartykey: VARCHAR
+    rolekey: VARCHAR
+    txmetachange: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txprimarykey: VARCHAR
+    partyname_nameid: VARCHAR
+    party_playingpartyid: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
 - name: '"iceberg"."dbo"."coverage"'
   columns:
     id: VARCHAR
@@ -42,6 +82,51 @@
     txprimarykey: VARCHAR
     typecode: VARCHAR
     typename: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"iceberg"."dbo"."group"'
+  columns:
+    id: VARCHAR
+    definingpartyrolerelationshippartyrolerelationshipkey: VARCHAR
+    organizationkind: VARCHAR
+    partykey: VARCHAR
+    txmetachange: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txprimarykey: VARCHAR
+    groupmembership_definingpartyrolerelationshipid: VARCHAR
+    party_isid: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"iceberg"."dbo"."groupmember"'
+  columns:
+    id: VARCHAR
+    description: VARCHAR
+    grouppartyrolerelationshipkey: VARCHAR
+    namepartynamekey: VARCHAR
+    playingpartypartykey: VARCHAR
+    rolekey: VARCHAR
+    txmetachange: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txprimarykey: VARCHAR
+    txtypecode: VARCHAR
+    typename: VARCHAR
+    groupmembership_groupid: VARCHAR
+    partyname_nameid: VARCHAR
+    party_playingpartyid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -101,6 +186,15 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+- name: '"iceberg"."dbo"."jt_assignedidentifier_party"'
+  columns:
+    assignedidentifier: VARCHAR
+    party: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
 - name: '"iceberg"."dbo"."jt_insuranceagreement_premium"'
   columns:
     insuranceagreement: VARCHAR
@@ -114,6 +208,183 @@
   columns:
     insuranceagreement: VARCHAR
     txagreementidentifier: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"iceberg"."dbo"."organizationrelationship"'
+  columns:
+    id: VARCHAR
+    childrolekey: VARCHAR
+    parentrolekey: VARCHAR
+    partyrolerelationshipkey: VARCHAR
+    txmetachange: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txprimarykey: VARCHAR
+    parentorganization_parentid: VARCHAR
+    childorganization_childid: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"iceberg"."dbo"."party"'
+  columns:
+    id: VARCHAR
+    creationdatetime: VARCHAR
+    partykey: VARCHAR
+    partykind: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetachange: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txprimarykey: VARCHAR
+    txtypecode: VARCHAR
+    typename: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"iceberg"."dbo"."partyname"'
+  columns:
+    id: VARCHAR
+    description: VARCHAR
+    fullname: VARCHAR
+    givenname: VARCHAR
+    middlename: VARCHAR
+    ownerpartykey: VARCHAR
+    partynamekey: VARCHAR
+    partynamekind: VARCHAR
+    surname: VARCHAR
+    txmetachange: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txprimarykey: VARCHAR
+    party_ownerid: VARCHAR
+    organizationunit_ownerid: VARCHAR
+    person_ownerid: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"iceberg"."dbo"."partyroleinactivity"'
+  columns:
+    id: VARCHAR
+    basicdatacompletecode: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    description: VARCHAR
+    includingactivityactivitykey: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    namepartynamekey: VARCHAR
+    partyroleinactivitykind: VARCHAR
+    partyrolekind: VARCHAR
+    playerrolerolekey: VARCHAR
+    playingpartypartykey: VARCHAR
+    rolekey: VARCHAR
+    rolekind: VARCHAR
+    roleplayerperiodend: VARCHAR
+    roleplayerperiodendlocal: TIMESTAMP(6)
+    roleplayerperiodstart: VARCHAR
+    roleplayerperiodstartlocal: TIMESTAMP(6)
+    txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
+    txprimarykey: VARCHAR
+    txtypecode: VARCHAR
+    typename: VARCHAR
+    customeractivity_includingactivityid: VARCHAR
+    damageassessment_includingactivityid: VARCHAR
+    documentactivity_includingactivityid: VARCHAR
+    lossadjustmentcaseassessment_includingactivityid: VARCHAR
+    agreementactivity_includingactivityid: VARCHAR
+    assessmentactivity_includingactivityid: VARCHAR
+    claimactivity_includingactivityid: VARCHAR
+    txclaimstpassessment_includingactivityid: VARCHAR
+    txfraudassessment_includingactivityid: VARCHAR
+    txpoliceinvestigation_includingactivityid: VARCHAR
+    txtravel_includingactivityid: VARCHAR
+    partyname_nameid: VARCHAR
+    party_playingpartyid: VARCHAR
+    groupmember_playerroleid: VARCHAR
+    partyroleinagreement_playerroleid: VARCHAR
+    partyroleinclaim_playerroleid: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"iceberg"."dbo"."partyroleinagreement"'
+  columns:
+    id: VARCHAR
+    includingagreementbaseagreementbasekey: VARCHAR
+    partyroleinagreementkind: VARCHAR
+    partyrolekind: VARCHAR
+    playingpartypartykey: VARCHAR
+    rolekey: VARCHAR
+    rolekind: VARCHAR
+    txaccess: VARCHAR
+    txmetachange: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txprimarykey: VARCHAR
+    typename: VARCHAR
+    insuranceagreement_includingagreementbaseid: VARCHAR
+    party_playingpartyid: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"iceberg"."dbo"."partyroleinclaim"'
+  columns:
+    id: VARCHAR
+    description: VARCHAR
+    involvingclaimbaseclaimbasekey: VARCHAR
+    namepartynamekey: VARCHAR
+    partyroleinclaimkind: VARCHAR
+    partyrolekind: VARCHAR
+    playingpartypartykey: VARCHAR
+    rolekey: VARCHAR
+    rolekind: VARCHAR
+    txmetachange: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txprimarykey: VARCHAR
+    typename: VARCHAR
+    claim_involvingclaimbaseid: VARCHAR
+    txclaimprovisiontransaction_involvingclaimbaseid: VARCHAR
+    partyname_nameid: VARCHAR
+    party_playingpartyid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER

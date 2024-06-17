@@ -4,7 +4,7 @@
      name  agreement.stg_premium_tosca,
      kind INCREMENTAL_BY_UNIQUE_KEY (
         unique_key id,
-        batch_size 60,
+        batch_size 10,
         ),
     start '2020-06-01',
     cron '@daily',
