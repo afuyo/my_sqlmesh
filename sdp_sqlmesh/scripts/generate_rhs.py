@@ -89,6 +89,7 @@ for _, row in tab_names.iterrows():
          name  {domain}.{modelName},
          kind INCREMENTAL_BY_UNIQUE_KEY (
             unique_key {unique_key},
+            batch_size 360,
             ),
         start '2020-06-01',
         cron '@daily',
