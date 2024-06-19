@@ -14,9 +14,9 @@ gateways:
         state_connection:
             type: postgres
             host: {{ env_var('postgres_service') }}
-            user: {{ env_var('state_db_user') }}
-            password: {{ env_var('state_db_pass') }}
-            port: 5432
+            user: postgres
+            password: postgres
+            port: 8443
             database: sqlmesh_plan
 
 default_gateway: trino_gateway
