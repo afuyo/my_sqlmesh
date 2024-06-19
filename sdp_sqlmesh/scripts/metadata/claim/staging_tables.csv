@@ -1,0 +1,20 @@
+tab_name,predicate,dedup,column,unique_key,domain
+activitydependency," txmetasource is not null",Y,"[id,kafka_partition]",,claim
+activitystatus," txmetasource is not null",Y,"[id,kafka_partition]",,claim
+category," txmetasource is not null",Y,"[id,kafka_partition]",,claim
+categorymembership," txmetasource is not null",Y,"[id,kafka_partition]",,claim
+claim," lossoccurrence_initiatinglossoccurrenceid is not null and txmetasource is not null",Y,"[id,kafka_partition]",,claim
+claimactivity," txmetasource is not null",Y,"[id,kafka_partition]",,claim
+claimcoverage," txmetasource is not null",Y,"[id,kafka_partition]",,claim
+claimstatus," txmetasource is not null",Y,"[id,kafka_partition]",,claim
+goal," txmetasource is not null",Y,"[id,kafka_partition]",,claim
+lossnotification," txmetasource is not null",Y,"[id,kafka_partition]",,claim
+lossoccurrence," txmetasource is not null",Y,"[id,kafka_partition]",,claim
+txclaimcoveragespecification," txmetasource is not null",Y,"[id,kafka_partition]",,claim
+txclaimprovisionspecification," txmetasource is not null",Y,"[id,kafka_partition]",,claim
+txclaimprovisionsummary," txmetasource is not null",Y,"[id,kafka_partition]",,claim
+lossadjustmentcaseassessment," txmetasource is not null",Y,"[id,kafka_partition]",,claim
+document," txmetasource is not null",Y,"[id,kafka_partition]",,claim
+txfreetext," txmetasource is not null",Y,"[id,kafka_partition]",,claim
+txdocumentstatus," txmetasource is not null",Y,"[id,kafka_partition]",,claim
+txclaimprovisiontransaction," txmetasource is not null",Y,"[id,kafka_partition]",,claim

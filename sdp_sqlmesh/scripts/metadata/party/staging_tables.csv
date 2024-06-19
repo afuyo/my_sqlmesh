@@ -9,4 +9,4 @@ group,"id like 'SUCCESSFACTOR%'",Y,"[id,kafka_partition]",,party
 groupmember,"txmetasource in ('SUCCESSFACTOR') ",Y,"[id,kafka_partition]",,party
 partyname,"txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR', 'PMS', 'KN', 'GWNO', 'GWDK')",Y,"[id,kafka_partition]",,party
 party,"txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR', 'PMS', 'KN', 'GWNO', 'GWDK')  and id not in ('CVR.Enhedsnummer:4003799093','CVR.Enhedsnummer:4000506855') ",Y,"[id,kafka_partition]",,party
-partyroleinactivity,,Y,"[id,kafka_partition]",
+partyroleinactivity,,Y,"[id,kafka_partition]",,party
