@@ -1,0 +1,12 @@
+tab_name,predicate,dedup,column,unique_key
+assignedidentifier,,Y,"['id']",
+childorganization,,Y,"['id']",
+jt_assignedidentifier_party,,Y,"['assignedidentifier','party']","['assignedidentifier','party']"
+organizationrelationship,,Y,"['id']",
+partyroleinagreement,"txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR','PMS') ",Y,"['id']",
+partyroleinclaim,"txmetasource in ('GWNO','GWDK','PMS')",Y,"['id']",
+group,"id like 'SUCCESSFACTOR%'",Y,"['id']",
+groupmember,"txmetasource in ('SUCCESSFACTOR') ",Y,"['id']",
+partyname,"txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR', 'PMS', 'KN', 'GWNO', 'GWDK')",Y,"['id']",
+party,"txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR', 'PMS', 'KN', 'GWNO', 'GWDK')",Y,"['id']",
+partyroleinactivity,,Y,"['id']",
