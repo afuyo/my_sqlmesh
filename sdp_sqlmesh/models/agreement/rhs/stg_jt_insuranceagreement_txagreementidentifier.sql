@@ -4,12 +4,13 @@
      name  agreement.stg_jt_insuranceagreement_txagreementidentifier,
      kind INCREMENTAL_BY_UNIQUE_KEY (
         unique_key [insuranceagreement,txagreementidentifier],
+        batch_size 360,
         ),
     start '2020-06-01',
     cron '@daily',
     grain (insuranceagreement,txagreementidentifier),
     depends_on [agreement.stg_jt_insuranceagreement_txagreementidentifier],
-    partitioned_by month(meta_load_dts)
+    partitioned_by day(meta_load_dts)
      );
 
 

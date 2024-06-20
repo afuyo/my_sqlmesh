@@ -1,0 +1,18 @@
+
+   {{ config(
+    materialized = 'incremental',
+    unique_key = ['id'],
+    incremental_strategy = 'merge',
+    properties= {
+        "partitioning": "ARRAY['day_partition']"
+                }
+    ) }}
+
+{{ deduplicate_binded1a
+    (
+        table_="insuranceagreement",
+        column_=['id'],
+        source_="dbo",
+        filter_="  cast(from_unixtime(kafka_timestamp/1000) as timestamp(6)) < cast('2024-06-01' as timestamp(6))"
+     )
+       }}

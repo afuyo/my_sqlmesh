@@ -3,13 +3,14 @@
      MODEL (
      name  agreement.stg_productspecification,
      kind INCREMENTAL_BY_UNIQUE_KEY (
-        unique_key id,
+        unique_key [id],
+        batch_size 360,
         ),
     start '2020-06-01',
     cron '@daily',
     grain (id),
     depends_on [agreement.stg_productspecification],
-    partitioned_by month(meta_load_dts)
+    partitioned_by day(meta_load_dts)
      );
 
 
