@@ -10,6 +10,7 @@ gateways:
             catalog: iceberg
             http_scheme: https
             port: 443
+            verify: true
             concurrent_tasks: 4
         state_connection:
             type: postgres
