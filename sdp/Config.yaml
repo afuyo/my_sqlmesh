@@ -8,7 +8,7 @@ spec:
 
   kafka:
     topics:
-      subscriptionVersion: "2422"     
+      subscriptionVersion: "2417"     
       fromSubscription:
         # agreement
         - name: coverage24w06
