@@ -49,6 +49,6 @@ and
         ) 
     select 
         base.*,
-        @generate_invocation_id() as invocation_id,
+        @generate_invocation_id(activitydependency) as invocation_id,
         cast(@generate_invocation_ts() as timestamp(6)) as invocation_ts,
     from base

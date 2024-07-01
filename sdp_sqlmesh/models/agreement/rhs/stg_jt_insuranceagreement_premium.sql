@@ -4,7 +4,7 @@
      name  agreement.stg_jt_insuranceagreement_premium,
      kind INCREMENTAL_BY_UNIQUE_KEY (
         unique_key [premium,insuranceagreement],
-        batch_size 160,
+        batch_size 360,
         ),
     start '2020-06-01',
     cron '@daily',
@@ -49,6 +49,6 @@ and
         ) 
     select 
         base.*,
-        @generate_invocation_id() as invocation_id,
+        @generate_invocation_id(jt_insuranceagreement_premium) as invocation_id,
         cast(@generate_invocation_ts() as timestamp(6)) as invocation_ts,
     from base
