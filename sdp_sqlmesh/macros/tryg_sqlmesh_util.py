@@ -4,15 +4,15 @@ import uuid
 from sqlglot import exp
 from sqlmesh.core.macros import macro
 @macro()
-def generate_invocation_id(evaluator):
+def generate_invocation_id(evaluator,tableName):
      """
     Generates a unique invocation ID using UUID4.
     
     Returns:
         str: A unique identifier in string format.
     """
-     invocation_id = str(uuid.uuid4())
-     return f"'{invocation_id}'"
+     invocation_id = f"""cast( to_hex(md5(to_utf8(concat('iceberg.dbo.{tableName}', '_', format_datetime(now(), 'yyyy-MM-dd HH:mm:ss.SSSSSS'))))) as VARCHAR )"""
+     return invocation_id
 
 @macro()
 def generate_invocation_ts(evaluator):
@@ -22,8 +22,8 @@ def generate_invocation_ts(evaluator):
     Returns:
         str: A formatted timestamp as a string.
     """
-    invocation_ts = str(datetime.now().strftime('%Y-%m-%d %H:%M:%S'))
-    return f"'{invocation_ts}'"
+    invocation_ts = "cast(format_datetime(now(), 'yyyy-MM-dd HH:mm:ss') as TIMESTAMP(6)) "
+    return invocation_ts
 
 @macro()
 def generate_dedup_where_clause(evaluator, column_values):
