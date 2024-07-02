@@ -1,0 +1,17 @@
+version: 2
+models:
+  - name: enr_partyroleinagreement
+    meta:
+      hidden: false
+      joins:
+        - to: enr_group
+          type: inner 
+          join_on: 
+            - from_field: enr_partyroleinagreement.playingpartypartykey
+              exp: '=' 
+              to_field: enr_group.group_party_fk
+      predicate:
+        - field: enr_partyroleinagreement.playingpartypartykey
+          exp: '=' 
+          value: "'SUCCESSFACTOR.TEGNINGSAGENTUR:695501'"
+          optional: ''
