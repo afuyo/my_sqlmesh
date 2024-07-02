@@ -1,0 +1,3 @@
+model_name,yaml_path,integrated_model_directory,domain
+seller,sales/yaml/test.yml,models/workspace/,sales
+product,sales/yaml/test.yml,models/workspace/,sales
