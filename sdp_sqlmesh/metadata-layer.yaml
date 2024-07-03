@@ -1,0 +1,37 @@
+- name: '"iceberg"."sdp"."enr_group"'
+  columns:
+    groupmembership_fk_fk: VARCHAR
+    group_id: VARCHAR
+    meta_load_dts: TIMESTAMP(6)
+    organizationkind: VARCHAR
+    group_party_fk: VARCHAR
+    group_partykey: VARCHAR
+- name: '"iceberg"."sdp"."enr_partyroleinagreement"'
+  columns:
+    partyroleinagreement_id: VARCHAR
+    partyroleinagreement_insuranceagreement_includingagreementbaseid: VARCHAR
+    partyroleinagreement_insuranceagreement_fk: VARCHAR
+    meta_load_dts: TIMESTAMP(6)
+    partyroleinagreement_party_playingpartyid: VARCHAR
+    partyroleinagreement_party_fk: VARCHAR
+    partyroleinagreementkind: VARCHAR
+    partyroleinagreement_partyroleinagreementkind: VARCHAR
+    partyrolekind: VARCHAR
+    partyroleinagreement_partyrolekind: VARCHAR
+    playingpartypartykey: VARCHAR
+    rolekind: VARCHAR
+    partyroleinagreement_rolekind: VARCHAR
+    rolekey: VARCHAR
+    partyroleinagreement_typename: VARCHAR
+    partyroleinagreement_txmetachange: VARCHAR
+    partyroleinagreement_txmetasource: VARCHAR
+    txmetasource: VARCHAR
+- name: '"iceberg"."sdp"."enr_premium"'
+  columns:
+    amount: DOUBLE
+    amountcurrency: VARCHAR
+    premium_id: VARCHAR
+    meta_load_dts: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    premium_txtypecode: VARCHAR
+    premium_typename: VARCHAR
