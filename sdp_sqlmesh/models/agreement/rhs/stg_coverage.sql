@@ -4,7 +4,7 @@
      name  agreement.stg_coverage,
      kind INCREMENTAL_BY_UNIQUE_KEY (
         unique_key [id],
-        batch_size 360,
+        batch_size 60,
         ),
     start '2020-06-01',
     cron '@daily',

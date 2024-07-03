@@ -4,7 +4,7 @@
      name  agreement.stg_jt_insuranceagreement_premium,
      kind INCREMENTAL_BY_UNIQUE_KEY (
         unique_key [premium,insuranceagreement],
-        batch_size 360,
+        batch_size 60,
         ),
     start '2020-06-01',
     cron '@daily',
