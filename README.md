@@ -43,19 +43,40 @@ We'd like to follow trunk based development model, which means single branch, sm
 
 By applying the plan through the merge request we strive towards secure collaboration, risk reduction but maximal autonomy. This was a subject of architectural decision record[ for details see ADR0001](https://gitlab.devops.prdroot.net/service/dwh/edh/factories/bi-factory-projects/shared-data-product/-/blob/master/shared_data_product/docs/adrs/0002-centralized-plan-execution-in-sqlmesh.md?ref_type=heads)
 
-After the changes has gone through peer review from the members of your team/domain, the gitlab runne will perform the MR. It will execute `format` command to ensure code standards and `plan` to apply the virutal update. 
+After the changes has gone through peer review from the members of your team/domain, the gitlab runner will perform the MR. It will execute `format` command to ensure code standards and `plan` to apply the virutal update. 
 
 `sqlmesh format`
+
 `sqlmesh plan`
 
 ## Create RHS layer
-RHS, Raw Historize Layer, stores all the raw data and history of changes as it looks in the source eg. Tryg360. We are currently only take care of deduplication and no type2 history 
+RHS, Raw Historize Layer, stores all the raw data and history of changes as it looks in the source eg. Tryg360. We are currently only taking care of the deduplication. Generation of this layer is fully automated and metadata driven. 
 
-Generation of this layer is fully automated and metadata driven. 
+1. In order to create RHS layer you need to create or add metadata. If not alerady present you will need to add the source table csv file. For `agreement` domain you would need to add the table to `agreement\rhs_tables.csv` and so on: 
 
-1. Create metadata. If not alerady present you will need to add the ACORD entity/table into the right csv file. For example agreement domain is located in `scripts/codegen/metadata/agreeement/rhs_tables.csv`
+```
+scripts/
+├── codegen/
+│   ├── metadata/
+│   │   ├── agreement/
+│   │   │   └── rhs_tables.csv
+│   │   ├── claim/
+│   │   │   └── rhs_tables.csv
+│   │   └── party/
+│   │       └── rhs_tables.csv
+│   ├── integrated/
+│   └── generate_rhs.py
+```
 
-It contains table name as defined in dbo(raw data) schema, predicate that defaults to `1=1` if left empty, column of list of columns used for partioning(group by) and unique key/primary key which defaults to id and lastly the name of the domain it belongs to. 
+2. The CSV file should have the following columns:
+- `tab_name`: Name of the table.
+- `predicate`: Conditions to filter data from the source table.(default: 1=1)
+- `dedup`: Flag 'Y' or 'N' to indicate if deduplication should be applied.(default: N)
+- `columns`: List of columns that should be selected and used for partitionig `GROUP BY` clause. (id, kafka_partition)
+- `unique_key`: List of columns that should be used for the `ON` clause in the `MERGE` statement.(default: 'id') e.g., for jt_insuranceagreement_premium: "['premium','insuranceagreement']"
+- `domain` : ACORD domain name the table belongs to eg. agreement, party, claim...
+
+For example: 
 
 ```csv
 tab_name,predicate,dedup,column,unique_key,domain
@@ -64,5 +85,106 @@ coverage,,Y,"[id,kafka_partition]",,agreement
 coveragespecification,,Y,"[id,kafka_partition]",,agreement
 insuranceagreementstatus,,Y,"[id,kafka_partition]",,agreement
 jt_insuranceagreement_premium,,Y,"[premium,insuranceagreement,kafka_partition]","premium,insuranceagreement",agreement
+
+```
+
+```
+## Example tables in agreement domain
+
+| tab_name                       | predicate                           | dedup | column                               | unique_key            | domain    |
+|--------------------------------|-------------------------------------|-------|--------------------------------------|-----------------------|-----------|
+| insuranceagreement             | " typename not in ('MASTER') "      | Y     | "[id,kafka_partition]"               |                       | agreement |
+| coverage                       |                                     | Y     | "[id,kafka_partition]"               |                       | agreement |
+| coveragespecification          |                                     | Y     | "[id,kafka_partition]"               |                       | agreement |
+| insuranceagreementstatus       |                                     | Y     | "[id,kafka_partition]"               |                       | agreement |
+| jt_insuranceagreement_premium  |                                     | Y     | "[premium,insuranceagreement,kafka_partition]" | "premium,insuranceagreement" | agreement |
+
+```
+3. In the last step we will execute Python script `generate_rhs.py` with two arguments: 
+- csv_path (str): Path to the CSV file containing staging table information.
+- rhs_model_path (str): Path to the directory where the rhs models files will be generated.`
+
+For example: 
+`python generate_rhs.py metadata/agreement/rhs_tables.csv models/agreement/rhs`
+
+The script will create a model e.g., `stg_insuranceagreement.sql` a deduplicated version of `insuranceagreement`
+
+Example
+<details>
+<summary>Click to expand/collapse</summary>
+
+```sql
+-- This file has been autogenerated by scripts/generate_rhs.py 
+
+     MODEL (
+     name  agreement.stg_insuranceagreement,
+     kind INCREMENTAL_BY_UNIQUE_KEY (
+        unique_key [id],
+        batch_size 360,
+        ),
+    start '2020-06-01',
+    cron '@daily',
+    grain (id),
+    depends_on [agreement.stg_insuranceagreement],
+    partitioned_by day(meta_load_dts)
+     );
+
+
+@DEF(filter_ ,    typename not in ('MASTER') );
+@DEf(column_ , [id,kafka_partition]);
+
+
+with base as (
+select 
+   *,
+   cast(from_unixtime(kafka_timestamp/1000) as timestamp(6)) as meta_load_dts,
+from 
+    iceberg.dbo.insuranceagreement dedup_sub
+where 
+   cast(from_unixtime(kafka_timestamp/1000) as timestamp(6)) between @start_dt and @end_dt
+and  
+    @filter_
+and 
+    dedup_sub.kafka_offset =
+    (
+
+        select 
+            max(kafka_offset) as kafka_offset
+        from
+            iceberg.dbo.insuranceagreement dedup_at 
+        where
+            cast(from_unixtime(kafka_timestamp/1000) as timestamp(6)) between @start_dt and @end_dt
+        and 
+            @generate_dedup_where_clause(@column_)
+        and 
+           @filter_
+        group by 
+           @EACH(@column_, x->x) 
+
+    ) 
+        ) 
+    select 
+        base.*,
+        @generate_invocation_id(insuranceagreement) as invocation_id,
+        cast(@generate_invocation_ts() as timestamp(6)) as invocation_ts,
+    from base
+
+```
+</details>
+
+Here we also organize folder structure acording to ACORD data domains and  business capabilities. This will also translate to schema names in Trino. 
+
+```
+models/
+├── agreement/
+│ └── rhs/
+├── claim/
+│ └── rhs/
+├── claims_lifecycle_management/
+├── finance/
+│ └── rhs/
+├── party/
+│ └── rhs/
+├── sales/
 
 ```
