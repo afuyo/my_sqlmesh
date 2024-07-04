@@ -11,7 +11,7 @@ python script_name.py csv_path staging_model_path
 
 Arguments:
 - csv_path (str): Path to the CSV file containing staging table information.
-- staging_model_path (str): Path to the directory where the staging model files will be generated.
+- rhs_model_path (str): Path to the directory where the rhs models files will be generated.
 
 The script reads the CSV file and populates empty values in the table information with default values.
 For each staging table, it generates SQLMesh model files based on whether deduplication is required or not.
