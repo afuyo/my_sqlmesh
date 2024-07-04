@@ -177,14 +177,10 @@ Here we also organize folder structure acording to ACORD data domains and  busin
 ```
 models/
 ├── agreement/
-│ └── rhs/
 ├── claim/
-│ └── rhs/
 ├── claims_lifecycle_management/
 ├── finance/
-│ └── rhs/
 ├── party/
-│ └── rhs/
 ├── sales/
 
 ```
