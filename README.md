@@ -242,46 +242,60 @@ Based on the input metadata, currently yaml, we will generate SQLMesh models.
 
 2. Next we need to define the mapping for our business concept. It will be a graph that then will translated into AST using SQLGlot library in SQLMesh. For time beeing we will be doing it by simply using yaml files.
 
-Example, this how we define Seller.
- <details>
- <summary>Click to expand/collapse</summary>
-```
-version: 2
-models:
-  - name: enr_partyroleinagreement
-    meta:
-      hidden: false
-      joins:
-        - to: enr_group
-          type: left #inner, left, right, full
-          join_on: #allows for multiple columns
-            - from_field: enr_partyroleinagreement.playingpartypartykey
-              exp: '=' #optional; default '='; '=','<>'
-              to_field: enr_group.group_party_fk
-            #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
-        - to: enr_groupmember
-          type: left
-          join_on:
-            - from_field: enr_group.group_id
-              exp: '='
-              to_field: enr_groupmember.groupmembership_fk
-        - to: enr_partyname
-          type: left
-          join_on:
-            - from_field: enr_groupmember.groupmember_party_fk
-              exp: '='
-              to_field: enr_partyname.partyname_id
-      predicate:
-        - field: enr_partyroleinagreement.partyroleinagreementkind
-          exp: '=' #optional; default '='; '=','<>','>','>'
-          value: "'Seller'"
-          optional: 'AND'
-        - field: enr_partyroleinagreement.partyroleinagreementkind
-          exp: '<>' #optional; default '='; '=','<>','>','>'
-          value: "'Forsikringstager'"
-          optional: ''
-```
+![Example, this how we define Seller.](scripts/codgen/metdata/sales/yaml/seller.yml)
 
- </details>
+
+We can visualize it using PlanUML or Graphviz. 
+
 
  ![seller](../shared_data_product/docs/domain/sales/diagrams/seller.svg)
+
+ 3. Now we'll use Python script to translate above graph to AST that can be parsed by SQLGlot. It take one arguemnt path to a csv file where we define these variables: 
+
+- `model_name`: Identifier for the model (e.g., `seller`, `product`).
+- `yaml_path`: Path to the model's YAML configuration (e.g., `sales/yaml/seller.yml`).
+- `integrated_model_directory`: Directory for storing model files (e.g., `models/sales/`).
+- `domain`: Model's domain category, which usually translates to ACORD business capability (e.g., `sales`).
+
+| model_name | yaml_path              | integrated_model_directory | domain |
+|------------|------------------------|----------------------------|--------|
+| seller     | sales/yaml/seller.yml  | models/sales/              | sales  |
+| product    | sales/yaml/product.yml | models/sales/              | sales  |
+
+
+4. Now we can run `scripts/codegen/integrated/main.py` in order to generate `seller.py` and `product.py` in sales directory/schema. 
+
+`python scripts/codegen/integrated/main.py scripts/codegen/metadata/sales/integrated_tables.csv`
+
+
+## Activity Schema
+An Activity Schema data model is a new paradigm designed for modern data warehouses. It was created and implemented by Ahmed Elsamadisi at Narrator.
+
+At its core an activity schema approach consists of transforming raw tables into a time series table called an Activity Stream. All downstream plots, tables, materialized views, etc used for BI are built directly from that table, with no other dependencies.
+
+....to be continued
+
+
+## Mart
+
+### The Case for Implementing Metric Trees
+Metric trees provide a structured, visual framework that clarifies how different metrics influence each other, facilitating better analysis and strategy.
+
+### **What Are Metric Trees?**
+Metric trees are logical representations of a business's growth model, showing the relationships between:
+
+- **Output Metrics:** Key performance indicators (e.g., New Business Deals).
+- **Input Metrics:** Factors that influence these outputs (e.g., Accepted Opportunities).
+- **Relationships:** How these metrics are mathematically, causally, or correlationally connected.
+
+### Benefits of Metric Trees:
+
+1. **Enhanced Clarity:** Provides a clear view of all metrics and their interconnections, aiding in understanding performance drivers.
+2. **Informed Decisions:** Supports robust growth models for experimentation and scenario simulation, enabling confident, data-driven decisions.
+3. **Efficient Problem-Solving:** Identifies root causes of issues quickly by tracing influences through the metric tree.
+
+### Building a Metric Tree:
+
+1. **Define Key Metrics:** Start with a central 'North Star' metric (e.g., Revenue).
+2. **Break Down Inputs:** Decompose this metric into contributing factors, creating a detailed view of performance drivers.
+3. **Map Relationships:** Establish and analyze connections among metrics, uncovering dependencies and correlations.
