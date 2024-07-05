@@ -22,6 +22,7 @@ def generate_model(row):
     print(sqlmesh_model)
      
     import_packages = f"""
+from typing import Union    
 from sqlglot import exp
 from sqlmesh.core.model import model
 from sqlmesh.core.macros import MacroEvaluator

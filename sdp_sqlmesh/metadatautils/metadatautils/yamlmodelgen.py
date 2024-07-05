@@ -43,7 +43,9 @@ def get_predicates(parsed_yaml: Dict[str, Any]) -> List[str]:
 # Root element and base query
 def get_root_element(models: Dict[str, Any]) -> str:
     return f"""
-def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
+#Not supported in 3.9
+#def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
+def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
     
     select_columns_{models['name']} = get_select_columns('{models['name']}')
     select_columns_{models['name']}_no_dts = get_select_column_no_dts('{models['name']}')
