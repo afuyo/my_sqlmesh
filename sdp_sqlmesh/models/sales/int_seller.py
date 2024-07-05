@@ -1,4 +1,5 @@
 
+from typing import Union    
 from sqlglot import exp
 from sqlmesh.core.model import model
 from sqlmesh.core.macros import MacroEvaluator
@@ -13,7 +14,9 @@ from metadatautils.modelmetadata import *
 )
 
 
-def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
+#Not supported in 3.9
+#def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
+def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
     
     select_columns_enr_partyroleinagreement = get_select_columns('enr_partyroleinagreement')
     select_columns_enr_partyroleinagreement_no_dts = get_select_column_no_dts('enr_partyroleinagreement')
