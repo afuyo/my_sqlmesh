@@ -225,8 +225,9 @@ The script takes two arguments:
     from
         iceberg.agreement.stg_insuranceagreement
  ```
- 
+
  </details>
 
 
+## Create Integrated Layer
 

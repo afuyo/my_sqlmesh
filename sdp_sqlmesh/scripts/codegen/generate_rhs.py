@@ -26,7 +26,7 @@ from pathlib import Path
 import json
 import argparse  # Import argparse module for command-line argument parsing
 
-PROJECT_PATH = Path(__file__).parent.parent.resolve()
+PROJECT_PATH = Path(__file__).parent.parent.parent.resolve()
 print(PROJECT_PATH)
 CODEGEN_PATH = PROJECT_PATH / "scripts" / "codegen"
 
