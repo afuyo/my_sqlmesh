@@ -230,4 +230,58 @@ The script takes two arguments:
 
 
 ## Create Integrated Layer
+Complexity of automation increaseses slightly in this layer but we'd stil like to fall back on metadata here. Potentially, organically developing towards Enterprise Metadata Model. 
 
+In the first step we will simply create mapping from ACORD data model to business domains concepts eg., Customer, Seller, Product or Product Agreement. 
+Based on the input metadata, currently yaml, we will generate SQLMesh models.  
+
+1. First we will create metadata layer, by executing `create_metadata_layer.py`. It will use connection details from `config.yaml` and gather information from 
+`iceberg.information_schema.columns` on all the EHS tables. 
+
+`python create_meatadata_layer.py`
+
+2. Next we need to define the mapping for our business concept. It will be a graph that then will translated into AST using SQLGlot library in SQLMesh. For time beeing we will be doing it by simply using yaml files.
+
+Example, this how we define Seller.
+ <details>
+ <summary>Click to expand/collapse</summary>
+```
+version: 2
+models:
+  - name: enr_partyroleinagreement
+    meta:
+      hidden: false
+      joins:
+        - to: enr_group
+          type: left #inner, left, right, full
+          join_on: #allows for multiple columns
+            - from_field: enr_partyroleinagreement.playingpartypartykey
+              exp: '=' #optional; default '='; '=','<>'
+              to_field: enr_group.group_party_fk
+            #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
+        - to: enr_groupmember
+          type: left
+          join_on:
+            - from_field: enr_group.group_id
+              exp: '='
+              to_field: enr_groupmember.groupmembership_fk
+        - to: enr_partyname
+          type: left
+          join_on:
+            - from_field: enr_groupmember.groupmember_party_fk
+              exp: '='
+              to_field: enr_partyname.partyname_id
+      predicate:
+        - field: enr_partyroleinagreement.partyroleinagreementkind
+          exp: '=' #optional; default '='; '=','<>','>','>'
+          value: "'Seller'"
+          optional: 'AND'
+        - field: enr_partyroleinagreement.partyroleinagreementkind
+          exp: '<>' #optional; default '='; '=','<>','>','>'
+          value: "'Forsikringstager'"
+          optional: ''
+```
+
+ </details>
+
+ ![seller](../shared_data_product/docs/domain/sales/diagrams/seller.svg)

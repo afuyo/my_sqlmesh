@@ -13,7 +13,7 @@ assert (PROJECT_PATH / "config.yaml").exists()
 def generate_model(row): 
     integrated_model_directory = row['integrated_model_directory']
     model_name= 'int_' + row['model_name']
-    integrated_model_path = integrated_model_directory + 'sqlmesh_model.py'
+    integrated_model_path = integrated_model_directory + model_name+'.py'
     domain = row['domain']
     yaml_path = Path(METADATA_PATH/row['yaml_path'])
     print(yaml_path)
