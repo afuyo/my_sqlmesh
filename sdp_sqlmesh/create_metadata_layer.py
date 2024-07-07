@@ -53,7 +53,7 @@ conn = trino.dbapi.connect(
 query = """
 SELECT table_catalog, table_schema, table_name, column_name, data_type
 FROM iceberg.information_schema.columns
-WHERE table_schema = 'sdp' AND table_name in ('enr_premium','enr_partyroleinagreement','enr_group','enr_groupmember','enr_partyname')
+WHERE table_schema <> 'sdp' AND table_name like ('enr_%')
 
 """
 
