@@ -1,4 +1,5 @@
 - name: enr_claimstatus
+  schema: claim
   columns:
     claimstatus_id: VARCHAR
     claimstatus_code: VARCHAR
@@ -20,6 +21,7 @@
     claimstatus_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_partyroleinactivity
+  schema: party
   columns:
     partyroleinactivity_id: VARCHAR
     partyroleinactivity_basicdatacompletecode: VARCHAR
@@ -77,6 +79,7 @@
     partyroleinactivity_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_claimactivity
+  schema: claim
   columns:
     claimactivity_id: VARCHAR
     claimactivity_activitykey: VARCHAR
@@ -149,6 +152,7 @@
     claimactivity_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_activitydependency
+  schema: claim
   columns:
     activitydependency_id: VARCHAR
     activitydependency_activitydependencykey: VARCHAR
@@ -265,6 +269,7 @@
     activitydependency_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_partyname
+  schema: party
   columns:
     partyname_id: VARCHAR
     partyname_description: VARCHAR
@@ -290,6 +295,7 @@
     partyname_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_txagreementidentifier
+  schema: agreement
   columns:
     txagreementidentifier_id: VARCHAR
     txagreementidentifier_assignedidentifierkey: VARCHAR
@@ -319,6 +325,7 @@
     txagreementidentifier_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_document
+  schema: claim
   columns:
     document_id: VARCHAR
     document_basicdatacompletecode: VARCHAR
@@ -383,6 +390,7 @@
     document_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_lossoccurrence
+  schema: claim
   columns:
     lossoccurrence_id: VARCHAR
     lossoccurrence_creationdatetime: VARCHAR
@@ -403,6 +411,7 @@
     lossoccurrence_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_goal
+  schema: claim
   columns:
     goal_id: VARCHAR
     goal_basicdatacompletecode: VARCHAR
@@ -451,6 +460,7 @@
     goal_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_lossadjustmentcaseassessment
+  schema: claim
   columns:
     lossadjustmentcaseassessment_id: VARCHAR
     lossadjustmentcaseassessment_activitykey: VARCHAR
@@ -520,6 +530,7 @@
     lossadjustmentcaseassessment_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_group
+  schema: party
   columns:
     group_id: VARCHAR
     group_definingpartyrolerelationshippartyrolerelationshipkey: VARCHAR
@@ -539,6 +550,7 @@
     group_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_assignedidentifier
+  schema: party
   columns:
     assignedidentifier_id: VARCHAR
     assignedidentifier_assignedidentifierkey: VARCHAR
@@ -558,6 +570,7 @@
     assignedidentifier_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_productspecification
+  schema: agreement
   columns:
     productspecification_id: VARCHAR
     productspecification_description: VARCHAR
@@ -577,6 +590,7 @@
     productspecification_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_organizationrelationship
+  schema: party
   columns:
     organizationrelationship_id: VARCHAR
     organizationrelationship_childrolekey: VARCHAR
@@ -596,6 +610,7 @@
     organizationrelationship_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_txdocumentstatus
+  schema: claim
   columns:
     txdocumentstatus_id: VARCHAR
     txdocumentstatus_basicdatacompletecode: VARCHAR
@@ -631,6 +646,7 @@
     txdocumentstatus_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_txfreetext
+  schema: claim
   columns:
     txfreetext_id: VARCHAR
     txfreetext_basicdatacompletecode: VARCHAR
@@ -669,6 +685,7 @@
     txfreetext_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_claim
+  schema: claim
   columns:
     claim_id: VARCHAR
     claim_claimbasekey: VARCHAR
@@ -698,6 +715,7 @@
     claim_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_partyroleinagreement
+  schema: party
   columns:
     partyroleinagreement_id: VARCHAR
     partyroleinagreement_includingagreementbaseagreementbasekey: VARCHAR
@@ -721,6 +739,7 @@
     partyroleinagreement_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_txclaimprovisionspecification
+  schema: claim
   columns:
     txclaimprovisionspecification_id: VARCHAR
     txclaimprovisionspecification_specificationkind: VARCHAR
@@ -738,6 +757,7 @@
     txclaimprovisionspecification_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_txagreementadministrativeactivity
+  schema: agreement
   columns:
     txagreementadministrativeactivity_id: VARCHAR
     txagreementadministrativeactivity_activitykey: VARCHAR
@@ -766,6 +786,7 @@
     txagreementadministrativeactivity_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_partyroleinclaim
+  schema: party
   columns:
     partyroleinclaim_id: VARCHAR
     partyroleinclaim_description: VARCHAR
@@ -793,6 +814,7 @@
     partyroleinclaim_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_productassociation
+  schema: agreement
   columns:
     productassociation_id: VARCHAR
     productassociation_associatedproductspecificationbasespecificationkey: VARCHAR
@@ -815,6 +837,7 @@
     productassociation_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_jt_assignedidentifier_party
+  schema: party
   columns:
     jt_assignedidentifier_party_assignedidentifier: VARCHAR
     jt_assignedidentifier_party_party: VARCHAR
@@ -823,6 +846,7 @@
     jt_assignedidentifier_party_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_insuranceagreement
+  schema: agreement
   columns:
     insuranceagreement_id: VARCHAR
     insuranceagreement_agreementbasekey: VARCHAR
@@ -855,6 +879,7 @@
     insuranceagreement_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_groupmember
+  schema: party
   columns:
     groupmember_id: VARCHAR
     groupmember_description: VARCHAR
@@ -879,6 +904,7 @@
     groupmember_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_coveragespecification
+  schema: agreement
   columns:
     coveragespecification_id: VARCHAR
     coveragespecification_description: VARCHAR
@@ -900,6 +926,7 @@
     coveragespecification_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_structuralcomponent
+  schema: agreement
   columns:
     structuralcomponent_id: VARCHAR
     structuralcomponent_agreementbasekey: VARCHAR
@@ -921,6 +948,7 @@
     structuralcomponent_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_party
+  schema: party
   columns:
     party_id: VARCHAR
     party_creationdatetime: VARCHAR
@@ -941,6 +969,7 @@
     party_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_coverage
+  schema: agreement
   columns:
     coverage_id: VARCHAR
     coverage_agreementbasekey: VARCHAR
@@ -967,6 +996,7 @@
     coverage_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_jt_insuranceagreement_txagreementidentifier
+  schema: agreement
   columns:
     jt_insuranceagreement_txagreementidentifier_insuranceagreement: VARCHAR
     jt_insuranceagreement_txagreementidentifier_txagreementidentifier: VARCHAR
@@ -975,6 +1005,7 @@
     jt_insuranceagreement_txagreementidentifier_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_activitystatus
+  schema: claim
   columns:
     activitystatus_id: VARCHAR
     activitystatus_activitystatuskind: VARCHAR
@@ -1063,6 +1094,7 @@
     activitystatus_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_categorymembership
+  schema: claim
   columns:
     categorymembership_id: VARCHAR
     categorymembership_categorymembershipkey: VARCHAR
@@ -1094,6 +1126,7 @@
     categorymembership_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_txclaimcoveragespecification
+  schema: claim
   columns:
     txclaimcoveragespecification_id: VARCHAR
     txclaimcoveragespecification_description: VARCHAR
@@ -1112,6 +1145,7 @@
     txclaimcoveragespecification_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_jt_insuranceagreement_premium
+  schema: agreement
   columns:
     jt_insuranceagreement_premium_insuranceagreement: VARCHAR
     jt_insuranceagreement_premium_premium: VARCHAR
@@ -1120,6 +1154,7 @@
     jt_insuranceagreement_premium_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_lossnotification
+  schema: claim
   columns:
     lossnotification_id: VARCHAR
     lossnotification_activitykey: VARCHAR
@@ -1145,6 +1180,7 @@
     lossnotification_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_txclaimprovisionsummary
+  schema: claim
   columns:
     txclaimprovisionsummary_id: VARCHAR
     txclaimprovisionsummary_claimbasekey: VARCHAR
@@ -1172,6 +1208,7 @@
     txclaimprovisionsummary_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_childorganization
+  schema: party
   columns:
     childorganization_id: VARCHAR
     childorganization_namepartynamekey: VARCHAR
@@ -1191,6 +1228,7 @@
     childorganization_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_insuranceagreementstatus
+  schema: agreement
   columns:
     insuranceagreementstatus_id: VARCHAR
     insuranceagreementstatus_code: VARCHAR
@@ -1211,6 +1249,7 @@
     insuranceagreementstatus_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_txclaimprovisiontransaction
+  schema: claim
   columns:
     txclaimprovisiontransaction_id: VARCHAR
     txclaimprovisiontransaction_authorizingagreementcomponentagreementbasekey: VARCHAR
@@ -1275,6 +1314,7 @@
     txclaimprovisiontransaction_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_category
+  schema: claim
   columns:
     category_id: VARCHAR
     category_categorykey: VARCHAR
@@ -1294,6 +1334,7 @@
     category_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_claimcoverage
+  schema: claim
   columns:
     claimcoverage_id: VARCHAR
     claimcoverage_authorizingagreementcomponentagreementbasekey: VARCHAR
