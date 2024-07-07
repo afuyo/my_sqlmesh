@@ -20,15 +20,20 @@ def get_model_names(parsed_yaml):
 }
     return model_info
 
+# Return the table names and join tables as list
+def get_model_names_list(parsed_yaml: Dict[str, Any]) -> List[str]:
+    #Convert output from gt_model_names to a list
+    model_names_list = [parsed_yaml['name']] + [join['to'] for join in parsed_yaml['meta']['joins']]
+    return model_names_list    
+    
+
 
 def get_joins(parsed_yaml: Dict[str, Any]) -> List[str]:
-    #models = parsed_yaml['models'][0]
     joins = [join for join in parsed_yaml['meta']['joins']]
     return joins
 
 
 def get_predicates(parsed_yaml: Dict[str, Any]) -> List[str]:
-    #models = parsed_yaml['models'][0]
     predicates_list = [
     f"{predicate['field']} {predicate['exp']} {predicate['value']} {predicate.get('optional', '')}".strip()
     for predicate in parsed_yaml['meta']['predicate']
@@ -64,8 +69,8 @@ def get_join_tables(models: Dict[str, Any]) -> str:
     return join_tables
 
 # Return the greatest meta load dts
-def get_greatest_ts() -> str:
-    return """    select_columns_meta_load_dts = generate_greatest_meta_load_dts()
+def get_greatest_ts(model_names_list) -> str:
+    return f"""    select_columns_meta_load_dts = generate_greatest_meta_load_dts({model_names_list})
 """
 
 # Base Root CTE query for the main name
@@ -137,18 +142,18 @@ def get_join_statements(list_of_joins: List[str]) -> str:
     return join_statement
 
 
-
-
 # Loop to add and_ elements based on predicates
-def get_and_element(predicates_list: List[str]) -> str:
+def get_where_and_element(predicates_list: List[str]) -> str:
     predicates_output = ""
     # Loop to add and_ elements based on predicates
-    for predicate in predicates_list:
-        predicates_output += f"""        .and_("{predicate}")
-"""
+    for index, predicate in enumerate(predicates_list):
+        if index == 0:
+            predicates_output += f"""        .where("{predicate}")
+        """
+        else:
+            predicates_output += f"""        .and_("{predicate}")
+        """
     return predicates_output
-
-
 
 
 def get_closing_bracket():
@@ -173,12 +178,13 @@ def generate_sql(parsed_yaml: Dict[str, Any]) -> str:
     predicates_list = get_predicates(parsed_yaml)
     list_of_joins = get_joins(parsed_yaml)
     models = get_model_names(parsed_yaml)
+    model_names_list= get_model_names_list(parsed_yaml)
 
     # Construct the SQL query by concatenating the results of the helper functions.
     sql_query = (
         get_root_element(models) +
         get_join_tables(models) +
-        get_greatest_ts() +
+        get_greatest_ts(model_names_list) +
         get_base_parent(models) +
         get_cte_queries(models) +
         get_return_statement() +
@@ -186,7 +192,7 @@ def generate_sql(parsed_yaml: Dict[str, Any]) -> str:
         get_select_statements(models) +
         get_from(models) +
         get_join_statements(list_of_joins) +
-        get_and_element(predicates_list) +
+        get_where_and_element(predicates_list) +
         get_closing_bracket()
     )
 

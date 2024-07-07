@@ -1,4 +1,11 @@
-- name: '"iceberg"."sdp"."enr_group"'
+- name: enr_groupmember
+  columns:
+    groupmembership_fk: VARCHAR
+    groupmember_id: VARCHAR
+    meta_load_dts: TIMESTAMP(6)
+    groupmember_party_fk: VARCHAR
+    groupmember_typename: VARCHAR
+- name: enr_group
   columns:
     groupmembership_fk_fk: VARCHAR
     group_id: VARCHAR
@@ -6,7 +13,23 @@
     organizationkind: VARCHAR
     group_party_fk: VARCHAR
     group_partykey: VARCHAR
-- name: '"iceberg"."sdp"."enr_partyroleinagreement"'
+- name: enr_partyname
+  columns:
+    fullname: VARCHAR
+    partyname_fullname: VARCHAR
+    partyname_givenname: VARCHAR
+    partyname_id: VARCHAR
+    meta_load_dts: TIMESTAMP(6)
+    middlename: VARCHAR
+    organizationunit_fk: VARCHAR
+    partyname_party_ownerid: VARCHAR
+    partyname_party_fk: VARCHAR
+    partynamekind: VARCHAR
+    partyname_surname: VARCHAR
+    surname: VARCHAR
+    partyname_txmetachange: VARCHAR
+    partyname_txmetasource: VARCHAR
+- name: enr_partyroleinagreement
   columns:
     partyroleinagreement_id: VARCHAR
     partyroleinagreement_insuranceagreement_includingagreementbaseid: VARCHAR
@@ -25,13 +48,3 @@
     partyroleinagreement_typename: VARCHAR
     partyroleinagreement_txmetachange: VARCHAR
     partyroleinagreement_txmetasource: VARCHAR
-    txmetasource: VARCHAR
-- name: '"iceberg"."sdp"."enr_premium"'
-  columns:
-    amount: DOUBLE
-    amountcurrency: VARCHAR
-    premium_id: VARCHAR
-    meta_load_dts: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    premium_txtypecode: VARCHAR
-    premium_typename: VARCHAR

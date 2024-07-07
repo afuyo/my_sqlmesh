@@ -1,8 +1,8 @@
 import argparse
 import pandas as pd
 from pathlib import Path
-#from metadatautils.yamlmodelgen import generate_sql, get_parsed_yaml
-from metadatautils.yamlmodelgen import *
+from metadatautils.yamlmodelgen import generate_sql, get_parsed_yaml
+#from metadatautils.yamlmodelgen import *
 
 PROJECT_PATH = Path(__file__).parent.parent.parent.parent.resolve()
 print(PROJECT_PATH)
@@ -16,7 +16,6 @@ def generate_model(row):
     integrated_model_path = integrated_model_directory + model_name+'.py'
     domain = row['domain']
     yaml_path = Path(METADATA_PATH/row['yaml_path'])
-    print(yaml_path)
     parsed_yaml = get_parsed_yaml(yaml_path)
     sqlmesh_model = generate_sql(parsed_yaml)
     print(sqlmesh_model)
@@ -27,7 +26,7 @@ from sqlglot import exp
 from sqlmesh.core.model import model
 from sqlmesh.core.macros import MacroEvaluator
 from itertools import permutations
-from metadatautils.modelmetadata import *
+from metadatautils.modelmetadata import get_select_columns,get_select_column_no_dts,generate_greatest_meta_load_dts,get_cte_query
 """
 
     integrated_model_decorator = f"""
