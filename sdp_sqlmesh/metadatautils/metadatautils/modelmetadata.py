@@ -71,5 +71,23 @@ def generate_greatest_meta_load_dts(table_names: list[str] = []):
 
     return [greatest_meta_load_dts]
 
+def get_table_schema(table_name):
+    # Define the path to the YAML file
+    yaml_file_path = 'metadata-layer.yaml'
+    
+    # Open and read the YAML file
+    with open(yaml_file_path, 'r') as file:
+        yaml_content = yaml.safe_load(file)
+    
+    # Search for the specified table and return its schema
+    for table in yaml_content:
+        if table['name'] == table_name:
+            return table['schema']
+    
+    # If the table is not found, raise an exception
+    raise Exception(f"Table '{table_name}' not found in the metadata-layer.yaml file.")
+
+
 def get_cte_query(table_name, select_columns, filter_condition="1=1"):
-    return exp.select(*select_columns).from_(f"iceberg.sdp.{table_name}").where(filter_condition)
+    schema=get_table_schema(table_name)
+    return exp.select(*select_columns).from_(f"iceberg.{schema}.{table_name}").where(filter_condition)

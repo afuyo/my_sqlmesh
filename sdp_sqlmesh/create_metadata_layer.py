@@ -65,19 +65,17 @@ rows = cur.fetchall()
 metadata = {}
 for row in rows:
     catalog, schema, table, column, data_type = row
-    #table_key = f'"{catalog}"."{schema}"."{table}"'
-    table_key = f'{table}'
+    table_key = f'{schema}.{table}'  # Include schema in the table_key
     if table_key not in metadata:
-        metadata[table_key] = {}
-    metadata[table_key][column] = data_type.upper()
+        metadata[table_key] = {'schema': schema, 'columns': {}}
+    metadata[table_key]['columns'][column] = data_type.upper()
 
-# Create YAML structure
+# Create YAML structure with schema included
 yaml_data = []
-for table, columns in metadata.items():
-     table_dict = {'name': table, 'columns': columns}
-     yaml_data.append(table_dict)
+for table_key, info in metadata.items():
+    table_dict = {'name': table_key.split('.')[1], 'schema': info['schema'], 'columns': info['columns']}
+    yaml_data.append(table_dict)
 
-print(yaml_data)
 # Write to YAML file
 output_path = 'metadata-layer.yaml'
 with open(output_path, 'w') as yaml_file:

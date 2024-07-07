@@ -7,28 +7,28 @@ models:
         - to: enr_group
           type: left #inner, left, right, full
           join_on: #allows for multiple columns
-            - from_field: enr_partyroleinagreement.playingpartypartykey
+            - from_field: enr_partyroleinagreement.partyroleinagreement_playingpartypartykey
               exp: '=' #optional; default '='; '=','<>'
-              to_field: enr_group.group_party_fk
+              to_field: enr_group.group_party_isid
             #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
         - to: enr_groupmember
           type: left
           join_on:
             - from_field: enr_group.group_id
               exp: '='
-              to_field: enr_groupmember.groupmembership_fk
+              to_field: enr_groupmember.groupmember_groupmembership_groupid
         - to: enr_partyname
           type: left
           join_on:
-            - from_field: enr_groupmember.groupmember_party_fk
+            - from_field: enr_groupmember.groupmember_party_playingpartyid
               exp: '='
               to_field: enr_partyname.partyname_id
       predicate:
-        - field: enr_partyroleinagreement.partyroleinagreementkind
+        - field: enr_partyroleinagreement.partyroleinagreement_partyroleinagreementkind
           exp: '=' #optional; default '='; '=','<>','>','>'
           value: "'Seller'"
           optional: ''
-        - field: enr_partyroleinagreement.partyroleinagreementkind
+        - field: enr_partyroleinagreement.partyroleinagreement_partyroleinagreementkind
           exp: '<>' #optional; default '='; '=','<>','>','>'
           value: "'Forsikringstager'"
           optional: ''

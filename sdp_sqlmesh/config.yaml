@@ -17,7 +17,7 @@ gateways:
             host: {{ env_var('postgres_service') }}
             user: postgres
             password: postgres
-            port: 5432
+            port: 8443
             database: sqlmesh_plan
 
 default_gateway: trino_gateway
