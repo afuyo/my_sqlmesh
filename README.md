@@ -352,6 +352,24 @@ Complexity of automation increaseses slightly in this layer but we'd stil like t
 In the first step we will simply create mapping from ACORD data model to business domains concepts eg., Customer, Seller, Product or Product Agreement. 
 Based on the input metadata, currently yaml, we will generate SQLMesh models.  
 
+### Rrerequisites
+
+Install metadatautils package
+
+From the root of the project change to `metadautils` directory
+
+`cd medatautils`
+
+Run this command to set up the package:
+
+`python setup.py sdist bdist_wheel `
+
+Install the package:
+
+`pip install .`
+
+Follow these steps to define mappings metadata.
+
 1. First we will create metadata layer, by executing `create_metadata_layer.py`. It will use connection details from `config.yaml` and gather information from 
 `iceberg.information_schema.columns` on all the EHS tables. 
 
@@ -416,4 +434,3 @@ Metric trees are logical representations of a business's growth model, showing t
 1. **Define Key Metrics:** Start with a central 'North Star' metric (e.g., Revenue).
 2. **Break Down Inputs:** Decompose this metric into contributing factors, creating a detailed view of performance drivers.
 3. **Map Relationships:** Establish and analyze connections among metrics, uncovering dependencies and correlations.
->>>>>>> origin/master
