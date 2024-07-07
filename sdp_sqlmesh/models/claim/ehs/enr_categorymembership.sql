@@ -11,7 +11,7 @@
 @DEF(prefix, 'categorymembership_');
 
    select 
-        @prefix_columns(iceberg.claim.enr_categorymembership, @prefix),
+        @prefix_columns(iceberg.claim.stg_categorymembership, @prefix),
         meta_load_dts,
     from
         iceberg.claim.stg_categorymembership

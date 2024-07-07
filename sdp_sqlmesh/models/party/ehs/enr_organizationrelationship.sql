@@ -11,7 +11,7 @@
 @DEF(prefix, 'organizationrelationship_');
 
    select 
-        @prefix_columns(iceberg.party.enr_organizationrelationship, @prefix),
+        @prefix_columns(iceberg.party.stg_organizationrelationship, @prefix),
         meta_load_dts,
     from
         iceberg.party.stg_organizationrelationship

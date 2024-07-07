@@ -11,7 +11,7 @@
 @DEF(prefix, 'structuralcomponent_');
 
    select 
-        @prefix_columns(iceberg.agreement.enr_structuralcomponent, @prefix),
+        @prefix_columns(iceberg.agreement.stg_structuralcomponent, @prefix),
         meta_load_dts,
     from
         iceberg.agreement.stg_structuralcomponent

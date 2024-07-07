@@ -88,7 +88,7 @@ for _, row in tab_names.iterrows():
         {enriched_model_decorator}
         {macro_variables}
        select 
-            @prefix_columns(iceberg.{domain}.{ehsModel}, @prefix),
+            @prefix_columns(iceberg.{domain}.{rhsModel}, @prefix),
             meta_load_dts,
         from
             iceberg.{domain}.{rhsModel}

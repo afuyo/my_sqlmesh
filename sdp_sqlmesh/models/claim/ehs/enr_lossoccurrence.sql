@@ -11,7 +11,7 @@
 @DEF(prefix, 'lossoccurrence_');
 
    select 
-        @prefix_columns(iceberg.claim.enr_lossoccurrence, @prefix),
+        @prefix_columns(iceberg.claim.stg_lossoccurrence, @prefix),
         meta_load_dts,
     from
         iceberg.claim.stg_lossoccurrence

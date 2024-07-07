@@ -11,7 +11,7 @@
 @DEF(prefix, 'productspecification_');
 
    select 
-        @prefix_columns(iceberg.agreement.enr_productspecification, @prefix),
+        @prefix_columns(iceberg.agreement.stg_productspecification, @prefix),
         meta_load_dts,
     from
         iceberg.agreement.stg_productspecification

@@ -11,7 +11,7 @@
 @DEF(prefix, 'lossnotification_');
 
    select 
-        @prefix_columns(iceberg.claim.enr_lossnotification, @prefix),
+        @prefix_columns(iceberg.claim.stg_lossnotification, @prefix),
         meta_load_dts,
     from
         iceberg.claim.stg_lossnotification

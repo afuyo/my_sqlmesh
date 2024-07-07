@@ -11,7 +11,7 @@
 @DEF(prefix, 'txfreetext_');
 
    select 
-        @prefix_columns(iceberg.claim.enr_txfreetext, @prefix),
+        @prefix_columns(iceberg.claim.stg_txfreetext, @prefix),
         meta_load_dts,
     from
         iceberg.claim.stg_txfreetext

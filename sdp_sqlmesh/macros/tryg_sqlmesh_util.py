@@ -63,9 +63,12 @@ def prefix_columns(evaluator, model_name, prefix):
     """
 
     model_name_sql = model_name.sql()
+    
+    excluded_columns = ['kafka_topic', 'kafka_partition', 'kafka_timestamp', 'kafka_key', 'kafka_offset']
 
     for name in evaluator.columns_to_types(model_name_sql):
-        new_name = prefix + name
-        renamed_projections.append(exp.column(name).as_(new_name))
+        if name not in excluded_columns:
+            new_name = prefix + name
+            renamed_projections.append(exp.column(name).as_(new_name))
 
     return renamed_projections

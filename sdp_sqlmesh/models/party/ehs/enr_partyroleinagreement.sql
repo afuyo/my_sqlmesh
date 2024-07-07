@@ -11,7 +11,7 @@
 @DEF(prefix, 'partyroleinagreement_');
 
    select 
-        @prefix_columns(iceberg.party.enr_partyroleinagreement, @prefix),
+        @prefix_columns(iceberg.party.stg_partyroleinagreement, @prefix),
         meta_load_dts,
     from
         iceberg.party.stg_partyroleinagreement

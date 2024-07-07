@@ -11,7 +11,7 @@
 @DEF(prefix, 'productassociation_');
 
    select 
-        @prefix_columns(iceberg.agreement.enr_productassociation, @prefix),
+        @prefix_columns(iceberg.agreement.stg_productassociation, @prefix),
         meta_load_dts,
     from
         iceberg.agreement.stg_productassociation

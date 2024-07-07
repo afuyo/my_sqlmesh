@@ -11,7 +11,7 @@
 @DEF(prefix, 'claimcoverage_');
 
    select 
-        @prefix_columns(iceberg.claim.enr_claimcoverage, @prefix),
+        @prefix_columns(iceberg.claim.stg_claimcoverage, @prefix),
         meta_load_dts,
     from
         iceberg.claim.stg_claimcoverage
