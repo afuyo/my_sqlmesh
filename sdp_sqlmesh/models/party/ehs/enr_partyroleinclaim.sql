@@ -11,7 +11,7 @@
 @DEF(prefix, 'partyroleinclaim_');
 
    select 
-        @prefix_columns(iceberg.party.enr_partyroleinclaim, @prefix),
+        @prefix_columns(iceberg.party.stg_partyroleinclaim, @prefix),
         meta_load_dts,
     from
         iceberg.party.stg_partyroleinclaim

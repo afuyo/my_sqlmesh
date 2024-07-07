@@ -11,7 +11,7 @@
 @DEF(prefix, 'txagreementadministrativeactivity_');
 
    select 
-        @prefix_columns(iceberg.agreement.enr_txagreementadministrativeactivity, @prefix),
+        @prefix_columns(iceberg.agreement.stg_txagreementadministrativeactivity, @prefix),
         meta_load_dts,
     from
         iceberg.agreement.stg_txagreementadministrativeactivity

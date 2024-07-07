@@ -11,7 +11,7 @@
 @DEF(prefix, 'coveragespecification_');
 
    select 
-        @prefix_columns(iceberg.agreement.enr_coveragespecification, @prefix),
+        @prefix_columns(iceberg.agreement.stg_coveragespecification, @prefix),
         meta_load_dts,
     from
         iceberg.agreement.stg_coveragespecification

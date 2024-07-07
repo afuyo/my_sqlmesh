@@ -11,7 +11,7 @@
 @DEF(prefix, 'groupmember_');
 
    select 
-        @prefix_columns(iceberg.party.enr_groupmember, @prefix),
+        @prefix_columns(iceberg.party.stg_groupmember, @prefix),
         meta_load_dts,
     from
         iceberg.party.stg_groupmember

@@ -11,7 +11,7 @@
 @DEF(prefix, 'claimactivity_');
 
    select 
-        @prefix_columns(iceberg.claim.enr_claimactivity, @prefix),
+        @prefix_columns(iceberg.claim.stg_claimactivity, @prefix),
         meta_load_dts,
     from
         iceberg.claim.stg_claimactivity

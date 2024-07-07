@@ -11,7 +11,7 @@
 @DEF(prefix, 'document_');
 
    select 
-        @prefix_columns(iceberg.claim.enr_document, @prefix),
+        @prefix_columns(iceberg.claim.stg_document, @prefix),
         meta_load_dts,
     from
         iceberg.claim.stg_document

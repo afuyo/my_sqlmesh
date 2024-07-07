@@ -11,7 +11,7 @@
 @DEF(prefix, 'txdocumentstatus_');
 
    select 
-        @prefix_columns(iceberg.claim.enr_txdocumentstatus, @prefix),
+        @prefix_columns(iceberg.claim.stg_txdocumentstatus, @prefix),
         meta_load_dts,
     from
         iceberg.claim.stg_txdocumentstatus

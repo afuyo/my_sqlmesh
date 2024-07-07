@@ -11,7 +11,7 @@
 @DEF(prefix, 'lossadjustmentcaseassessment_');
 
    select 
-        @prefix_columns(iceberg.claim.enr_lossadjustmentcaseassessment, @prefix),
+        @prefix_columns(iceberg.claim.stg_lossadjustmentcaseassessment, @prefix),
         meta_load_dts,
     from
         iceberg.claim.stg_lossadjustmentcaseassessment

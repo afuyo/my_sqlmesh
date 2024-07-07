@@ -11,7 +11,7 @@
 @DEF(prefix, 'jt_insuranceagreement_premium_');
 
    select 
-        @prefix_columns(iceberg.agreement.enr_jt_insuranceagreement_premium, @prefix),
+        @prefix_columns(iceberg.agreement.stg_jt_insuranceagreement_premium, @prefix),
         meta_load_dts,
     from
         iceberg.agreement.stg_jt_insuranceagreement_premium
