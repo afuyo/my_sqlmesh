@@ -53,7 +53,7 @@ conn = trino.dbapi.connect(
 query = """
 SELECT table_catalog, table_schema, table_name, column_name, data_type
 FROM iceberg.information_schema.columns
-WHERE table_schema = 'sdp' AND table_name in ('enr_premium','enr_partyroleinagreement','enr_group')
+WHERE table_schema = 'sdp' AND table_name in ('enr_premium','enr_partyroleinagreement','enr_group','enr_groupmember','enr_partyname')
 
 """
 
@@ -65,7 +65,8 @@ rows = cur.fetchall()
 metadata = {}
 for row in rows:
     catalog, schema, table, column, data_type = row
-    table_key = f'"{catalog}"."{schema}"."{table}"'
+    #table_key = f'"{catalog}"."{schema}"."{table}"'
+    table_key = f'{table}'
     if table_key not in metadata:
         metadata[table_key] = {}
     metadata[table_key][column] = data_type.upper()

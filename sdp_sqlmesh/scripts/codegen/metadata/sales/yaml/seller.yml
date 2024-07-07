@@ -27,7 +27,7 @@ models:
         - field: enr_partyroleinagreement.partyroleinagreementkind
           exp: '=' #optional; default '='; '=','<>','>','>'
           value: "'Seller'"
-          optional: 'AND'
+          optional: ''
         - field: enr_partyroleinagreement.partyroleinagreementkind
           exp: '<>' #optional; default '='; '=','<>','>','>'
           value: "'Forsikringstager'"
