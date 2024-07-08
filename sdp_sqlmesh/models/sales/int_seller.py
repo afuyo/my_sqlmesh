@@ -1,9 +1,15 @@
-
+import sys
+import os
 from typing import Union    
 from sqlglot import exp
 from sqlmesh.core.model import model
 from sqlmesh.core.macros import MacroEvaluator
 from itertools import permutations
+
+current_script_dir = os.path.dirname(__file__)
+metadatautils_directory_path = os.path.abspath(os.path.join(current_script_dir, '..', '..', 'metadatautils'))
+sys.path.append(metadatautils_directory_path)
+
 from metadatautils.modelmetadata import get_select_columns,get_select_column_no_dts,generate_greatest_meta_load_dts,get_cte_query
 
 
