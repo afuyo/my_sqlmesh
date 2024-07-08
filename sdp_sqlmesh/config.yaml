@@ -16,7 +16,7 @@ gateways:
             type: postgres
             host: {{ env_var('postgres_service') }}
             user: postgres
-            password: postgres
+            password: {{ env_var('state_db_pass') }}
             port: 5432
             database: sqlmesh_plan
 
