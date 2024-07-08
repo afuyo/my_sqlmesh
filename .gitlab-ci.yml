@@ -5,7 +5,7 @@ variables:
   DOCKER_REGISTRY: "capcr.azurecr.io"
   PROJECT_PREFIX: "bi-factory"
   NAMESPACE: "ws-sdp-nordic-group"
-  IMAGE: $DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/sqlmesh:0.1@sha256:cab1f0c77f45a682e5b85484fdda03d949f0e5b5fa83ae2cd9dc2317ec7fba55
+  IMAGE: "$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/sqlmesh:0.2"
 
 stages:
   - build
@@ -33,14 +33,17 @@ build_and_push_sqlmesh_image:
   image: docker:25.0.5
   stage: build
   rules:
-    - if: $CI_COMMIT_BRANCH  == "master"
+    - if: $CI_COMMIT_BRANCH  == "sqlmesh-image-upgrade"
       changes:
         - framework/sqlmesh/**/*
   environment:
     name: dev
   script:
     - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
-    - docker build --push --build-arg APP=sqlmesh -f framework/sqlmesh/Dockerfile -t "$IMAGE" .
+    - docker build --load -f framework/sqlmesh/Dockerfile -t "$IMAGE" .
+    - docker images
+    - echo $IMAGE
+    - docker push "$IMAGE"
 
 functional_test:
   extends: .tags
