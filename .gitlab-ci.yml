@@ -47,8 +47,7 @@ functional_test:
   image: $IMAGE
   stage: deploy
   rules:
-    - if: $CI_COMMIT_BRANCH  != "master"
-      changes:
+    - changes:
         - sdp_sqlmesh/**/*
   environment:
     name: dev
@@ -78,8 +77,7 @@ diff_with_prod:
   image: $IMAGE
   stage: deploy
   rules:
-    - if: $CI_COMMIT_BRANCH  != "master"
-      changes:
+    - changes:
         - sdp_sqlmesh/**/*
   environment:
     name: dev
@@ -88,7 +86,7 @@ diff_with_prod:
     - make diff
 
 apply_to_prod:
-  needs: [functional_test]
+  needs: [diff_with_prod]
   extends: .tags
   image: $IMAGE
   stage: deploy
