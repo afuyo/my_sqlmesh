@@ -5,6 +5,7 @@ variables:
   DOCKER_REGISTRY: "capcr.azurecr.io"
   PROJECT_PREFIX: "bi-factory"
   NAMESPACE: "ws-sdp-nordic-group"
+  IMAGE: $DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/sqlmesh:0.1@sha256:cab1f0c77f45a682e5b85484fdda03d949f0e5b5fa83ae2cd9dc2317ec7fba55
 
 stages:
   - build
@@ -32,23 +33,67 @@ build_and_push_sqlmesh_image:
   image: docker:25.0.5
   stage: build
   rules:
-    - if: $CI_COMMIT_BRANCH  == "master"
+    - if: $CI_COMMIT_BRANCH  == "extend-sqlmesh-deployment-steps" #&& ($CI_PIPELINE_SOURCE == "merge_request_event" || $MANUAL == "true")
       changes:
         - framework/sqlmesh/**/*
   environment:
     name: dev
   script:
     - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
-    - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/sqlmesh
-    - IMG_TAG=0.1
-    - docker build --push --build-arg APP=sqlmesh -f framework/sqlmesh/Dockerfile -t "$imageName:$IMG_TAG" .
+    - docker build --push --build-arg APP=sqlmesh -f framework/sqlmesh/Dockerfile -t "$IMAGE" .
 
-sqlmesh_plan:
+functional_test:
   extends: .tags
-  image: $DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/sqlmesh:0.1
+  image: $IMAGE
   stage: deploy
   rules:
-    - if: $CI_COMMIT_BRANCH  == "master"
+    - if: $CI_COMMIT_BRANCH  != "master" && $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        - sdp_sqlmesh/**/*
+  environment:
+    name: dev
+  script:
+    - sqlmesh --version
+    - cd sdp_sqlmesh
+    - make test
+
+apply_to_virtual_data_environment:
+  needs: [functional_test]
+  extends: .tags
+  image: $IMAGE
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH  != "master" && $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        - sdp_sqlmesh/**/*
+  environment:
+    name: dev
+  script:
+    - cd sdp_sqlmesh
+    - make apply-vdenv
+
+diff_with_prod:
+  needs: [functional_test]
+  extends: .tags
+  image: $IMAGE
+  stage: deploy
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" || $MANUAL == "true"
+      changes:
+        - sdp_sqlmesh/**/*
+  environment:
+    name: dev
+  script:
+    - cd sdp_sqlmesh
+    - make diff
+
+apply_to_prod:
+  needs: [functional_test]
+  extends: .tags
+  image: $IMAGE
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH  == "master" && ($CI_PIPELINE_SOURCE == "merge_request_event" || $MANUAL == "true")
       changes:
         - sdp_sqlmesh/**/*
   environment:
@@ -56,6 +101,7 @@ sqlmesh_plan:
   script:
     - cd sdp_sqlmesh
     - make apply-prod
+  when: manual
 
 build_and_push_sdp_image:
   extends: .tags
