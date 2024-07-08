@@ -33,7 +33,7 @@ build_and_push_sqlmesh_image:
   image: docker:25.0.5
   stage: build
   rules:
-    - if: $CI_COMMIT_BRANCH  == "extend-sqlmesh-deployment-steps" #&& ($CI_PIPELINE_SOURCE == "merge_request_event" || $MANUAL == "true")
+    - if: $CI_COMMIT_BRANCH  == "master"
       changes:
         - framework/sqlmesh/**/*
   environment:
@@ -47,7 +47,7 @@ functional_test:
   image: $IMAGE
   stage: deploy
   rules:
-    - if: $CI_COMMIT_BRANCH  != "master" && $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH  != "master"
       changes:
         - sdp_sqlmesh/**/*
   environment:
@@ -63,7 +63,7 @@ apply_to_virtual_data_environment:
   image: $IMAGE
   stage: deploy
   rules:
-    - if: $CI_COMMIT_BRANCH  != "master" && $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH  != "master"
       changes:
         - sdp_sqlmesh/**/*
   environment:
@@ -78,7 +78,7 @@ diff_with_prod:
   image: $IMAGE
   stage: deploy
   rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" || $MANUAL == "true"
+    - if: $CI_COMMIT_BRANCH  != "master"
       changes:
         - sdp_sqlmesh/**/*
   environment:
@@ -93,7 +93,7 @@ apply_to_prod:
   image: $IMAGE
   stage: deploy
   rules:
-    - if: $CI_COMMIT_BRANCH  == "master" && ($CI_PIPELINE_SOURCE == "merge_request_event" || $MANUAL == "true")
+    - if: $CI_COMMIT_BRANCH  == "master"
       changes:
         - sdp_sqlmesh/**/*
   environment:
