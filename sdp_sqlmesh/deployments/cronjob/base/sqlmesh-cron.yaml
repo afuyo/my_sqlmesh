@@ -21,7 +21,7 @@ spec:
           automountServiceAccountToken: true
           containers:
           - args:
-            - echo "Running SQLMesh from cron job"
+            - cd /app/sdp_sqlmesh && make run-prod
             command:
             - /bin/sh
             - -c
@@ -48,6 +48,9 @@ spec:
                 optional: false
             - secretRef:
                 name: bf-database.sdp
+                optional: false
+            - secretRef:
+                name: state-database
                 optional: false
             - configMapRef:
                 name: env-config

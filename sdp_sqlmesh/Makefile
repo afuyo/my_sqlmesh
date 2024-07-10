@@ -32,7 +32,7 @@ apply-prod:
 	sqlmesh plan --skip-tests --auto-apply
 
 run-prod:
-	sqlmesh --debug run
+	sqlmesh run
 
 ui:
 	sqlmesh ui --mode docs

@@ -5,7 +5,7 @@ variables:
   DOCKER_REGISTRY: "capcr.azurecr.io"
   PROJECT_PREFIX: "bi-factory"
   NAMESPACE: "ws-sdp-nordic-group"
-  SQLMESH_IMAGE: "$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/sqlmesh:0.2"
+  SQLMESH_IMAGE: "$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/sqlmesh:$CI_COMMIT_SHA"
 
 stages:
   - build
@@ -36,6 +36,7 @@ build_and_push_sqlmesh_image:
     - if: $CI_COMMIT_BRANCH  == "master"
       changes:
         - framework/sqlmesh/**/*
+        - sdp_sqlmesh/**/*
   environment:
     name: dev
   script:
