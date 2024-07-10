@@ -39,7 +39,7 @@ deploy_$[[ inputs.environment ]]_sdp:
    - |
      kubectl --kubeconfig $k8sconf patch configmap trino-catalog-sdp --type=merge -p '{"data": {"oracle.properties": "connector.name=oracle\n connection-url=jdbc:oracle:thin:@//'$ORA_STG_HOST':1521/'$ORA_STG_DSVC'\n connection-user='$ORA_STG_USER'\n connection-password='$ORA_STG_PASS'\n oracle.number.default-scale=0\n"}}'
    - kubectl --kubeconfig $k8sconf delete pod -l bicomponent_cr=sdp -l deployment_type=trino
-   - curl -s "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh" | bash && sudo mv kustomize /usr/local/bin/
+   - curl -s "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh" | bash && mv kustomize /usr/local/bin/
    - if [ "$[[ inputs.environment ]]" = "dev" ]; then cd sdp_sqlmesh && make cronjob IMAGE=$SQLMESH_IMAGE ENV=$[[ inputs.environment ]] | kubectl --kubeconfig $k8sconf apply -f - && cd ..; fi
 
   artifacts:
