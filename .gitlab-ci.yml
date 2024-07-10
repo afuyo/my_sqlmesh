@@ -33,8 +33,7 @@ build_and_push_sqlmesh_image:
   image: docker:25.0.5
   stage: build
   rules:
-    - if: $CI_COMMIT_BRANCH  == "master"
-      changes:
+    - changes:
         - framework/sqlmesh/**/*
         - sdp_sqlmesh/**/*
   environment:
@@ -45,6 +44,7 @@ build_and_push_sqlmesh_image:
     - docker push "$SQLMESH_IMAGE"
 
 functional_test:
+  needs: [build_and_push_sqlmesh_image]
   extends: .tags
   image: $SQLMESH_IMAGE
   stage: deploy
