@@ -5,7 +5,7 @@ variables:
   DOCKER_REGISTRY: "capcr.azurecr.io"
   PROJECT_PREFIX: "bi-factory"
   NAMESPACE: "ws-sdp-nordic-group"
-  IMAGE: "$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/sqlmesh:0.2"
+  SQLMESH_IMAGE: "$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/sqlmesh:0.2"
 
 stages:
   - build
@@ -40,12 +40,12 @@ build_and_push_sqlmesh_image:
     name: dev
   script:
     - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
-    - docker build --load -f framework/sqlmesh/Dockerfile -t "$IMAGE" .
-    - docker push "$IMAGE"
+    - docker build --load -f framework/sqlmesh/Dockerfile -t "$SQLMESH_IMAGE" .
+    - docker push "$SQLMESH_IMAGE"
 
 functional_test:
   extends: .tags
-  image: $IMAGE
+  image: $SQLMESH_IMAGE
   stage: deploy
   rules:
     - changes:
@@ -53,14 +53,13 @@ functional_test:
   environment:
     name: dev
   script:
-    - sqlmesh --version
     - cd sdp_sqlmesh
     - make test
 
 apply_to_virtual_data_environment:
   needs: [functional_test]
   extends: .tags
-  image: $IMAGE
+  image: $SQLMESH_IMAGE
   stage: deploy
   rules:
     - if: $CI_COMMIT_BRANCH  != "master"
@@ -75,7 +74,7 @@ apply_to_virtual_data_environment:
 diff_with_prod:
   needs: [functional_test]
   extends: .tags
-  image: $IMAGE
+  image: $SQLMESH_IMAGE
   stage: deploy
   rules:
     - changes:
@@ -89,7 +88,7 @@ diff_with_prod:
 apply_to_prod:
   needs: [diff_with_prod]
   extends: .tags
-  image: $IMAGE
+  image: $SQLMESH_IMAGE
   stage: deploy
   rules:
     - if: $CI_COMMIT_BRANCH  == "master"

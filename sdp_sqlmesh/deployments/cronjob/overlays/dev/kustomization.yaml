@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- ../../base
+
+configMapGenerator:
+- envs:
+  - ../../../../config/dev.env
+  name: env-config
+
+patches:
+- path: patch.yaml
+
+images:
+- name: REPLACE-ME
+  newTag: "149"
+
+generatorOptions:
+  disableNameSuffixHash: true

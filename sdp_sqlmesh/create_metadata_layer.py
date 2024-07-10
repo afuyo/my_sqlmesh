@@ -37,7 +37,7 @@ trino_config = config['gateways']['trino_gateway']['connection']
 
 # Establish Trino connection
 conn = trino.dbapi.connect(
-    host=get_env_var('TRINO_URL'),
+    host=get_env_var('trino_url'),
     port=trino_config['port'],
     user=get_env_var('scoped_db_user'),
     catalog=trino_config['catalog'],
