@@ -3,7 +3,9 @@ include config/dev.env
 
 .EXPORT_ALL_VARIABLES:
 
-CMD ?= sqlmesh --help
+CMD?=sqlmesh --help
+IMAGE?=REPLACE-ME:149
+ENV?=dev
 
 ifeq ($(CI_COMMIT_REF_NAME),)
   branch_name := $(shell git rev-parse --abbrev-ref HEAD)
@@ -40,3 +42,8 @@ migrate:
 
 run:
 	$(CMD)
+
+cronjob:
+	@cd deployments/cronjob/overlays/$(ENV)/ && \
+	kustomize edit set image REPLACE-ME=$(IMAGE) && \
+	kustomize build --load-restrictor='LoadRestrictionsNone'
