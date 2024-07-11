@@ -34,9 +34,6 @@ build_and_push_sqlmesh_image:
   stage: build
   rules:
     - if: $CI_COMMIT_BRANCH == "master" || $CI_PIPELINE_SOURCE == "merge_request_event"
-      changes:
-        - framework/sqlmesh/**/*
-        - sdp_sqlmesh/**/*
   environment:
     name: dev
   script:
@@ -111,8 +108,6 @@ build_and_push_sdp_image:
   stage: build
   rules:
     - if: $CI_COMMIT_BRANCH  == "master"
-      changes:
-        - sdp/**/*
   environment:
     name: dev
   script:
