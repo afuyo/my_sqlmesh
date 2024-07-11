@@ -13,5 +13,5 @@ patches:
 - path: patch.yaml
 
 images:
-- name: REPLACE-ME
-  newTag: "149"
+- name: IMAGENAME
+  newTag: "v1"

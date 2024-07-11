@@ -3,9 +3,8 @@ include config/dev.env
 
 .EXPORT_ALL_VARIABLES:
 
-CMD?=sqlmesh --help
-IMAGE?=REPLACE-ME:149
 ENV?=dev
+IMAGE?=IMAGENAME:v1
 
 ifeq ($(CI_COMMIT_REF_NAME),)
   branch_name := $(shell git rev-parse --abbrev-ref HEAD)
@@ -16,7 +15,7 @@ endif
 test:
 	sqlmesh test -v
 
-plan:
+plan-vdenv:
 	sqlmesh plan -v $(branch_name)
 
 apply-vdenv:
@@ -25,25 +24,22 @@ apply-vdenv:
 diff:
 	sqlmesh diff prod || true
 
-plan-prod:
+plan:
 	sqlmesh plan -v
 
-apply-prod:
+apply:
 	sqlmesh plan --skip-tests --auto-apply
 
-run-prod:
+run:
 	sqlmesh run
 
-ui:
+docs:
 	sqlmesh ui --mode docs
 
 migrate:
 	sqlmesh migrate
 
-run:
-	$(CMD)
-
 cronjob:
 	@cd deployments/cronjob/overlays/$(ENV)/ && \
-	kustomize edit set image REPLACE-ME=$(IMAGE) && \
+	kustomize edit set image IMAGENAME=$(IMAGE) && \
 	kustomize build --load-restrictor='LoadRestrictionsNone'

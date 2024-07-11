@@ -102,7 +102,7 @@ apply_to_prod:
     name: dev
   script:
     - cd sdp_sqlmesh
-    - make apply-prod
+    - make apply
   when: manual
 
 build_and_push_sdp_image:
