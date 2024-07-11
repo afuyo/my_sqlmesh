@@ -8,7 +8,7 @@
         ),
     start '2020-06-01',
     cron '@daily',
-    grain ([assignedidentifier,party]),
+    grain (assignedidentifier,party),
     depends_on [party.stg_jt_assignedidentifier_party],
     partitioned_by day(meta_load_dts)
      );

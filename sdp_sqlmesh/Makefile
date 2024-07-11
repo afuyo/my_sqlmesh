@@ -5,6 +5,7 @@ include config/dev.env
 
 ENV?=dev
 IMAGE?=IMAGENAME:v1
+CMD?=sqlmesh --help
 
 ifeq ($(CI_COMMIT_REF_NAME),)
   branch_name := $(shell git rev-parse --abbrev-ref HEAD)
@@ -43,3 +44,6 @@ cronjob:
 	@cd deployments/cronjob/overlays/$(ENV)/ && \
 	kustomize edit set image IMAGENAME=$(IMAGE) && \
 	kustomize build --load-restrictor='LoadRestrictionsNone'
+
+execute:
+	$(CMD)

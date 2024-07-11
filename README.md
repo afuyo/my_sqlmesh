@@ -31,13 +31,38 @@ as well as getting some hands on experience:
 
 ## Development
 
-SQLMesh introduces a concept of environments which are isolated namespasces that allow you to test and preview your changes, without disturbing anyone.
+SQLMesh introduces concept of virtual environments which are isolated namespasces that allow you to test and preview your changes, without disturbing anyone.
 
-### Developer experience
+### Prerequisite
+
+#### software/libraries needed
+
+python 3.10
+
+```sh
+sudo apt-get install libpq-dev
+pip install psycopg2
+pip install sqlmesh==0.108.0
+pip install sqlmesh[trino]
+```
+
+#### setup
+
+1. sqlmesh project is in folder `sdp_sqlmesh` so better to be in it as working directory.
+2. create file `config/secret.env` it is needed with below variables in order to connect to trino and postgres state database. secrets are in [vault](https://vault-dev-oke-khors.k8s.tryg.net/ui/vault/secrets/ws-sdp-nordic-group/show/bf-database.sdp)
+
+```sh
+scoped_db_pass=
+state_db_pass=
+```
+
+Note: state_db_pass is not managed in vault yet, please reachout to SDP team for it.
+
+### Workflow
 
 We'd like to follow trunk based development model, which means single branch, small incremental changes and frequent merges.
 
-We use prod for developemnet as well via virtual data environment. Check [here](https://tobikodata.com/virtual-data-environments.html) for more details.
+We use prod for development as well via virtual data environment. Check [here](https://tobikodata.com/virtual-data-environments.html) for more details.
 
 #### changing/adding new models
 
@@ -52,7 +77,6 @@ We use prod for developemnet as well via virtual data environment. Check [here](
 3. deploy to virtual data environment.
 
     ```sh
-    cd sdp_sqlmesh
     make plan-vdenv
     ```
 
@@ -74,11 +98,19 @@ We use prod for developemnet as well via virtual data environment. Check [here](
 
 #### add new data (kadl topics)
 
-to be added
+to be filled, also maybe point to Tryg360 docs for steps?
 
 #### add raw data
 
-to be filled
+to be filled, also maybe point to Tryg360 docs for steps?
+
+### Documentation
+
+docs can be accessed locally based on the models in repo.
+
+1. `make docs`
+2. browse [localhost:8000](http://localhost:8000/)
+
 
 ## Create RHS layer
 RHS, Raw Historize Layer, stores all the raw data and history of changes as it looks in the source eg. Tryg360. We are currently only taking care of the deduplication. Generation of this layer is fully automated and metadata driven.
