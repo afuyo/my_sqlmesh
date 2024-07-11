@@ -44,6 +44,7 @@ sudo apt-get install libpq-dev
 pip install psycopg2
 pip install sqlmesh==0.108.0
 pip install sqlmesh[trino]
+pip install sqlmesh[web]
 ```
 
 #### setup
@@ -298,7 +299,7 @@ Complexity of automation increaseses slightly in this layer but we'd stil like t
 In the first step we will simply create mapping from ACORD data model to business domains concepts eg., Customer, Seller, Product or Product Agreement.
 Based on the input metadata, currently yaml, we will generate SQLMesh models.
 
-### Rrerequisites
+### Prerequisites
 
 Install metadatautils package
 
