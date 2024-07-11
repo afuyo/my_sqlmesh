@@ -33,22 +33,52 @@ as well as getting some hands on experience:
 
 SQLMesh introduces a concept of environments which are isolated namespasces that allow you to test and preview your changes, without disturbing anyone.
 
-To create or update a development environment provide a custom name, e.g. `t01armr_dev` as an arguement like this:
-
-`sqlmesh plan t01armr_dev`
-
-Applying the plan to prod will normally be a virtual update, poiniting virtual layer(views) to the correct version of physical table.
-However, `sqlmesh plan` command wich does just that will not be applied from the local branch but rather as part of merge request(MR).
+### Developer experience
 
 We'd like to follow trunk based development model, which means single branch, small incremental changes and frequent merges.
 
-By applying the plan through the merge request we strive towards secure collaboration, risk reduction but maximal autonomy. This was a subject of architectural decision record[ for details see ADR0001](https://gitlab.devops.prdroot.net/service/dwh/edh/factories/bi-factory-projects/shared-data-product/-/blob/master/shared_data_product/docs/adrs/0002-centralized-plan-execution-in-sqlmesh.md?ref_type=heads)
+We use prod for developemnet as well via virtual data environment. Check [here](https://tobikodata.com/virtual-data-environments.html) for more details.
 
-After the changes has gone through peer review from the members of your team/domain, the gitlab runner will perform the MR. It will execute `format` command to ensure code standards and `plan` to apply the virutal update.
+#### changing/adding new models
 
-`sqlmesh format`
+1. create a feature branch from master.
 
-`sqlmesh plan`
+    `git checkout -b feature-branch-name`
+
+2. make changes/add models (with functional test/audits if any) as per requirement, check if existing models can be reused.
+
+    for changes in rhs/ehs/integrated refer further below in readme.
+
+3. deploy to virtual data environment.
+
+    ```sh
+    cd sdp_sqlmesh
+    make plan-vdenv
+    ```
+
+    this is intractive command to show what will be applied and can make virtual data environment (name: feature-branch-name) based on the changes done.
+
+4. push feature branch to gitlab and create merge request.
+
+    on merge request, deploy pipeline will run and do functional test, deploy to virtual data environment(name: feature-branch-name), diff with prod.
+
+5. code review by peer.
+
+6. merge to master once approved in review.
+
+7. in gitlab pipeleline, review what all will be deployed and click `apply_to_prod` to deploy to prod.
+
+    applying the plan to prod will normally be a virtual update, poiniting virtual layer(views) to the correct version of physical table.
+
+    by applying the plan through the merge request we strive towards secure collaboration, risk reduction but maximal autonomy. This was a subject of architectural decision record[ for details see ADR0001](https://gitlab.devops.prdroot.net/service/dwh/edh/factories/bi-factory-projects/shared-data-product/-/blob/master/shared_data_product/docs/adrs/0002-centralized-plan-execution-in-sqlmesh.md?ref_type=heads)
+
+#### add new data (kadl topics)
+
+to be added
+
+#### add raw data
+
+to be filled
 
 ## Create RHS layer
 RHS, Raw Historize Layer, stores all the raw data and history of changes as it looks in the source eg. Tryg360. We are currently only taking care of the deduplication. Generation of this layer is fully automated and metadata driven.
