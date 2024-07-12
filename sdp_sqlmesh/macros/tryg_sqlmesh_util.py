@@ -1,18 +1,18 @@
-from sqlmesh import macro
-from datetime import datetime
-import uuid
 from sqlglot import exp
 from sqlmesh.core.macros import macro
+
+
 @macro()
-def generate_invocation_id(evaluator,tableName):
-     """
+def generate_invocation_id(evaluator, tableName):
+    """
     Generates a unique invocation ID using UUID4.
 
     Returns:
         str: A unique identifier in string format.
     """
-     invocation_id = f"""cast( to_hex(md5(to_utf8(concat('iceberg.dbo.{tableName}', '_', format_datetime(now(), 'yyyy-MM-dd HH:mm:ss.SSSSSS'))))) as VARCHAR )"""
-     return invocation_id
+    invocation_id = f"""cast( to_hex(md5(to_utf8(concat('iceberg.dbo.{tableName}', '_', format_datetime(now(), 'yyyy-MM-dd HH:mm:ss.SSSSSS'))))) as VARCHAR )"""
+    return invocation_id
+
 
 @macro()
 def generate_invocation_ts(evaluator):
@@ -22,8 +22,11 @@ def generate_invocation_ts(evaluator):
     Returns:
         str: A formatted timestamp as a string.
     """
-    invocation_ts = "cast(format_datetime(now(), 'yyyy-MM-dd HH:mm:ss') as TIMESTAMP(6)) "
+    invocation_ts = (
+        "cast(format_datetime(now(), 'yyyy-MM-dd HH:mm:ss') as TIMESTAMP(6)) "
+    )
     return invocation_ts
+
 
 @macro()
 def generate_dedup_where_clause(evaluator, column_values):
@@ -36,9 +39,10 @@ def generate_dedup_where_clause(evaluator, column_values):
     Returns:
         str: A WHERE clause for deduplication.
     """
-    where_clause = " and ".join([f"dedup_at.{column} = dedup_sub.{column}" for column in column_values])
+    where_clause = " and ".join(
+        [f"dedup_at.{column} = dedup_sub.{column}" for column in column_values]
+    )
     return where_clause
-
 
 
 @macro()
@@ -64,7 +68,13 @@ def prefix_columns(evaluator, model_name, prefix):
 
     model_name_sql = model_name.sql()
 
-    excluded_columns = ['kafka_topic', 'kafka_partition', 'kafka_timestamp', 'kafka_key', 'kafka_offset']
+    excluded_columns = [
+        "kafka_topic",
+        "kafka_partition",
+        "kafka_timestamp",
+        "kafka_key",
+        "kafka_offset",
+    ]
 
     for name in evaluator.columns_to_types(model_name_sql):
         if name not in excluded_columns:

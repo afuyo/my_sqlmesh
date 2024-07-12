@@ -1,11 +1,4 @@
 repos:
-  - repo: local
-    hooks:
-      - id: format
-        name: format
-        entry: make format
-        language: system
-        always_run: true
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v4.6.0
     hooks:
@@ -18,3 +11,18 @@ repos:
       - id: mixed-line-ending
       - id: trailing-whitespace
         files: sdp_sqlmesh/.*
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.5.1
+    hooks:
+      - id: ruff
+        args: [ --fix ]
+        files: sdp_sqlmesh/.*
+      - id: ruff-format
+        files: sdp_sqlmesh/.*
+  - repo: local
+    hooks:
+      - id: format
+        name: format
+        entry: make format
+        language: system
+        always_run: true
