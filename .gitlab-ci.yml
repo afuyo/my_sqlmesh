@@ -45,7 +45,6 @@ format_check:
     - pre-commit run --all-files
 
 build_and_push_sqlmesh_image:
-  needs: [format_check]
   extends: .tags
   image: docker:25.0.5
   stage: build
@@ -59,7 +58,6 @@ build_and_push_sqlmesh_image:
     - docker push "$SQLMESH_IMAGE"
 
 functional_test:
-  needs: [build_and_push_sqlmesh_image]
   extends: .tags
   image: $SQLMESH_IMAGE
   stage: test
@@ -73,7 +71,6 @@ functional_test:
     - make -C sdp_sqlmesh test
 
 apply_to_virtual_data_environment:
-  needs: [functional_test]
   extends: .tags
   image: $SQLMESH_IMAGE
   stage: deploy
@@ -87,7 +84,6 @@ apply_to_virtual_data_environment:
     - make -C sdp_sqlmesh apply-vdenv
 
 diff_with_prod:
-  needs: [functional_test]
   extends: .tags
   image: $SQLMESH_IMAGE
   stage: deploy
