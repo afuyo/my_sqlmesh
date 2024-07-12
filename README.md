@@ -69,19 +69,15 @@ We use prod for development as well via virtual data environment. Check [here](h
 
 #### changing/adding new models
 
-1. create a feature branch from master.
-
-    `git checkout -b feature-branch-name`
+1. create a feature branch from master: `git checkout -b feature-branch-name`
 
 2. make changes/add models (with functional test/audits if any) as per requirement, check if existing models can be reused.
 
     for changes in rhs/ehs/integrated refer further below in readme.
 
-3. deploy to virtual data environment.
+    to run functional tests: `make test`
 
-    ```sh
-    make plan-vdenv
-    ```
+3. deploy to virtual data environment: `make plan-vdenv`
 
     this is intractive command to show what will be applied and can make virtual data environment (name: feature-branch-name) based on the changes done.
 
