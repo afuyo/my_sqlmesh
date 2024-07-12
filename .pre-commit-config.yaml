@@ -21,8 +21,8 @@ repos:
         files: sdp_sqlmesh/.*
   - repo: local
     hooks:
-      - id: format
-        name: format
+      - id: sqlmesh-format
+        name: sqlmesh-format
         entry: make format
         language: system
         always_run: true
