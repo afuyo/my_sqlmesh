@@ -5,3 +5,9 @@ include sdp_sqlmesh/config/dev.env
 
 format:
 	sqlmesh -p sdp_sqlmesh format --append-newline
+
+dbt-docs:
+	cd sdp/scripts/transform/shared_data_product/ && \
+	dbt deps && \
+	dbt docs generate && \
+	dbt docs serve

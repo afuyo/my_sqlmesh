@@ -6,7 +6,7 @@ gateways:
             method: ldap
             user: {{ env_var('scoped_db_user') }}
             password: {{ env_var('scoped_db_pass') }}
-            host: "{{ env_var('trino_url') }}"
+            host: "{{ env_var('TRINO_URL') }}"
             catalog: iceberg
             http_scheme: https
             port: 443
