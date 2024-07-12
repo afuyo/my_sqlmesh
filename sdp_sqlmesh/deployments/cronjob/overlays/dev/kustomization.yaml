@@ -6,7 +6,7 @@ resources:
 
 configMapGenerator:
 - envs:
-  - ../../../../config/dev.env
+  - ../../../../../config/dev.env
   name: env-config
 
 patches:

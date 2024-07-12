@@ -1,12 +1,12 @@
-include sdp_sqlmesh/config/dev.env
--include sdp_sqlmesh/config/secret.env
-
-.EXPORT_ALL_VARIABLES:
-
 ENV?=dev
 IMAGE?=IMAGENAME:v1
 CMD?=sqlmesh --help
 PROJ_PATH:=sdp_sqlmesh
+
+include config/$(ENV).env
+-include config/secret.env
+
+.EXPORT_ALL_VARIABLES:
 
 ifeq ($(CI_COMMIT_REF_NAME),)
   branch_name := $(shell git rev-parse --abbrev-ref HEAD)
