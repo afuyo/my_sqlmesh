@@ -42,7 +42,7 @@ python 3.10
 ```sh
 sudo apt-get install libpq-dev
 pip install psycopg2
-pip install sqlmesh==0.108.0
+pip install sqlmesh==0.110.1
 pip install sqlmesh[trino]
 pip install sqlmesh[web]
 ```
