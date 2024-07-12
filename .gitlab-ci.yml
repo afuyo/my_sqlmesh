@@ -8,7 +8,6 @@ variables:
   SQLMESH_IMAGE: "$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/sqlmesh:$CI_COMMIT_SHA"
 
 stages:
-  - format_check
   - build
   - test
   - deploy
@@ -30,18 +29,6 @@ services:
           openssl s_client -connect capcr.azurecr.io:443 -showcerts </dev/null 2>/dev/null | openssl x509 -outform PEM > /etc/docker/certs.d/capcr.azurecr.io/ca.crt
           dockerd-entrypoint.sh || exit
 
-format_check:
-  extends: .tags
-  image: $SQLMESH_IMAGE
-  stage: format_check
-  rules:
-    - if: $CI_COMMIT_BRANCH == "master" || $CI_PIPELINE_SOURCE == "merge_request_event"
-  environment:
-    name: dev
-  script:
-    - pre-commit install
-    - pre-commit run --all-files
-
 build_and_push_sqlmesh_image:
   extends: .tags
   image: docker:25.0.5
@@ -55,7 +42,20 @@ build_and_push_sqlmesh_image:
     - docker build --load -f Dockerfile -t "$SQLMESH_IMAGE" .
     - docker push "$SQLMESH_IMAGE"
 
+format_check:
+  extends: .tags
+  image: $SQLMESH_IMAGE
+  stage: test
+  rules:
+    - if: $CI_COMMIT_BRANCH == "master" || $CI_PIPELINE_SOURCE == "merge_request_event"
+  environment:
+    name: dev
+  script:
+    - pre-commit install
+    - pre-commit run --all-files
+
 functional_test:
+  needs: [format_check]
   extends: .tags
   image: $SQLMESH_IMAGE
   stage: test
