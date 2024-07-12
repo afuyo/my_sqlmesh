@@ -36,8 +36,6 @@ format_check:
   stage: format_check
   rules:
     - if: $CI_COMMIT_BRANCH == "master" || $CI_PIPELINE_SOURCE == "merge_request_event"
-      changes:
-        - sdp_sqlmesh/**/*
   environment:
     name: dev
   script:
