@@ -45,6 +45,8 @@ pip install psycopg2
 pip install sqlmesh==0.110.1
 pip install sqlmesh[trino]
 pip install sqlmesh[web]
+pip install pre-commit==3.7.1
+pre-commit install
 ```
 
 #### setup

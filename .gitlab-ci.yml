@@ -9,6 +9,7 @@ variables:
 
 stages:
   - build
+  - test
   - deploy
   - delete
 
@@ -38,23 +39,37 @@ build_and_push_sqlmesh_image:
     name: dev
   script:
     - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
-    - docker build --load -f framework/sqlmesh/Dockerfile -t "$SQLMESH_IMAGE" .
+    - docker build --load -f Dockerfile -t "$SQLMESH_IMAGE" .
     - docker push "$SQLMESH_IMAGE"
 
-functional_test:
+format_check:
   needs: [build_and_push_sqlmesh_image]
   extends: .tags
   image: $SQLMESH_IMAGE
-  stage: deploy
+  stage: test
   rules:
-    - if: $CI_COMMIT_BRANCH == "master" || $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH != "master" || $CI_PIPELINE_SOURCE == "merge_request_event"
       changes:
         - sdp_sqlmesh/**/*
   environment:
     name: dev
   script:
-    - cd sdp_sqlmesh
-    - make test
+    - pre-commit install
+    - pre-commit run --all-files
+
+functional_test:
+  needs: [format_check]
+  extends: .tags
+  image: $SQLMESH_IMAGE
+  stage: test
+  rules:
+    - if: $CI_COMMIT_BRANCH != "master" || $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        - sdp_sqlmesh/**/*
+  environment:
+    name: dev
+  script:
+    - make -C sdp_sqlmesh test
 
 apply_to_virtual_data_environment:
   needs: [functional_test]
@@ -68,11 +83,9 @@ apply_to_virtual_data_environment:
   environment:
     name: dev
   script:
-    - cd sdp_sqlmesh
-    - make apply-vdenv
+    - make -C sdp_sqlmesh apply-vdenv
 
 diff_with_prod:
-  needs: [functional_test]
   extends: .tags
   image: $SQLMESH_IMAGE
   stage: deploy
@@ -83,8 +96,7 @@ diff_with_prod:
   environment:
     name: dev
   script:
-    - cd sdp_sqlmesh
-    - make diff
+    - make -C sdp_sqlmesh diff
 
 apply_to_prod:
   needs: [diff_with_prod]
@@ -98,8 +110,7 @@ apply_to_prod:
   environment:
     name: dev
   script:
-    - cd sdp_sqlmesh
-    - make apply
+    - make -C sdp_sqlmesh apply
   when: manual
 
 build_and_push_sdp_image:
