@@ -13,18 +13,18 @@ def load_config_with_env_vars(config_path):
     # Read the YAML file content
     with open(config_path, 'r') as file:
         config_content = file.read()
-    
+
     # Find all placeholders for environment variables
     placeholders = re.findall(r'\{\{\s*env_var\(\'(.*?)\'\)\s*\}\}', config_content)
-    
+
     # Replace each placeholder with the corresponding environment variable value
     for var in placeholders:
         env_value = os.getenv(var, f'NOT_SET_{var}')
         config_content = config_content.replace(f"{{{{ env_var('{var}') }}}}", env_value)
-    
+
     # Parse the modified string with YAML
     config = yaml.safe_load(config_content)
-    
+
     return config
 # Function to fetch environment variables
 def get_env_var(var_name, default=None):

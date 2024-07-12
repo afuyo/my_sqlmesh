@@ -6,3 +6,15 @@ repos:
         entry: make format
         language: system
         always_run: true
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: check-added-large-files
+      - id: check-case-conflict
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: end-of-file-fixer
+        files: sdp_sqlmesh/.*
+      - id: mixed-line-ending
+      - id: trailing-whitespace
+        files: sdp_sqlmesh/.*

@@ -12,7 +12,7 @@ def get_parsed_yaml(yaml_file_path: str) -> Dict[str, Any]:
 
 # Return the table names and join tables
 def get_model_names(parsed_yaml):
-  
+
     # Construct a dictionary with the root model's name and a list of join tables
     model_info = {
     "name": parsed_yaml['name'],
@@ -24,8 +24,8 @@ def get_model_names(parsed_yaml):
 def get_model_names_list(parsed_yaml: Dict[str, Any]) -> List[str]:
     #Convert output from gt_model_names to a list
     model_names_list = [parsed_yaml['name']] + [join['to'] for join in parsed_yaml['meta']['joins']]
-    return model_names_list    
-    
+    return model_names_list
+
 
 
 def get_joins(parsed_yaml: Dict[str, Any]) -> List[str]:
@@ -51,7 +51,7 @@ def get_root_element(models: Dict[str, Any]) -> str:
 #Not supported in 3.9
 #def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
 def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
-    
+
     select_columns_{models['name']} = get_select_columns('{models['name']}')
     select_columns_{models['name']}_no_dts = get_select_column_no_dts('{models['name']}')
 """
@@ -107,7 +107,7 @@ def get_with_ctes(models: Dict[str, Any]) -> str:
 
 
 
-# Return from statement for the main table 
+# Return from statement for the main table
 def get_from(models: Dict[str, Any]) -> str:
     return f"""        .from_("{models['name']}")
 """
@@ -123,14 +123,14 @@ def get_select_statements(models: Dict[str, Any]) -> str:
 """
     # Add greatest meta load dts
     select_statements += f"""        .select(*select_columns_meta_load_dts)
-"""    
+"""
     return select_statements
 
 
 
 
 def get_join_statements(list_of_joins: List[str]) -> str:
-    
+
     join_statement = ""
     # Loop to add join elements dynamically based on list_of_joins
     for join in list_of_joins:
@@ -197,7 +197,3 @@ def generate_sql(parsed_yaml: Dict[str, Any]) -> str:
     )
 
     return sql_query
-
-
-
-

@@ -11,5 +11,3 @@ structuralcomponent,,Y,"[id,kafka_partition]",,agreement
 premium,,Y,"[id,kafka_partition]",,agreement
 txagreementadministrativeactivity," txmetasource='TOSCA' and typename not in ('DOPA','DOPP') ",Y,"[id,kafka_partition]",,agreement
 txagreementidentifier,,Y,"[id,kafka_partition]",,agreement
-
-

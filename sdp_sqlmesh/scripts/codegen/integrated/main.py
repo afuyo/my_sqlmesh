@@ -10,7 +10,7 @@ CODEGEN_PATH = PROJECT_PATH / "scripts" / "codegen"
 METADATA_PATH = CODEGEN_PATH / "metadata"
 assert (PROJECT_PATH / "config.yaml").exists()
 
-def generate_model(row): 
+def generate_model(row):
     integrated_model_directory = row['integrated_model_directory']
     model_name= 'int_' + row['model_name']
     integrated_model_path = integrated_model_directory + model_name+'.py'
@@ -19,9 +19,9 @@ def generate_model(row):
     parsed_yaml = get_parsed_yaml(yaml_path)
     sqlmesh_model = generate_sql(parsed_yaml)
     print(sqlmesh_model)
-     
+
     import_packages = f"""
-from typing import Union    
+from typing import Union
 from sqlglot import exp
 from sqlmesh.core.model import model
 from sqlmesh.core.macros import MacroEvaluator
@@ -36,12 +36,12 @@ from metadatautils.modelmetadata import get_select_columns,get_select_column_no_
     kind="FULL"
 )
 """
-   
+
     integrated_model = f"""{import_packages}
 {integrated_model_decorator}
 {sqlmesh_model}
 """
-     
+
     with open(integrated_model_path, 'w') as file:
         file.write(integrated_model)
 

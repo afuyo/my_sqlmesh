@@ -3,40 +3,40 @@ import yaml
 
 
 def get_dts_columns(table_names: list[str]):
-    
+
      # Define the path to the YAML file
     yaml_file_path = 'metadata-layer.yaml'
-     
+
      # Open and read the YAML file
     with open(yaml_file_path, 'r') as file:
         yaml_content = yaml.safe_load(file)
-        
+
     # Initialize an empty list to hold meta_load_dts columns
     dts_columns_list = []
-    
+
     for table in yaml_content:
         # Check if the table name is in the list of tables
         if table['name'] in table_names:
-            # meta_load_dts columnn will always be there 
+            # meta_load_dts columnn will always be there
             if "meta_load_dts" in table['columns']:
                 formatted_column = f"{table['name']}.meta_load_dts::timestamp(6)"
                 dts_columns_list.append(formatted_column)
             else:
                 raise Exception(f"meta_load_dts column not found in table {table['name']}")
     return dts_columns_list
-        
-    
+
+
 def get_select_columns(table_name):
     # Define the path to the YAML file
     yaml_file_path = 'metadata-layer.yaml'
-    
+
     # Open and read the YAML file
     with open(yaml_file_path, 'r') as file:
         yaml_content = yaml.safe_load(file)
-    
+
     # Initialize an empty list to hold columns and their data types in the specified format
     columns_list = []
-    
+
     # Search for the specified table and extract its columns
     for table in yaml_content:
         if table['name'] == table_name:
@@ -45,7 +45,7 @@ def get_select_columns(table_name):
                 formatted_column = f'{column_name}::{data_type} as {column_name}'
                 columns_list.append(formatted_column)
             break  # Exit the loop once the table is found and processed
-    
+
     return columns_list
 
 
@@ -74,16 +74,16 @@ def generate_greatest_meta_load_dts(table_names: list[str] = []):
 def get_table_schema(table_name):
     # Define the path to the YAML file
     yaml_file_path = 'metadata-layer.yaml'
-    
+
     # Open and read the YAML file
     with open(yaml_file_path, 'r') as file:
         yaml_content = yaml.safe_load(file)
-    
+
     # Search for the specified table and return its schema
     for table in yaml_content:
         if table['name'] == table_name:
             return table['schema']
-    
+
     # If the table is not found, raise an exception
     raise Exception(f"Table '{table_name}' not found in the metadata-layer.yaml file.")
 

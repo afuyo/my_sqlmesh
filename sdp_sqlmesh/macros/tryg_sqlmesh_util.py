@@ -7,7 +7,7 @@ from sqlmesh.core.macros import macro
 def generate_invocation_id(evaluator,tableName):
      """
     Generates a unique invocation ID using UUID4.
-    
+
     Returns:
         str: A unique identifier in string format.
     """
@@ -18,7 +18,7 @@ def generate_invocation_id(evaluator,tableName):
 def generate_invocation_ts(evaluator):
     """
     Generates a timestamp for the current time formatted as 'yyyy-mm-dd hh:mm:ss'.
-    
+
     Returns:
         str: A formatted timestamp as a string.
     """
@@ -29,10 +29,10 @@ def generate_invocation_ts(evaluator):
 def generate_dedup_where_clause(evaluator, column_values):
     """
     Generates a WHERE clause for deduplication based on the specified column values.
-    
+
     Args:
         column_values (list): The column values to use for deduplication.
-        
+
     Returns:
         str: A WHERE clause for deduplication.
     """
@@ -56,14 +56,14 @@ def prefix_columns(evaluator, model_name, prefix):
     Args:
         model_name (str): The name of the model to prefix.
         prefix (str): The prefix to add to the column names.
-    
+
     Returns:
         list: A list of renamed column projections.
 
     """
 
     model_name_sql = model_name.sql()
-    
+
     excluded_columns = ['kafka_topic', 'kafka_partition', 'kafka_timestamp', 'kafka_key', 'kafka_offset']
 
     for name in evaluator.columns_to_types(model_name_sql):
