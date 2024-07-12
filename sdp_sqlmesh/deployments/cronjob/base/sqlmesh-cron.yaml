@@ -21,7 +21,7 @@ spec:
           automountServiceAccountToken: true
           containers:
           - args:
-            - cd /app/sdp_sqlmesh && make run
+            - cd /app && make run
             command:
             - /bin/sh
             - -c

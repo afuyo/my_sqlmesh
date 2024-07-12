@@ -66,7 +66,7 @@ functional_test:
   environment:
     name: dev
   script:
-    - make -C sdp_sqlmesh test
+    - make test
 
 apply_to_virtual_data_environment:
   extends: .tags
@@ -79,7 +79,7 @@ apply_to_virtual_data_environment:
   environment:
     name: dev
   script:
-    - make -C sdp_sqlmesh apply-vdenv
+    - make apply-vdenv
 
 diff_with_prod:
   extends: .tags
@@ -92,7 +92,7 @@ diff_with_prod:
   environment:
     name: dev
   script:
-    - make -C sdp_sqlmesh diff
+    - make diff
 
 apply_to_prod:
   needs: [diff_with_prod]
@@ -106,7 +106,7 @@ apply_to_prod:
   environment:
     name: dev
   script:
-    - make -C sdp_sqlmesh apply
+    - make apply
   when: manual
 
 build_and_push_sdp_image:

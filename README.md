@@ -51,8 +51,8 @@ pre-commit install
 
 #### setup
 
-1. sqlmesh project is in folder `sdp_sqlmesh` so better to be in it as working directory.
-2. create file `config/secret.env` it is needed with below variables in order to connect to trino and postgres state database. secrets are in [vault](https://vault-dev-oke-khors.k8s.tryg.net/ui/vault/secrets/ws-sdp-nordic-group/show/bf-database.sdp)
+1. sqlmesh project is in folder: `sdp_sqlmesh`
+2. create file `sdp_sqlmesh/config/secret.env` it is needed with below variables in order to connect to trino and postgres state database. secrets are in [vault](https://vault-dev-oke-khors.k8s.tryg.net/ui/vault/secrets/ws-sdp-nordic-group/show/bf-database.sdp)
 
 ```sh
 scoped_db_pass=
