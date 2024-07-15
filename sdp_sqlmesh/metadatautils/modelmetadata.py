@@ -4,7 +4,7 @@ import yaml
 
 def get_dts_columns(table_names: list[str]):
     # Define the path to the YAML file
-    yaml_file_path = "metadata-layer.yaml"
+    yaml_file_path = "sdp_sqlmesh/metadata-layer.yaml"
 
     # Open and read the YAML file
     with open(yaml_file_path, "r") as file:
@@ -29,7 +29,7 @@ def get_dts_columns(table_names: list[str]):
 
 def get_select_columns(table_name):
     # Define the path to the YAML file
-    yaml_file_path = "metadata-layer.yaml"
+    yaml_file_path = "sdp_sqlmesh/metadata-layer.yaml"
 
     # Open and read the YAML file
     with open(yaml_file_path, "r") as file:
@@ -76,7 +76,7 @@ def generate_greatest_meta_load_dts(table_names: list[str] = []):
 
 def get_table_schema(table_name):
     # Define the path to the YAML file
-    yaml_file_path = "metadata-layer.yaml"
+    yaml_file_path = "sdp_sqlmesh/metadata-layer.yaml"
 
     # Open and read the YAML file
     with open(yaml_file_path, "r") as file:
@@ -88,7 +88,9 @@ def get_table_schema(table_name):
             return table["schema"]
 
     # If the table is not found, raise an exception
-    raise Exception(f"Table '{table_name}' not found in the metadata-layer.yaml file.")
+    raise Exception(
+        f"Table '{table_name}' not found in the sdp_sqlmesh/metadata-layer.yaml file."
+    )
 
 
 def get_cte_query(table_name, select_columns, filter_condition="1=1"):

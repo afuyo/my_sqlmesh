@@ -2,6 +2,8 @@ ENV?=dev
 IMAGE?=IMAGENAME:v1
 CMD?=sqlmesh --help
 PROJ_PATH:=sdp_sqlmesh
+DOMAIN?=
+LAYER_ALLOWED:=rhs enr int
 
 include config/$(ENV).env
 -include config/secret.env
@@ -58,6 +60,14 @@ cronjob:
 
 run-pre-commit:
 	poetry run pre-commit run --all-files
+
+create-metadata-layer:
+	poetry run python sdp_sqlmesh/create_metadata_layer.py
+
+generate-%:
+	$(if $(filter $*, $(LAYER_ALLOWED)),,@echo "$* layer does not exist, use either: $(LAYER_ALLOWED)" && exit 1)
+	@if [ -z "$(DOMAIN)" ]; then echo "missing required parameter DOMAIN"; exit 1; fi && \
+	poetry run python sdp_sqlmesh/scripts/codegen/generate_$*.py --domain $(DOMAIN)
 
 dbt-docs:
 	cd sdp/scripts/transform/shared_data_product/ && \

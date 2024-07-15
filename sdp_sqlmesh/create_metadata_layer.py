@@ -38,7 +38,7 @@ def get_env_var(var_name, default=None):
 
 
 # Load configuration
-config_path = "config.yaml"
+config_path = "sdp_sqlmesh/config.yaml"
 config = load_config_with_env_vars(config_path)
 trino_config = config["gateways"]["trino_gateway"]["connection"]
 
@@ -87,7 +87,7 @@ for table_key, info in metadata.items():
     yaml_data.append(table_dict)
 
 # Write to YAML file
-output_path = "metadata-layer.yaml"
+output_path = "sdp_sqlmesh/metadata-layer.yaml"
 with open(output_path, "w") as yaml_file:
     yaml.dump(yaml_data, yaml_file, default_flow_style=False, sort_keys=False)
 

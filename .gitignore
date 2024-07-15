@@ -13,3 +13,6 @@ secret.env
 .env_sqlmesh
 .ruff_cache
 .venv
+build
+dist
+*.egg-info
