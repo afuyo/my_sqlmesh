@@ -37,16 +37,17 @@ SQLMesh introduces concept of virtual environments which are isolated namespasce
 
 #### software/libraries needed
 
-python 3.10
+* python 3.10
+
+Below instruction are for ubuntu 22 (azure vm way of development)
 
 ```sh
 sudo apt-get install libpq-dev
-pip install psycopg2
-pip install sqlmesh==0.110.1
-pip install sqlmesh[trino]
-pip install sqlmesh[web]
-pip install pre-commit==3.7.1
-pre-commit install
+python3 -m pip install --user pipx
+python3 -m pipx ensurepath
+sudo apt install python3-venv
+pipx install poetry==1.8.3
+make install
 ```
 
 #### setup

@@ -14,40 +14,50 @@ else
   branch_name := $(CI_COMMIT_REF_NAME)
 endif
 
+install:
+	poetry install
+	poetry run pre-commit install
+
+clean:
+	rm -rf .venv
+
 test:
-	sqlmesh -p $(PROJ_PATH) test -v
+	poetry run sqlmesh -p $(PROJ_PATH) test -v
 
 format:
-	sqlmesh -p $(PROJ_PATH) format --append-newline
+	poetry run sqlmesh -p $(PROJ_PATH) format --append-newline
 
 plan-vdenv:
-	sqlmesh -p $(PROJ_PATH) plan -v $(branch_name)
+	poetry run sqlmesh -p $(PROJ_PATH) plan -v $(branch_name)
 
 apply-vdenv:
-	sqlmesh -p $(PROJ_PATH) plan -v --no-prompts --skip-tests --auto-apply $(branch_name)
+	poetry run sqlmesh -p $(PROJ_PATH) plan -v --no-prompts --skip-tests --auto-apply $(branch_name)
 
 diff:
-	sqlmesh -p $(PROJ_PATH) diff prod || true
+	poetry run sqlmesh -p $(PROJ_PATH) diff prod || true
 
 plan:
-	sqlmesh -p $(PROJ_PATH) plan -v
+	poetry run sqlmesh -p $(PROJ_PATH) plan -v
 
 apply:
-	sqlmesh -p $(PROJ_PATH) plan --skip-tests --auto-apply
+	poetry run sqlmesh -p $(PROJ_PATH) plan --skip-tests --auto-apply
 
 run:
-	sqlmesh -p $(PROJ_PATH) run
+	poetry run sqlmesh -p $(PROJ_PATH) run
 
 docs:
-	sqlmesh -p $(PROJ_PATH) ui --mode docs
+	poetry run sqlmesh -p $(PROJ_PATH) ui --mode docs
 
 migrate:
-	sqlmesh -p $(PROJ_PATH) migrate
+	poetry run sqlmesh -p $(PROJ_PATH) migrate
 
 cronjob:
 	@cd sdp_sqlmesh/deployments/cronjob/overlays/$(ENV)/ && \
 	kustomize edit set image IMAGENAME=$(IMAGE) && \
 	kustomize build --load-restrictor='LoadRestrictionsNone'
+
+run-pre-commit:
+	poetry run pre-commit run --all-files
 
 dbt-docs:
 	cd sdp/scripts/transform/shared_data_product/ && \

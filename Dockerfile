@@ -3,11 +3,18 @@ FROM python:3.10.14-slim
 RUN apt-get update
 RUN apt-get install -y make libpq-dev git
 
-RUN pip install psycopg2-binary
-RUN pip install sqlmesh==0.110.1
-RUN pip install sqlmesh[trino]
-RUN pip install pyyaml==6.0.1
-RUN pip install pre-commit==3.7.1
+RUN python3 -m pip install pipx
+RUN python3 -m pipx ensurepath
+RUN apt install -y python3-venv
+RUN pipx install poetry==1.8.3
+ENV PATH="${PATH}:/root/.local/bin"
 
 RUN mkdir -p /app
+WORKDIR /app
+
+COPY pyproject.toml poetry.lock /app/
+
+RUN poetry config virtualenvs.create false
+
 COPY . /app
+RUN make install
