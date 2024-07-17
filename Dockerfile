@@ -12,9 +12,7 @@ ENV PATH="${PATH}:/root/.local/bin"
 RUN mkdir -p /app
 WORKDIR /app
 
-COPY pyproject.toml poetry.lock /app/
-
 RUN poetry config virtualenvs.create false
 
 COPY . /app
-RUN make install
+RUN poetry install --only main

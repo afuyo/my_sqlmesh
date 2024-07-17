@@ -20,20 +20,20 @@ install:
 	poetry install
 	poetry run pre-commit install
 
-clean:
-	rm -rf .venv
-
 test:
 	poetry run sqlmesh -p $(PROJ_PATH) test -v
-
-format:
-	poetry run sqlmesh -p $(PROJ_PATH) format --append-newline
 
 plan-vdenv:
 	poetry run sqlmesh -p $(PROJ_PATH) plan -v $(branch_name)
 
 apply-vdenv:
 	poetry run sqlmesh -p $(PROJ_PATH) plan -v --no-prompts --skip-tests --auto-apply $(branch_name)
+
+format:
+	poetry run sqlmesh -p $(PROJ_PATH) format --append-newline
+
+run-pre-commit:
+	poetry run pre-commit run --all-files
 
 diff:
 	poetry run sqlmesh -p $(PROJ_PATH) diff prod || true
@@ -50,17 +50,6 @@ run:
 docs:
 	poetry run sqlmesh -p $(PROJ_PATH) ui --mode docs
 
-migrate:
-	poetry run sqlmesh -p $(PROJ_PATH) migrate
-
-cronjob:
-	@cd $(PROJ_PATH)/deployments/cronjob/overlays/$(ENV)/ && \
-	kustomize edit set image IMAGENAME=$(IMAGE) && \
-	kustomize build --load-restrictor='LoadRestrictionsNone'
-
-run-pre-commit:
-	poetry run pre-commit run --all-files
-
 create-metadata-layer:
 	poetry run python $(PROJ_PATH)/create_metadata_layer.py
 
@@ -69,7 +58,7 @@ generate-%:
 	@if [ -z "$(DOMAIN)" ]; then echo "missing required parameter DOMAIN"; exit 1; fi && \
 	poetry run python $(PROJ_PATH)/scripts/codegen/generate_$*.py --domain $(DOMAIN)
 	@$(MAKE) format
-	@poetry run ruff format $(PROJ_PATH)
+	@poetry run ruff format $(PROJ_PATH)/models
 
 dbt-docs:
 	cd sdp/scripts/transform/shared_data_product/ && \
@@ -77,5 +66,16 @@ dbt-docs:
 	dbt docs generate && \
 	dbt docs serve
 
+clean:
+	rm -rf .venv
+
 execute:
 	$(CMD)
+
+migrate:
+	poetry run sqlmesh -p $(PROJ_PATH) migrate
+
+cronjob:
+	@cd $(PROJ_PATH)/deployments/cronjob/overlays/$(ENV)/ && \
+	kustomize edit set image IMAGENAME=$(IMAGE) && \
+	kustomize build --load-restrictor='LoadRestrictionsNone'

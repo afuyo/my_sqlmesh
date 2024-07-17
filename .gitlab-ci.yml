@@ -9,6 +9,7 @@ variables:
 
 stages:
   - build
+  - format_check
   - test
   - deploy
   - delete
@@ -45,16 +46,16 @@ build_and_push_sqlmesh_image:
 format_check:
   extends: .tags
   image: $SQLMESH_IMAGE
-  stage: test
+  stage: format_check
   rules:
-    - if: $CI_COMMIT_BRANCH == "master" || $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH  != "master" && $CI_PIPELINE_SOURCE == "merge_request_event"
   environment:
     name: dev
   script:
+    - make install
     - make run-pre-commit
 
 functional_test:
-  needs: [format_check]
   extends: .tags
   image: $SQLMESH_IMAGE
   stage: test
