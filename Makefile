@@ -54,7 +54,7 @@ migrate:
 	poetry run sqlmesh -p $(PROJ_PATH) migrate
 
 cronjob:
-	@cd sdp_sqlmesh/deployments/cronjob/overlays/$(ENV)/ && \
+	@cd $(PROJ_PATH)/deployments/cronjob/overlays/$(ENV)/ && \
 	kustomize edit set image IMAGENAME=$(IMAGE) && \
 	kustomize build --load-restrictor='LoadRestrictionsNone'
 
@@ -62,12 +62,14 @@ run-pre-commit:
 	poetry run pre-commit run --all-files
 
 create-metadata-layer:
-	poetry run python sdp_sqlmesh/create_metadata_layer.py
+	poetry run python $(PROJ_PATH)/create_metadata_layer.py
 
 generate-%:
 	$(if $(filter $*, $(LAYER_ALLOWED)),,@echo "$* layer does not exist, use either: $(LAYER_ALLOWED)" && exit 1)
 	@if [ -z "$(DOMAIN)" ]; then echo "missing required parameter DOMAIN"; exit 1; fi && \
-	poetry run python sdp_sqlmesh/scripts/codegen/generate_$*.py --domain $(DOMAIN)
+	poetry run python $(PROJ_PATH)/scripts/codegen/generate_$*.py --domain $(DOMAIN)
+	@$(MAKE) format
+	@poetry run ruff format $(PROJ_PATH)
 
 dbt-docs:
 	cd sdp/scripts/transform/shared_data_product/ && \

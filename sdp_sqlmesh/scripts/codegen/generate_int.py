@@ -21,17 +21,16 @@ from typing import Union
 from sqlglot import exp
 from sqlmesh.core.model import model
 from sqlmesh.core.macros import MacroEvaluator
-from itertools import permutations
 from metadatautils.modelmetadata import (
     get_select_columns,
     get_select_column_no_dts,
     generate_greatest_meta_load_dts,
-    get_cte_query
+    get_cte_query,
 )
 """
 
     integrated_model_decorator = f"""
-@model(name='{domain}.{model_name}', is_sql=True, kind="FULL")
+@model(name="{domain}.{model_name}", is_sql=True, kind="FULL")
 """
 
     integrated_model = f"""{import_packages}
