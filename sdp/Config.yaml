@@ -8,7 +8,28 @@ spec:
 
   kafka:
     topics:
-      subscriptionVersion: "2417"     
+      avro:
+        - raw.sun.DB2N.TNKU010
+        - raw.sun.DB2N.TNKU013
+        - raw.sun.DB2N.TNKU016
+        - raw.sun.DB2N.TNKU017
+        - raw.sun.DB2N.TNKU019
+        - raw.sun.DB2N.TNKU020
+        - raw.sun.DB2N.TNKU021
+        - raw.sun.DB2N.TNBJ001
+        - raw.sun.DB2N.TNBJ002
+        - raw.eir.tosca.v15.F229
+        - raw.forseti.PRO_WINSURE.t01objekt
+        - raw.forseti.PMS.SF_GTAM_SELTAB
+        - raw.forseti.PMS.SF_TS_PIF_43GX_AVTALE
+        - raw.forseti.PMS.SF_TS_PIF_43RX_PRODUKT
+        - raw.forseti.PMS.SF_TS_PIF_02_AVTALE
+        - raw.forseti.PMS.SF_TS_PIF_43XX_DEKNING
+        - raw.forseti.PMS.SF_TS_PIF_43UX_OBJEKT_AUTO
+        - raw.forseti.PMS.SF_TS_PIF_43UX_OBJEKT_BAAT
+        - raw.forseti.PMS.SF_TS_PIF_43UX_OBJEKT_TRANSPOR
+
+      subscriptionVersion: "2417"
       fromSubscription:
         # agreement
         - name: coverage24w06
@@ -66,11 +87,11 @@ spec:
       name: subscription-strimzi
   unstableTrinoConfig:
     minMemory: 1200Gi
-  unstableFlinkConfig:    
-    jobMemory: 5Gi    
-    taskMemory: 84Gi    
+  unstableFlinkConfig:
+    jobMemory: 5Gi
+    taskMemory: 84Gi
     parallelism: 2
-  
+
 
   database:
     deploy_docs: true
@@ -83,7 +104,7 @@ spec:
     scripts:
      - entrypoint: cd ./transform/shared_data_product && dbt deps && dbt seed
        name: initial-seeds
-       schedule: 
+       schedule:
          priority: 2
      - entrypoint: cd ./transform/shared_data_product && dbt deps && dbt docs generate
        name: initial-docs-generate
@@ -93,5 +114,4 @@ spec:
 #     - entrypoint: cd ./transform/shared_data_product && dbt deps && dbt run --models claim.rhs && dbt run --models party.rhs && dbt run --models agreement.rhs && dbt run --models claim.ehs && dbt run --models party.ehs && dbt run --models agreement.ehs && dbt run --models claimdevelopment && dbt run --select sdp_claim_stp --target dwh && dbt run --select sdp_claimcoverage --target dwh && dbt run --select sdp_claim_activity_dk --target dwh
 #       name: running-cronjobs
 #       schedule:
-#         cron: '00 0 * * *'      
-
+#         cron: '00 0 * * *'
