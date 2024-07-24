@@ -1,0 +1,19 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: physical-object-group24w06
+spec:
+  mode: versioned
+  gql: '
+{
+  PhysicalObjectGroup{
+    id
+    typeCode
+    txMetaSource
+    txMetaSourceEventTime
+    txMetaLoadTime
+    txMetaStartEventTime
+    txMetaChange
+    Building_IncludingPhysicalObjectId
+  }
+}'

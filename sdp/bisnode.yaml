@@ -1,0 +1,62 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: bisnode-company
+spec:
+  mode: versioned
+  gql: '
+{
+ Company(where: {_and: [{txMetaSource: {_eq: "BISNODE"}}]}) {
+      id
+      accountingPeriodStart
+      accountingPeriodEnd
+      foundationDateTime
+      organizationKind
+      txMetaChange
+      txMetaSource
+      Party_Is {
+          id
+        }
+      OrganizationStatus_Status(where: {_and: [{txMetaSource: {_eq: "BISNODE"}}]}) {
+        id
+        code
+        txMetaChange
+        txMetaSource
+      }
+      OrganizationLegalStatus_Detail(where: {_and: [{txMetaSource: {_eq: "BISNODE"}}]}) {
+        id
+        abbreviationName
+        name
+        txMetaChange
+        txMetaSource
+      }
+      Operations_Detail(where: {_and: [{txMetaSource: {_eq: "BISNODE"}}]}) {
+        id
+        txMainBranchCode
+        txMainBranchText
+        txNaceCode
+        txBranchText
+        txMetaChange
+        txMetaSource
+      }
+      FinancialResult_Detail(where: {_and: [{txMetaSource: {_eq: "BISNODE"}}]}) {
+        effectivePeriodStart
+        effectivePeriodEnd
+        revenueAmount
+        netResultAmount
+        txMetaChange
+        txMetaSource
+      }
+      EmployeeSummary_Detail(where: {_and: [{txMetaSource: {_eq: "BISNODE"}}]}) {
+        id
+        averageEmployeeCount
+        effectivePeriodEnd
+        effectivePeriodStart
+        txMetaChange
+        txMetaSource
+      }
+    }
+}'
+
+
+

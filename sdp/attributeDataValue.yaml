@@ -1,0 +1,20 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: tosca-indexation
+spec:
+  gql: '
+{
+    AttributeDataValue(where:{txMetaSource:{_eq:"TOSCA"}}) {
+      id
+      typeName
+    	dataValue
+      dataTypeCode
+    	txMetaChange
+      txMetaSource
+    } 
+}
+
+
+  '
+  mode: versioned

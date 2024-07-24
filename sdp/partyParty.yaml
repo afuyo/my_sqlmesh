@@ -1,0 +1,28 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: party-party
+spec:
+  mode: versioned
+  gql: '
+{
+  Party(where:{txMetaSource:{_in:["TOSCA","FKS","BISNODE","PMS","KN"]}}) {
+    id
+    PartyName_Name {
+      id
+      fullName
+      typeName
+      txMetaChange
+      txMetaSource
+    }
+    partyKind
+    AssignedIdentifier_IdentifyingAssignedIdentifier {
+      id
+      Party_IdentifiedObject(where:{txMetaSource:{_in:["TOSCA","FKS","BISNODE"]}}) {
+        id
+      }
+    }
+  }
+}'
+
+

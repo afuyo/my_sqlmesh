@@ -1,0 +1,55 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: building24w06
+spec:
+  gql: '
+
+{
+  Building {
+    identifier
+    id
+    typeCode
+    txMetaSource
+    txMetaSourceEventTime
+    txMetaLoadTime
+    txMetaStartEventTime
+    txMetaChange
+    PhysicalObjectGroup_IncludingPhysicalObjectId
+    AssignedIdentifier_IdentifyingAssignedIdentifierId
+    ConstructionActivity_UsingActivityId
+    identifier
+    includingPhysicalObjectPhysicalObjectKey
+    manufacturedDateTime
+    name
+    StructureStatus_StatusId
+    description
+    unitCount
+    AssignedIdentifier_IdentifyingAssignedIdentifier(where: {txMetaSource: {_eq: "GEOMATIC"}}) {
+      id
+      txMetaSource
+      txMetaChange
+      Building_IdentifiedObject {
+        id
+        typeCode
+        txMetaSource
+        txMetaSourceEventTime
+        txMetaLoadTime
+        txMetaStartEventTime
+        txMetaChange
+        PhysicalObjectGroup_IncludingPhysicalObjectId
+        AssignedIdentifier_IdentifyingAssignedIdentifierId
+        ConstructionActivity_UsingActivityId
+        identifier
+        includingPhysicalObjectPhysicalObjectKey
+        manufacturedDateTime
+        name
+        StructureStatus_StatusId
+        description
+        unitCount
+      }
+    }
+  }
+}
+  '
+  mode: versioned

@@ -23,6 +23,8 @@ spec:
         typeName
         txPrimaryKey
         shortName
+        txTypeCode
+        version
         }
 }
   '

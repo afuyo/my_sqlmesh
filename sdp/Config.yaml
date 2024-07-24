@@ -29,6 +29,66 @@ spec:
         - raw.forseti.PMS.SF_TS_PIF_43UX_OBJEKT_BAAT
         - raw.forseti.PMS.SF_TS_PIF_43UX_OBJEKT_TRANSPOR
 
+        # PPU list
+        - t360.AssignedIdentifier.GEOMATIC-2.edhgeomaticbuilding.2422
+        - t360.AssignedIdentifier.GEOMATIC-2.edhgeomaticunitaddress.2422
+        - t360._MN_267122152.TOSCA-2.edhtoscappcbuilding.2422
+        - t360._MN_267122152.TOSCA-2.edhtoscapolicecommercialbuilding.2422
+        - t360._MN_267122152.GEOMATIC-2.edhgeomaticbuilding.2422
+        - t360.Building.TOSCA-1.edhtoscappcbuilding.2422
+        - t360.Building.NORKART-1.edhnorkartbuilding.2422
+        - t360.Building.PMS-1.edhpmsobjectprivkomb.2422
+        - t360.Building.PMS-1.edhpmsobjecteiendom.2422
+        - t360.Building.PMS-1.edhpmsobjectlandbruk.2422
+        - t360.Building.TOSCA-1.edhtoscappcrinsurance.2422
+        - t360.Building.PMS-1.edhpmsobjectfiskeopp.2422
+        - t360.Building.GEOMATIC-1.edhgeomaticbuilding.2422
+        - t360.Building.TOSCA-1.edhtoscapolicecommercialbuilding.2422
+        - t360.Building.TOSCA-1.edhtoscaobject.2422
+        - t360.StreetAddress.FKS-1.edhtoscaproperty.2422
+        - t360.StreetAddress.GEOMATIC-1.edhgeomaticunitaddress.2422
+        - t360.StreetAddress.DAWA-1.edhdawaaccessadresse.2422
+        - t360.StreetAddress.TOSCA-1.edhtoscapolicecommercialbuilding.2422
+        - t360.StreetAddress.NORKART-1.edhnorkartadresse.2422
+        - t360.StreetAddress.FKS-1.edhfksaddress.2422
+        - t360.StreetAddress.PMS-1.edhpmslocations.2422
+        - t360.StreetAddress.TOSCA-1.edhtoscappcbuilding.2422
+        - t360.StreetAddress.TOSCA-1.edhtoscanavnadresse.2422
+        - t360.PostalAddress.TOSCA-1.edhtoscapolicecommercialbuilding.2422
+        - t360.PostalAddress.TOSCA-1.edhtoscappcbuilding.2422
+        - t360.PostalAddress.GEOMATIC-1.edhgeomaticunitaddress.2422
+        - t360.PostalAddress.NORKART-1.edhnorkartadresse.2422
+        - t360.PostalAddress.FKS-1.edhfksaddress.2422
+        - t360.PostalAddress.DAWA-1.edhdawaadresse.2422
+        - t360.PostalAddress.FKS-1.edhtoscaproperty.2422
+        - t360.PostalAddress.TOSCA-1.edhtoscanavnadresse.2422
+        - t360.GlobalPositionAddress.NORKART-1.edhnorkartadresse.2422
+        - t360.GlobalPositionAddress.GEOMATIC-1.edhgeomaticbuilding.2422
+        - t360.GlobalPositionAddress.GEOMATIC-1.edhgeomaticunitaddress.2422
+        - t360.GlobalPositionAddress.DAWA-1.edhdawaaccessadresse.2422
+        - t360.VehicleRegistration.TOSCA-1.edhtoscaobject.2422
+        - t360.TxRaw.TOSCA-4.edhtoscapoliceapptotxraw.2422
+        - t360.TxRaw.TOSCA-4.edhtoscapolicehistoryapptotxraw.2422
+        - t360.TxRaw.TOSCA-4.edhtoscaobjtoraw.2422
+        - t360.TxRaw.TOSCA-4.edhtoscaobjecthistoryapptotxraw.2422
+        - t360.TxRaw.TOSCA-4.edhtoscadektoraw.2422
+        - t360.TxRaw.TOSCA-4.edhtoscacoveragehistoryapptotxraw.2422
+        - t360._MN_7538071.PMS-1.edhpmslocations.2422
+        - t360._MN_7538071.NORKART-1.edhnorkartadresse.2422
+        - t360._MN_7538071.KN-1.edhknaddress.2422
+        - t360.LandVehicle.TOSCA-1.edhtoscaobject.2422
+        - t360.OrganizationLegalStatus.CVR-1.edhcvrorganization.2422
+        - t360.OrganizationStatus.CVR-1.edhcvrorganization.2422
+        - raw.perun.ui-bilstatistik-deduplicated-prod
+        - raw.eir.tosca.v15.F094
+        - raw.eir.tosca.v15.F210
+        - raw.eir.tosca.v15.F215
+        - raw.eir.tosca.v15.F221
+        - raw.forseti.PMS.SF_TS_PIF_43JJ_PILA
+        - raw.sun.DB2N.TNKU001
+        - raw.sun.DB2N.TNKU015
+        - raw.forseti.norkart-file-data-adresse
+
       subscriptionVersion: "2417"
       fromSubscription:
         # agreement
@@ -83,6 +143,27 @@ spec:
         - name: partyroleinactivity24w06
         #raw
         - name: txraw24w06
+
+        # PPU
+        # Agreement
+        - name: agreement-status-change
+      
+        - name: insured-object24w06 
+        - name: tx-location-of-risk24w06
+        - name: tosca-indexation
+  
+        # Cross domain
+        - name: building24w06
+        - name: dimension24w06
+        - name: physical-object-group24w06
+        
+        
+        # party
+        - name: bisnode-company
+        - name: party-party
+        
+        
+
     credentialsFromSecret:
       name: subscription-strimzi
   unstableTrinoConfig:
