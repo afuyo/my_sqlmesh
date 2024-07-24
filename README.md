@@ -102,7 +102,13 @@ to be filled, also maybe point to Tryg360 docs for steps?
 
 #### add raw data
 
-to be filled, also maybe point to Tryg360 docs for steps?
+Below steps are required to consume raw data, if it already does not exists in our space.
+
+1. check raw data exists [here](https://cap-mirror-self-service.cap.tryg.net/)
+2. raise gitlab mirroring request, [sample](https://gitlab.devops.prdroot.net/service/dwh/edh/tryg360-universe/self-service-platform/workplace/-/issues/742)
+3. raise data access request, [instructions](https://docs.tryg360.net/platform/2.guides/2.how_to/2.request_data_access/index.html). merge request [sample](https://gitlab.devops.prdroot.net/service/dwh/edh/tryg360-universe/self-service-platform/workplace/-/merge_requests/513)
+4. edit `sdp/Config.yaml`
+5. redeploy bi factory
 
 ### Documentation
 
