@@ -2,14 +2,12 @@
 MODEL (
   name party.stg_jt_assignedidentifier_party,
   kind INCREMENTAL_BY_UNIQUE_KEY (
-    unique_key ARRAY[ARRAY[assignedidentifier, party]],
+    unique_key ARRAY[assignedidentifier, party],
     batch_size 360
   ),
   start '2020-06-01',
   cron '@daily',
-  grain (
-    ARRAY[assignedidentifier, party]
-  ),
+  grain (assignedidentifier, party),
   depends_on ARRAY[party.stg_jt_assignedidentifier_party],
   partitioned_by DAY(meta_load_dts)
 );
