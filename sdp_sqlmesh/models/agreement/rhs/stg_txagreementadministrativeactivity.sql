@@ -16,7 +16,7 @@ MODEL (
 
 @DEF(filter_, txmetasource = 'TOSCA' AND NOT typename IN ('DOPA', 'DOPP'));
 
-@DEF(column_, ARRAY[id, kafka_partition]);
+@DEF(column_, ARRAY[id, kafka_partition, kafka_topic]);
 
 WITH base AS (
   SELECT

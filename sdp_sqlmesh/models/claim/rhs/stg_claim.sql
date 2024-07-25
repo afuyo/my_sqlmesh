@@ -17,7 +17,7 @@ MODEL (
 @DEF(filter_, NOT lossoccurrence_initiatinglossoccurrenceid IS NULL
 AND NOT txmetasource IS NULL);
 
-@DEF(column_, ARRAY[id, kafka_partition]);
+@DEF(column_, ARRAY[id, kafka_partition, kafka_topic]);
 
 WITH base AS (
   SELECT

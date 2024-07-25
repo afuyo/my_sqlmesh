@@ -16,7 +16,7 @@ MODEL (
 
 @DEF(filter_, txmetasource IN ('SUCCESSFACTOR', 'TOSCA', 'BISNODE', 'FKS', 'CVR', 'PMS', 'KN', 'GWNO', 'GWDK'));
 
-@DEF(column_, ARRAY[id, kafka_partition]);
+@DEF(column_, ARRAY[id, kafka_partition, kafka_topic]);
 
 WITH base AS (
   SELECT
