@@ -47,6 +47,7 @@ python3 -m pip install --user pipx
 python3 -m pipx ensurepath
 sudo apt install python3-venv
 pipx install poetry==1.8.3
+poetry config virtualenvs.in-project true
 make install
 ```
 
