@@ -1,6 +1,5 @@
 ENV?=dev
 IMAGE?=IMAGENAME:v1
-CMD?=sqlmesh --help
 PROJ_PATH:=sdp_sqlmesh
 DOMAIN?=
 LAYER_ALLOWED:=rhs enr int
@@ -73,10 +72,13 @@ dbt-docs:
 	dbt docs serve
 
 clean:
+	poetry run sqlmesh -p $(PROJ_PATH) clean
+	rm -rf logs
 	rm -rf .venv
+	rm -rf .ruff_cache
 
-execute:
-	$(CMD)
+exec:
+	@read -p "" CMD; poetry run $$CMD
 
 migrate:
 	poetry run sqlmesh -p $(PROJ_PATH) migrate
@@ -85,6 +87,3 @@ cronjob:
 	@cd $(PROJ_PATH)/deployments/cronjob/overlays/$(ENV)/ && \
 	kustomize edit set image IMAGENAME=$(IMAGE) && \
 	kustomize build --load-restrictor='LoadRestrictionsNone'
-
-yamllint:
-	yamllint -c yamllint_rules.yaml sdp/coverage24w06.yaml
