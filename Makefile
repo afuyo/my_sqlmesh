@@ -23,10 +23,16 @@ install:
 test:
 	poetry run sqlmesh -p $(PROJ_PATH) test -v
 
-plan-vdenv:
+check-branch:
+	@if [ "$(branch_name)" = "master" ]; then \
+		echo "use feature branch"; \
+		exit 1; \
+	fi
+
+plan-vdenv: check-branch
 	poetry run sqlmesh -p $(PROJ_PATH) plan -v $(branch_name)
 
-apply-vdenv:
+apply-vdenv: check-branch
 	poetry run sqlmesh -p $(PROJ_PATH) plan -v --no-prompts --skip-tests --auto-apply $(branch_name)
 
 format:
@@ -79,3 +85,6 @@ cronjob:
 	@cd $(PROJ_PATH)/deployments/cronjob/overlays/$(ENV)/ && \
 	kustomize edit set image IMAGENAME=$(IMAGE) && \
 	kustomize build --load-restrictor='LoadRestrictionsNone'
+
+yamllint:
+	yamllint -c yamllint_rules.yaml sdp/coverage24w06.yaml
