@@ -72,10 +72,7 @@ dbt-docs:
 	dbt docs serve
 
 clean:
-	poetry run sqlmesh -p $(PROJ_PATH) clean
-	rm -rf logs
-	rm -rf .venv
-	rm -rf .ruff_cache
+	rm -rf .venv .ruff_cache logs $(PROJ_PATH)/.cache
 
 exec:
 	@read -p "" CMD; poetry run $$CMD

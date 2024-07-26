@@ -48,20 +48,23 @@ python3 -m pipx ensurepath
 sudo apt install python3-venv
 pipx install poetry==1.8.3
 poetry config virtualenvs.in-project true
-make install
 ```
 
 #### setup
 
-1. sqlmesh project is in folder: `sdp_sqlmesh`
-2. create file `config/secret.env` it is needed with below variables in order to connect to trino and postgres state database. secrets are in [vault](https://vault-dev-oke-khors.k8s.tryg.net/ui/vault/secrets/ws-sdp-nordic-group/show/bf-database.sdp)
+1. clone this repository
+2. sqlmesh project is in folder: `sdp_sqlmesh`
+3. create file `config/secret.env` it is needed with below variables in order to connect to trino and postgres state database. secrets are in [vault](https://vault-dev-oke-khors.k8s.tryg.net/ui/vault/secrets/ws-sdp-nordic-group/show/bf-database.sdp)
 
 ```sh
 scoped_db_pass=
 state_db_pass=
 ```
-
 Note: state_db_pass is not managed in vault yet, please reachout to SDP team for it.
+
+4. install needed libraries: `make install`
+
+Note: In case to start from clean slate to get rid of venv, sqlmesh cache, logs etc. run: `make clean`
 
 ### Workflow
 
