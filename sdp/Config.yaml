@@ -147,32 +147,30 @@ spec:
         # PPU
         # Agreement
         - name: agreement-status-change
-
         - name: insured-object24w06
         - name: tx-location-of-risk24w06
         - name: tosca-indexation
-
         # Cross domain
         - name: building24w06
         - name: dimension24w06
         - name: physical-object-group24w06
-
-
         # party
         - name: bisnode-company
         - name: party-party
-
-
-
     credentialsFromSecret:
       name: subscription-strimzi
+
+  transformations:
+    - name: coerce
+      function: CoerceUnsupportedFields
+      arguments: []
+
   unstableTrinoConfig:
     minMemory: 1200Gi
   unstableFlinkConfig:
     jobMemory: 5Gi
     taskMemory: 84Gi
     parallelism: 2
-
 
   database:
     deploy_docs: true
