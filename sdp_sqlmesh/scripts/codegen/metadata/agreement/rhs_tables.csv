@@ -8,6 +8,6 @@ jt_insuranceagreement_txagreementidentifier," txagreementidentifier <> 'TOSCA.AC
 productassociation," txmetasource is not null",Y,"[id,kafka_partition,kafka_topic]",
 productspecification,,Y,"[id,kafka_partition,kafka_topic]",
 structuralcomponent,,Y,"[id,kafka_partition,kafka_topic]",
-premium,,Y,"[id,kafka_partition,kafka_topic]",
+premium,,Y,"[id,kafka_partition]",
 txagreementadministrativeactivity," txmetasource='TOSCA' and typename not in ('DOPA','DOPP') ",Y,"[id,kafka_partition,kafka_topic]",
-txagreementidentifier,,Y,"[id,kafka_partition,kafka_topic]",
+txagreementidentifier,,Y,"[id,kafka_partition]",

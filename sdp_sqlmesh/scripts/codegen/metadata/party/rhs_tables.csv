@@ -1,5 +1,5 @@
 tab_name,predicate,dedup,column,unique_key
-assignedidentifier,,Y,"[id,kafka_partition,kafka_topic]",
+assignedidentifier,,Y,"[id,kafka_partition]",
 childorganization,,Y,"[id,kafka_partition,kafka_topic]",
 jt_assignedidentifier_party,,Y,"[assignedidentifier,party]","[assignedidentifier,party]"
 organizationrelationship,,Y,"[id,kafka_partition,kafka_topic]",
@@ -7,6 +7,6 @@ partyroleinagreement,"txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','
 partyroleinclaim,"txmetasource in ('GWNO','GWDK','PMS')",Y,"[id,kafka_partition,kafka_topic]",
 group,"id like 'SUCCESSFACTOR%'",Y,"[id,kafka_partition,kafka_topic]",
 groupmember,"txmetasource in ('SUCCESSFACTOR') ",Y,"[id,kafka_partition,kafka_topic]",
-partyname,"txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR', 'PMS', 'KN', 'GWNO', 'GWDK')",Y,"[id,kafka_partition,kafka_topic]",
+partyname,"txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR', 'PMS', 'KN', 'GWNO', 'GWDK')",Y,"[id,kafka_partition]",
 party,"txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR', 'PMS', 'KN', 'GWNO', 'GWDK')  and id not in ('CVR.Enhedsnummer:4003799093','CVR.Enhedsnummer:4000506855','CVR.Enhedsnummer:4000667776','CVR.Enhedsnummer:4003989495') ",Y,"[id,kafka_partition]",
 partyroleinactivity,,Y,"[id,kafka_partition,kafka_topic]",
