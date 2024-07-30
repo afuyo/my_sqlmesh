@@ -17,7 +17,7 @@ MODEL (
 @DEF(filter_, txmetasource IN ('SUCCESSFACTOR', 'TOSCA', 'BISNODE', 'FKS', 'CVR', 'PMS', 'KN', 'GWNO', 'GWDK')
 AND NOT id IN ('CVR.Enhedsnummer:4003799093', 'CVR.Enhedsnummer:4000506855', 'CVR.Enhedsnummer:4000667776', 'CVR.Enhedsnummer:4003989495'));
 
-@DEF(column_, ARRAY[id, kafka_partition, kafka_topic]);
+@DEF(column_, ARRAY[id, kafka_partition]);
 
 WITH base AS (
   SELECT
