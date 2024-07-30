@@ -50,21 +50,26 @@ pipx install poetry==1.8.3
 poetry config virtualenvs.in-project true
 ```
 
+In case `python` command does not work then create a symlink: `ln -s $(which python3) /usr/bin/python`
+
+
 #### setup
 
 1. clone this repository
 2. sqlmesh project is in folder: `sdp_sqlmesh`
-3. create file `config/secret.env` it is needed with below variables in order to connect to trino and postgres state database. secrets are in [vault](https://vault-dev-oke-khors.k8s.tryg.net/ui/vault/secrets/ws-sdp-nordic-group/show/bf-database.sdp)
+3. create file `config/secret.env` it is needed with below variables in order to connect to trino and postgres state database. secrets are in vault.
+
+    - [scoped_db_pass](https://vault-dev-oke-khors.k8s.tryg.net/ui/vault/secrets/ws-sdp-nordic-group/show/bf-database.sdp)
+    - [state_db_pass](https://vault-dev-oke-khors.k8s.tryg.net/ui/vault/secrets/ws-sdp-nordic-group/show/state-database)
 
 ```sh
 scoped_db_pass=
 state_db_pass=
 ```
-Note: state_db_pass is not managed in vault yet, please reachout to SDP team for it.
 
 4. install needed libraries: `make install`
 
-Note: In case to start from clean slate to get rid of venv, sqlmesh cache, logs etc. run: `make clean`
+Note: In case to start from clean slate to get rid of venv, sqlmesh cache, logs etc. run: `make clean` Also, sometimes plan does not show backfill applied so need to do clean.
 
 ### Workflow
 
