@@ -16,3 +16,5 @@ secret.env
 build
 dist
 *.egg-info
+kafkaui/truststore.jks
+kafkaui/config.yml

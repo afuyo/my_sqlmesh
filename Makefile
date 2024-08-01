@@ -84,3 +84,16 @@ cronjob:
 	@cd $(PROJ_PATH)/deployments/cronjob/overlays/$(ENV)/ && \
 	kustomize edit set image IMAGENAME=$(IMAGE) && \
 	kustomize build --load-restrictor='LoadRestrictionsNone'
+
+
+-include kafkaui/secret.env
+
+.PHONY: kafkaui
+
+kafkaui:
+	sed \
+	-e 's/{{sasl_password_dev}}/$(sasl_password_dev)/g' \
+	-e 's/{{sasl_password_prod}}/$(sasl_password_prod)/g' \
+	-e 's/{{truststore_pass}}/$(truststore_pass)/g' \
+	kafkaui/config.template.yml > kafkaui/config.yml
+	docker compose -f kafkaui/kafka_ui_sasl.yaml up --force-recreate
