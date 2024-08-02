@@ -12,6 +12,10 @@ spec:
     id
     identifier
     Party_IdentifiedObject{id}
+    Building_IdentifiedObject{id}
+    PostalAddress_IdentifiedObject{id}
+    GlobalPositionAddress_IdentifiedObject{id}
+    StreetAddress_IdentifiedObject{id}
     txMetaChange
     txMetaSource
     txMetaSourceKey
