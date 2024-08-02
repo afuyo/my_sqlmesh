@@ -1,0 +1,36 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: global-position-address
+spec:
+  gql: '
+{
+  GlobalPositionAddress{
+    addressKey
+    TxCell_IdentifiedPlaceId
+    TxPropertyAccess_IdentifiedPlaceId
+    
+    elevation
+    txCoordinateY
+    txAccess
+    
+    txMetaSource
+    id
+    txMetaChange
+    
+    txCoordinateSystemName
+    txMetaSourceKey
+    coordinateSystemCode
+    latitude
+    txPrimaryKey
+    txCoordinateX
+    identifiedPlacePlaceKey
+    longitude
+    TxLocationOfPropertyUnit_IdentifiedPlaceId
+    
+    txMetaLoadTime
+  }
+}
+
+  '
+  mode: versioned
