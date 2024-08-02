@@ -36,6 +36,40 @@ spec:
         - raw.sun.DB2N.TNKU015
         - raw.forseti.norkart-file-data-adresse
 
+        # GWNO raw
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_claim
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_incident
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_exposure
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_coverage
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_policy
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_tripaccommodation
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_accommodationtype_tco
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_tripsegment
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_vehicle
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_vehicletype
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_transporttype
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_tripgenexptype_tco
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-ccx_tripgenericexpense_tco
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_address
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_catastrophe
+
+        # GWDK raw
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_claim
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_incident
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_exposure
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_coverage
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_policy
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_tripaccommodation
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_accommodationtype_tco
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_tripsegment
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_vehicle
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_vehicletype
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_transporttype
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_tripgenexptype_tco
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-ccx_tripgenericexpense_tco
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_address
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_catastrophe
+
       subscriptionVersion: "2417"
       fromSubscription:
         # agreement
