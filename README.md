@@ -174,27 +174,27 @@ scripts/
 - `dedup`: Flag 'Y' or 'N' to indicate if deduplication should be applied.(default: N)
 - `columns`: List of columns that should be selected and used for partitionig `GROUP BY` clause. (id, kafka_partition)
 - `unique_key`: List of columns that should be used for the `ON` clause in the `MERGE` statement.(default: 'id') e.g., for jt_insuranceagreement_premium: "['premium','insuranceagreement']"
-- `domain` : ACORD domain name the table belongs to eg. agreement, party, claim...
+- `batch_size` : Number of days data to process, default: 360
 
 For example:
 ```csv
-tab_name,predicate,dedup,column,unique_key,domain
-insuranceagreement," typename not in ('MASTER') ",Y,"[id,kafka_partition]",,agreement
-coverage,,Y,"[id,kafka_partition]",,agreement
-coveragespecification,,Y,"[id,kafka_partition]",,agreement
-insuranceagreementstatus,,Y,"[id,kafka_partition]",,agreement
-jt_insuranceagreement_premium,,Y,"[premium,insuranceagreement,kafka_partition]","premium,insuranceagreement",agreement
+tab_name,predicate,dedup,column,unique_key,batch_size
+insuranceagreement," typename not in ('MASTER') ",Y,"[id,kafka_partition]",,
+coverage,,Y,"[id,kafka_partition]",,60
+coveragespecification,,Y,"[id,kafka_partition]",,
+insuranceagreementstatus,,Y,"[id,kafka_partition]",,
+jt_insuranceagreement_premium,,Y,"[premium,insuranceagreement,kafka_partition]","premium,insuranceagreement",60
 ```
 
 Example tables in agreement domain:
 ```
-|tab_name                      |predicate                      |dedup |column                                         | unique_key                    | domain    |
+|tab_name                      |predicate                      |dedup |column                                         | unique_key                    | batch_size|
 |------------------------------|-------------------------------|------|-----------------------------------------------|-------------------------------|-----------|
-|insuranceagreement            |" typename not in ('MASTER') " |Y     |"[id,kafka_partition]"                         |                               | agreement |
-|coverage                      |                               |Y     |"[id,kafka_partition]"                         |                               | agreement |
-|coveragespecification         |                               |Y     |"[id,kafka_partition]"                         |                               | agreement |
-|insuranceagreementstatus      |                               |Y     |"[id,kafka_partition]"                         |                               | agreement |
-|jt_insuranceagreement_premium |                               |Y     |"[premium,insuranceagreement,kafka_partition]" | "premium,insuranceagreement"  | agreement |
+|insuranceagreement            |" typename not in ('MASTER') " |Y     |"[id,kafka_partition]"                         |                               |           |
+|coverage                      |                               |Y     |"[id,kafka_partition]"                         |                               |60         |
+|coveragespecification         |                               |Y     |"[id,kafka_partition]"                         |                               |           |
+|insuranceagreementstatus      |                               |Y     |"[id,kafka_partition]"                         |                               |           |
+|jt_insuranceagreement_premium |                               |Y     |"[premium,insuranceagreement,kafka_partition]" | "premium,insuranceagreement"  |60         |
 
 ```
 3. To generate models, execute command with data DOMAIN: `make generate-rhs DOMAIN=agreement`
