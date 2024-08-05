@@ -16,7 +16,7 @@ MODEL (
 
 @DEF(filter_, id LIKE 'SUCCESSFACTOR%');
 
-@DEF(column_, ARRAY[id, kafka_partition, kafka_topic]);
+@DEF(column_, ARRAY[id, kafka_partition]);
 
 WITH base AS (
   SELECT

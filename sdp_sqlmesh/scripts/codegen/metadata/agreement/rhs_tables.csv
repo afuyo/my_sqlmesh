@@ -1,13 +1,13 @@
 tab_name,predicate,dedup,column,unique_key
-insuranceagreement," typename not in ('MASTER') ",Y,"[id,kafka_partition,kafka_topic]",
-coverage,,Y,"[id,kafka_partition,kafka_topic]",
-coveragespecification,,Y,"[id,kafka_partition,kafka_topic]",
-insuranceagreementstatus,,Y,"[id,kafka_partition,kafka_topic]",
+insuranceagreement," typename not in ('MASTER') ",Y,"[id,kafka_partition]",
+coverage,,Y,"[id,kafka_partition]",
+coveragespecification,,Y,"[id,kafka_partition]",
+insuranceagreementstatus,,Y,"[id,kafka_partition]",
 jt_insuranceagreement_premium,,Y,"[premium,insuranceagreement,kafka_partition]","premium,insuranceagreement"
 jt_insuranceagreement_txagreementidentifier," txagreementidentifier <> 'TOSCA.AC:'",Y,"[insuranceagreement,txagreementidentifier]","insuranceagreement,txagreementidentifier"
-productassociation," txmetasource is not null",Y,"[id,kafka_partition,kafka_topic]",
-productspecification,,Y,"[id,kafka_partition,kafka_topic]",
-structuralcomponent,,Y,"[id,kafka_partition,kafka_topic]",
+productassociation," txmetasource is not null",Y,"[id,kafka_partition]",
+productspecification,,Y,"[id,kafka_partition]",
+structuralcomponent,,Y,"[id,kafka_partition]",
 premium,,Y,"[id,kafka_partition]",
-txagreementadministrativeactivity," txmetasource='TOSCA' and typename not in ('DOPA','DOPP') ",Y,"[id,kafka_partition,kafka_topic]",
+txagreementadministrativeactivity," txmetasource='TOSCA' and typename not in ('DOPA','DOPP') ",Y,"[id,kafka_partition]",
 txagreementidentifier,,Y,"[id,kafka_partition]",
