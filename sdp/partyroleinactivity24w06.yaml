@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
 {
-  PartyRoleInActivity(where: {txMetaSource: {_in: ["GWNO", "GWDK"]}}) {
+  PartyRoleInActivity(where: {txMetaSource: {_in: ["GWNO", "GWDK", "QUALTRICS"]}}) {
     basicDataCompleteCode
     creationDateTime
     creationDateTimeLocal
@@ -57,6 +57,7 @@ spec:
     TxFraudAssessment_IncludingActivityId
     TxPoliceInvestigation_IncludingActivityId
     TxTravel_IncludingActivityId
+    TxSurvey_IncludingActivityId
   }
 }
 '

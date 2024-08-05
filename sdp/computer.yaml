@@ -1,0 +1,24 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: computer
+spec:
+  gql: '
+
+{
+  Computer(where: {txMetaSource: {_eq: "QUALTRICS"}}) {
+    txBrowser
+    txBrowserVersion
+    id
+    txMetaSource
+    txIpAddress
+    txOperatingSystem
+    txScreenResolution
+    typeName
+    creationDateTime
+    txGlobalTypeName
+  }
+}
+
+'
+  mode: versioned

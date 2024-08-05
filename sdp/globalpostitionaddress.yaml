@@ -13,7 +13,8 @@ spec:
     elevation
     txCoordinateY
     txAccess
-    
+    typeName
+    txGlobalTypeName
     txMetaSource
     id
     txMetaChange
@@ -27,7 +28,7 @@ spec:
     identifiedPlacePlaceKey
     longitude
     TxLocationOfPropertyUnit_IdentifiedPlaceId
-    
+    TxProperty_IdentifiedPlaceId
     txMetaLoadTime
   }
 }

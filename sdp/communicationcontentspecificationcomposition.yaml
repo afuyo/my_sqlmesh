@@ -1,0 +1,21 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: communicationcontentspecificationcomposition
+spec:
+  gql: '
+
+{
+  CommunicationContentSpecificationComposition(where: {txMetaSource: {_eq: "QUALTRICS"}}) {
+      id
+      txMetaSource
+      creationDateTime
+      typeName
+      txGlobalTypeName
+      QuestionTemplate_IncludedCommunicationContentSpecificationId
+      Questionnaire_IncludedCommunicationContentTemplateId
+    }
+}
+
+'
+  mode: versioned

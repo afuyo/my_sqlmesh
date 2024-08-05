@@ -1,0 +1,20 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: physicalobjectroleonplace
+spec:
+  gql: '
+
+{
+  PhysicalObjectRoleOnPlace(where: {txMetaSource: {_eq: "QUALTRICS"}}) {
+    id
+    txMetaSource
+    typeName
+    txGlobalTypeName
+    TxProperty_IncludingPlaceId
+    Computer_PlayingPhysicalObjectId
+  }
+}
+
+'
+  mode: versioned

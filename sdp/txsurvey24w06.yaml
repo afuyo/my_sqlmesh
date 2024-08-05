@@ -21,9 +21,14 @@ spec:
     txGlobalTypeName
     txFinishedIndicator
     txDurationInSeconds
+    activityPeriodStart
     txAccess
     name
+    description
     informationModelObjectKind
+    Claim_UtilizingClaimBaseId
+    DistributionChannel_ChannelId
+    Computer_UsedPhysicalObjectId
     TxSurveyQuestion_IncludedCommunicationContent {
       id
       TxSurvey_IncludedCommunicationContentId
@@ -45,6 +50,7 @@ spec:
       txMetaSourceKey
       txPrimaryKey
       typeName
+      Questionnaire_IsBasedOnSpecificationId
       PredefinedAnswer_IsBasedOnSpecification {
         id
         text

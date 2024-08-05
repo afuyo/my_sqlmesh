@@ -1,0 +1,17 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: txproperty
+spec:
+  gql: '
+
+{
+  TxProperty(where: {txMetaSource: {_eq: "QUALTRICS"}}) {
+    id
+    txMetaSource
+    typeName
+  }
+}
+
+'
+  mode: versioned
