@@ -126,7 +126,7 @@ Prerequisite is to create file `kafkaui/secret.env` it is needed with below vari
 
 - [sasl_password_dev](https://vault-dev-oke-khors.k8s.tryg.net/ui/vault/secrets/ws-sdp-nordic-group/show/subscription-strimzi)
 - [sasl_password_prod](https://vault-prod-oke-thor.k8s.tryg.net/ui/vault/secrets/ws-sdp-nordic-group/show/subscription-strimzi)
-- [truststore_pass](https://docs.tryg360.net/beta/Workplace/Howto/connect_to_kafka.html?highlight=connect%20kafka#truststore)
+- [truststore_pass](https://docs.tryg360.net/Howto/Workplace/connect_to_kafka.html#truststore)
 
 ```sh
 sasl_password_dev=
@@ -134,7 +134,7 @@ sasl_password_prod=
 truststore_pass=
 ```
 
-Secondly, generate `truststore.jks` as mentioned in [docs](https://docs.tryg360.net/beta/Workplace/Howto/connect_to_kafka.html?highlight=connect%20kafka#truststore), and place it in folder `kafkaui`
+Secondly, generate `truststore.jks` as mentioned in [docs](https://docs.tryg360.net/Howto/Workplace/connect_to_kafka.html#truststore), and place it in folder `kafkaui`
 
 To spin up UI: `make kafkaui` then browse [localhost:8080](http://localhost:8080/)
 
