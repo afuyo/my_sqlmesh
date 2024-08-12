@@ -1,0 +1,50 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: company
+spec:
+  gql: '
+{
+  Company {
+    EmploymentRelationship_CEOId
+    EmploymentRelationship_ViceCEOId
+    GroupMembership_BorderId
+    GroupMembership_FounderId
+    LegalRepresentation_DefiningPartyRoleRelationshipId
+    OrganizationRelationship_DefiningPartyRoleRelationshipId
+    OwnershipRelationship_DefiningPartyRoleRelationshipId
+    ParentOrganization_UltimateParentId
+    Party_IsId
+    TxRaw_ReferencingCommunicationContentId
+    accountingPeriodEnd
+    accountingPeriodEndLocal
+    accountingPeriodStart
+    accountingPeriodStartLocal
+    definingPartyRoleRelationshipPartyRoleRelationshipKey
+    foundationDateTime
+    foundationDateTimeLocal
+    id
+    memberCount
+    organizationKind
+    partyKey
+    txAccess
+    txCompanyText
+    txCompanyType
+    txLevelsFromTop
+    txMetaAccessFilter
+    txMetaCaptureTime
+    txMetaCaptureTimeLocal
+    txMetaChange
+    txMetaCorrection
+    txMetaLoadTime
+    txMetaSource
+    txMetaSourceEventTime
+    txMetaSourceEventTimeLocal
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaStartEventTimeLocal
+    txPrimaryKey
+  }
+}
+'
+  mode: versioned

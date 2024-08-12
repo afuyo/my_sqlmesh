@@ -173,6 +173,8 @@ spec:
         #party
         - name: assignedidentifier24w06
         - name: childorganization24w06
+        - name: company
+        - name: contactmethod
         - name: group24w06
         - name: groupmember24w06
         - name: groupmembership24w06
@@ -183,6 +185,9 @@ spec:
         - name: partyroleinclaim24w06
         - name: person24w06
         - name: partyroleinactivity24w06
+        - name: telephonenumber
+        - name: txsocialsecuritynumber
+        - name: uniformresourcelocator
         #raw
         - name: txraw24w06
 
