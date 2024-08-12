@@ -62,7 +62,8 @@ with claimcoverage as (
     partyname_givenname owner_givenname,
     partyname_surname owner_surname,
     partyname_fullname owner_fullname,
-    assignedidentifier_identifier owner_number
+    assignedidentifier_identifier owner_number,
+    tripgenexpensetypelist
     from {{ ref('int_claimcoverage') }}
 
 ), final as (

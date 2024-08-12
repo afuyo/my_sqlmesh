@@ -39,6 +39,11 @@ with claimcoveragebase as (
     *
     from {{ ref('int_coveragetoinsuranceagreement') }}
 
+), tripgenexpensetypelist as (
+    select
+    *
+    from {{ ref('int_tripgenericexpensetype') }}
+
 
 ), final as (
     select
@@ -95,7 +100,8 @@ with claimcoveragebase as (
     coveragetoinsuranceagreement.partyname_givenname,
     coveragetoinsuranceagreement.partyname_surname,
     coveragetoinsuranceagreement.partyname_fullname,
-    coveragetoinsuranceagreement.assignedidentifier_identifier
+    coveragetoinsuranceagreement.assignedidentifier_identifier,
+    tripgenexpensetypelist.tripgenexpensetypelist
     from
     claimcoveragebase
     left join
@@ -117,6 +123,9 @@ with claimcoveragebase as (
     left join
     coveragetoinsuranceagreement
     on claimcoveragebase.claimcoverage_coverage_authorizingagreementcomponentid = coveragetoinsuranceagreement.coverage_id
+    left join
+    tripgenexpensetypelist
+    on claimcoveragebase.claimcoverage_id = tripgenexpensetypelist.claimcoverage_id
 
 
 )
