@@ -1,0 +1,48 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: telephonenumber
+spec:
+  gql: '
+{
+  TelephoneNumber {
+    TxNetworkAddressIdentifier_IdentifyingAssignedIdentifierId
+    TxNetworkAddressIdentifier_ReferencedAssignedIdentifierId
+    TxWebPageTracking_ReferencingCommunicationContentId
+    addressKey
+    addressKind
+    areaCode
+    basicDataCompleteCode
+    countryCode
+    creationDateTime
+    creationDateTimeLocal
+    extension
+    fullNumber
+    id
+    identifier
+    informationModelObjectKind
+    localNumber
+    networkAddressKind
+    telecommunicationAddressKind
+    trunkPrefix
+    txAccess
+    txGlobalTypeName
+    txMetaAccessFilter
+    txMetaCaptureTime
+    txMetaCaptureTimeLocal
+    txMetaChange
+    txMetaCorrection
+    txMetaLoadTime
+    txMetaSource
+    txMetaSourceEventTime
+    txMetaSourceEventTimeLocal
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaStartEventTimeLocal
+    txPrimaryKey
+    txTypeCode
+    typeName
+  }
+}
+'
+  mode: versioned
