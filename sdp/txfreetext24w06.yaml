@@ -12,10 +12,8 @@ spec:
     content
     creationDateTime
     creationDateTimeLocal
-    declaringPartyRoleRoleKey
     description
     id
-    includingCommunicationContentCommunicationContentKey
     informationModelObjectKind
     name
     txAccess

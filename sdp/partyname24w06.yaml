@@ -13,7 +13,6 @@ spec:
     id
     middleName
     OrganizationUnit_OwnerId
-    ownerPartyKey
     Party_OwnerId
     partyNameKey
     partyNameKind

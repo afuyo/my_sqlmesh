@@ -12,7 +12,6 @@ spec:
     LandVehicle_SizedPhysicalObjectId
     Building_SizedPhysicalObjectId
     StructureComponent_SizedPhysicalObjectId
-    sizedPhysicalObjectPhysicalObjectKey
     typeCode
     typeName
     measureValue
@@ -20,6 +19,5 @@ spec:
     txMetaStartEventTime
   }
 }
-
   '
   mode: versioned

@@ -20,7 +20,6 @@ spec:
     InsuranceAgreement_SubjectId
     name
     priority
-    subjectAgreementBaseKey
     txMetaChange
     txMetaSource
     txMetaSourceKey

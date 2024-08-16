@@ -20,17 +20,14 @@ spec:
     freeContentIndicator
     id
     identifier
-    includingDocumentDocumentKey
     informationModelObjectKind
     modifiableIndicator
     name
     receptionDateTime
-    replacingDocumentDocumentKey
     receptionDateTimeLocal
     signatureRequiredIndicator
     signedIndicator
     storageLocation
-    targetingActivityActivityKey
     txAccess
     txAuthor
     txDescription
@@ -54,10 +51,6 @@ spec:
     txTypeCode
     typeCode
     typeName
-    utilizedLanguageLanguageKey
-    utilizingAgreementBaseAgreementBaseKey
-    utilizingClaimBaseClaimBaseKey
-    utilizingLossOccurrenceLossOccurrenceKey
     version
     ClaimActivity_UtilizingActivityId
     ClaimCoverage_UtilizingClaimBaseId

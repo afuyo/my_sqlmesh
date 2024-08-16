@@ -5,12 +5,10 @@ metadata:
 spec:
   mode: versioned
   gql: '
-  {
+ {
   InsuredObject(where:{txMetaSource:{_in:["TOSCA","PMS"]}}){
     id
     txTypeCode
-    includingAgreementBaseAgreementBaseKey
-    playingPhysicalObjectPhysicalObjectKey
     roleKey
     txMetaSource
     txMetaSourceEventTime

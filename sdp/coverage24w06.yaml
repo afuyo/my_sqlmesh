@@ -4,8 +4,8 @@ metadata:
   name: coverage24w06
 spec:
   gql: '
-  {
-    Coverage(where: {_and: [{txMetaSource: {_in : ["TOSCA","PMS"]}}, {txMetaChange: {_neq: "Delete"}}]})
+ {
+    Coverage(where: {txMetaSource: {_in : ["TOSCA","PMS"]}})
   {
     agreementBaseKey
     effectivePeriodEnd
@@ -13,8 +13,6 @@ spec:
     CoverageSpecification_IsBasedOnSpecificationId
     id
     identifier
-    includingAgreementBaseAgreementBaseKey
-    isBasedOnSpecificationSpecificationKey
     name
     StructuralComponent_IncludingAgreementBaseId
     typeName

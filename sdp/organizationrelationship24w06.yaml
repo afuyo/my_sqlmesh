@@ -8,10 +8,8 @@ spec:
   OrganizationRelationship
   {
     ChildOrganization_ChildId
-    childRoleKey
     id
     ParentOrganization_ParentId
-    parentRoleKey
     partyRoleRelationshipKey
     txMetaChange
     txMetaSource

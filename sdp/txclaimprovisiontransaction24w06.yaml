@@ -6,12 +6,10 @@ spec:
   gql: '
 {
   TxClaimProvisionTransaction(where: {txMetaSource: {_in: ["GWNO", "GWDK"]}}) {
-    authorizingAgreementComponentAgreementBaseKey
     basicDataCompleteCode
     claimBaseKey
     claimBaseKind
     claimComponentKind
-    comprisedClaimComponentClaimBaseKey
     creationDateTime
     creationDateTimeLocal
     effectivePeriodEnd
@@ -20,10 +18,7 @@ spec:
     effectivePeriodStartLocal
     id
     identifier
-    includingClaimClaimBaseKey
     informationModelObjectKind
-    replacingClaimBaseClaimBaseKey
-    resultingClaimClaimBaseKey
     txAccess
     txAmount
     txAmountCurrency

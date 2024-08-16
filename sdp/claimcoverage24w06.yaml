@@ -4,10 +4,9 @@ metadata:
   name: claimcoverage24w06
 spec:
   gql: '
-  {
+{
   ClaimCoverage(where: {txMetaSource: {_in: ["GWNO", "GWDK", "PMS"]}})
   {
-    authorizingAgreementComponentAgreementBaseKey
     claimBaseKey
     Claim_IncludingClaimId
     Coverage_AuthorizingAgreementComponentId
@@ -19,7 +18,6 @@ spec:
     effectivePeriodStartLocal
     id
     identifier
-    includingClaimClaimBaseKey
     txMetaChange
     txMetaSource
     txMetaSourceKey

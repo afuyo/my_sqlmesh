@@ -29,7 +29,6 @@ spec:
       claimActivityKind
       completedDateTime
       completedDateTimeLocal
-      coveringCoverageAgreementBaseKey
       creationDateTime
       creationDateTimeLocal
       description
@@ -45,17 +44,14 @@ spec:
       informationModelObjectKind
       issueMode
       name
-      performingPhysicalObjectPhysicalObjectKey
       plannedPeriodEnd
       plannedPeriodEndLocal
       plannedPeriodStart
       plannedPeriodStartLocal
       priority
-      producingAssessmentResultAssessmentResultKey
       reasonForEndingCode
       requestDateTime
       requestDateTimeLocal
-      subjectClaimBaseKey
       txAccess
       txGlobalTypeName
       txMetaAccessFilter

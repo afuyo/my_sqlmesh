@@ -8,12 +8,10 @@ spec:
     PartyRoleInAgreement
   {
     id
-    includingAgreementBaseAgreementBaseKey
     InsuranceAgreement_IncludingAgreementBaseId
     Party_PlayingPartyId
     partyRoleInAgreementKind
     partyRoleKind
-    playingPartyPartyKey
     roleKey
     roleKind
     typeName

@@ -13,7 +13,6 @@ spec:
     dateTimeLocal
     id
     lossOccurrenceKey
-    occurringPlacePlaceKey
     txMetaChange
     txMetaSource
     txMetaSourceKey

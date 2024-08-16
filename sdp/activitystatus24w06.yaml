@@ -4,7 +4,7 @@ metadata:
   name: activitystatus24w06
 spec:
   gql: ' 
-   {
+{
   ActivityStatus(where: {txMetaSource: {_in: ["GWDK","GWNO"]}}) {
     ActuarialAnalysis_OwningActivityId
     AdministrativeActivity_OwningActivityId
@@ -61,12 +61,6 @@ spec:
     id
     informationModelObjectKind
     name
-    owningActivityActivityKey
-    owningAgreementActivityActivityKey
-    owningDocumentActivityActivityKey
-    owningInspectionActivityKey
-    owningInvestigationActivityKey
-    owningMarketingCampaignActivityKey
     reason
     reasonCode
     statusKey
@@ -90,7 +84,6 @@ spec:
     typeName
   }
 }
-
- ' 
+' 
   mode: versioned
 

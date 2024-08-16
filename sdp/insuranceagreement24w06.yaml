@@ -4,7 +4,7 @@ metadata:
   name: insuranceagreement24w06
 spec:
   gql: '
-   {
+ {
   InsuranceAgreement(where: {txMetaSource: {_in : ["TOSCA","PMS"]}})
   {
     agreementBaseKey
@@ -13,8 +13,6 @@ spec:
     effectivePeriodStart
     id
     identifier
-    includingAgreementAgreementBaseKey
-    isBasedOnSpecificationSpecificationKey
     InsuranceAgreement_IncludingAgreementId
     name
     originalInceptionDateTime
@@ -28,7 +26,6 @@ spec:
     	PremiumProvisionSpecification_IsBasedOnSpecificationId
     	id
     	InsuranceAgreement_ProvidingAgreementBaseId
-    	isBasedOnSpecificationSpecificationKey
     	txMetaChange
     	txMetaSource
     	txMetaSourceKey
@@ -51,7 +48,6 @@ spec:
      typeName
      creationDateTime
      creationDateTimeLocal
-     identifiedObject
      identifier
      informationModelObjectKind
      txMetaAccessFilter

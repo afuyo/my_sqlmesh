@@ -11,13 +11,10 @@ spec:
     TxClaimProvisionTransaction_InvolvingClaimBaseId
     description
     id
-    involvingClaimBaseClaimBaseKey
-    namePartyNameKey
     PartyName_NameId
     Party_PlayingPartyId
     partyRoleInClaimKind
     partyRoleKind
-    playingPartyPartyKey
     roleKey
     roleKind
     txMetaChange

@@ -16,7 +16,6 @@ spec:
     creationDateTime
     creationDateTimeLocal
     id
-    identifiedObject
     identifier
     informationModelObjectKind
     txAccess

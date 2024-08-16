@@ -9,7 +9,6 @@ spec:
   {
     id
     txPrimaryKey
-    includingCategoryCategoryKey
     categoryMembershipKey
     Category_IncludingCategoryId
     ClaimActivity_CategorizedSubjectId

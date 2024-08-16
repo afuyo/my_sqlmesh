@@ -5,14 +5,13 @@ metadata:
   name: insuranceagreementstatus24w06
 spec:
   gql: '
-  {
+ {
   InsuranceAgreementStatus(where: {txMetaSource: {_in : ["TOSCA","PMS"]}})
   {
     code
     id
     InsuranceAgreement_OwningAgreementBaseId
     name
-    owningAgreementBaseAgreementBaseKey
     reason
     statusKey
     statusKind

@@ -12,7 +12,6 @@ spec:
     agreementBaseKey
     agreementBaseKind
     agreementComponentKind
-    includingAgreementBaseAgreementBaseKey
     informationModelObjectKind
     txAccess
     txMetaAccessFilter
