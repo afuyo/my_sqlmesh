@@ -25,7 +25,6 @@ spec:
     latitude
     txPrimaryKey
     txCoordinateX
-    identifiedPlacePlaceKey
     longitude
     TxLocationOfPropertyUnit_IdentifiedPlaceId
     TxProperty_IdentifiedPlaceId

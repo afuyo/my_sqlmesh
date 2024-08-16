@@ -21,7 +21,6 @@ spec:
     txPrimaryKey
     txGlobalTypeName
     unstructuredAddress
-    identifiedPlacePlaceKey
     Place_IdentifiedPlaceId
     number
     TxProperty_IdentifiedPlaceId

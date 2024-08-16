@@ -9,12 +9,9 @@ spec:
   {
     description
     GroupMembership_GroupId
-    groupPartyRoleRelationshipKey
     id
-    namePartyNameKey
     PartyName_NameId
     Party_PlayingPartyId
-    playingPartyPartyKey
     roleKey
     txMetaChange
     txMetaSource

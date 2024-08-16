@@ -4,14 +4,12 @@ metadata:
   name: structuralcomponent24w06
 spec:
   gql: '
-  {
+{
   StructuralComponent(where: {txMetaSource: {_in : ["TOSCA","PMS"]}})
   {
     agreementBaseKey
-    governingPlacePlaceKey
     id
     identifier
-    includingAgreementBaseAgreementBaseKey
     InsuranceAgreement_IncludingAgreementBaseId
     StructuralComponentSpecification_IsBasedOnSpecificationId
     typeName

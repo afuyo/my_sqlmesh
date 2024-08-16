@@ -41,27 +41,18 @@ spec:
     contactMethodKind
     creationDateTime
     creationDateTimeLocal
-    deliveryAddressAddressKey
     electronicContactKind
     id
-    identifiedContactMethodContactMethodKey
     informationModelObjectKind
     lastValidatedDateTime
     lastValidatedDateTimeLocal
-    meetingAddressAddressKey
     messagingContactKind
-    mmsiNumberAddressKey
     networkTypeCode
-    preferredPartyNamePartyNameKey
-    preferringPartyPartyKey
-    preferringPartyRoleRoleKey
     priorityLevel
     purpose
     purposeCode
     redListIndicator
     solicitableIndicator
-    telephoneNumberAddressKey
-    telexNumberAddressKey
     txAccess
     txGlobalTypeName
     txMetaAccessFilter
@@ -81,7 +72,6 @@ spec:
     txTypeCode
     typeCode
     typeName
-    uniformResourceLocatorAddressKey
     usageCode
     validationResultCode
     wruCode

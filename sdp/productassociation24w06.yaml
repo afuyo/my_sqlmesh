@@ -7,9 +7,7 @@ spec:
 {
   ProductAssociation(where: {txMetaSource: {_in : ["TOSCA","PMS"]}})
   {
-    associatedProductSpecificationBaseSpecificationKey
     id
-    includingProductSpecificationBaseSpecificationKey
     informationModelObjectKind
     productAssociationKey
     productAssociationKind

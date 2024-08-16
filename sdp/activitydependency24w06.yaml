@@ -94,8 +94,6 @@ spec:
     basicDataCompleteCode
     creationDateTime
     creationDateTimeLocal
-    dependentActivityActivityKey
-    fulfillingActivityActivityKey
     id
     informationModelObjectKind
     txAccess

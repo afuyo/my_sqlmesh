@@ -20,7 +20,6 @@ spec:
     accountingPeriodEndLocal
     accountingPeriodStart
     accountingPeriodStartLocal
-    definingPartyRoleRelationshipPartyRoleRelationshipKey
     foundationDateTime
     foundationDateTimeLocal
     id

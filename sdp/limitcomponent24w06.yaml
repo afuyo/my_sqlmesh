@@ -4,7 +4,7 @@ metadata:
   name: limitcomponent24w06
 spec:
   gql: '
-   {
+  {
   LimitComponent(where: {txMetaSource: {_in : ["TOSCA","PMS"]}})
   {
     agreementBaseKey
@@ -12,8 +12,6 @@ spec:
     description
     durationValue
     id
-    includingAgreementBaseAgreementBaseKey
-    isBasedOnSpecificationSpecificationKey
     maximumAmount
     maximumAmountCurrency
     name

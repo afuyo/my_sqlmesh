@@ -8,10 +8,8 @@ spec:
   ChildOrganization(where:{txMetaSource:{_in:["GWNO","GWDK"]}})
   {
     id
-    namePartyNameKey
     PartyName_NameId
     Party_PlayingPartyId
-    playingPartyPartyKey
     roleKey
     txMetaChange
     txMetaSource

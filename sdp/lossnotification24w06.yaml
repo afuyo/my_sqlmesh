@@ -12,7 +12,6 @@ spec:
     creationDateTimeLocal
     declarationDateTime
     declarationDateTimeLocal
-    describedLossOccurrenceLossOccurrenceKey
     id
     LossOccurrence_DescribedLossOccurrenceId
     method

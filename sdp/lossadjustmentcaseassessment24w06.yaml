@@ -18,7 +18,6 @@ spec:
     basicDataCompleteCode
     completedDateTime
     completedDateTimeLocal
-    coveringCoverageAgreementBaseKey
     creationDateTime
     creationDateTimeLocal
     description
@@ -36,14 +35,12 @@ spec:
     issueMode
     methodCode
     name
-    performingPhysicalObjectPhysicalObjectKey
     plannedPeriodEndLocal
     plannedPeriodEnd
     plannedPeriodStart
     plannedPeriodStartLocal
     priority
     reasonForEndingCode
-    producingAssessmentResultAssessmentResultKey
     requestDateTime
     requestDateTimeLocal
     txAccess

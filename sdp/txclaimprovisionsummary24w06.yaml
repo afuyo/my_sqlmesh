@@ -11,11 +11,9 @@ spec:
     Claim_IncludingClaimId
     ClaimCoverage_ComprisedClaimComponentId
     ClaimComponent_ComprisedClaimComponentId
-    comprisedClaimComponentClaimBaseKey
     creationDateTime
     creationDateTimeLocal
     id
-    includingClaimClaimBaseKey
     txTypeCode
     typeName
     txAmount

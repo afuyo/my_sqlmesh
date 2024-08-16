@@ -19,7 +19,6 @@ spec:
     AssignedIdentifier_IdentifyingAssignedIdentifierId
     ConstructionActivity_UsingActivityId
     identifier
-    includingPhysicalObjectPhysicalObjectKey
     manufacturedDateTime
     name
     StructureStatus_StatusId
@@ -29,7 +28,6 @@ spec:
     buildingKind
     txAccess
     txMetaSourceKey
-    statusStatusKey
     txPrimaryKey
     txMetaSourceEventTimeLocal
     txMetaStartEventTimeLocal
