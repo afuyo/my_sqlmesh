@@ -7,6 +7,6 @@ partyroleinagreement,"txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','
 partyroleinclaim,"txmetasource in ('GWNO','GWDK','PMS')",Y,"[id,kafka_partition]",,
 group,"id like 'SUCCESSFACTOR%'",Y,"[id,kafka_partition]",,
 groupmember,"txmetasource in ('SUCCESSFACTOR') ",Y,"[id,kafka_partition]",,
-partyname,"txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR', 'PMS', 'KN', 'GWNO', 'GWDK')",N,"[id,kafka_partition]",,
+partyname,"txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR', 'PMS', 'KN', 'GWNO', 'GWDK') and id not in ('CVR.Enhedsnummer:4006202323','CVR.Enhedsnummer:4000481588','CVR.Enhedsnummer:4003972035','CVR.Enhedsnummer:4003934505','CVR.Enhedsnummer:4006188261','CVR.Enhedsnummer:4006450744')",Y,"[id,kafka_partition]",,
 party,"txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR', 'PMS', 'KN', 'GWNO', 'GWDK')  and id not in ('CVR.Enhedsnummer:4003799093','CVR.Enhedsnummer:4000506855','CVR.Enhedsnummer:4000667776','CVR.Enhedsnummer:4003989495') ",Y,"[id,kafka_partition]",,
 partyroleinactivity,,Y,"[id,kafka_partition]",,

@@ -1,2 +1,3 @@
 model_name,yaml_path,integrated_model_directory,domain
 seller,seller.yml,models/sales/,sales
+jt_product_premium,jt_product_premium.yml,models/sales/,sales
