@@ -130,7 +130,7 @@ spec:
         - raw.perun.ui-qualtrics-deduplicated-tms-se-private-trygghansa-v2-prod
 
 
-      subscriptionVersion: "2417"
+      subscriptionVersion: "2435"
       fromSubscription:
         # agreement
         - name: coverage24w06
