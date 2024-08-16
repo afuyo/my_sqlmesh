@@ -268,62 +268,6 @@
     activitydependency_invocation_id: VARCHAR
     activitydependency_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
-- name: enr_partyname
-  schema: party
-  columns:
-    partyname_id: VARCHAR
-    partyname_description: VARCHAR
-    partyname_fullname: VARCHAR
-    partyname_givenname: VARCHAR
-    partyname_middlename: VARCHAR
-    partyname_ownerpartykey: VARCHAR
-    partyname_partynamekey: VARCHAR
-    partyname_partynamekind: VARCHAR
-    partyname_surname: VARCHAR
-    partyname_txmetachange: VARCHAR
-    partyname_txmetaloadtime: TIMESTAMP(6)
-    partyname_txmetasource: VARCHAR
-    partyname_txmetasourceeventtime: VARCHAR
-    partyname_txmetasourcekey: VARCHAR
-    partyname_txmetastarteventtime: VARCHAR
-    partyname_txprimarykey: VARCHAR
-    partyname_party_ownerid: VARCHAR
-    partyname_organizationunit_ownerid: VARCHAR
-    partyname_person_ownerid: VARCHAR
-    partyname_meta_load_dts: TIMESTAMP(6)
-    partyname_invocation_id: VARCHAR
-    partyname_invocation_ts: TIMESTAMP(6)
-    meta_load_dts: TIMESTAMP(6)
-- name: enr_txagreementidentifier
-  schema: agreement
-  columns:
-    txagreementidentifier_id: VARCHAR
-    txagreementidentifier_assignedidentifierkey: VARCHAR
-    txagreementidentifier_assignedidentifierkind: VARCHAR
-    txagreementidentifier_assignorcode: VARCHAR
-    txagreementidentifier_creationdatetime: VARCHAR
-    txagreementidentifier_creationdatetimelocal: TIMESTAMP(6)
-    txagreementidentifier_identifiedobject: VARCHAR
-    txagreementidentifier_identifier: VARCHAR
-    txagreementidentifier_informationmodelobjectkind: VARCHAR
-    txagreementidentifier_txaccess: VARCHAR
-    txagreementidentifier_txglobaltypename: VARCHAR
-    txagreementidentifier_txmetaaccessfilter: VARCHAR
-    txagreementidentifier_txmetachange: VARCHAR
-    txagreementidentifier_txmetacorrection: VARCHAR
-    txagreementidentifier_txmetaloadtime: TIMESTAMP(6)
-    txagreementidentifier_txmetasource: VARCHAR
-    txagreementidentifier_txmetasourceeventtime: VARCHAR
-    txagreementidentifier_txmetasourceeventtimelocal: TIMESTAMP(6)
-    txagreementidentifier_txmetasourcekey: VARCHAR
-    txagreementidentifier_txmetastarteventtime: VARCHAR
-    txagreementidentifier_txprimarykey: VARCHAR
-    txagreementidentifier_typename: VARCHAR
-    txagreementidentifier_insuranceagreement_identifiedobjectid: VARCHAR
-    txagreementidentifier_meta_load_dts: TIMESTAMP(6)
-    txagreementidentifier_invocation_id: VARCHAR
-    txagreementidentifier_invocation_ts: TIMESTAMP(6)
-    meta_load_dts: TIMESTAMP(6)
 - name: enr_document
   schema: claim
   columns:
@@ -410,55 +354,6 @@
     lossoccurrence_invocation_id: VARCHAR
     lossoccurrence_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
-- name: enr_goal
-  schema: claim
-  columns:
-    goal_id: VARCHAR
-    goal_basicdatacompletecode: VARCHAR
-    goal_creationdatetime: VARCHAR
-    goal_creationdatetimelocal: TIMESTAMP(6)
-    goal_description: VARCHAR
-    goal_fulfillmentpercentage: DOUBLE
-    goal_goalkey: VARCHAR
-    goal_informationmodelobjectkind: VARCHAR
-    goal_name: VARCHAR
-    goal_owningactivityactivitykey: VARCHAR
-    goal_quantity: DOUBLE
-    goal_targetqualification: VARCHAR
-    goal_targettimeperiodend: VARCHAR
-    goal_targettimeperiodendlocal: TIMESTAMP(6)
-    goal_targettimeperiodstart: VARCHAR
-    goal_targettimeperiodstartlocal: TIMESTAMP(6)
-    goal_txaccess: VARCHAR
-    goal_txglobaltypename: VARCHAR
-    goal_txmetaaccessfilter: VARCHAR
-    goal_txmetacapturetime: VARCHAR
-    goal_txmetacapturetimelocal: TIMESTAMP(6)
-    goal_txmetachange: VARCHAR
-    goal_txmetacorrection: VARCHAR
-    goal_txmetaloadtime: TIMESTAMP(6)
-    goal_txmetasource: VARCHAR
-    goal_txmetasourceeventtime: VARCHAR
-    goal_txmetasourceeventtimelocal: TIMESTAMP(6)
-    goal_txmetasourcekey: VARCHAR
-    goal_txmetastarteventtime: VARCHAR
-    goal_txmetastarteventtimelocal: TIMESTAMP(6)
-    goal_txprimarykey: VARCHAR
-    goal_txtypecode: VARCHAR
-    goal_typename: VARCHAR
-    goal_goal_parentgoalid: VARCHAR
-    goal_customeractivity_owningactivityid: VARCHAR
-    goal_employmentactivity_owningactivityid: VARCHAR
-    goal_marketingcampaign_owningactivityid: VARCHAR
-    goal_claimactivity_owningactivityid: VARCHAR
-    goal_customeractivity_supportingactivityid: VARCHAR
-    goal_employmentactivity_supportingactivityid: VARCHAR
-    goal_marketingcampaign_supportingactivityid: VARCHAR
-    goal_claimactivity_supportingactivityid: VARCHAR
-    goal_meta_load_dts: TIMESTAMP(6)
-    goal_invocation_id: VARCHAR
-    goal_invocation_ts: TIMESTAMP(6)
-    meta_load_dts: TIMESTAMP(6)
 - name: enr_lossadjustmentcaseassessment
   schema: claim
   columns:
@@ -529,6 +424,55 @@
     lossadjustmentcaseassessment_invocation_id: VARCHAR
     lossadjustmentcaseassessment_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
+- name: enr_goal
+  schema: claim
+  columns:
+    goal_id: VARCHAR
+    goal_basicdatacompletecode: VARCHAR
+    goal_creationdatetime: VARCHAR
+    goal_creationdatetimelocal: TIMESTAMP(6)
+    goal_description: VARCHAR
+    goal_fulfillmentpercentage: DOUBLE
+    goal_goalkey: VARCHAR
+    goal_informationmodelobjectkind: VARCHAR
+    goal_name: VARCHAR
+    goal_owningactivityactivitykey: VARCHAR
+    goal_quantity: DOUBLE
+    goal_targetqualification: VARCHAR
+    goal_targettimeperiodend: VARCHAR
+    goal_targettimeperiodendlocal: TIMESTAMP(6)
+    goal_targettimeperiodstart: VARCHAR
+    goal_targettimeperiodstartlocal: TIMESTAMP(6)
+    goal_txaccess: VARCHAR
+    goal_txglobaltypename: VARCHAR
+    goal_txmetaaccessfilter: VARCHAR
+    goal_txmetacapturetime: VARCHAR
+    goal_txmetacapturetimelocal: TIMESTAMP(6)
+    goal_txmetachange: VARCHAR
+    goal_txmetacorrection: VARCHAR
+    goal_txmetaloadtime: TIMESTAMP(6)
+    goal_txmetasource: VARCHAR
+    goal_txmetasourceeventtime: VARCHAR
+    goal_txmetasourceeventtimelocal: TIMESTAMP(6)
+    goal_txmetasourcekey: VARCHAR
+    goal_txmetastarteventtime: VARCHAR
+    goal_txmetastarteventtimelocal: TIMESTAMP(6)
+    goal_txprimarykey: VARCHAR
+    goal_txtypecode: VARCHAR
+    goal_typename: VARCHAR
+    goal_goal_parentgoalid: VARCHAR
+    goal_customeractivity_owningactivityid: VARCHAR
+    goal_employmentactivity_owningactivityid: VARCHAR
+    goal_marketingcampaign_owningactivityid: VARCHAR
+    goal_claimactivity_owningactivityid: VARCHAR
+    goal_customeractivity_supportingactivityid: VARCHAR
+    goal_employmentactivity_supportingactivityid: VARCHAR
+    goal_marketingcampaign_supportingactivityid: VARCHAR
+    goal_claimactivity_supportingactivityid: VARCHAR
+    goal_meta_load_dts: TIMESTAMP(6)
+    goal_invocation_id: VARCHAR
+    goal_invocation_ts: TIMESTAMP(6)
+    meta_load_dts: TIMESTAMP(6)
 - name: enr_group
   schema: party
   columns:
@@ -548,26 +492,6 @@
     group_meta_load_dts: TIMESTAMP(6)
     group_invocation_id: VARCHAR
     group_invocation_ts: TIMESTAMP(6)
-    meta_load_dts: TIMESTAMP(6)
-- name: enr_assignedidentifier
-  schema: party
-  columns:
-    assignedidentifier_id: VARCHAR
-    assignedidentifier_assignedidentifierkey: VARCHAR
-    assignedidentifier_assignorcode: VARCHAR
-    assignedidentifier_identifier: VARCHAR
-    assignedidentifier_txmetachange: VARCHAR
-    assignedidentifier_txmetaloadtime: TIMESTAMP(6)
-    assignedidentifier_txmetasource: VARCHAR
-    assignedidentifier_txmetasourceeventtime: VARCHAR
-    assignedidentifier_txmetasourcekey: VARCHAR
-    assignedidentifier_txmetastarteventtime: VARCHAR
-    assignedidentifier_txprimarykey: VARCHAR
-    assignedidentifier_typename: VARCHAR
-    assignedidentifier_party_identifiedobjectid: VARCHAR
-    assignedidentifier_meta_load_dts: TIMESTAMP(6)
-    assignedidentifier_invocation_id: VARCHAR
-    assignedidentifier_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_productspecification
   schema: agreement
@@ -683,6 +607,32 @@
     txfreetext_meta_load_dts: TIMESTAMP(6)
     txfreetext_invocation_id: VARCHAR
     txfreetext_invocation_ts: TIMESTAMP(6)
+    meta_load_dts: TIMESTAMP(6)
+- name: enr_partyname
+  schema: party__94_filter_same_id_records
+  columns:
+    partyname_id: VARCHAR
+    partyname_description: VARCHAR
+    partyname_fullname: VARCHAR
+    partyname_givenname: VARCHAR
+    partyname_middlename: VARCHAR
+    partyname_ownerpartykey: VARCHAR
+    partyname_partynamekey: VARCHAR
+    partyname_partynamekind: VARCHAR
+    partyname_surname: VARCHAR
+    partyname_txmetachange: VARCHAR
+    partyname_txmetaloadtime: TIMESTAMP(6)
+    partyname_txmetasource: VARCHAR
+    partyname_txmetasourceeventtime: VARCHAR
+    partyname_txmetasourcekey: VARCHAR
+    partyname_txmetastarteventtime: VARCHAR
+    partyname_txprimarykey: VARCHAR
+    partyname_party_ownerid: VARCHAR
+    partyname_organizationunit_ownerid: VARCHAR
+    partyname_person_ownerid: VARCHAR
+    partyname_meta_load_dts: TIMESTAMP(6)
+    partyname_invocation_id: VARCHAR
+    partyname_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_claim
   schema: claim
@@ -903,28 +853,6 @@
     groupmember_invocation_id: VARCHAR
     groupmember_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
-- name: enr_coveragespecification
-  schema: agreement
-  columns:
-    coveragespecification_id: VARCHAR
-    coveragespecification_description: VARCHAR
-    coveragespecification_name: VARCHAR
-    coveragespecification_productcode: VARCHAR
-    coveragespecification_shortname: VARCHAR
-    coveragespecification_specificationkey: VARCHAR
-    coveragespecification_txmetachange: VARCHAR
-    coveragespecification_txmetaloadtime: TIMESTAMP(6)
-    coveragespecification_txmetasource: VARCHAR
-    coveragespecification_txmetasourceeventtime: VARCHAR
-    coveragespecification_txmetasourcekey: VARCHAR
-    coveragespecification_txmetastarteventtime: VARCHAR
-    coveragespecification_txprimarykey: VARCHAR
-    coveragespecification_typecode: VARCHAR
-    coveragespecification_typename: VARCHAR
-    coveragespecification_meta_load_dts: TIMESTAMP(6)
-    coveragespecification_invocation_id: VARCHAR
-    coveragespecification_invocation_ts: TIMESTAMP(6)
-    meta_load_dts: TIMESTAMP(6)
 - name: enr_structuralcomponent
   schema: agreement
   columns:
@@ -946,6 +874,28 @@
     structuralcomponent_meta_load_dts: TIMESTAMP(6)
     structuralcomponent_invocation_id: VARCHAR
     structuralcomponent_invocation_ts: TIMESTAMP(6)
+    meta_load_dts: TIMESTAMP(6)
+- name: enr_coveragespecification
+  schema: agreement
+  columns:
+    coveragespecification_id: VARCHAR
+    coveragespecification_description: VARCHAR
+    coveragespecification_name: VARCHAR
+    coveragespecification_productcode: VARCHAR
+    coveragespecification_shortname: VARCHAR
+    coveragespecification_specificationkey: VARCHAR
+    coveragespecification_txmetachange: VARCHAR
+    coveragespecification_txmetaloadtime: TIMESTAMP(6)
+    coveragespecification_txmetasource: VARCHAR
+    coveragespecification_txmetasourceeventtime: VARCHAR
+    coveragespecification_txmetasourcekey: VARCHAR
+    coveragespecification_txmetastarteventtime: VARCHAR
+    coveragespecification_txprimarykey: VARCHAR
+    coveragespecification_typecode: VARCHAR
+    coveragespecification_typename: VARCHAR
+    coveragespecification_meta_load_dts: TIMESTAMP(6)
+    coveragespecification_invocation_id: VARCHAR
+    coveragespecification_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_party
   schema: party
@@ -1247,6 +1197,29 @@
     insuranceagreementstatus_meta_load_dts: TIMESTAMP(6)
     insuranceagreementstatus_invocation_id: VARCHAR
     insuranceagreementstatus_invocation_ts: TIMESTAMP(6)
+    meta_load_dts: TIMESTAMP(6)
+- name: enr_premium
+  schema: agreement__94_filter_same_id_records
+  columns:
+    premium_id: VARCHAR
+    premium_amount: DOUBLE
+    premium_amountcurrency: VARCHAR
+    premium_financialprovisionkey: VARCHAR
+    premium_isbasedonspecificationspecificationkey: VARCHAR
+    premium_txmetachange: VARCHAR
+    premium_txmetaloadtime: TIMESTAMP(6)
+    premium_txmetasource: VARCHAR
+    premium_txmetasourcekey: VARCHAR
+    premium_txmetastarteventtime: VARCHAR
+    premium_txprimarykey: VARCHAR
+    premium_txtypecode: VARCHAR
+    premium_typename: VARCHAR
+    premium_premiumprovisionspecification_isbasedonspecificationid: VARCHAR
+    premium_coverage_providingagreementbaseid: VARCHAR
+    premium_insuranceagreement_providingagreementbaseid: VARCHAR
+    premium_meta_load_dts: TIMESTAMP(6)
+    premium_invocation_id: VARCHAR
+    premium_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: enr_txclaimprovisiontransaction
   schema: claim
