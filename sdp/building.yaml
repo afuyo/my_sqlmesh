@@ -1,7 +1,7 @@
 apiVersion: subscription.tryg.com/v1alpha1
 kind: T360Subscription
 metadata:
-  name: building24w06
+  name: building
 spec:
   gql: '
 

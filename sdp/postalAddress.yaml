@@ -13,11 +13,9 @@ spec:
     txMetaSource
     id
     txMetaChange
-    postalStreetAddressAddressKey
     txMetaSourceKey
     txPrimaryKey
     unstructuredAddress
-    identifiedPlacePlaceKey
     txKVHX
     CountrySubdivision_PostalCountrySubdivisionId
     Place_IdentifiedPlaceId
@@ -28,13 +26,10 @@ spec:
     txMetaStartEventTimeLocal
     txMetaSourceEventTimeLocal
     floorNumber
-    postalPostCodePlaceKey
     txMetaSourceEventTime
     txMetaStartEventTime
-    postalCountryPlaceKey
     txEntrance
     unitNumber
-    postalCountrySubdivisionPlaceKey
     StreetAddress_PostalStreetAddressId
     txMetaLoadTime  
   }

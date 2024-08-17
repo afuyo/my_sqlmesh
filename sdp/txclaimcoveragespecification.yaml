@@ -1,0 +1,25 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: txclaimcoveragespecification
+spec:
+  gql: '
+{
+  TxClaimCoverageSpecification(where: {txMetaSource: {_in: ["GWNO", "GWDK", "PMS"]}})
+  {
+    description
+    id
+    specificationKey
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaSourceEventTime
+    txMetaLoadTime
+    txPrimaryKey
+    txTypeCode
+    typeName
+  }
+}
+  '
+  mode: versioned

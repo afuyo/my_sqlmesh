@@ -1,0 +1,26 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: structuralcomponent
+spec:
+  gql: '
+{
+  StructuralComponent(where: {txMetaSource: {_in : ["TOSCA","PMS"]}})
+  {
+    agreementBaseKey
+    id
+    identifier
+    InsuranceAgreement_IncludingAgreementBaseId
+    StructuralComponentSpecification_IsBasedOnSpecificationId
+    typeName
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaLoadTime
+    txPrimaryKey
+    txTypeCode
+  }
+}
+  '
+  mode: versioned
