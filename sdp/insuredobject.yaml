@@ -1,7 +1,7 @@
 apiVersion: subscription.tryg.com/v1alpha1
 kind: T360Subscription
 metadata:
-  name: insured-object24w06
+  name: insured-object
 spec:
   mode: versioned
   gql: '

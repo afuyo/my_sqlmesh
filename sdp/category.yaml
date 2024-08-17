@@ -1,0 +1,26 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: category
+spec:
+  gql: '
+{
+  Category(where: {txMetaSource: {_in: ["GWNO", "GWDK", "PMS"]}})
+  {
+    categoryKey
+    description
+    id
+    name
+    typeName
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaSourceEventTime
+    txMetaLoadTime
+    txPrimaryKey
+    txTypeCode
+  }
+}
+  '
+  mode: versioned

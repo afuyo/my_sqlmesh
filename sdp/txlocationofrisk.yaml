@@ -1,7 +1,7 @@
 apiVersion: subscription.tryg.com/v1alpha1
 kind: T360Subscription
 metadata:
-  name: tx-location-of-risk24w06
+  name: tx-location-of-risk
 spec:
   mode: versioned
   gql: '
