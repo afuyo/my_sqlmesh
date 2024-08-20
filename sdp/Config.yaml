@@ -226,7 +226,7 @@ spec:
     minMemory: 1200Gi
   unstableFlinkConfig:
     jobMemory: 5Gi
-    taskMemory: 84Gi
+    taskMemory: 100Gi
     parallelism: 2
 
   database:
