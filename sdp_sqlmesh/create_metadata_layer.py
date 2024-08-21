@@ -56,13 +56,19 @@ conn = trino.dbapi.connect(
 )
 
 # Execute the query
+# query = """
+# SELECT table_catalog, table_schema, table_name, column_name, data_type
+# FROM iceberg.information_schema.columns
+# WHERE table_schema <> 'sdp' AND table_name like ('enr_%')
+
+# """
+# Execute this query when switching plans, for example when moving from w17 to w35.
+# As long as we use <table_name>_<column_name> relying on dbo is fine.
 query = """
 SELECT table_catalog, table_schema, table_name, column_name, data_type
 FROM iceberg.information_schema.columns
-WHERE table_schema <> 'sdp' AND table_name like ('enr_%')
-
+WHERE table_schema = 'dbo'
 """
-
 cur = conn.cursor()
 cur.execute(query)
 rows = cur.fetchall()
