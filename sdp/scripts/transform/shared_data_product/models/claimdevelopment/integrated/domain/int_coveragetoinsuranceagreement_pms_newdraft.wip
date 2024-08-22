@@ -1,0 +1,98 @@
+{{
+  config(
+    materialized = 'table',
+    )
+}}
+
+with enr_coverage as (
+    select
+    *
+    from {{ ref('enr_coverage') }}
+    where coverage_txmetasource = 'PMS'
+    and coverage_txmetachange != 'Delete'
+
+), enr_structuralcomponent_object as (
+    select
+    structuralcomponent_id,
+    structuralcomponent_identifier,
+    structuralcomponent_txmetachange,
+    structuralcomponent_txmetasource,
+    structuralcomponent_typename,
+    structuralcomponent_structuralComponent_includingagreementbaseid
+    from {{ ref('enr_structuralcomponent') }}
+    where structuralcomponent_typename = 'OBJECT'
+    and structuralcomponent_txmetasource = 'PMS'
+    and structuralcomponent_txmetachange != 'Delete'
+
+), enr_structuralcomponent_productagreementlocation as (
+    select
+    structuralcomponent_id,
+    structuralcomponent_identifier,
+    structuralcomponent_txmetachange,
+    structuralcomponent_txmetasource,
+    structuralcomponent_typename,
+    structuralcomponent_insuranceagreement_includingagreementbaseid
+    from {{ ref('enr_structuralcomponent') }}
+    where structuralcomponent_typename = 'PRODUCT AGREEMENT LOCATION'
+    and structuralcomponent_txmetasource = 'PMS'
+    and structuralcomponent_txmetachange != 'Delete'
+
+), enr_insuranceagreement_productagreement as (
+    select
+    insuranceagreement_effectiveperiodend,
+    insuranceagreement_effectiveperiodstart,
+    insuranceagreement_id,
+    insuranceagreement_identifier,
+    insuranceagreement_insuranceagreement_includingagreementid,
+    insuranceagreement_name,
+    insuranceagreement_productspecification_isbasedonspecificationid,
+    insuranceagreement_txchange,
+    insuranceagreement_txsource,
+    insuranceagreement_typename,
+    insuranceagreement_version
+    from {{ ref('enr_identifier_insuranceagreement') }}
+    where insuranceagreement_typename = 'PRODUCT AGREEMENT'
+    and insuranceagreement_txsource = 'PMS'
+    and insuranceagreement_txchange != 'Delete'
+
+), enr_insuranceagreement_versionedagreement as (
+    select
+    insuranceagreement_effectiveperiodend,
+    insuranceagreement_effectiveperiodstart,
+    insuranceagreement_id,
+    insuranceagreement_identifier,
+    insuranceagreement_name,
+    insuranceagreement_txchange,
+    insuranceagreement_txsource,
+    insuranceagreement_typename,
+    insuranceagreement_version
+    from {{ ref('enr_identifier_insuranceagreement') }}
+    where insuranceagreement_typename = 'Versioned Agreement'
+    and insuranceagreement_txsource = 'PMS'
+    and insuranceagreement_txchange != 'Delete'
+
+), coveragetoinsuranceagreement (
+    select *
+    from
+    enr_coverage
+    left join
+    enr_structuralcomponent_object
+    on
+    left join
+    enr_structuralcomponent_productagreementlocation
+    on
+    left join
+    enr_insuranceagreement_productagreement
+    on
+    left join
+    enr_insuranceagreement_versionedagreement
+    on
+
+
+
+
+
+
+)
+
+select * from final

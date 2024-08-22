@@ -37,8 +37,7 @@ with sc_objectproductagreementlocation as (
     object_identifier,
     product_agreement_location_id,
     product_agreement_location_identifier,
-    coverage_includingagreementbaseagreementbasekey,
-    structuralcomponent_includingagreementbaseagreementbasekey
+    coverage_structuralcomponent_includingagreementbaseid
     from
     coverage
     left join
@@ -46,7 +45,7 @@ with sc_objectproductagreementlocation as (
     on coverage.coverage_coveragespecification_isbasedonspecificationid = coveragespecification.coveragespecification_id
     left join
     sc_objectproductagreementlocation
-    on coverage.coverage_includingagreementbaseagreementbasekey = sc_objectproductagreementlocation.object_id
+    on coverage.coverage_structuralcomponent_includingagreementbaseid = sc_objectproductagreementlocation.object_id
 )
 
 select * from final
