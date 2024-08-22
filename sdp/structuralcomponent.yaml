@@ -12,6 +12,7 @@ spec:
     identifier
     InsuranceAgreement_IncludingAgreementBaseId
     StructuralComponentSpecification_IsBasedOnSpecificationId
+    StructuralComponent_IncludingAgreementBaseId
     typeName
     txMetaChange
     txMetaSource

@@ -53,7 +53,7 @@ with coverage as (
     coverage
     left join
     insuranceagreement
-    on coverage.structuralcomponent_includingagreementbaseagreementbasekey = insuranceagreement.product_insuranceagreement_id
+    on coverage.coverage_structuralcomponent_includingagreementbaseid = insuranceagreement.product_insuranceagreement_id
     left join
     insuranceagreementrole_owner
     on insuranceagreement.versioned_insuranceagreement_id = insuranceagreementrole_owner.insuranceagreement_id

@@ -11,7 +11,7 @@ with sc_object as (
     structuralcomponent_txmetachange object_txmetachange,
     structuralcomponent_txmetasource object_txmetasource,
     structuralcomponent_typename object_typename,
-    structuralcomponent_includingagreementbaseagreementbasekey object_includingagreementbaseagreementbasekey
+    structuralcomponent_structuralComponent_includingagreementbaseid object_structuralcomponent_includingagreementbaseid
     from {{ ref('enr_structuralcomponent') }}
     where structuralcomponent_typename = 'OBJECT'
     and structuralcomponent_txmetasource = 'PMS'
