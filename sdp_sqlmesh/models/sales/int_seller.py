@@ -54,7 +54,7 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
         .from_("enr_partyroleinagreement")
         .join(
             "enr_group",
-            on="enr_partyroleinagreement.partyroleinagreement_playingpartypartykey = enr_group.group_party_isid",
+            on="enr_partyroleinagreement.partyroleinagreement_party_playingpartyid = enr_group.group_party_isid",
             join_type="LEFT",
         )
         .join(
