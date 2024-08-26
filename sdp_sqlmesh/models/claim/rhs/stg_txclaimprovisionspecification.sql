@@ -14,7 +14,7 @@ MODEL (
   partitioned_by DAY(meta_load_dts)
 );
 
-@DEF(filter_, NOT txmetasource IS NULL);
+@DEF(filter_, NOT txmetasource IS NULL AND 1 = 2);
 
 @DEF(column_, ARRAY[id, kafka_partition]);
 
