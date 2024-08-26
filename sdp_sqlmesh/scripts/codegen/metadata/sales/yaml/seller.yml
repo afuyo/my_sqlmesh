@@ -7,7 +7,7 @@ models:
         - to: enr_group
           type: left #inner, left, right, full
           join_on: #allows for multiple columns
-            - from_field: enr_partyroleinagreement.partyroleinagreement_playingpartypartykey
+            - from_field: enr_partyroleinagreement.partyroleinagreement_party_playingpartyid
               exp: '=' #optional; default '='; '=','<>'
               to_field: enr_group.group_party_isid
             #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
