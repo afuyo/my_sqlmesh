@@ -35,6 +35,9 @@ spec:
     txPrimaryKey
     txTypeCode
     typeName
+    Party_ReferencingObject {
+      id
+    }
   }
 }
 '
