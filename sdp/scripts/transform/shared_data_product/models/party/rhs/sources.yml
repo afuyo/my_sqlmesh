@@ -20,4 +20,9 @@ sources:
          quoting:
           identifier: true
        - name: groupmember
+       - name: company
+       - name: uniformresourcelocator
+       - name: telephonenumber
+       - name: txsocialsecuritynumber
+
 
