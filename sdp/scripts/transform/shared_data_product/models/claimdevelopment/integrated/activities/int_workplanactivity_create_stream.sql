@@ -55,11 +55,6 @@ with int_claimworkplan as (
     *
     from {{ ref('int_claimrole_assignedgroup') }}
 
-), int_hist_claimlevelamounts as (
-    select
-    *
-    from {{ ref('int_hist_claimlevelamounts') }}
-
 ), claims_with_claimcoverages as (
     select
     claim_id,

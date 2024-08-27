@@ -55,25 +55,13 @@ with int_claim_activity as (
 	group by 1,2
 
 ), first_close_activitiy_priority_order as (
-	/* 
-	If there are multiple potential trigger STP activities performed, they are sorted in prioritized order.
-		1 - Avslagsbrev
-		2 - Konklusjonsbrev
-		3 - Betaling
-		4 - Lukket
-	*/
+	-- If there are multiple potential trigger STP activities performed, they are sorted 
+	-- ascending based on their timestamps.
 	select 
 	claim_number,
 	close_activity,
 	close_ts,
-	rank() over (partition by claim_number order by 
-		case close_activity
-			when 'Avslagsbrev' then 1
-			when 'Konklusjonsbrev' then 2
-			when 'Betaling' then 3
-			when 'Lukket' then 4
-			else 9
-		end) as seq
+	rank() over (partition by claim_number order by close_ts, close_activity) as seq
 	from first_close_activity_options
 
 ), first_close_activity as (

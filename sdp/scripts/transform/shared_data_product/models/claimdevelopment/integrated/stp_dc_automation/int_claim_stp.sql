@@ -14,16 +14,10 @@ with int_claim_stp_assessment as (
     *
     from {{ ref('int_claim_automation_degree') }}    
 
-), int_claim_weighted_automation as (
-    select
-    *
-    from {{ ref('int_claim_weighted_automation') }}    
-
 ), int_claimlevelamounts as (
     select
     *
     from {{ ref('int_claimlevelamounts') }}    
-
 
 ), join_all as (
     select
@@ -49,9 +43,9 @@ with int_claim_stp_assessment as (
     int_claim_automation_degree.number_of_automated_activities,
     int_claim_automation_degree.total_number_of_activities,
     int_claim_automation_degree.automation_degree,
-    int_claim_weighted_automation.sum_automated_equivalent_duration_sec,
-    int_claim_weighted_automation.sum_manual_activity_duration_sec,
-    int_claim_weighted_automation.weighted_automation,
+    0 as sum_automated_equivalent_duration_sec,
+    0 as sum_manual_activity_duration_sec,
+    0 as weighted_automation,
     int_claimlevelamounts.subrogation_reserve,
     int_claimlevelamounts.subrogation_payment,
     int_claimlevelamounts.claim_reserve,
@@ -91,9 +85,6 @@ with int_claim_stp_assessment as (
     left join
     int_claim_automation_degree
     on stp.claim_number = int_claim_automation_degree.claim_number
-    left join
-    int_claim_weighted_automation
-    on stp.claim_number = int_claim_weighted_automation.claim_number
     left join
     int_claimlevelamounts
     on stp.claim_id = int_claimlevelamounts.txclaimprovisionsummary_claim_includingclaimid
