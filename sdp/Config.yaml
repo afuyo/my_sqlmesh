@@ -129,6 +129,29 @@ spec:
         - raw.perun.ui-qualtrics-deduplicated-tms-se-commercial-trygghansa-v2-prod
         - raw.perun.ui-qualtrics-deduplicated-tms-se-private-trygghansa-v2-prod
 
+      # t360meta (cost-exporter)
+        - cost-exporter.azure.reports
+        - cost-exporter.oracle.reports
+        - raw.loki.write-api.cost-exporter.avro.opencost.allocations
+        - raw.idis.write-api.cost-exporter.avro.opencost.allocations  
+
+      # t360meta (sd-factory) ...
+        - sd-factory.meta_oci_compartment
+        - sd-factory.tryg360_data_lineage
+        - sd-factory.tryg360_physical_model
+        - sd-factory.tryg360_logical_model
+        - sd-factory.tryg360_pii_sensitivity
+        - sd-factory.tryg360_source_names
+        - sd-factory.tool_tosca_translations
+        - sd-factory.tool_tosca2sas
+        
+      # t360meta (data-access, workspaces, bicompoents gitlab metadata) ...
+        - raw.loki.write-api.event-watcher.avro.access-control.tryg.com-v1-dataaccesses   
+        - raw.idis.write-api.event-watcher.avro.access-control.tryg.com-v1-dataaccesses  
+        - raw.loki.write-api.event-watcher.avro.access-control.tryg.com-v1-workspaces   
+        - raw.idis.write-api.event-watcher.avro.access-control.tryg.com-v1-workspaces
+        - raw.loki.write-api.event-watcher.avro.bi-factory.tryg.com-v1alpha1-bicomponents
+        - raw.idis.write-api.event-watcher.avro.bi-factory.tryg.com-v1alpha1-bicomponents
 
       subscriptionVersion: "2435"
       fromSubscription:
