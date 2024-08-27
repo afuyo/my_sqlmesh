@@ -73,12 +73,6 @@ with int_txclaimprovisiontransaction as (
     *
     from {{ ref('int_claimrole_assignedgroup') }}
 
-
-), int_hist_claimlevelamounts as (
-    select
-    *
-    from {{ ref('int_hist_claimlevelamounts') }}
-
 ), claims_with_claimcoverages as (
     select
     claim_id,
@@ -96,7 +90,7 @@ with int_txclaimprovisiontransaction as (
     int_txclaimprovisiontransaction.activity,
     int_txclaimprovisiontransaction.anonymous_claim_id,
     int_txclaimprovisiontransaction._source_eventtype,
-    coalesce(int_hist_claimlevelamounts.total_amount_balance, 0) as revenue_impact,
+    0 as revenue_impact,
     0 as activity_occurrence,
     int_txclaimprovisiontransaction.ts as activity_repeated_at,
     '{'||
@@ -158,12 +152,6 @@ with int_txclaimprovisiontransaction as (
     left join
     claimrole_assignedgroup
     on int_txclaimprovisiontransaction.claim_id = claimrole_assignedgroup.claim_id
-    left join
-    int_hist_claimlevelamounts
-    on int_txclaimprovisiontransaction.txclaimprovisiontransaction_claim_includingclaimid = int_hist_claimlevelamounts.txclaimprovisionsummary_claim_includingclaimid
-    and int_txclaimprovisiontransaction.ts >= int_hist_claimlevelamounts.meta_valid_from_dts
-    and int_txclaimprovisiontransaction.ts < coalesce(int_hist_claimlevelamounts.meta_valid_to_dts, TIMESTAMP '9999-12-31 00:00:00.000')
-
 
 ), final as (
     select * from prepare_stream_feature_json

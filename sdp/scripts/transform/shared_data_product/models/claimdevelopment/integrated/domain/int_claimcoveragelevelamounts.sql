@@ -12,8 +12,7 @@ with txclaimprovisionsummary as (
     and txclaimprovisionsummary_txmetachange != 'Delete'
 
 ), txclaimprovisionspecification as (
-    select
-    *
+    select distinct txclaimprovisionspecification_id, txclaimprovisionspecification_typename
     from {{ ref('enr_txclaimprovisionspecification') }}
 
 ), amounts as (

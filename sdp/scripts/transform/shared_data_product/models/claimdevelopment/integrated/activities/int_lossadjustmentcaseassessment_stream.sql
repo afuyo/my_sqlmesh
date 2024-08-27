@@ -74,11 +74,6 @@ with int_lossadjustmentcaseassessment as (
     *
     from {{ ref('int_claimrole_assignedgroup') }}
 
-), int_hist_claimlevelamounts as (
-    select
-    *
-    from {{ ref('int_hist_claimlevelamounts') }}
-
 ), claims_with_claimcoverages as (
     select
     claim_id,
@@ -96,7 +91,7 @@ with int_lossadjustmentcaseassessment as (
     int_lossadjustmentcaseassessment.activity,
     int_lossadjustmentcaseassessment.anonymous_claim_id,
     int_lossadjustmentcaseassessment._source_eventtype,
-    coalesce(int_hist_claimlevelamounts.total_amount_balance, 0) as revenue_impact,
+    0 as revenue_impact,
     0 as activity_occurrence,
     int_lossadjustmentcaseassessment.ts as activity_repeated_at,
     '{'||
@@ -164,12 +159,6 @@ with int_lossadjustmentcaseassessment as (
     left join
     claimrole_assignedgroup
     on int_lossadjustmentcaseassessment.claim_id = claimrole_assignedgroup.claim_id
-    left join
-    int_hist_claimlevelamounts
-    on int_lossadjustmentcaseassessment.lossadjustmentcaseassessment_claim_utilizingclaimbaseid = int_hist_claimlevelamounts.txclaimprovisionsummary_claim_includingclaimid
-    and int_lossadjustmentcaseassessment.ts >= int_hist_claimlevelamounts.meta_valid_from_dts
-    and int_lossadjustmentcaseassessment.ts < coalesce(int_hist_claimlevelamounts.meta_valid_to_dts, TIMESTAMP '9999-12-31 00:00:00.000')
-
 
 ), final as (
     select * from prepare_stream_feature_json
