@@ -51,6 +51,12 @@ with int_claim_activity as (
 			(activity in ('Konklusjonsbrev', 'Avslagsbrev', 'Lukket') and json_extract_scalar(feature_json, '$.activity_impact_level') = 'Claim')
 			or 
 			(activity = 'Betaling')
+			or
+			(activity = 'Kundekorrespondanse' 
+				and json_extract_scalar(feature_json, '$.line_of_business') in ('Personbil','Næringsbil')
+				and json_extract_scalar(feature_json, '$.loss_cause_name') in ('Eneuhell', 'Dyr')
+				and json_extract_scalar(feature_json, '$.claim_stplevel') = 'Awaiting Assessment (DBS)'
+			)
 		  )
 	group by 1,2
 

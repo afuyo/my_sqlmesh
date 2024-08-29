@@ -4,6 +4,7 @@ childorganization,,Y,"['id']",
 company,,Y,"['id']",
 contactmethod,,Y,"['id']",
 jt_assignedidentifier_party,,Y,"['assignedidentifier','party']","['assignedidentifier','party']"
+jt_party_txsocialsecuritynumber,,Y,"['party','txsocialsecuritynumber']","['party','txsocialsecuritynumber']"
 organizationrelationship,,Y,"['id']",
 partyroleinagreement,"txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR','PMS') ",Y,"['id']",
 partyroleinclaim,"txmetasource in ('GWNO','GWDK','PMS')",Y,"['id']",
