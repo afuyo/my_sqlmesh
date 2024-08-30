@@ -1,0 +1,31 @@
+MODEL (
+  name agreement.int_product_agreement_bridge_versioned_children_pms,
+  kind FULL
+);
+
+SELECT
+  non_versioned.insuranceagreement_id,
+  non_versioned.insuranceagreement_identifier,
+  non_versioned.insuranceagreement_version,
+  non_versioned.insuranceagreement_effectiveperiodstart,
+  non_versioned.insuranceagreement_effectiveperiodend,
+  non_versioned.insuranceagreement_insuranceagreement_includingagreementid,
+  non_versioned.insuranceagreement_id AS VERSIONED_insuranceagreement_id,
+  non_versioned.insuranceagreement_insuranceagreement_includingagreementid AS versioned_insuranceagreement_insuranceagreement_includingagreementid,
+  non_versioned.insuranceagreement_identifier AS VERSIONED_insuranceagreement_identifier,
+  non_versioned.insuranceagreement_version AS VERSIONED_insuranceagreement_version,
+  non_versioned.insuranceagreement_id AS non_versioned_insuranceagreement_id,
+  non_versioned.insuranceagreement_identifier AS non_versioned_insuranceagreement_identifier,
+  non_versioned.insuranceagreement_version AS non_versioned_insuranceagreement_version,
+  non_versioned.insuranceagreement_typename_parent,
+  VERSIONED_AGREEMENT_children.insuranceagreement_id AS versioned_children_insuranceagreement_id,
+  VERSIONED_AGREEMENT_children.insuranceagreement_identifier AS versioned_children_insuranceagreement_identifier,
+  VERSIONED_AGREEMENT_children.insuranceagreement_version AS versioned_children_insuranceagreement_version
+FROM iceberg.agreement.int_product_agreement_bridge_non_versioned_pms AS non_versioned
+LEFT OUTER JOIN iceberg.agreement.enr_insuranceagreement AS VERSIONED_AGREEMENT_children
+  ON (
+    VERSIONED_AGREEMENT_children.insuranceagreement_insuranceagreement_includingagreementid = non_versioned.non_versioned_insuranceagreement_id
+  )
+WHERE
+  VERSIONED_AGREEMENT_children.insuranceagreement_txmetachange <> 'Delete'
+  AND VERSIONED_AGREEMENT_children.insuranceagreement_txmetasource = 'PMS'
