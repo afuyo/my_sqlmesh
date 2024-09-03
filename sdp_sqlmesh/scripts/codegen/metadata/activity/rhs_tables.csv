@@ -1,0 +1,3 @@
+tab_name,predicate,dedup,column,unique_key,batch_size
+activitydependency,"txMetaSource = 'QUALTRICS'",Y,"[id,kafka_partition]",,
+txsurvey,"txMetaSource = 'QUALTRICS'",Y,"[id,kafka_partition]",,

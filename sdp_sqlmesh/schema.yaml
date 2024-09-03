@@ -435,6 +435,37 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+- name: '"iceberg"."dbo"."communicationcontentspecificationcomposition"'
+  columns:
+    id: VARCHAR
+    creationdatetime: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetasource: VARCHAR
+    typename: VARCHAR
+    questiontemplate_includedcommunicationcontentspecificationid: VARCHAR
+    questionnaire_includedcommunicationcontenttemplateid: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"iceberg"."dbo"."computer"'
+  columns:
+    id: VARCHAR
+    creationdatetime: VARCHAR
+    txbrowser: VARCHAR
+    txbrowserversion: VARCHAR
+    txglobaltypename: VARCHAR
+    txipaddress: VARCHAR
+    txmetasource: VARCHAR
+    txoperatingsystem: VARCHAR
+    txscreenresolution: VARCHAR
+    typename: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
 - name: '"iceberg"."dbo"."coverage"'
   columns:
     id: VARCHAR
@@ -477,6 +508,18 @@
     txmetastarteventtime: VARCHAR
     txprimarykey: VARCHAR
     typecode: VARCHAR
+    typename: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"iceberg"."dbo"."distributionchannel"'
+  columns:
+    id: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetasource: VARCHAR
+    txtypecode: VARCHAR
     typename: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
@@ -536,6 +579,61 @@
     claim_utilizingclaimbaseid: VARCHAR
     lossadjustmentcaseassessment_utilizingactivityid: VARCHAR
     txfreetext_includedcommunicationcontentid: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"iceberg"."dbo"."freetextanswer"'
+  columns:
+    id: VARCHAR
+    actualtimeperiodend: VARCHAR
+    actualtimeperiodstart: VARCHAR
+    basicdatacompletecode: VARCHAR
+    communicationcontentkey: VARCHAR
+    communicationcontentkind: VARCHAR
+    description: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    name: VARCHAR
+    txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourcekey: VARCHAR
+    txprimarykey: VARCHAR
+    typename: VARCHAR
+    txsurveyquestion_includingcommunicationcontentid: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"iceberg"."dbo"."globalpositionaddress"'
+  columns:
+    id: VARCHAR
+    addresskey: VARCHAR
+    coordinatesystemcode: VARCHAR
+    elevation: VARCHAR
+    latitude: VARCHAR
+    longitude: VARCHAR
+    txaccess: VARCHAR
+    txcoordinatesystemname: VARCHAR
+    txcoordinatex: VARCHAR
+    txcoordinatey: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetachange: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourcekey: VARCHAR
+    txprimarykey: VARCHAR
+    typename: VARCHAR
+    txcell_identifiedplaceid: VARCHAR
+    txlocationofpropertyunit_identifiedplaceid: VARCHAR
+    txpropertyaccess_identifiedplaceid: VARCHAR
+    txproperty_identifiedplaceid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -986,6 +1084,46 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+- name: '"iceberg"."dbo"."physicalobjectroleonplace"'
+  columns:
+    id: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetasource: VARCHAR
+    typename: VARCHAR
+    computer_playingphysicalobjectid: VARCHAR
+    txproperty_includingplaceid: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"iceberg"."dbo"."predefinedanswer"'
+  columns:
+    id: VARCHAR
+    basicdatacompletecode: VARCHAR
+    communicationcontentspecificationkind: VARCHAR
+    contentcode: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    specificationkey: VARCHAR
+    specificationkind: VARCHAR
+    statictextblockkind: VARCHAR
+    text: VARCHAR
+    title: VARCHAR
+    txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourcekey: VARCHAR
+    txprimarykey: VARCHAR
+    typename: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
 - name: '"iceberg"."dbo"."premium"'
   columns:
     id: VARCHAR
@@ -1053,6 +1191,47 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+- name: '"iceberg"."dbo"."questionnaire"'
+  columns:
+    id: VARCHAR
+    creationdatetime: VARCHAR
+    name: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetasource: VARCHAR
+    typename: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"iceberg"."dbo"."questiontemplate"'
+  columns:
+    id: VARCHAR
+    basicdatacompletecode: VARCHAR
+    communicationcontentspecificationkind: VARCHAR
+    contentcode: VARCHAR
+    creationdatetime: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    kindofelementname: VARCHAR
+    specificationkey: VARCHAR
+    specificationkind: VARCHAR
+    statictextblockkind: VARCHAR
+    text: VARCHAR
+    txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourcekey: VARCHAR
+    txprimarykey: VARCHAR
+    typename: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
 - name: '"iceberg"."dbo"."structuralcomponent"'
   columns:
     id: VARCHAR
@@ -1068,6 +1247,7 @@
     typename: VARCHAR
     insuranceagreement_includingagreementbaseid: VARCHAR
     structuralcomponentspecification_isbasedonspecificationid: VARCHAR
+    structuralcomponent_includingagreementbaseid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -1321,6 +1501,76 @@
     typename: VARCHAR
     unspecifiedcontentkind: VARCHAR
     document_includingdocumentid: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"iceberg"."dbo"."txproperty"'
+  columns:
+    id: VARCHAR
+    txmetasource: VARCHAR
+    typename: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"iceberg"."dbo"."txsurvey"'
+  columns:
+    id: VARCHAR
+    activityperiodstart: VARCHAR
+    description: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    name: VARCHAR
+    txaccess: VARCHAR
+    txdurationinseconds: DOUBLE
+    txfinishedindicator: BOOLEAN
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourcekey: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
+    txprimarykey: VARCHAR
+    txprogress: VARCHAR
+    txresponsestatus: VARCHAR
+    typename: VARCHAR
+    claim_utilizingclaimbaseid: VARCHAR
+    computer_usedphysicalobjectid: VARCHAR
+    distributionchannel_channelid: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"iceberg"."dbo"."txsurveyquestion"'
+  columns:
+    id: VARCHAR
+    actualtimeperiodend: VARCHAR
+    actualtimeperiodstart: VARCHAR
+    basicdatacompletecode: VARCHAR
+    communicationcontentkey: VARCHAR
+    communicationcontentkind: VARCHAR
+    creationdatetime: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    specifiedcontentkind: VARCHAR
+    txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourcekey: VARCHAR
+    txprimarykey: VARCHAR
+    typename: VARCHAR
+    predefinedanswer_isbasedonspecificationid: VARCHAR
+    questiontemplate_isbasedonspecificationid: VARCHAR
+    questionnaire_isbasedonspecificationid: VARCHAR
+    txsurvey_includedcommunicationcontentid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER

@@ -1,0 +1,3 @@
+tab_name,predicate,dedup,column,unique_key,batch_size
+txproperty,"txMetaSource = 'QUALTRICS'",Y,"[id,kafka_partition]",,
+globalpositionaddress,"txMetaSource = 'QUALTRICS'",Y,"[id,kafka_partition]",,
