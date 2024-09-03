@@ -104,20 +104,6 @@ We use prod for development as well via virtual data environment. Check [here](h
 
     by applying the plan through the merge request we strive towards secure collaboration, risk reduction but maximal autonomy. This was a subject of architectural decision record[ for details see ADR0001](https://gitlab.devops.prdroot.net/service/dwh/edh/factories/bi-factory-projects/shared-data-product/-/blob/master/shared_data_product/docs/adrs/0002-centralized-plan-execution-in-sqlmesh.md?ref_type=heads)
 
-#### add new data (kadl topics)
-
-to be filled, also maybe point to Tryg360 docs for steps?
-
-#### add raw data
-
-Below steps are required to consume raw data, if it already does not exists in our space.
-
-1. check raw data exists [here](https://cap-mirror-self-service.cap.tryg.net/)
-2. raise gitlab mirroring request, [sample](https://gitlab.devops.prdroot.net/service/dwh/edh/tryg360-universe/self-service-platform/workplace/-/issues/742)
-3. raise data access request, [instructions](https://docs.tryg360.net/platform/2.guides/2.how_to/2.request_data_access/index.html). merge request [sample](https://gitlab.devops.prdroot.net/service/dwh/edh/tryg360-universe/self-service-platform/workplace/-/merge_requests/513)
-4. edit `sdp/Config.yaml`
-5. redeploy bi factory
-
 ##### kafka ui
 
 In case need to check raw topics or schema, can see that using kafka ui.
