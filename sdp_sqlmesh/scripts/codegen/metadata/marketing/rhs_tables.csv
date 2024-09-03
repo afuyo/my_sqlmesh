@@ -1,0 +1,2 @@
+tab_name,predicate,dedup,column,unique_key,batch_size
+distributionchannel,"txMetaSource = 'QUALTRICS'",Y,"[id,kafka_partition]",,
