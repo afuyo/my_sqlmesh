@@ -107,6 +107,76 @@ spec:
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_severitytype
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_icdbodysystem
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_legacyclaimtype_ext
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_policytype
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-uat-cc-cc_vehicle
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_vehiclepolicystatus
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-uat-cc-ccx_vehicledamagepoint_sp
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-uat-cc-ccx_vehicleincidentassess_tco
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-uat-cc-cctl_vehicletype
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_deductiblestatus
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-uat-cc-cc_deductible
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-uat-cc-cctl_deductiblestatus
+        - raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-uat-pc-pctl_deductiblecauseofloss
+        - raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-uat-cc-cc_deductible
+        - raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-uat-pc-pctl_deductiblecalcmethod_ext
+        - raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-uat-cc-cctl_deductiblestatus
+        - raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-uat-pc-pctl_deductiblebasis
+        - raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-uat-pc-pctl_deductibletype
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_deductible
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_vehicledamagepoints_sp
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-ccx_vehicledamagepoint_sp
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-ccx_vehicleincidentassess_tco
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-ccx_fraudhistory_tco
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-ccx_fraudthresholdhistory_tco
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_customerprofitability_ext
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_orggroup
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_catastropheperil
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_policyperiod
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_periodpolicy
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_assessmentitem
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_policylocation
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_riskunit
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_transaction
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_transactionlineitem
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_transactionset
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_claimrpt
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_exposurerpt
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_check
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_contact
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_group
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_claiminfo
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_claimcontact
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_claimassoc
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_claiminassoc
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_checkpayee
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_checkrpt
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_catastrophecategory_tco
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_claimassoctype
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_claimstate
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_coveragetype
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_coveragesubtype
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_exposuretype
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_incident
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_linecategory
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_losscause
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_losscausereason_tco
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_losstype
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_stplevel_tco
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_stpstatus_tco
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_transaction
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_transactionlifecyclestate
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_transactionstatus
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_paymenttype
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_costcategory
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_costtype
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_currency
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_approvalstatus
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_transactionset
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_exposurestate
+
+
+
+
 
       # t360meta (cost-exporter)
         - cost-exporter.azure.reports
@@ -132,6 +202,14 @@ spec:
         - raw.loki.write-api.event-watcher.avro.bi-factory.tryg.com-v1alpha1-bicomponents
         - raw.idis.write-api.event-watcher.avro.bi-factory.tryg.com-v1alpha1-bicomponents
 
+      # Tosca
+        - raw.eir.tosca.v15.F229
+        - raw.eir.tosca.v15.F230
+        - raw.eir.tosca.v15.F231
+        - raw.eir.tosca.v15.F241
+        - raw.eir.tosca.v15.F242
+        - raw.eir.tosca.v15.F243
+
       subscriptionVersion: "2435"
       fromSubscription:
         # agreement
@@ -149,6 +227,7 @@ spec:
         - name: productspecification
         - name: txagreementadministrativeactivity
         - name: structuralcomponent
+        - name: structuralcomponentspecification
         #claim
         - name: activitydependency
         - name: activitystatus
@@ -157,6 +236,7 @@ spec:
         - name: claim
         - name: claimactivity
         - name: claimcoverage
+        - name: claimcoveragestatus
         - name: claimstatus
         - name: goal
         - name: lossnotification
@@ -206,6 +286,7 @@ spec:
         - name: agreement-status-change
         - name: insured-object
         - name: tx-location-of-risk
+        - name: tx-location-of-loss
         - name: tosca-indexation
         
         # Cross domain

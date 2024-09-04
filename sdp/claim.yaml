@@ -6,7 +6,7 @@ spec:
   gql: '
 {
 
-  Claim(where: {txMetaSource: {_in: ["GWNO", "GWDK", "PMS"]}})
+  Claim(where: {txMetaSource: {_in: ["GWNO", "GWDK", "PMS", "TOSCA"]}})
   {
     claimBaseKey
     creationDateTime
@@ -30,6 +30,7 @@ spec:
     txStpLevel
     txTypeCode
     typeName
+    InsuranceAgreement_ClaimedFinancialServicesAgreementid
   }
 }
 

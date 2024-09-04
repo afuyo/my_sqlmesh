@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
 {
-  CategoryMembership(where: {txMetaSource: {_in: ["GWNO", "GWDK", "PMS"]}})
+  CategoryMembership(where: {txMetaSource: {_in: ["GWNO", "GWDK", "PMS", "TOSCA"]}})
   {
     id
     txPrimaryKey

@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
 {
-  ClaimCoverage(where: {txMetaSource: {_in: ["GWNO", "GWDK", "PMS"]}})
+  ClaimCoverage(where: {txMetaSource: {_in: ["GWNO", "GWDK", "PMS", "TOSCA"]}})
   {
     claimBaseKey
     Claim_IncludingClaimId

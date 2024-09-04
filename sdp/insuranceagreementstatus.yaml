@@ -22,6 +22,15 @@ spec:
     txMetaStartEventTime
     txMetaLoadTime
     txPrimaryKey
+    typeName
+    creationDateTime
+    effectiveDateTime
+    reasonCode
+    txAccess
+    txGlobalTypeName
+    txTypeCode
+    
+    
   }
 }
   '
