@@ -52,6 +52,25 @@ spec:
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-ccx_tripgenericexpense_tco
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_address
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_catastrophe
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_history
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_transaction
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_transactionlineitem
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_subrogation
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_subrogationtype_tco
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_subrogationstatus
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_fulldenialreason
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_workcomp
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_document
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_note
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_injurydiagnosis
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_icdcode
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_partialdenialreason
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_fulldenialreason
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_compensabilitydecision
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_injurytype
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_severitytype
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_icdbodysystem
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_legacyclaimtype_ext
 
         # GWDK raw
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_claim
@@ -69,6 +88,25 @@ spec:
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-ccx_tripgenericexpense_tco
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_address
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_catastrophe
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_history
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_transaction
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_transactionlineitem
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_subrogation
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_subrogationtype_tco
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_subrogationstatus
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_fulldenialreason
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_workcomp
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_document
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_note
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_injurydiagnosis
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_icdcode
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_partialdenialreason
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_fulldenialreason
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_compensabilitydecision
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_injurytype
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_severitytype
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_icdbodysystem
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_legacyclaimtype_ext
 
       # t360meta (cost-exporter)
         - cost-exporter.azure.reports
