@@ -16,9 +16,21 @@ spec:
         - raw.sun.DB2N.TNKU019
         - raw.sun.DB2N.TNKU020
         - raw.sun.DB2N.TNKU021
+        - raw.sun.DB2N.TNKU085
         - raw.sun.DB2N.TNBJ001
         - raw.sun.DB2N.TNBJ002
+        
+        - raw.eir.tosca.v15.F028
+        - raw.eir.tosca.v15.F036
+        - raw.eir.tosca.v15.F037
+        - raw.eir.tosca.v15.F038
         - raw.eir.tosca.v15.F229
+        - raw.eir.tosca.v15.F230
+        - raw.eir.tosca.v15.F231
+        - raw.eir.tosca.v15.F241
+        - raw.eir.tosca.v15.F242
+        - raw.eir.tosca.v15.F243
+
         - raw.forseti.PRO_WINSURE.t01objekt
         - raw.forseti.PMS.SF_GTAM_SELTAB
         - raw.forseti.PMS.SF_TS_PIF_43GX_AVTALE
@@ -202,13 +214,8 @@ spec:
         - raw.loki.write-api.event-watcher.avro.bi-factory.tryg.com-v1alpha1-bicomponents
         - raw.idis.write-api.event-watcher.avro.bi-factory.tryg.com-v1alpha1-bicomponents
 
-      # Tosca
-        - raw.eir.tosca.v15.F229
-        - raw.eir.tosca.v15.F230
-        - raw.eir.tosca.v15.F231
-        - raw.eir.tosca.v15.F241
-        - raw.eir.tosca.v15.F242
-        - raw.eir.tosca.v15.F243
+      
+        
 
       subscriptionVersion: "2435"
       fromSubscription:
