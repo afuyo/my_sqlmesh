@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
  {
-    Coverage(where: {txMetaSource: {_in : ["TOSCA","PMS"]}})
+    Coverage(where: {txMetaSource: {_in : ["TOSCA","PMS", "GWDK"]}})
   {
     agreementBaseKey
     effectivePeriodEnd
@@ -16,6 +16,10 @@ spec:
     name
     StructuralComponent_IncludingAgreementBaseId
     typeName
+    txTypeCode
+    txPrimaryKey
+    txMetaSource
+    txMetaChange
     Premium_ProvidedFinancialProvision
     {
       id

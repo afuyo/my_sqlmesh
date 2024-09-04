@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
 {
-  TxClaimProvisionTransaction(where: {txMetaSource: {_in: ["GWNO", "GWDK"]}}) {
+  TxClaimProvisionTransaction(where: {txMetaSource: {_in: ["GWNO", "GWDK", "TOSCA"]}}) {
     basicDataCompleteCode
     claimBaseKey
     claimBaseKind

@@ -20,6 +20,11 @@ spec:
     PhysicalObjectGroup_PlayingPhysicalObjectId
     StructuralComponent_IncludingAgreementBaseId
     LandVehicle_PlayingPhysicalObjectId
+    typeName
+    creationDateTime
+    txMetaSourceKey
+    roleKind
+    
   }
 }
 '

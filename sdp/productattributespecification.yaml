@@ -25,6 +25,10 @@ spec:
         shortName
         txTypeCode
         version
+        txMetaSourceKey
+        txMetaSourceEventTime
+        txMetaSource
+        txMetaChange
         }
 }
   '

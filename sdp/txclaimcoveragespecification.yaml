@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
 {
-  TxClaimCoverageSpecification(where: {txMetaSource: {_in: ["GWNO", "GWDK", "PMS"]}})
+  TxClaimCoverageSpecification(where: {txMetaSource: {_in: ["GWNO", "GWDK", "PMS", "TOSCA"]}})
   {
     description
     id
@@ -19,6 +19,8 @@ spec:
     txPrimaryKey
     txTypeCode
     typeName
+    name
+    shortName
   }
 }
   '

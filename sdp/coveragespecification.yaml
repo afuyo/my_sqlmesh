@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
 {
-  CoverageSpecification(where: {_and: [{txMetaSource: {_in : ["TOSCA","PMS"]}}, {txMetaChange: {_neq: "Delete"}}]})
+  CoverageSpecification(where: {_and: [{txMetaSource: {_in : ["GWDK","TOSCA","PMS"]}}, {txMetaChange: {_neq: "Delete"}}]})
   {
     description
     id
@@ -22,6 +22,10 @@ spec:
     txMetaSourceEventTime
     txMetaLoadTime
     txPrimaryKey
+    txTypeCode
+    coverageSpecificationKind
+    currencyCode
+    
   }
 }
   '

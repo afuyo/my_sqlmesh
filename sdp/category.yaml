@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
 {
-  Category(where: {txMetaSource: {_in: ["GWNO", "GWDK", "PMS"]}})
+  Category(where: {txMetaSource: {_in: ["GWNO", "GWDK", "PMS", "TOSCA"]}})
   {
     categoryKey
     description
@@ -20,6 +20,8 @@ spec:
     txMetaLoadTime
     txPrimaryKey
     txTypeCode
+    lineOfBusiness
+    categoryKind
   }
 }
   '
