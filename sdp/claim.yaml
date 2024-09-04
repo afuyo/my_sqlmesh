@@ -30,7 +30,8 @@ spec:
     txStpLevel
     txTypeCode
     typeName
-    InsuranceAgreement_ClaimedFinancialServicesAgreementid
+    InsuranceAgreement_ClaimedFinancialServicesAgreementId
+  
   }
 }
 
