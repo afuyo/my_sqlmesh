@@ -102,7 +102,6 @@ spec:
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_catastrophe
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_history
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_transaction
-        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_transactionlineitem
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_subrogation
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_subrogationtype_tco
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_subrogationstatus
@@ -148,7 +147,6 @@ spec:
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_assessmentitem
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_policylocation
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_riskunit
-        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_transaction
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_transactionlineitem
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_transactionset
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_claimrpt
