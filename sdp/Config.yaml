@@ -232,7 +232,8 @@ spec:
         - name: productspecification
         - name: txagreementadministrativeactivity
         - name: structuralcomponent
-       # - name: structuralcomponentspecification
+        - name: structuralcomponentspecification
+
         #claim
         - name: activitydependency
         - name: activitystatus
