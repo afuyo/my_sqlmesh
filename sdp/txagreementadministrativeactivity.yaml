@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
   {
-  TxAgreementAdministrativeActivity(where: {txMetaSource: {_in : ["TOSCA"]}})
+  TxAgreementAdministrativeActivity
   {
     activityKey
     activityPeriodEnd

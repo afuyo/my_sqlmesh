@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: ' 
 {
-  ActivityStatus(where: {txMetaSource: {_in: ["GWDK","GWNO"]}}) {
+  ActivityStatus {
     ActuarialAnalysis_OwningActivityId
     AdministrativeActivity_OwningActivityId
     AgreementActivity_OwningActivityId

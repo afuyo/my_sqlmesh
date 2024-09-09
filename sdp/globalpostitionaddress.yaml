@@ -1,7 +1,7 @@
 apiVersion: subscription.tryg.com/v1alpha1
 kind: T360Subscription
 metadata:
-  name: global-position-address
+  name: globalpositionaddress
 spec:
   gql: '
 {
@@ -9,7 +9,6 @@ spec:
     addressKey
     TxCell_IdentifiedPlaceId
     TxPropertyAccess_IdentifiedPlaceId
-    
     elevation
     txCoordinateY
     txAccess
@@ -18,7 +17,6 @@ spec:
     txMetaSource
     id
     txMetaChange
-    
     txCoordinateSystemName
     txMetaSourceKey
     coordinateSystemCode

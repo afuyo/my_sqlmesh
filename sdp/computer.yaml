@@ -6,7 +6,7 @@ spec:
   gql: '
 
 {
-  Computer(where: {txMetaSource: {_eq: "QUALTRICS"}}) {
+  Computer {
     txBrowser
     txBrowserVersion
     id

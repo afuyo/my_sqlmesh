@@ -5,13 +5,19 @@ metadata:
 spec:
   gql: '
 {
-    AttributeDataValue(where:{txMetaSource:{_eq:"TOSCA"}}) {
+    AttributeDataValue {
       id
       typeName
     	dataValue
       dataTypeCode
-    	txMetaChange
+      txAccess
+      txMetaChange
       txMetaSource
+      txMetaSourceKey
+      txMetaSourceEventTime
+      txMetaSourceEventTimeLocal
+      txMetaLoadTime
+      txPrimaryKey
     } 
 }
 

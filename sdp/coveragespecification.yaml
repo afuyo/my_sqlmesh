@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
 {
-  CoverageSpecification(where: {_and: [{txMetaSource: {_in : ["GWDK","TOSCA","PMS"]}}, {txMetaChange: {_neq: "Delete"}}]})
+  CoverageSpecification
   {
     description
     id

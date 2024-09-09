@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
 {
-  LossNotification(where: {txMetaSource: {_in: ["GWNO", "GWDK", "PMS", "TOSCA"]}})
+  LossNotification
   {
     activityKey
     creationDateTime
@@ -17,6 +17,7 @@ spec:
     method
     receptionDateTime
     receptionDateTimeLocal
+    txAccess
     txMetaChange
     txMetaSource
     txMetaSourceKey

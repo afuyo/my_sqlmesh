@@ -5,17 +5,28 @@ metadata:
 spec:
   gql: '
 {
-  StructuralComponent(where: {txMetaSource: {_in : ["TOSCA","PMS"]}})
+  StructuralComponent
   {
     agreementBaseKey
+    creationDateTime
+    creationDateTimeLocal
+    effectivePeriodStart
+    effectivePeriodStartLocal
+    effectivePeriodEnd
+    effectivePeriodEndLocal
+    TxLocationOfRisk_GoverningPlaceId
     id
     identifier
     InsuranceAgreement_IncludingAgreementBaseId
-    StructuralComponentSpecification_IsBasedOnSpecificationId
+    name
     StructuralComponent_IncludingAgreementBaseId
+    StructuralComponentSpecification_IsBasedOnSpecificationId
     typeName
+    txAccess
     txMetaChange
     txMetaSource
+    txMetaSourceEventTime
+    txMetaSourceEventTimeLocal
     txMetaSourceKey
     txMetaStartEventTime
     txMetaLoadTime

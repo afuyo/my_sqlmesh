@@ -5,17 +5,18 @@ metadata:
 spec:
   gql: '
 {
-  ChildOrganization(where:{txMetaSource:{_in:["GWNO","GWDK"]}})
+  ChildOrganization
   {
     id
     PartyName_NameId
     Party_PlayingPartyId
     roleKey
+    txAccess
     txMetaChange
     txMetaSource
-    txMetaSourceKey
-    txMetaStartEventTime
     txMetaSourceEventTime
+    txMetaSourceEventTimeLocal
+    txMetaSourceKey
     txMetaLoadTime
     txPrimaryKey
   }

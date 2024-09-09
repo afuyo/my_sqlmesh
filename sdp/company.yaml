@@ -33,15 +33,14 @@ spec:
     txMetaAccessFilter
     txMetaCaptureTime
     txMetaCaptureTimeLocal
-    txMetaChange
     txMetaCorrection
-    txMetaLoadTime
+    txMetaChange
     txMetaSource
     txMetaSourceEventTime
     txMetaSourceEventTimeLocal
     txMetaSourceKey
     txMetaStartEventTime
-    txMetaStartEventTimeLocal
+    txMetaLoadTime
     txPrimaryKey
   }
 }

@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
   {
-  Goal(where: {txMetaSource: {_in: ["GWNO", "GWDK"]}}) {
+  Goal {
     ClaimActivity_OwningActivityId
     ClaimActivity_SupportingActivityId
     CustomerActivity_OwningActivityId

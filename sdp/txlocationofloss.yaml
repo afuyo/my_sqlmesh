@@ -6,7 +6,7 @@ spec:
   mode: versioned
   gql: '
 {
-  TxLocationOfLoss(where: {txMetaSource: {_in: ["GWDK", "TOSCA"]}}) 
+  TxLocationOfLoss 
   {
     id
     description

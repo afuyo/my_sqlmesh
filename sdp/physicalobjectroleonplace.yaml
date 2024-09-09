@@ -6,7 +6,7 @@ spec:
   gql: '
 
 {
-  PhysicalObjectRoleOnPlace(where: {txMetaSource: {_eq: "QUALTRICS"}}) {
+  PhysicalObjectRoleOnPlace {
     id
     txMetaSource
     typeName

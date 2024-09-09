@@ -218,67 +218,97 @@ spec:
       subscriptionVersion: "2435"
       fromSubscription:
         # agreement
+        - name: agreementstatuschangeactivity
         - name: coverage
         - name: coveragespecification
         - name: fee
         - name: feecomponent
         - name: insuranceagreement
         - name: insuranceagreementstatus
+        - name: insuredobject
         - name: limitcomponent
         - name: limitspecification
+        - name: manufactureditem
+        - name: manufactureditemspec
         - name: premiumprovisionspecification
         - name: productassociation
         - name: productattributespecification
         - name: productspecification
-        - name: txagreementadministrativeactivity
         - name: structuralcomponent
+        - name: txagreementadministrativeactivity
+        - name: txagreementidentifier
+        - name: txlocationofrisk
         - name: structuralcomponentspecification
 
+    
         #claim
         - name: activitydependency
         - name: activitystatus
         - name: category
         - name: categorymembership
+        - name: categoryscheme
         - name: claim
         - name: claimactivity
         - name: claimcoverage
         - name: claimcoveragestatus
         - name: claimstatus
+        - name: document
         - name: goal
+        - name: lossadjustmentcaseassessment
         - name: lossnotification
         - name: lossoccurrence
         - name: txclaimcoveragespecification
         - name: txclaimprovisionspecification
         - name: txclaimprovisionsummary
-        - name: document
-        - name: lossadjustmentcaseassessment
         - name: txclaimprovisiontransaction
         - name: txdocumentstatus
         - name: txfreetext
-        
+        # finance
+        - name: comission
+        - name: paidloss
+        - name: payment
+        - name: paymentdue
+        - name: paymentduesettlement
+        - name: premium
+        - name: reserve
+        #tax
+        - name: salesactivity
+        - name: tax
+        - name: taxregistration     
         #customer
+        - name: customer
+        - name: customerrelationship
+        - name: txcustomeridentifier
         - name: txsurvey
         #party
         - name: assignedidentifier
         - name: childorganization
         - name: company
         - name: contactmethod
+        - name: country
         - name: group
         - name: groupmember
         - name: groupmembership
+        - name: insuranceagency
+        - name: insurancecompany        
         - name: organizationrelationship
+        - name: parentorganization
         - name: party
         - name: partyname
         - name: partyroleinagreement
         - name: partyroleinclaim
+        - name: partyroleinfinancialtrans        
         - name: person
         - name: partyroleinactivity
+        - name: postaladdress
+        - name: postcode
+        - name: producerrelationship
+        - name: streetaddress
         - name: telephonenumber
         - name: txsocialsecuritynumber
         - name: uniformresourcelocator
         #raw
         - name: txraw
-
         # CX team
         - name: computer
         - name: communicationcontentspecificationcomposition
@@ -288,21 +318,16 @@ spec:
         - name: txproperty
 
         # PPU
-        # Agreement
-        - name: agreement-status-change
-        - name: insured-object
-        - name: tx-location-of-risk
-        - name: tx-location-of-loss
         - name: tosca-indexation
         
         # Cross domain
         - name: building
         - name: dimension
-        - name: physical-object-group
-        - name: global-position-address
-        # party
-        - name: postal-address
-        - name: street-address
+        - name: physicalobjectgroup
+        - name: globalpositionaddress
+
+        
+        
     credentialsFromSecret:
       name: subscription-strimzi
 

@@ -5,26 +5,30 @@ metadata:
 spec:
   gql: '
   {
-  LimitComponent(where: {txMetaSource: {_in : ["TOSCA","PMS"]}})
+  LimitComponent
   {
     agreementBaseKey
     agreementComponentKind
+    Coverage_IncludingAgreementBaseId
     description
     durationValue
     id
+    InsuranceAgreement_IncludingAgreementBaseId
     maximumAmount
     maximumAmountCurrency
     name
+    LimitSpecification_IsBasedOnSpecificationId
+    txAccess
     txMetaChange
     txMetaSource
     txMetaSourceKey
     txMetaStartEventTime
+    txMetaSourceEventTime
+    txMetaSourceEventTimeLocal
     txMetaLoadTime
     txPrimaryKey
     txTypeCode
     valuationCode
-    Coverage_IncludingAgreementBaseId
-    LimitSpecification_IsBasedOnSpecificationId
   }
 }
   '

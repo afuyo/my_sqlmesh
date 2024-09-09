@@ -1,0 +1,28 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: customerrelationship
+spec:
+  gql: '
+
+{
+  CustomerRelationship {
+    creationDateTime
+    creationDateTimeLocal
+    identifier
+    partyRoleRelationshipKey
+    InsuranceCompany_ServiceProviderId
+    txAccess
+    txMetaChange
+    txMetaSource
+    txMetaSourceEventTime
+    txMetaSourceEventTimeLocal
+    txMetaSourceKey
+    txMetaLoadTime
+    txPrimaryKey
+  }
+}
+
+  '
+  mode: versioned
+

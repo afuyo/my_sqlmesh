@@ -5,18 +5,19 @@ metadata:
 spec:
   gql: '
    {
-  LimitSpecification(where: {txMetaSource: {_in : ["TOSCA","PMS"]}})
+  LimitSpecification
   {
     description
     id
     kindOfElementName
     name
     productCode
-    specificationKey
+    txAccess
     txMetaChange
     txMetaSource
     txMetaSourceKey
-    txMetaStartEventTime
+    txMetaSourceEventTime
+    txMetaSourceEventTimeLocal
     txMetaLoadTime
     txPrimaryKey
   }

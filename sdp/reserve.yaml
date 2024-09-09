@@ -1,0 +1,71 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: reserve
+spec:
+  gql: '
+{
+  Reserve {
+    ClaimCoverage_InvolvingClaimBaseId
+    ClaimOffer_InvolvingClaimBaseId
+    Claim_InvolvingClaimBaseId
+    Coverage_ProvidingAgreementBaseId
+    FinancialProvisionSpecification_IsBasedOnSpecificationId
+    FinancialProvisionSummary_IncludingFinancialProvisionId
+    FinancialProvision_IsBaseForId
+    FinancialScheduler_SchedulingFinancialSchedulerId
+    InsuranceAgreement_ProvidingAgreementBaseId
+    Payment_UtilizingFinancialTransactionId
+    Premium_ComprisedFinancialProvisionId
+    Reserve_ComprisedFinancialProvisionId
+    Reserve_IsBaseForId
+    Reserve_IsBasedOnId
+    TxAgreementIdentifier_ReferencedAssignedIdentifierId
+    TxClaimProvisionTransaction_InvolvingClaimBaseId
+    TxRaw_ReferencingCommunicationContentId
+    amount
+    amountCurrency
+    basicDataCompleteCode
+    calculationBasisAmount
+    calculationBasisAmountCurrency
+    calculationMethodCode
+    creationDateTime
+    creationDateTimeLocal
+    description
+    effectivePeriodEnd
+    effectivePeriodEndLocal
+    effectivePeriodStart
+    effectivePeriodStartLocal
+    estimateIndicator
+    financialProvisionKey
+    financialProvisionKind
+    grandfatheredIndicator
+    id
+    informationModelObjectKind
+    rate
+    txAccess
+    txDoesNotErodeReservesIndicator
+    txGlobalTypeName
+    txIdentifier
+    txMetaAccessFilter
+    txMetaCaptureTime
+    txMetaCaptureTimeLocal
+    txMetaChange
+    txMetaCorrection
+    txMetaLoadTime
+    txMetaSource
+    txMetaSourceEventTime
+    txMetaSourceEventTimeLocal
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaStartEventTimeLocal
+    txPrimaryKey
+    txTransactionStatus
+    txTypeCode
+    txUnderwritingYear
+    typeCode
+    typeName
+  }
+}
+  '
+  mode: versioned

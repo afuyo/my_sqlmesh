@@ -7,6 +7,7 @@ spec:
 {
   Fee {
     estimateIndicator
+    FeeProvisionSpecification_IsBasedOnSpecificationId
     financialProvisionKey
     financialProvisionKind
     grandfatheredIndicator
@@ -16,8 +17,9 @@ spec:
     txAccess
     txMetaChange
     txMetaSource
+    txMetaSourceEventTime
+    txMetaSourceEventTimeLocal
     txMetaSourceKey
-    txMetaStartEventTime
     txMetaLoadTime
     txPrimaryKey
   }

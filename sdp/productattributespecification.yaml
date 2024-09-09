@@ -8,27 +8,29 @@ spec:
   gql: '
 {
    ProductAttributeSpecification {
-        id
-        kindOfElementName
-        internalName
-        informationModelObjectKind
-        description
-        productCode
-        name
-        productSpecificationBaseKind
-        productSpecificationKind
-        specificationKey
-        specificationKind
-        txAccess
-        typeName
-        txPrimaryKey
-        shortName
-        txTypeCode
-        version
-        txMetaSourceKey
-        txMetaSourceEventTime
-        txMetaSource
-        txMetaChange
+          id
+          kindOfElementName
+          internalName
+          informationModelObjectKind
+          description
+          productCode
+          name
+          productSpecificationBaseKind
+          productSpecificationKind
+          specificationKey
+          specificationKind
+          shortName
+          txTypeCode
+          version
+          txAccess
+          txMetaChange
+          txMetaSource
+          txMetaSourceEventTime
+          txMetaSourceKey
+          txMetaStartEventTime
+          txMetaLoadTime
+          txPrimaryKey
+          typeName
         }
 }
   '

@@ -5,12 +5,11 @@ metadata:
 spec:
   gql: '
   {
-    ProductSpecification(where: {txMetaSource: {_in : ["GWDK", "TOSCA","PMS"]}})
+    ProductSpecification
   {
     description
     id
     name
-    ProductAssociation_Included{id}
     productCode
     shortName
     specificationKey
@@ -18,6 +17,7 @@ spec:
     txMetaChange
     txMetaSource
     txMetaSourceKey
+    txMetaSourceEventTime
     txMetaStartEventTime
     txMetaLoadTime
     txPrimaryKey

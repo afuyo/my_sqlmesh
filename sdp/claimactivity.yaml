@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
  {
-    ClaimActivity(where: {txMetaSource: {_in: ["GWNO","GWDK"] }}) 
+    ClaimActivity 
     {
       ClaimComponent_UtilizingClaimBaseId
       ClaimCoverage_UtilizingClaimBaseId

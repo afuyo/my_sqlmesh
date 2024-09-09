@@ -1,0 +1,31 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: tax
+spec:
+  gql: '
+  {
+  Tax {
+    amount
+    amountCurrency
+    Tax_ComprisedFinancialProvisionId
+    creationDateTime
+    creationDateTimeLocal
+    effectivePeriodStart
+    effectivePeriodStartLocal
+    effectivePeriodEnd
+    effectivePeriodEndLocal
+    financialProvisionKey
+    txIdentifier
+    txAccess
+    txMetaChange
+    txMetaSource
+    txMetaSourceEventTime
+    txMetaSourceEventTimeLocal
+    txMetaSourceKey
+    txMetaLoadTime
+    txPrimaryKey
+  }
+}
+  '
+  mode: versioned

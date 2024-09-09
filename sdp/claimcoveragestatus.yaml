@@ -5,19 +5,29 @@ metadata:
 spec:
   gql: '
 {
-  ClaimCoverageStatus(where: {txMetaSource: {_in: ["GWNO", "GWDK", "PMS", "TOSCA"]}}) 
-  {
-    name
-    typeName
-    txMetaStartEventTime
-    code
-    txTypeCode
-    txPrimaryKey
-    txMetaSource
-    txMetaChange
+  ClaimCoverageStatus{
+    statusKey
+    ClaimComponent_OwningClaimCoverageId
     ClaimCoverage_OwningClaimCoverageId
+    effectiveDateTime
+    code
+    name
+    txAccess
+    txMetaChange
+    txMetaSource
+    txMetaSourceEventTime
+    txMetaSourceEventTimeLocal
+    txMetaSourceKey
+    txMetaLoadTime
+    txPrimaryKey
   }
 }
 
   '
   mode: versioned
+
+
+
+
+
+

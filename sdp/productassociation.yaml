@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
 {
-  ProductAssociation(where: {txMetaSource: {_in : ["GWDK", "TOSCA","PMS"]}})
+  ProductAssociation
   {
     id
     informationModelObjectKind
@@ -18,6 +18,7 @@ spec:
     txMetaChange
     txMetaSource
     txMetaSourceKey
+    txMetaSourceEventTime
     txMetaStartEventTime
     txMetaLoadTime
     txPrimaryKey
