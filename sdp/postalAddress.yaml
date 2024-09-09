@@ -1,37 +1,39 @@
 apiVersion: subscription.tryg.com/v1alpha1
 kind: T360Subscription
 metadata:
-  name: postal-address
+  name: postaladdress
 spec:
   gql: '
 {
   PostalAddress{
-    PostCode_PostalPostCodeId
     addressKey
-    typeName
-    txAccess
-    txMetaSource
-    id
-    txMetaChange
-    txMetaSourceKey
-    txPrimaryKey
+    creationDateTime
+    creationDateTimeLocal
+    Country_PostalCountryId
+    PostCode_PostalPostCodeId
     unstructuredAddress
+    typeName
+    id
     txKVHX
     CountrySubdivision_PostalCountrySubdivisionId
     Place_IdentifiedPlaceId
     TxPropertyUnit_IdentifiedPlaceId
     Municipality_PostalMunicipalityId
-    Country_PostalCountryId
     TxProperty_IdentifiedPlaceId
     txMetaStartEventTimeLocal
-    txMetaSourceEventTimeLocal
     floorNumber
-    txMetaSourceEventTime
     txMetaStartEventTime
     txEntrance
     unitNumber
     StreetAddress_PostalStreetAddressId
-    txMetaLoadTime  
+    txAccess
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaSourceEventTime
+    txMetaSourceEventTimeLocal
+    txMetaLoadTime
+    txPrimaryKey
   }
 }
   '

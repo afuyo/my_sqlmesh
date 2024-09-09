@@ -5,65 +5,105 @@ metadata:
 spec:
   gql: '
  {
-    Coverage(where: {txMetaSource: {_in : ["TOSCA","PMS", "GWDK"]}})
+    Coverage
   {
     agreementBaseKey
-    effectivePeriodEnd
-    effectivePeriodStart
+    Commission_ProvidedFinancialProvisionId
+    Condition_IdentifiedConditionId
     CoverageSpecification_IsBasedOnSpecificationId
+    DriverRating_IncludingAgreementBaseId
+    Fee_ProvidedFinancialProvisionId
+    FinancialProvision_ProvidedFinancialProvisionId
+    FrontingAgreement_IncludingAgreementBaseId
+    InsuranceAgreement_IncludingAgreementBaseId
+    InsuredRating_IncludingAgreementBaseId
+    OperatingCondition_IdentifiedConditionId
+    PaidLoss_ProvidedFinancialProvisionId
+    Premium_ProvidedFinancialProvisionId
+    RatingComponent_IncludingAgreementBaseId
+    RatingTerritory_UtilizedRatingTerritoryId
+    ReinsuranceArrangement_ArrangedReinsuranceId
+    Reserve_ProvidedFinancialProvisionId
+    StructuralComponent_IncludingAgreementBaseId
+    StructureRating_IncludingAgreementBaseId
+    Tax_ProvidedFinancialProvisionId
+    TxAgreementIdentifier_IdentifyingAssignedIdentifierId
+    TxAgreementIdentifier_ReferencedAssignedIdentifierId
+    TxAgreementRequestedContent_ReferencingCommunicationContenId
+    TxLocationOfRisk_GoverningPlaceId
+    TxRaw_ReferencingCommunicationContentId
+    TxSubjectOfRisk_IncludingAgreementBaseId
+    VehicleRating_IncludingAgreementBaseId
+    agreementBaseKind
+    agreementComponentKind
+    applicabilityTypeCode
+    basicDataCompleteCode
+    benefitKind
+    coinsurancePercent
+    coverageKind
+    creationDateTime
+    creationDateTimeLocal
+    deathBenefitOptionTypeCode
+    deathBenefitPaymentOptionCode
+    description
+    durationUnitCode
+    durationValue
+    effectivePeriodEnd
+    effectivePeriodEndLocal
+    effectivePeriodStart
+    effectivePeriodStartLocal
+    eligibilityDurationUnitCode
+    eligibilityDurationValue
+    exerciseDateTime
+    exerciseDateTimeLocal
+    extendedReportingDurationUnitCode
+    extendedReportingDurationValue
     id
     identifier
+    indexPercent
+    informationModelObjectKind
+    issueDateTime
+    issueDateTimeLocal
+    lifetimeQualificationAge
+    livesCount
+    livesTypeCode
     name
-    StructuralComponent_IncludingAgreementBaseId
-    typeName
-    txTypeCode
-    txPrimaryKey
-    txMetaSource
+    originalInceptionDateTime
+    originalInceptionDateTimeLocal
+    paidToDateTime
+    paidToDateTimeLocal
+    paidUpDateTime
+    paidUpDateTimeLocal
+    paymentFrequencyCode
+    periodTypeCode
+    premiumPaymentDurationUnitCode
+    premiumPaymentDurationValue
+    premiumPaymentUntilAge
+    priorityCode
+    purposeCode
+    qualifiedPlanTypeCode
+    retroactiveStartDateTime
+    retroactiveStartDateTimeLocal
+    structureCode
+    taxQualificationCode
+    toAge
+    txAccess
+    txGlobalTypeName
+    txMetaAccessFilter
+    txMetaCaptureTime
+    txMetaCaptureTimeLocal
     txMetaChange
-    Premium_ProvidedFinancialProvision
-    {
-      id
-      amount
-      amountCurrency
-      effectivePeriodStart
-      effectivePeriodEnd
-      PremiumProvisionSpecification_IsBasedOnSpecificationId
-      Premium_IncludedFinancialProvision
-      {
-        id
-        amount
-        amountCurrency
-        effectivePeriodStart
-        effectivePeriodEnd
-        typeName
-        PremiumProvisionSpecification_IsBasedOnSpecificationId
-        txMetaChange
-        txMetaSource
-        txMetaSourceKey
-        txMetaStartEventTime
-        txMetaSourceEventTime
-        txMetaLoadTime
-        txPrimaryKey
-        txTypeCode
-      }
-      typeName
-      txMetaChange
-      txMetaSource
-      txMetaSourceKey
-      txMetaStartEventTime
-      txMetaSourceEventTime
-      txMetaLoadTime
-      txPrimaryKey
-      txTypeCode
-    }
-    txMetaChange
+    txMetaCorrection
+    txMetaLoadTime
     txMetaSource
+    txMetaSourceEventTime
+    txMetaSourceEventTimeLocal
     txMetaSourceKey
     txMetaStartEventTime
-    txMetaSourceEventTime
-    txMetaLoadTime
+    txMetaStartEventTimeLocal
     txPrimaryKey
     txTypeCode
+    typeName
     version
   }
 }

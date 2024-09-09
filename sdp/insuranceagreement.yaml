@@ -5,78 +5,124 @@ metadata:
 spec:
   gql: '
  {
-  InsuranceAgreement(where: {txMetaSource: {_in : ["GWDK", "TOSCA","PMS"]}})
+  InsuranceAgreement
   {
+    accountFrequencyCode
     agreementBaseKey
+    AccountAgreement_PayingAgreementId
+    AssignedIdentifier_IdentifyingAssignedIdentifierId
+    Commission_ProvidedFinancialProvisionId
+    ConsentAgreement_ReferencingAgreementBaseId
+    ConsentComponent_ReferencingAgreementBaseId
+    Country_GoverningPlaceId
+    CustomGrouping_ReferencedAgreementBaseId
+    Fee_ProvidedFinancialProvisionId
+    FinancialProvision_ProvidedFinancialProvisionId
+    InsuranceAgreement_IncludingAgreementId
+    InsuranceAgreement_ReferencedAgreementBaseId
+    InsuranceAgreement_ReferencingAgreementBaseId
+    InsuranceAgreement_TemporaryInsuranceAgreementId
+    MasterAgreement_IncludingAgreementId
+    MasterAgreement_IntegratingAgreementId
+    PaidLoss_ProvidedFinancialProvisionId
+    PartyMarketingInformation_UtilizingPartyMarketingInformatiId
+    Premium_ProvidedFinancialProvisionId
+    ProductSpecification_IsBasedOnSpecificationId
+    ProviderAgreement_GoverningProviderAgreementId
+    ProviderAgreement_ReferencingAgreementBaseId
+    Reserve_ProvidedFinancialProvisionId
+    Tax_ProvidedFinancialProvisionId
+    TxAgreementIdentifier_IdentifyingAssignedIdentifierId
+    TxAgreementIdentifier_ReferencedAssignedIdentifierId
+    TxAgreementRequestedContent_ReferencingCommunicationContenId
+    TxBenefitAgreementSpecification_IsBasedOnSpecificationId
+    TxBenefitAgreement_ReferencedAgreementBaseId
+    TxRaw_ReferencingCommunicationContentId
+    agreementBaseKind
+    agreementKind
+    atRiskLimitAmount
+    atRiskLimitAmountCurrency
+    attachmentPointAmount
+    attachmentPointAmountCurrency
+    basicDataCompleteCode
+    categoryCode
+    cessionRate
+    coSubscriptionIndicator
+    commissionCalculationMode
+    commissionRate
     creationDateTime
+    creationDateTimeLocal
+    description
+    durationUnitCode
+    durationValue
     effectivePeriodEnd
+    effectivePeriodEndLocal
     effectivePeriodStart
+    effectivePeriodStartLocal
+    facultativeReinsuranceAgreementKind
+    finalRetentionAmount
+    finalRetentionAmountCurrency
+    finalRetentionObjectiveAmount
+    finalRetentionObjectiveAmountCurrency
+    financialServicesAgreementKind
+    frequencyCode
     id
     identifier
-    InsuranceAgreement_IncludingAgreementId
+    individualAgreementKind
+    informationModelObjectKind
+    insuranceAgreementKind
+    issueDateTime
+    issueDateTimeLocal
+    lossCoverageBasisCode
+    lossTypeCode
     name
+    nonProportionalTreatyAgreementKind
     originalInceptionDateTime
     originalInceptionDateTimeLocal
-    Premium_ProvidedFinancialProvision(where: {txMetaSource: {_in : ["GWDK", "TOSCA","PMS"]}})
-    {
-    	amount
-    	amountCurrency
-    	Coverage_ProvidingAgreementBaseId
-    	financialProvisionKey
-    	PremiumProvisionSpecification_IsBasedOnSpecificationId
-    	id
-    	InsuranceAgreement_ProvidingAgreementBaseId
-    	txMetaChange
-    	txMetaSource
-    	txMetaSourceKey
-    	txMetaStartEventTime
-    	txMetaLoadTime
-    	txPrimaryKey
-    	txTypeCode
-    	typeName
-    }
-    ProductSpecification_IsBasedOnSpecificationId
+    overridingCommissionRate
+    profitCommissionCalculationMode
+    profitCommissionRate
+    proportionalFacultativeAgreementKind
+    proportionalTreatyAgreementKind
     purposeCode
-    typeName
-    TxAgreementIdentifier_IdentifyingAssignedIdentifier
-    {
-     id
-     assignorCode
-     assignedIdentifierKey
-     assignedIdentifierKind
-     txAccess
-     typeName
-     creationDateTime
-     creationDateTimeLocal
-     identifier
-     informationModelObjectKind
-     txMetaAccessFilter
-     txMetaCorrection
-     txMetaLoadTime
-     txMetaSource
-     txMetaSourceEventTime
-     txMetaSourceEventTimeLocal
-     txMetaSourceKey
-     txPrimaryKey
-     InsuranceAgreement_IdentifiedObjectId
-     InsuranceAgreement_IdentifiedObject{id}
-     txGlobalTypeName
-     txMetaChange
-     txMetaSource
-     txMetaSourceKey
-     txMetaStartEventTime
-     txMetaLoadTime
-     txPrimaryKey
-    }
+    quotaSharePerClaimPercentage
+    rangeAmount
+    rangeAmountCurrency
+    reinstatementCount
+    reinsuranceAgreementKind
+    renewalIndicator
+    retentionRate
+    risk
+    semiAutomaticArrangementKind
+    taxQualificationCode
+    taxStatusCode
+    temporaryIndicator
+    thresholdAmount
+    thresholdAmountCurrency
+    treatyReinsuranceAgreementKind
+    txAccess
+    txBenefitAgreement
     txGlobalTypeName
+    txIrrevocablePeriodEnd
+    txIrrevocablePeriodEndString
+    txIrrevocableType
+    txMetaAccessFilter
+    txMetaCaptureTime
+    txMetaCaptureTimeLocal
     txMetaChange
+    txMetaCorrection
+    txMetaLoadTime
     txMetaSource
+    txMetaSourceEventTime
+    txMetaSourceEventTimeLocal
     txMetaSourceKey
     txMetaStartEventTime
-    txMetaLoadTime
+    txMetaStartEventTimeLocal
     txPrimaryKey
     txTypeCode
+    typeName
     version
+    xLLayerLabel
   }
 }
   '

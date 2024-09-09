@@ -5,23 +5,23 @@ metadata:
 spec:
   gql: '
 {
-  Category(where: {txMetaSource: {_in: ["GWNO", "GWDK", "PMS", "TOSCA"]}})
+  Category
   {
     categoryKey
+    categoryKind
     description
     id
     name
     typeName
+    txAccess
     txMetaChange
     txMetaSource
     txMetaSourceKey
-    txMetaStartEventTime
     txMetaSourceEventTime
+    txMetaSourceEventTimeLocal
     txMetaLoadTime
     txPrimaryKey
-    txTypeCode
-    lineOfBusiness
-    categoryKind
+    txTypeCode  
   }
 }
   '

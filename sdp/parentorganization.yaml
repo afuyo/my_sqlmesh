@@ -1,0 +1,28 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: parentorganization
+spec:
+  gql: '
+  {
+  ParentOrganization {
+    creationDateTime
+    creationDateTimeLocal
+    partyRoleInRelationshipKind
+    Party_PlayingPartyId
+    roleKey
+    txAccess
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaSourceEventTime
+    txMetaSourceEventTimeLocal
+    txMetaLoadTime
+    txPrimaryKey
+  }
+}
+
+
+  '
+  mode: versioned

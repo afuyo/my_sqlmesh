@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
 {
-  StructuralComponentSpecification(where: {txMetaSource: {_in : ["TOSCA","PMS"]}})
+  StructuralComponentSpecification
   {
     id
     name

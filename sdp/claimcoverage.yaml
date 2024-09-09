@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
 {
-  ClaimCoverage(where: {txMetaSource: {_in: ["GWNO", "GWDK", "PMS", "TOSCA"]}})
+  ClaimCoverage
   {
     claimBaseKey
     Claim_IncludingClaimId
@@ -18,10 +18,10 @@ spec:
     effectivePeriodStartLocal
     id
     identifier
+    txAccess    
     txMetaChange
     txMetaSource
     txMetaSourceKey
-    txMetaStartEventTime
     txMetaSourceEventTime
     txMetaLoadTime
     txPrimaryKey

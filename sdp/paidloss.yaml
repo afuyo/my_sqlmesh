@@ -1,0 +1,36 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: paidloss
+spec:
+  gql: '
+  {
+  PaidLoss {
+    amount
+    amountCurrency
+    creationDateTime
+    creationDateTimeLocal
+    effectivePeriodStart
+    effectivePeriodStartLocal
+    effectivePeriodEnd
+    effectivePeriodEndLocal
+    financialProvisionKey
+    FinancialProvisionSpecification_IsBasedOnSpecificationId
+    ClaimCoverage_InvolvingClaimBaseId
+    txAccess
+    txDoesNotErodeReservesIndicator
+    txIdentifier
+    txMetaChange
+    txMetaSource
+    txMetaSourceEventTime
+    txMetaSourceEventTimeLocal
+    txMetaSourceKey
+    txTransactionStatus
+    txTypeCode
+    typeName
+  }
+}
+
+
+  '
+  mode: versioned

@@ -20,6 +20,7 @@ spec:
     txMetaLoadTime
     txMetaSource
     txMetaSourceKey
+    txMetaSourceEventTime
     txMetaStartEventTime
     txPrimaryKey
   }

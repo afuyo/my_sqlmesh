@@ -1,29 +1,29 @@
 apiVersion: subscription.tryg.com/v1alpha1
 kind: T360Subscription
 metadata:
-  name: insured-object
+  name: insuredobject
 spec:
   mode: versioned
   gql: '
  {
-  InsuredObject(where:{txMetaSource:{_in:["TOSCA","PMS"]}}){
+  InsuredObject{
     id
+    creationDateTime
     txTypeCode
     roleKey
-    txMetaSource
-    txMetaSourceEventTime
-    txMetaLoadTime
-    txMetaStartEventTime
-    txMetaChange
-    txPrimaryKey
     Building_PlayingPhysicalObjectId
+    LandVehicle_PlayingPhysicalObjectId
+    ManufacturedItem_PlayingPhysicalObjectId
     PhysicalObjectGroup_PlayingPhysicalObjectId
     StructuralComponent_IncludingAgreementBaseId
-    LandVehicle_PlayingPhysicalObjectId
-    typeName
-    creationDateTime
+    txAccess
+    txMetaChange
+    txMetaSource
     txMetaSourceKey
-    roleKind
+    txMetaSourceEventTime
+    txMetaSourceEventTimeLocal
+    txMetaLoadTime
+    txPrimaryKey
     
   }
 }

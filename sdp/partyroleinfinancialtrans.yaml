@@ -1,0 +1,27 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: partyroleinfinancialtrans
+spec:
+  gql: '
+{
+  PartyRoleInFinancialTransaction {
+    creationDateTime
+    creationDateTimeLocal
+    description
+    FinancialTransaction_IncludingFinancialTransactionId
+    Party_PlayingPartyId
+    roleKey
+    txAccess
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaSourceEventTime
+    txMetaLoadTime
+    txPrimaryKey
+    typeName
+  }
+}
+
+  '
+  mode: versioned

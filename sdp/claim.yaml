@@ -6,7 +6,7 @@ spec:
   gql: '
 {
 
-  Claim(where: {txMetaSource: {_in: ["GWNO", "GWDK", "PMS", "TOSCA"]}})
+  Claim
   {
     claimBaseKey
     creationDateTime
@@ -18,12 +18,12 @@ spec:
     effectivePeriodStartLocal
     id
     identifier
+    InsuranceAgreement_ClaimedFinancialServicesAgreementId
     LossOccurrence_InitiatingLossOccurrenceId
     txBonusLossIndicator
     txMetaChange
     txMetaSource
     txMetaSourceKey
-    txMetaStartEventTime
     txMetaSourceEventTime
     txMetaLoadTime
     txPrimaryKey

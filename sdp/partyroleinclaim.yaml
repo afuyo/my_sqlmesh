@@ -8,6 +8,7 @@ spec:
   PartyRoleInClaim
   {
     Claim_InvolvingClaimBaseId
+    creationDateTime
     TxClaimProvisionTransaction_InvolvingClaimBaseId
     description
     id
@@ -17,6 +18,7 @@ spec:
     partyRoleKind
     roleKey
     roleKind
+    txAccess
     txMetaChange
     txMetaSource
     txMetaSourceKey

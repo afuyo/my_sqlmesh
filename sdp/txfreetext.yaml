@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
 {
-  TxFreeText(where: {txMetaSource: {_in: ["GWNO", "GWDK"]}}) {
+  TxFreeText {
     basicDataCompleteCode
     communicationContentKey
     communicationContentKind

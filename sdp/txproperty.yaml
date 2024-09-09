@@ -6,7 +6,7 @@ spec:
   gql: '
 
 {
-  TxProperty(where: {txMetaSource: {_eq: "QUALTRICS"}}) {
+  TxProperty {
     id
     txMetaSource
     typeName

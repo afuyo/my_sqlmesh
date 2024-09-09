@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
 {
-  CategoryMembership(where: {txMetaSource: {_in: ["GWNO", "GWDK", "PMS", "TOSCA"]}})
+  CategoryMembership
   {
     id
     txPrimaryKey
@@ -19,12 +19,15 @@ spec:
     Document_CategorizedSubjectId
     LossAdjustmentCaseAssessment_CategorizedSubjectId
     LossNotification_CategorizedSubjectId
+    PaidLoss_CategorizedSubjectId
     ProductAssociation_CategorizedSubjectId
     ProductSpecification_CategorizedSubjectId
+    Reserve_CategorizedSubjectId
     StructuralComponentSpecification_CategorizedSubjectId
     TxClaimProvisionSummary_CategorizedSubjectId
     TxClaimProvisionTransaction_CategorizedSubjectId
     LossOccurrence_CategorizedSubjectId
+    txAccess
     txMetaChange
     txMetaLoadTime
     txMetaStartEventTime

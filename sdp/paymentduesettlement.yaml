@@ -1,0 +1,27 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: paymentduesettlement
+spec:
+  gql: '
+{
+  PaymentDueSettlement {
+    amount
+    amountCurrency
+    creationDateTime
+    creationDateTimeLocal
+    paymentDueSettlementKey
+    txAccess
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaSourceEventTime
+    txMetaSourceEventTimeLocal
+    txMetaLoadTime
+    txPrimaryKey
+    typeName
+  }
+}
+
+  '
+  mode: versioned

@@ -1,36 +1,36 @@
 apiVersion: subscription.tryg.com/v1alpha1
 kind: T360Subscription
 metadata:
-  name: street-address
+  name: streetaddress
 spec:
   gql: '
 {
   StreetAddress{
-    creationDateTime
-    name
-    AssignedIdentifier_IdentifyingAssignedIdentifierId
     addressKey
-    TxPropertyAccess_IdentifiedPlaceId
-    txAccess
+    AssignedIdentifier_IdentifyingAssignedIdentifierId
     Country_IdentifiedPlaceId
-    txMetaSource
-    TxLocationOfRisk_IdentifiedPlaceId
+    creationDateTime
     id
-    txMetaChange
-    txMetaSourceKey
-    txPrimaryKey
-    txGlobalTypeName
-    unstructuredAddress
-    Place_IdentifiedPlaceId
+    name
     number
-    TxProperty_IdentifiedPlaceId
-    txMetaStartEventTimeLocal
-    txTypeCode
-    txMetaSourceEventTimeLocal
-    txMetaSourceEventTime
-    txMetaStartEventTime
-    txMetaLoadTime
+    Place_IdentifiedPlaceId
     PostCode_IdentifiedPlaceId
+    unstructuredAddress
+    txGlobalTypeName
+    TxLocationOfRisk_IdentifiedPlaceId
+    TxProperty_IdentifiedPlaceId
+    TxPropertyAccess_IdentifiedPlaceId
+    txTypeCode
+    txAccess
+    txMetaChange
+    txMetaSource
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaStartEventTimeLocal
+    txMetaSourceEventTime
+    txMetaSourceEventTimeLocal
+    txMetaLoadTime
+    txPrimaryKey
   }
 }
   '

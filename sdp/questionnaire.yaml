@@ -6,7 +6,7 @@ spec:
   gql: '
 
 {
-  Questionnaire(where: {txMetaSource: {_eq: "QUALTRICS"}}) {
+  Questionnaire {
         id
         txMetaSource
         typeName

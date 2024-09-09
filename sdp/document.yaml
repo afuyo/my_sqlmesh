@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
 {
-  Document(where: {txMetaSource: {_in: ["GWNO", "GWDK"]}}) {
+  Document {
     basicDataCompleteCode
     creationDateTime
     creationDateTimeLocal

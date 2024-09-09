@@ -5,7 +5,7 @@ metadata:
 spec:
   gql: '
   {
-  ClaimStatus(where: {txMetaSource: {_in: ["GWNO", "GWDK", "PMS", "TOSCA"]}})
+  ClaimStatus
   {
     Claim_OwningClaimId
     code
@@ -15,7 +15,6 @@ spec:
     txMetaChange
     txMetaSource
     txMetaSourceKey
-    txMetaStartEventTime
     txMetaSourceEventTime
     txMetaLoadTime
     txPrimaryKey
