@@ -1,0 +1,16 @@
+{{
+  config(
+    materialized = 'view',
+    )
+}}
+
+with base as (
+    select
+    *
+    from {{ ref('stg_gwno_cc_claim') }}
+
+), final as (
+    select *
+    from base
+)
+    select * from final
