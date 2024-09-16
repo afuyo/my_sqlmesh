@@ -1,6 +1,8 @@
 MODEL (
   name agreement.int_prod_agr_bu_pre_2023_edw,
-  kind FULL
+  kind INCREMENTAL_BY_TIME_RANGE (
+    time_column DWH_STARTDATE
+  )
 );
 
 SELECT
