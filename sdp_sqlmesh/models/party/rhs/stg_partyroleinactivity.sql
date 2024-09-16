@@ -3,7 +3,7 @@ MODEL (
   name party.stg_partyroleinactivity,
   kind INCREMENTAL_BY_UNIQUE_KEY (
     unique_key ARRAY[id],
-    batch_size 360
+    batch_size 180
   ),
   start '2020-06-01',
   cron '@daily',
@@ -21,17 +21,17 @@ MODEL (
 WITH base AS (
   SELECT
     *,
-    FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) AS meta_load_dts
+    txmetasourceeventtimelocal::TIMESTAMP(6) AS meta_load_dts
   FROM iceberg.dbo.partyroleinactivity AS dedup_sub
   WHERE
-    FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
+    txmetasourceeventtimelocal::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
     AND @filter_
     AND dedup_sub.kafka_offset = (
       SELECT
         MAX(kafka_offset) AS kafka_offset
       FROM iceberg.dbo.partyroleinactivity AS dedup_at
       WHERE
-        FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
+        txmetasourceeventtimelocal::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
         AND @generate_dedup_where_clause(@column_)
         AND @filter_
       GROUP BY

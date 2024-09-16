@@ -20,10 +20,12 @@ spec:
       Payment_UtilizingFinancialTransactionId
       PremiumFactor_ProvidingAgreementBaseId
       PremiumProvisionSpecification_IsBasedOnSpecificationId
+      Premium_ProvidedFinancialProvision{id}
       Premium_ComprisedFinancialProvisionId
       Premium_IsBaseForId
       Premium_IsBasedOnId
       StructuralComponent_ProvidingAgreementBaseId
+      TxAgreementIdentifier_IdentifyingAssignedIdentifier{id}
       TxAgreementIdentifier_ReferencedAssignedIdentifierId
       TxFreeText_ReferencingCommunicationContentId
       amount
