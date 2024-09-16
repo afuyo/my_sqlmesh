@@ -11,17 +11,17 @@ gateways:
             http_scheme: https
             port: 443
             verify: true
-            concurrent_tasks: 4
+            concurrent_tasks: 2
         state_connection:
             type: postgres
             host: {{ env_var('postgres_service') }}
             user: postgres
             password: {{ env_var('state_db_pass') }}
             port: 5432
-            database: sqlmesh_planw35_2 # Change this to the database name where your state is stored
+            database: sqlmesh_planw35_3 # Change this to the database name where your state is stored
 
 default_gateway: trino_gateway
-disable_anonymized_analytics: true
+disable_anonymized_analytics: true # Suppress log entries for tobiko telemetrics
 
 model_defaults:
   dialect: trino

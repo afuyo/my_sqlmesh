@@ -5,7 +5,7 @@ MODEL (
     unique_key id,
     batch_size 40
   ),
-  start '2020-06-01',
+  start '2024-06-01',
   cron '@daily',
   grain (
     id
