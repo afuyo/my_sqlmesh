@@ -213,7 +213,6 @@ spec:
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_adversepartydenialreason
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_approvalstatus
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_catastrophecategory_tco
-        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_catastrophecategory_tco
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_claimassoctype
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_claimclosedoutcometype
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_claimstate
