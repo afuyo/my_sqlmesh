@@ -4,8 +4,8 @@ metadata:
   name: insuranceagreement
 spec:
   gql: '
- {
-  InsuranceAgreement
+{
+  InsuranceAgreement(limit:10)
   {
     accountFrequencyCode
     agreementBaseKey
@@ -27,12 +27,14 @@ spec:
     PaidLoss_ProvidedFinancialProvisionId
     PartyMarketingInformation_UtilizingPartyMarketingInformatiId
     Premium_ProvidedFinancialProvisionId
+    Premium_ProvidedFinancialProvision{id}
     ProductSpecification_IsBasedOnSpecificationId
     ProviderAgreement_GoverningProviderAgreementId
     ProviderAgreement_ReferencingAgreementBaseId
     Reserve_ProvidedFinancialProvisionId
     Tax_ProvidedFinancialProvisionId
     TxAgreementIdentifier_IdentifyingAssignedIdentifierId
+    TxAgreementIdentifier_IdentifyingAssignedIdentifier{id}
     TxAgreementIdentifier_ReferencedAssignedIdentifierId
     TxAgreementRequestedContent_ReferencingCommunicationContenId
     TxBenefitAgreementSpecification_IsBasedOnSpecificationId
@@ -125,5 +127,6 @@ spec:
     xLLayerLabel
   }
 }
+
   '
   mode: versioned
