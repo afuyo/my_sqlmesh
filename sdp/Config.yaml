@@ -442,7 +442,7 @@ spec:
   unstableTrinoConfig:
     minMemory: 1500Gi
   unstableFlinkConfig:
-    jobMemory: 8Gi
+    jobMemory: 30Gi
     taskMemory: 100Gi
     parallelism: 1
 
