@@ -100,6 +100,7 @@ spec:
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_customhistorytype
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_damagelocation_tco
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_damagesource_tco
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_detailedinjurytype
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_documentsection
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_documentsecuritytype
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_documentstatustype
@@ -230,6 +231,7 @@ spec:
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_damagelocation_tco
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_damagesource_tco
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_deductiblestatus
+        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_detailedinjurytype
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_documentsection
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_documentsecuritytype
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_documentstatustype
@@ -354,13 +356,16 @@ spec:
         - name: claimactivity
         - name: claimcoverage
         - name: claimcoveragestatus
+        - name: claimgrouping
         - name: claimstatus
         - name: document
         - name: goal
         - name: lossadjustmentcaseassessment
         - name: lossnotification
         - name: lossoccurrence
+        - name: medicalcondition
         - name: txclaimcoveragespecification
+        - name: txclaimidentifier
         - name: txclaimprovisionspecification
         - name: txclaimprovisionsummary
         - name: txclaimprovisiontransaction
