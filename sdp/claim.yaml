@@ -5,9 +5,7 @@ metadata:
 spec:
   gql: '
 {
-
-  Claim
-  {
+  Claim {
     claimBaseKey
     creationDateTime
     creationDateTimeLocal
@@ -31,10 +29,17 @@ spec:
     txTypeCode
     typeName
     InsuranceAgreement_ClaimedFinancialServicesAgreementId
-  
+    ClaimGrouping_IncludingClaimGrouping {
+      id
+    }
+    TxClaimIdentifier_ReferencedAssignedIdentifier {
+      id
+    }
+    MedicalCondition_CausingCondition {
+      id
+    }
   }
 }
-
 
   '
   mode: versioned
