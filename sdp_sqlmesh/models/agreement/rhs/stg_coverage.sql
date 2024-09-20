@@ -3,7 +3,7 @@ MODEL (
   name agreement.stg_coverage,
   kind INCREMENTAL_BY_UNIQUE_KEY (
     unique_key ARRAY[id],
-    batch_size 60
+    batch_size 30
   ),
   start '2020-06-01',
   cron '@daily',
