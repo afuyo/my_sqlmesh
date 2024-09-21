@@ -83,6 +83,11 @@ with int_lossadjustmentcaseassessment as (
     and claimcoverage_id is not null
     group by 1    
 
+), claim_raw_stplevel as (
+    select
+    *
+    from  {{ ref('int_gwno_hist_claim_raw_stplevel') }}
+
 ), prepare_stream_feature_json as (
     select 
     int_lossadjustmentcaseassessment.activity_id,
@@ -107,6 +112,7 @@ with int_lossadjustmentcaseassessment as (
         '"claim_number_of_exposures":'||'"'|| if(claims_with_claimcoverages.number_of_claimcoverages is not null, cast(claims_with_claimcoverages.number_of_claimcoverages as varchar), '0') || '",' ||        
         '"line_of_business":'||'"'|| if(int_lossadjustmentcaseassessment.claim_typename is not null, int_lossadjustmentcaseassessment.claim_typename, '') || '",' ||
         '"claim_stplevel":'||'"'|| if(int_lossadjustmentcaseassessment.claim_txstplevel is not null, int_lossadjustmentcaseassessment.claim_txstplevel, '') || '",' ||
+        '"claim_hist_stplevel":'||'"'|| if(int_gwno_hist_claim_raw_stplevel.l_nb_no is not null, int_gwno_hist_claim_raw_stplevel.l_nb_no, '') || '",' ||
         '"lossdate":'||'"'|| if(int_lossadjustmentcaseassessment.lossoccurrence_datetime is not null, int_lossadjustmentcaseassessment.lossoccurrence_datetime, '') || '",' ||
         '"notificationdate":'||'"'|| if(int_lossadjustmentcaseassessment.lossnotification_receptiondatetime is not null, int_lossadjustmentcaseassessment.lossnotification_receptiondatetime, '') || '",' ||
         '"claim_closedate":'||'"'|| if(int_lossadjustmentcaseassessment.claim_effectiveperiodend is not null, int_lossadjustmentcaseassessment.claim_effectiveperiodend, '') || '",' ||        
@@ -159,6 +165,11 @@ with int_lossadjustmentcaseassessment as (
     left join
     claimrole_assignedgroup
     on int_lossadjustmentcaseassessment.claim_id = claimrole_assignedgroup.claim_id
+    left join
+    int_gwno_hist_claim_raw_stplevel
+    on int_lossadjustmentcaseassessment.lossadjustmentcaseassessment_claim_utilizingclaimbaseid = int_gwno_hist_claim_raw_stplevel.claim_id
+    and int_lossadjustmentcaseassessment.ts >= int_gwno_hist_claim_raw_stplevel.meta_valid_from_dts
+    and int_lossadjustmentcaseassessment.ts < int_gwno_hist_claim_raw_stplevel.meta_valid_to_dts
 
 ), final as (
     select * from prepare_stream_feature_json
