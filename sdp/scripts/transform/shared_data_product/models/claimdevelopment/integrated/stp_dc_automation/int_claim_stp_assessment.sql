@@ -18,20 +18,35 @@ with int_claim_activity as (
     *
     from {{ ref('int_claim_activity_no') }}
 
+), identify_csr_reported_claim as (
+	select
+	distinct
+	claim_number,
+	anonymous_claim_id as claim_id,
+	1 as reported_in_csr_portal 
+	from int_claim_activity
+	where 
+	_source_eventtype = 'History' and
+	json_extract_scalar(feature_json, '$.activity_description') like 'New claim saved by ______ via the FNOL Portal'
+
 ), claim_creation_info as (
 	-- Identify the create time for all claims, given by the activity 'Skadeopprettelse',
 	-- and check if claim has been digitally reported.
 	select 
-    claim_number, 
-	anonymous_claim_id as claim_id,
-    activity as create_activity, 
-	feature_json,
-	json_extract_scalar(feature_json, '$.notificationdate') as notificationdate,
+    int_claim_activity.claim_number, 
+	int_claim_activity.anonymous_claim_id as claim_id,
+    int_claim_activity.activity as create_activity, 
+	int_claim_activity.feature_json,
+	json_extract_scalar(int_claim_activity.feature_json, '$.notificationdate') as notificationdate,
 	-- If the claim was digitally reported and CSRuser is not involved, set dc_indicator = 1:
-	if(json_extract_scalar(feature_json, '$.lossnotification_method') in {{ digital_claims_notification_methods }} and json_extract_scalar(feature_json, '$.claim_csruser_username') = '', 1, 0) as dc_indicator, 
-	ts as create_ts
-    from int_claim_activity 
-	where activity = 'Skadeopprettelse'
+	if(json_extract_scalar(int_claim_activity.feature_json, '$.lossnotification_method') in {{ digital_claims_notification_methods }} and (json_extract_scalar(int_claim_activity.feature_json, '$.claim_csruser_username') = '' or identify_csr_reported_claim.reported_in_csr_portal is null), 1, 0) as dc_indicator, 
+	int_claim_activity.ts as create_ts
+    from 
+	int_claim_activity 
+	left join
+	identify_csr_reported_claim
+	on int_claim_activity.anonymous_claim_id = identify_csr_reported_claim.claim_id
+	where int_claim_activity.activity = 'Skadeopprettelse'
 
 ), first_close_activity_options as (
 	/* 
