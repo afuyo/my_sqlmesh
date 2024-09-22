@@ -8,6 +8,7 @@ with base as (
     select
     *
     from {{ ref('stg_gwdk_cc_claim') }}
+    where retired = 0
 
 ), final as (
     select *

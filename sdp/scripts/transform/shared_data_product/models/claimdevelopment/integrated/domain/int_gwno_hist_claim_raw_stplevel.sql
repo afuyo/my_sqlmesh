@@ -15,6 +15,7 @@ with cc_claim as (
 
 ), cctl_stplevel_tco as (
     select
+    distinct
     id,
     l_nb_no
     from {{ ref('enr_gwno_cctl_stplevel_tco') }}

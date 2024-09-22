@@ -1,5 +1,6 @@
 with source as (
 select * from {{ ref('stg_hist_gwno_cc_claim') }}
+where retired = 0
 
 ),
 staging as(

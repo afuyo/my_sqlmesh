@@ -26,7 +26,10 @@ with claim as (
 
 ), tripgenericexpensetype as (
     select
-    *
+    distinct
+    id,
+    typecode,
+    l_da_dk
     from {{ ref('enr_gwdk_cctl_tripgenexptype_tco') }}
 
 

@@ -88,6 +88,13 @@ with int_lossadjustmentcaseassessment as (
     *
     from  {{ ref('int_gwno_hist_claim_raw_stplevel') }}
 
+), cc_history_raw_attributes as (
+    select
+    activity_id,
+    description
+    from  {{ ref('int_gwno_cc_history_raw_attributes') }}
+
+
 ), prepare_stream_feature_json as (
     select 
     int_lossadjustmentcaseassessment.activity_id,
@@ -113,6 +120,7 @@ with int_lossadjustmentcaseassessment as (
         '"line_of_business":'||'"'|| if(int_lossadjustmentcaseassessment.claim_typename is not null, int_lossadjustmentcaseassessment.claim_typename, '') || '",' ||
         '"claim_stplevel":'||'"'|| if(int_lossadjustmentcaseassessment.claim_txstplevel is not null, int_lossadjustmentcaseassessment.claim_txstplevel, '') || '",' ||
         '"claim_hist_stplevel":'||'"'|| if(int_gwno_hist_claim_raw_stplevel.l_nb_no is not null, int_gwno_hist_claim_raw_stplevel.l_nb_no, '') || '",' ||
+        '"activity_description":'||'"'|| if(cc_history_raw_attributes.description is not null, cc_history_raw_attributes.description, '') || '",' ||
         '"lossdate":'||'"'|| if(int_lossadjustmentcaseassessment.lossoccurrence_datetime is not null, int_lossadjustmentcaseassessment.lossoccurrence_datetime, '') || '",' ||
         '"notificationdate":'||'"'|| if(int_lossadjustmentcaseassessment.lossnotification_receptiondatetime is not null, int_lossadjustmentcaseassessment.lossnotification_receptiondatetime, '') || '",' ||
         '"claim_closedate":'||'"'|| if(int_lossadjustmentcaseassessment.claim_effectiveperiodend is not null, int_lossadjustmentcaseassessment.claim_effectiveperiodend, '') || '",' ||        
@@ -170,6 +178,9 @@ with int_lossadjustmentcaseassessment as (
     on int_lossadjustmentcaseassessment.lossadjustmentcaseassessment_claim_utilizingclaimbaseid = int_gwno_hist_claim_raw_stplevel.claim_id
     and int_lossadjustmentcaseassessment.ts >= int_gwno_hist_claim_raw_stplevel.meta_valid_from_dts
     and int_lossadjustmentcaseassessment.ts < int_gwno_hist_claim_raw_stplevel.meta_valid_to_dts
+    left join
+    cc_history_raw_attributes
+    on int_lossadjustmentcaseassessment.activity_id = cc_history_raw_attributes.activity_id
 
 ), final as (
     select * from prepare_stream_feature_json
