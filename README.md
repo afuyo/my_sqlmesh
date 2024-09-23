@@ -42,10 +42,11 @@ SQLMesh introduces concept of virtual environments which are isolated namespasce
 Below instruction are for ubuntu 22 (azure vm way of development)
 
 ```sh
-sudo apt-get install libpq-dev
+sudo apt-get install libpq-dev -y
 python3 -m pip install --user pipx
 python3 -m pipx ensurepath
-sudo apt install python3-venv
+source ~/.bashrc
+sudo apt install python3-venv -y
 pipx install poetry==1.8.3
 poetry config virtualenvs.in-project true
 ```
@@ -55,9 +56,16 @@ In case `python` command does not work then create a symlink: `ln -s $(which pyt
 
 #### setup
 
-1. clone this repository
-2. sqlmesh project is in folder: `sdp_sqlmesh`
-3. create file `config/secret.env` it is needed with below variables in order to connect to trino and postgres state database. secrets are in vault.
+1. setup git config by replacing `your_name` and `your_email`
+
+```sh
+git config --global user.name "your_name"
+git config --global user.email "your_email"
+```
+
+2. clone this repository
+3. sqlmesh project is in folder: `sdp_sqlmesh`
+4. create file `config/secret.env` it is needed with below variables in order to connect to trino and postgres state database. secrets are in vault.
     - [scoped_db_pass](https://vault-dev-oke-khors.k8s.tryg.net/ui/vault/secrets/ws-sdp-nordic-group/show/bf-database.sdp)
     - [state_db_pass](https://vault-dev-oke-khors.k8s.tryg.net/ui/vault/secrets/ws-sdp-nordic-group/show/state-database)
 
@@ -103,6 +111,16 @@ We use prod for development as well via virtual data environment. Check [here](h
     applying the plan to prod will normally be a virtual update, poiniting virtual layer(views) to the correct version of physical table.
 
     by applying the plan through the merge request we strive towards secure collaboration, risk reduction but maximal autonomy. This was a subject of architectural decision record[ for details see ADR0001](https://gitlab.devops.prdroot.net/service/dwh/edh/factories/bi-factory-projects/shared-data-product/-/blob/master/shared_data_product/docs/adrs/0002-centralized-plan-execution-in-sqlmesh.md?ref_type=heads)
+
+#### bypass make (use with caution)
+
+Only use in cases other than mentioned above
+
+1. execute `poetry shell` to get in poetry shell
+2. export environment variables from `config/` as needed
+3. execute sqlmesh commands directly, example: `sqlmesh -p sdp_sqlmesh/ test`
+4. `exit` to come back to default shell
+
 
 ##### kafka ui
 
