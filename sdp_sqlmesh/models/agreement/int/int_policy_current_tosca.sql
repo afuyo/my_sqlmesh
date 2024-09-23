@@ -5,7 +5,7 @@ MODEL (
 
 SELECT
   insuranceagreement_identifier,
-  MAX(insuranceagreement_effectiveperiodstart) AS insuranceagreement_effectiveperiodstart
+  MIN(insuranceagreement_version) AS insuranceagreement_version
 FROM iceberg.agreement.enr_insuranceagreement
 WHERE
   insuranceagreement_txmetasource = 'TOSCA'

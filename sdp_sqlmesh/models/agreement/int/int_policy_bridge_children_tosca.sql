@@ -22,7 +22,7 @@ FROM iceberg.agreement.enr_insuranceagreement AS PRODAGR
 INNER JOIN iceberg.agreement.int_policy_current_tosca AS current_policy
   ON (
     current_policy.insuranceagreement_identifier = PRODAGR.insuranceagreement_identifier
-    AND current_policy.insuranceagreement_effectiveperiodstart = prodagr.insuranceagreement_effectiveperiodstart
+    AND current_policy.insuranceagreement_version = prodagr.insuranceagreement_version
   )
 LEFT OUTER JOIN iceberg.agreement.enr_insuranceagreement AS PRODAGR_CHILDREN
   ON (
