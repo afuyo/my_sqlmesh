@@ -7,6 +7,7 @@ spec:
     name: sdp
 
   kafka:
+    tablesNamedByTopics: true
     topics:
       avro:
         - raw.sun.DB2N.TNKU010
