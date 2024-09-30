@@ -14,7 +14,7 @@ MODEL (
   partitioned_by DAY(meta_load_dts)
 );
 
-@DEF(filter_, txmetasource IN ('SUCCESSFACTOR', 'TOSCA', 'BISNODE', 'FKS', 'CVR', 'PMS'));
+@DEF(filter_, txmetasource IN ('SUCCESSFACTOR', 'TOSCA', 'BISNODE', 'FKS', 'GWAFF', 'CVR', 'PMS'));
 
 @DEF(column_, ARRAY[id, kafka_partition]);
 
