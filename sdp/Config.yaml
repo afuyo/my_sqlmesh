@@ -54,7 +54,7 @@ spec:
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_address
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_bodypart
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_catastrophe
-        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_claim
+        #- raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_claim
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_claimcontactrole
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_coverage
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_credential
@@ -168,7 +168,7 @@ spec:
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_check
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_checkpayee
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_checkrpt
-        - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_claim
+        #- raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_claim
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_claimassoc
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_claimcontact
         - raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_claimcontactrole
