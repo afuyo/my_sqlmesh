@@ -1,11 +1,11 @@
 MODEL (
-  name agreement.enr_premium,
+  name finance.enr_premium,
   kind VIEW
 );
 
 @DEF(prefix, 'premium_');
 
 SELECT
-  @prefix_columns(iceberg.finance.stg_premium_tosca, @prefix),
+  @prefix_columns(iceberg.finance.stg_premium, @prefix),
   meta_load_dts
-FROM iceberg.finance.stg_premium_tosca
+FROM iceberg.finance.stg_premium
