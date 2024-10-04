@@ -122,6 +122,7 @@ spec:
         #- raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_lobcode
         #- raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_losscause
         #- raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_losscausereason_tco
+        #- raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_lossoccured
         #- raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_losstype
         #- raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_notesecuritytype
         #- raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_notetype
@@ -145,6 +146,7 @@ spec:
         #- raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_vehicletype
         #- raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-ccx_hsnsetenqdetail_ipn
         #- raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-ccx_hsnsymptom
+        #- raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-ccx_icpccode_tco
         #- raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-ccx_injuryprocedural_tco
         #- raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-ccx_settlement_ext
         #- raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-ccx_tripgenericexpense_tco
@@ -253,6 +255,7 @@ spec:
         #- raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_lobcode
         #- raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_losscause
         #- raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_losscausereason_tco
+        #- raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_lossoccured
         #- raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_losstype
         #- raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_notesecuritytype
         #- raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_notetype
