@@ -14,7 +14,7 @@ schemas:
       RET_TIMESTAMP: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       changeSequence: VARCHAR
       timestamp: VARCHAR
       streamPosition: VARCHAR
@@ -22,6 +22,8 @@ schemas:
       changeMask: VARCHAR
       columnMask: VARCHAR
       externalSchemaId: VARCHAR
+      transactionEventCounter: VARCHAR
+      transactionLastEvent: VARCHAR
 - name: raw.sun.DB2N.TNKU013
   records:
   - record: data
@@ -50,7 +52,7 @@ schemas:
       P_NR: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       changeSequence: VARCHAR
       timestamp: VARCHAR
       streamPosition: VARCHAR
@@ -58,6 +60,8 @@ schemas:
       changeMask: VARCHAR
       columnMask: VARCHAR
       externalSchemaId: VARCHAR
+      transactionEventCounter: VARCHAR
+      transactionLastEvent: VARCHAR
 - name: raw.sun.DB2N.TNKU016
   records:
   - record: data
@@ -71,7 +75,7 @@ schemas:
       RET_TIMESTAMP: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       changeSequence: VARCHAR
       timestamp: VARCHAR
       streamPosition: VARCHAR
@@ -79,6 +83,8 @@ schemas:
       changeMask: VARCHAR
       columnMask: VARCHAR
       externalSchemaId: VARCHAR
+      transactionEventCounter: VARCHAR
+      transactionLastEvent: VARCHAR
 - name: raw.sun.DB2N.TNKU017
   records:
   - record: data
@@ -90,7 +96,7 @@ schemas:
       RET_TIMESTAMP: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       changeSequence: VARCHAR
       timestamp: VARCHAR
       streamPosition: VARCHAR
@@ -98,6 +104,8 @@ schemas:
       changeMask: VARCHAR
       columnMask: VARCHAR
       externalSchemaId: VARCHAR
+      transactionEventCounter: VARCHAR
+      transactionLastEvent: VARCHAR
 - name: raw.sun.DB2N.TNKU019
   records:
   - record: data
@@ -114,7 +122,7 @@ schemas:
       OPRET_TIMESTAMP: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       changeSequence: VARCHAR
       timestamp: VARCHAR
       streamPosition: VARCHAR
@@ -122,6 +130,8 @@ schemas:
       changeMask: VARCHAR
       columnMask: VARCHAR
       externalSchemaId: VARCHAR
+      transactionEventCounter: VARCHAR
+      transactionLastEvent: VARCHAR
 - name: raw.sun.DB2N.TNKU020
   records:
   - record: data
@@ -150,7 +160,7 @@ schemas:
       STILLING: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       changeSequence: VARCHAR
       timestamp: VARCHAR
       streamPosition: VARCHAR
@@ -158,6 +168,8 @@ schemas:
       changeMask: VARCHAR
       columnMask: VARCHAR
       externalSchemaId: VARCHAR
+      transactionEventCounter: VARCHAR
+      transactionLastEvent: VARCHAR
 - name: raw.sun.DB2N.TNKU021
   records:
   - record: data
@@ -180,7 +192,7 @@ schemas:
       SUPL_BETAL_NR: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       changeSequence: VARCHAR
       timestamp: VARCHAR
       streamPosition: VARCHAR
@@ -188,6 +200,8 @@ schemas:
       changeMask: VARCHAR
       columnMask: VARCHAR
       externalSchemaId: VARCHAR
+      transactionEventCounter: VARCHAR
+      transactionLastEvent: VARCHAR
 - name: raw.sun.DB2N.TNKU085
   records:
   - record: data
@@ -201,7 +215,7 @@ schemas:
       OPRET_TIMESTAMP: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       changeSequence: VARCHAR
       timestamp: VARCHAR
       streamPosition: VARCHAR
@@ -230,13 +244,14 @@ schemas:
       RET_TIMESTAMP: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       changeSequence: VARCHAR
       timestamp: VARCHAR
       streamPosition: VARCHAR
       transactionId: VARCHAR
       changeMask: VARCHAR
       columnMask: VARCHAR
+      externalSchemaId: VARCHAR
       transactionEventCounter: VARCHAR
       transactionLastEvent: VARCHAR
 - name: raw.sun.DB2N.TNBJ002
@@ -257,13 +272,14 @@ schemas:
       TEAM: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       changeSequence: VARCHAR
       timestamp: VARCHAR
       streamPosition: VARCHAR
       transactionId: VARCHAR
       changeMask: VARCHAR
       columnMask: VARCHAR
+      externalSchemaId: VARCHAR
       transactionEventCounter: VARCHAR
       transactionLastEvent: VARCHAR
 - name: raw.eir.tosca.v15.F028
@@ -331,7 +347,7 @@ schemas:
           CA: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       FNR: VARCHAR
       ISN: VARCHAR
       File: VARCHAR
@@ -721,7 +737,7 @@ schemas:
           IG: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       FNR: VARCHAR
       ISN: VARCHAR
       File: VARCHAR
@@ -1190,7 +1206,7 @@ schemas:
           EF: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       FNR: VARCHAR
       ISN: VARCHAR
       File: VARCHAR
@@ -1427,7 +1443,7 @@ schemas:
           EF: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       FNR: VARCHAR
       ISN: VARCHAR
       File: VARCHAR
@@ -1817,7 +1833,7 @@ schemas:
           IG: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       FNR: VARCHAR
       ISN: VARCHAR
       File: VARCHAR
@@ -2286,7 +2302,7 @@ schemas:
           EF: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       FNR: VARCHAR
       ISN: VARCHAR
       File: VARCHAR
@@ -2520,7 +2536,7 @@ schemas:
           EF: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       FNR: VARCHAR
       ISN: VARCHAR
       File: VARCHAR
@@ -2910,7 +2926,7 @@ schemas:
           IG: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       FNR: VARCHAR
       ISN: VARCHAR
       File: VARCHAR
@@ -3379,7 +3395,7 @@ schemas:
           EF: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       FNR: VARCHAR
       ISN: VARCHAR
       File: VARCHAR
@@ -3613,7 +3629,7 @@ schemas:
           EF: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       FNR: VARCHAR
       ISN: VARCHAR
       File: VARCHAR
@@ -3859,7 +3875,7 @@ schemas:
       gwpolicy: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       changeSequence: VARCHAR
       timestamp: VARCHAR
       streamPosition: VARCHAR
@@ -3879,7 +3895,7 @@ schemas:
       DWH_STATUS: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       changeSequence: VARCHAR
       timestamp: VARCHAR
       streamPosition: VARCHAR
@@ -3962,7 +3978,7 @@ schemas:
       FRADATO: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       changeSequence: VARCHAR
       timestamp: VARCHAR
       streamPosition: VARCHAR
@@ -4063,7 +4079,7 @@ schemas:
       MERKENR: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       changeSequence: VARCHAR
       timestamp: VARCHAR
       streamPosition: VARCHAR
@@ -4148,7 +4164,7 @@ schemas:
       DWH_BEIN: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       changeSequence: VARCHAR
       timestamp: VARCHAR
       streamPosition: VARCHAR
@@ -4214,7 +4230,7 @@ schemas:
       FORSIKRINGSSUM_EXTENDED: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       changeSequence: VARCHAR
       timestamp: VARCHAR
       streamPosition: VARCHAR
@@ -4345,7 +4361,7 @@ schemas:
       DAGSERSTATNING: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       changeSequence: VARCHAR
       timestamp: VARCHAR
       streamPosition: VARCHAR
@@ -4438,7 +4454,7 @@ schemas:
       GJENFINNINGSSYSTEM: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       changeSequence: VARCHAR
       timestamp: VARCHAR
       streamPosition: VARCHAR
@@ -4498,7 +4514,7 @@ schemas:
       FILLER: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       changeSequence: VARCHAR
       timestamp: VARCHAR
       streamPosition: VARCHAR
@@ -4567,7 +4583,7 @@ schemas:
       ADRESSE_TYPE_NEW: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       changeSequence: VARCHAR
       timestamp: VARCHAR
       streamPosition: VARCHAR
@@ -4599,7 +4615,7 @@ schemas:
       POSTNR_UDLAND: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       changeSequence: VARCHAR
       timestamp: VARCHAR
       streamPosition: VARCHAR
@@ -4607,6 +4623,8 @@ schemas:
       changeMask: VARCHAR
       columnMask: VARCHAR
       externalSchemaId: VARCHAR
+      transactionEventCounter: VARCHAR
+      transactionLastEvent: VARCHAR
 - name: raw.sun.DB2N.TNKU015
   records:
   - record: data
@@ -4631,7 +4649,7 @@ schemas:
       POSTBOKS: VARCHAR
   - record: headers
     columns:
-      operation: ENUM
+      operation: VARCHAR
       changeSequence: VARCHAR
       timestamp: VARCHAR
       streamPosition: VARCHAR
@@ -4639,479 +4657,9 @@ schemas:
       changeMask: VARCHAR
       columnMask: VARCHAR
       externalSchemaId: VARCHAR
+      transactionEventCounter: VARCHAR
+      transactionLastEvent: VARCHAR
 - name: raw.forseti.norkart-file-data-adresse
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_activity
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_activitypattern
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_address
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_bodypart
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_catastrophe
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_claim
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_claimcontactrole
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_coverage
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_credential
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_document
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_exposure
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_exposurerpt
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_fulldenialreason
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_groupuser
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_history
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_icdcode
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_incident
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_injurydiagnosis
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_note
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_parentgroup
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_policy
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_subroadverseparty
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_subrogation
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_transaction
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_transactionlineitem
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_tripaccommodation
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_tripsegment
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_user
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_vehicle
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cc_workcomp
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_accidenttype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_accommodationtype_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_activitystatus
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_activitytype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_adversepartydenialreason
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_approvalstatus
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_catastrophecategory_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_claimassoctype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_claimclosedoutcometype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_claimtier
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_compensabilitydecision
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_contactrole
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_contactrolecategory
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_costcategory
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_costtype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_coveragesubtype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_coveragetype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_currency
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_customhistorytype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_damagelocation_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_damagesource_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_detailedinjurytype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_documentsection
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_documentsecuritytype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_documentstatustype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_documenttype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_expensetype_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_exposurestate
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_exposuretier
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_exposuretype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_flaggedtype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_fulldenialreason
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_historytype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_howreportedtype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_icdbodysystem
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_incident
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_injurytype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_legacyclaimtype_ext
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_linecategory
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_lobcode
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_losscause
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_losscausereason_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_losstype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_notesecuritytype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_notetype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_partialdenialreason
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_paymenttype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_policytype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_priority
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_recoverycategory
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_severitytype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_stplevel_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_stpstatus_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_subrogationstatus
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_subrogationtype_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_transaction
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_transactionlifecyclestate
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_transactionset
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_transactionstatus
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_transporttype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_tripgenexptype_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_validationlevel
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-cctl_vehicletype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-ccx_hsnsetenqdetail_ipn
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-ccx_hsnsymptom
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-ccx_injuryprocedural_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-ccx_settlement_ext
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-ccx_tripgenericexpense_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-ccx_vehicledamagepoint_sp
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwno-cc-ccx_vehicleincidentassess_tco
-  records: []
-- name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-uat-cc-cc_deductible
-  records: []
-- name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-uat-cc-cctl_deductiblestatus
-  records: []
-- name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-uat-pc-pctl_deductiblebasis
-  records: []
-- name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-uat-pc-pctl_deductiblecalcmethod_ext
-  records: []
-- name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-uat-pc-pctl_deductiblecauseofloss
-  records: []
-- name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-uat-pc-pctl_deductibletype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_activity
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_activitypattern
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_address
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_assessmentitem
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_bodypart
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_catastrophe
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_catastropheperil
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_check
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_checkpayee
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_checkrpt
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_claim
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_claimassoc
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_claimcontact
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_claimcontactrole
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_claiminassoc
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_claiminfo
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_claimrpt
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_contact
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_coverage
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_credential
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_deductible
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_document
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_exposure
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_exposurerpt
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_fulldenialreason
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_group
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_groupuser
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_history
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_icdcode
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_incident
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_injurydiagnosis
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_note
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_orggroup
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_parentgroup
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_periodpolicy
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_policy
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_policylocation
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_policyperiod
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_riskunit
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_subroadverseparty
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_subrogation
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_transaction
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_transactionlineitem
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_transactionset
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_tripaccommodation
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_tripsegment
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_user
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_vehicle
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cc_workcomp
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_accidenttype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_accommodationtype_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_activitystatus
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_activitytype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_adversepartydenialreason
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_approvalstatus
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_catastrophecategory_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_claimassoctype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_claimclosedoutcometype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_claimstate
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_claimtier
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_compensabilitydecision
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_contactrole
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_contactrolecategory
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_costcategory
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_costtype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_coveragesubtype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_coveragetype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_currency
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_customerprofitability_ext
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_customhistorytype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_damagelocation_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_damagesource_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_deductiblestatus
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_detailedinjurytype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_documentsection
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_documentsecuritytype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_documentstatustype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_documenttype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_expensetype_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_exposurestate
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_exposuretier
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_exposuretype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_flaggedtype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_fulldenialreason
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_historytype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_howreportedtype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_icdbodysystem
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_incident
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_injurytype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_legacyclaimtype_ext
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_linecategory
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_lobcode
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_losscause
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_losscausereason_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_losstype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_notesecuritytype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_notetype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_partialdenialreason
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_paymenttype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_policytype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_priority
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_recoverycategory
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_severitytype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_stplevel_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_stpstatus_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_subrogationstatus
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_subrogationtype_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_transaction
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_transactionlifecyclestate
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_transactionset
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_transactionstatus
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_transporttype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_tripgenexptype_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_validationlevel
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_vehicledamagepoints_sp
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_vehiclepolicystatus
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-cctl_vehicletype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-ccx_fraudhistory_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-ccx_fraudthresholdhistory_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-ccx_injuryprocedural_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-ccx_settlement_ext
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-ccx_tripgenericexpense_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-ccx_vehicledamagepoint_sp
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-cc-ccx_vehicleincidentassess_tco
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-uat-cc-cc_deductible
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-uat-cc-cc_vehicle
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-uat-cc-cctl_deductiblestatus
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-uat-cc-cctl_vehicletype
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-uat-cc-ccx_vehicledamagepoint_sp
-  records: []
-- name: raw.yarovit.ui-guidewire-cda-deduplicated-topics-ncs-gwdk-uat-cc-ccx_vehicleincidentassess_tco
   records: []
 - name: raw.loki.write-api.cost-exporter.avro.opencost.allocations
   records: []
