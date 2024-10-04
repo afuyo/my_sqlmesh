@@ -1,0 +1,50 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: attributeenumerationrule 
+spec:
+  gql: '
+{
+  AttributeEnumerationRule {
+    creationDateTime
+    AttributeDataValue_AllowedAttributeValueId
+    DeductibleSpecification_ControlledProductSpecificationId
+    LimitSpecification_ControlledProductSpecificationId
+    ProductAttributeSpecification_ControlledProductSpecificatiId
+    attributeRuleKind
+    basicDataCompleteCode
+    creationDateTimeLocal
+    description
+    id
+    informationModelObjectKind
+    isConstantIndicator
+    kindOfElementName
+    name
+    productRuleSpecificationKind
+    productSpecificationBaseKind
+    shortName
+    specificationKey
+    specificationKind
+    txAccess
+    txGlobalTypeName
+    txMetaAccessFilter
+    txMetaCaptureTime
+    txMetaCaptureTimeLocal
+    txMetaChange
+    txMetaCorrection
+    txMetaLoadTime
+    txMetaSource
+    txMetaSourceEventTime
+    txMetaSourceEventTimeLocal
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaStartEventTimeLocal
+    txPrimaryKey
+    txTypeCode
+    typeName
+    version
+  }
+}
+
+  '
+  mode: versioned
