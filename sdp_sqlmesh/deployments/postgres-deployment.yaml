@@ -14,9 +14,11 @@ spec:
       labels:
         app: postgres
     spec:
+      imagePullSecrets:
+      - name: wecapacrdev001-azurecr-io-pull-secret
       containers:
       - name: postgres
-        image: postgres:latest
+        image: capcr.azurecr.io/postgres:17
         env:
         - name: POSTGRES_DB
           value: sqlmesh_plan
