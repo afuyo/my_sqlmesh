@@ -2060,3 +2060,33 @@
     dwh_enddate: TIMESTAMP(0)
     written_prem_amount: DECIMAL(38, 2)
     curr_type: VARCHAR(100)
+- name: '"iceberg"."dbo"."productattributespecification"'
+  columns:
+    id: VARCHAR
+    description: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    internalname: VARCHAR
+    kindofelementname: VARCHAR
+    name: VARCHAR
+    productcode: VARCHAR
+    productspecificationbasekind: VARCHAR
+    productspecificationkind: VARCHAR
+    shortname: VARCHAR
+    specificationkey: VARCHAR
+    specificationkind: VARCHAR
+    txaccess: VARCHAR
+    txmetachange: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txprimarykey: VARCHAR
+    txtypecode: VARCHAR
+    typename: VARCHAR
+    version: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
