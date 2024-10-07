@@ -1,0 +1,48 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  name: txorganizationidentifier
+spec:
+  gql: 
+  '
+    {
+      TxOrganizationIdentifier {
+        Party_IdentifiedObjectId
+        Party_ReferencingObjectId
+        TaxRegistration_IdentifiedObjectId
+        TaxRegistration_ReferencingObjectId
+        assignedIdentifierKey
+        assignedIdentifierKind
+        assignorCode
+        basicDataCompleteCode
+        creationDateTime
+        creationDateTimeLocal
+        id
+        identifier
+        informationModelObjectKind
+        txAccess
+        txGlobalTypeName
+        txMetaAccessFilter
+        txMetaCaptureTime
+        txMetaCaptureTimeLocal
+        txMetaChange
+        txMetaCorrection
+        txMetaLoadTime
+        txMetaSource
+        txMetaSourceEventTime
+        txMetaSourceEventTimeLocal
+        txMetaSourceKey
+        txMetaStartEventTime
+        txMetaStartEventTimeLocal
+        txPrimaryKey
+        txTypeCode
+        typeName
+      }
+    }
+
+  '
+  mode: versioned
+
+
+
+

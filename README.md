@@ -33,13 +33,47 @@ as well as getting some hands on experience:
 
 SQLMesh introduces concept of virtual environments which are isolated namespasces that allow you to test and preview your changes, without disturbing anyone.
 
-### Prerequisite
+In the project we using:
 
-#### software/libraries needed
+- **python**: 3.10
+- **make**: its `Makefile` in repo root, used as a wrapper, for executing commands like sqlmesh & metadata driven generation of models for rhs, enr, int layer, this helps in:
+    - guiding the process
+    - short make command instead of repeating full command
+    - managing the environment and related variables
+    - managing the secret
+    - using same make targets in deployment pipeline
+- **poetry**: for python package manager.
 
-* python 3.10
 
-Below instruction are for ubuntu 22 (azure vm way of development)
+### Setup
+
+Here we using azure vm for development. In case need to provision VM. Please follow [self service](https://gitlab.devops.prdroot.net/service/dwh/devops/devops-self-services/azure-vm-self-service). To add Ubuntu 22 VM, need to put details in [file](https://gitlab.devops.prdroot.net/service/dwh/devops/devops-self-services/azure-vm-self-service/-/blob/main/workstation_definitions/linux_workstations_ubuntu_2204.tf?ref_type=heads)
+
+Recommended VM setting:
+- vm_size: `Standard_D4as_v5`, as its with 4 core.
+- ssh_public_key_data: `generate and put ssh public key`, so that it does not ask for password everytime when making connection to vm
+
+
+To generate ssh key pair: If using vs code on local windows then use powershell. replace `your_email`, and use default location with empty passphrase. [reference](https://docs.gitlab.com/ee/user/ssh.html#generate-an-ssh-key-pair)
+
+Use the content of file `~/.ssh/id_ed25519.pub` to put in `ssh_public_key_data`
+
+```powershell
+ssh-keygen -t ed25519 -C "your_email"
+cat ~/.ssh/id_ed25519.pub
+```
+
+#### How to connect to VM
+
+- Make sure VM is started from the azure portal
+- Press Ctr + Shift + X, to get to extensions, search `Remote Development` and install, this will be used to make connection from local vs code to vm via ssh
+- Press Ctrl + Shift + P, to get to command palette and select `Remote-SSH: Add New SSH Host` and put details as required `ssh user_name@ip`, this will add the remote vm connection
+- Press Ctrl + Shift + P, to get to command palette and select `Remote-SSH: Connect to Host` and select previously added host, it will make connection to the remote vm
+- Open terminal and use it for further needed libraries and setup, then all the developemnt work will be on the remote VM which has proper connection open for state database and k8s
+
+
+Below are the instruction for needed libraries, should be executed on the remote vm, if not connected to vm please [follow](#how-to-connect-to-vm). These must be executed if have reprovisioned the VM (like doing any changes in VM repository).
+
 
 ```sh
 sudo apt-get install libpq-dev -y
@@ -49,12 +83,11 @@ source ~/.bashrc
 sudo apt install python3-venv -y
 pipx install poetry==1.8.3
 poetry config virtualenvs.in-project true
+sudo ln -s $(which python3) /usr/bin/python
 ```
 
-In case `python` command does not work then create a symlink: `ln -s $(which python3) /usr/bin/python`
 
-
-#### setup
+#### repo setup
 
 1. setup git config by replacing `your_name` and `your_email`
 
@@ -63,9 +96,8 @@ git config --global user.name "your_name"
 git config --global user.email "your_email"
 ```
 
-2. clone this repository
-3. sqlmesh project is in folder: `sdp_sqlmesh`
-4. create file `config/secret.env` it is needed with below variables in order to connect to trino and postgres state database. secrets are in vault.
+2. clone this repository, run `cd shared-data-product` and all further commands/paths are based on this working directory(repo root).
+3. create file `config/secret.env` it is needed with below variables in order to connect to trino and postgres state database. secrets are in vault.
     - [scoped_db_pass](https://vault-dev-oke-khors.k8s.tryg.net/ui/vault/secrets/ws-sdp-nordic-group/show/bf-database.sdp)
     - [state_db_pass](https://vault-dev-oke-khors.k8s.tryg.net/ui/vault/secrets/ws-sdp-nordic-group/show/state-database)
 
@@ -76,13 +108,17 @@ state_db_pass=
 
 4. install needed libraries: `make install`
 
-Note: In case to start from clean slate to get rid of venv, sqlmesh cache, logs etc. run: `make clean` Also, sometimes plan does not show backfill applied so need to do clean.
+**Note**
+- In case need to start from clean slate to get rid of venv, sqlmesh cache, logs etc. run: `make clean` Also, sometimes plan does not show backfill applied so need to do clean. And after clean need to do `make install` to get the local env setup.
+- If have deleted the repo then these [steps](#repo-setup) need to be done again.
 
 ### Workflow
 
 We'd like to follow trunk based development model, which means single branch, small incremental changes and frequent merges.
 
 We use prod for development as well via virtual data environment. Check [here](https://tobikodata.com/virtual-data-environments.html) for more details.
+
+![workflow](shared_data_product/docs/img/dev_process/workflow.png)
 
 #### changing/adding new models
 

@@ -58,6 +58,9 @@ docs:
 create-metadata-layer:
 	poetry run python $(PROJ_PATH)/create_metadata_layer.py
 
+create-schema-registry:
+	poetry run python $(PROJ_PATH)/create_schema_registry.py	
+
 generate-%:
 	$(if $(filter $*, $(LAYER_ALLOWED)),,@echo "$* layer does not exist, use either: $(LAYER_ALLOWED)" && exit 1)
 	@if [ -z "$(DOMAIN)" ]; then echo "missing required parameter DOMAIN"; exit 1; fi && \

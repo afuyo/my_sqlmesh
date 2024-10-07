@@ -1,0 +1,19 @@
+test_int_indexation_7_precision:
+  model: agreement.int_indexation
+  inputs:
+    agreement.enr_attributedatavalue:
+      format: csv
+      rows: |
+        attributedatavalue_id,attributedatavalue_datavalue,attributedatavalue_typename,attributedatavalue_txmetasource
+        someprefix:CODE1|2021|someotherdata,100.0,PRM-FAKTOR,TOSCA
+        someprefix:CODE1|2022|someotherdata,110.0,PRM-FAKTOR,TOSCA
+
+  outputs:
+    query:
+      format: csv
+      rows: |
+        indexation_code,indexation_base_year,indexation_target_year,index_value,indexation_typename
+        CODE1,2021,2021,1.0,PRM-FAKTOR
+        CODE1,2021,2022,1.1,PRM-FAKTOR
+        CODE1,2022,2021,0.9090909,PRM-FAKTOR
+        CODE1,2022,2022,1.0,PRM-FAKTOR
