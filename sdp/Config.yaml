@@ -453,7 +453,7 @@ spec:
       arguments: []
 
   unstableTrinoConfig:
-    minMemory: 1500Gi
+    minMemory: 2000Gi
   unstableFlinkConfig:
     jobMemory: 30Gi
     taskMemory: 100Gi
