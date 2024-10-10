@@ -3,8 +3,7 @@ kind: T360Subscription
 metadata:
   name: txorganizationidentifier
 spec:
-  gql: 
-  '
+  gql: '
     {
       TxOrganizationIdentifier {
         Party_IdentifiedObjectId
