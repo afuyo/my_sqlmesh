@@ -330,7 +330,7 @@ spec:
       fromSubscription:
         # agreement
         - name: agreementstatuschangeactivity
-        - name: attributeenumerationrule
+        #- name: attributeenumerationrule
         - name: coverage
         - name: coveragespecification
         - name: fee
@@ -420,7 +420,7 @@ spec:
         - name: producerrelationship
         - name: streetaddress
         - name: telephonenumber
-        - name: txorganizationidentifier
+       #- name: txorganizationidentifier
         - name: txsocialsecuritynumber
         - name: uniformresourcelocator
         #raw
