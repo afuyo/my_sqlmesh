@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'physicalobjectroleonplace_');
 
 SELECT
-  @prefix_columns(iceberg.role_and_relationship.stg_physicalobjectroleonplace, @prefix),
+  @prefix_columns(iceberg.role_and_relationship.rhs_physicalobjectroleonplace, @prefix),
   meta_load_dts
-FROM iceberg.role_and_relationship.stg_physicalobjectroleonplace
+FROM iceberg.role_and_relationship.rhs_physicalobjectroleonplace

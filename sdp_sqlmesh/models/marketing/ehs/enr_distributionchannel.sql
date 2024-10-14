@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'distributionchannel_');
 
 SELECT
-  @prefix_columns(iceberg.marketing.stg_distributionchannel, @prefix),
+  @prefix_columns(iceberg.marketing.rhs_distributionchannel, @prefix),
   meta_load_dts
-FROM iceberg.marketing.stg_distributionchannel
+FROM iceberg.marketing.rhs_distributionchannel

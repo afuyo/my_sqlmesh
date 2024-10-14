@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'lossnotification_');
 
 SELECT
-  @prefix_columns(iceberg.claim.stg_lossnotification, @prefix),
+  @prefix_columns(iceberg.claim.rhs_lossnotification, @prefix),
   meta_load_dts
-FROM iceberg.claim.stg_lossnotification
+FROM iceberg.claim.rhs_lossnotification

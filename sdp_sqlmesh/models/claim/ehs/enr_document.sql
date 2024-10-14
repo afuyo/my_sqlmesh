@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'document_');
 
 SELECT
-  @prefix_columns(iceberg.claim.stg_document, @prefix),
+  @prefix_columns(iceberg.claim.rhs_document, @prefix),
   meta_load_dts
-FROM iceberg.claim.stg_document
+FROM iceberg.claim.rhs_document

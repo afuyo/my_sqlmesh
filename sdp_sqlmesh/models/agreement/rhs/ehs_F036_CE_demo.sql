@@ -8,7 +8,7 @@ WITH data AS (
     zb,
     hc,
     CE AS CE_json
-  FROM iceberg.default.raw_v5e
+  FROM iceberg.agreement.rhs_F036
   WHERE
     hc = '16048410265654993297'
 ), converted_map AS (

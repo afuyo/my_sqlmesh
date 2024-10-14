@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'txsurvey_');
 
 SELECT
-  @prefix_columns(iceberg.activity.stg_txsurvey, @prefix),
+  @prefix_columns(iceberg.activity.rhs_txsurvey, @prefix),
   meta_load_dts
-FROM iceberg.activity.stg_txsurvey
+FROM iceberg.activity.rhs_txsurvey

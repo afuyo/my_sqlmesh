@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'txproperty_');
 
 SELECT
-  @prefix_columns(iceberg.place.stg_txproperty, @prefix),
+  @prefix_columns(iceberg.place.rhs_txproperty, @prefix),
   meta_load_dts
-FROM iceberg.place.stg_txproperty
+FROM iceberg.place.rhs_txproperty

@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'country_');
 
 SELECT
-  @prefix_columns(iceberg.party.stg_country, @prefix),
+  @prefix_columns(iceberg.party.rhs_country, @prefix),
   meta_load_dts
-FROM iceberg.party.stg_country
+FROM iceberg.party.rhs_country

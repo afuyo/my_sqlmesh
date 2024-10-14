@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'goal_');
 
 SELECT
-  @prefix_columns(iceberg.claim.stg_goal, @prefix),
+  @prefix_columns(iceberg.claim.rhs_goal, @prefix),
   meta_load_dts
-FROM iceberg.claim.stg_goal
+FROM iceberg.claim.rhs_goal

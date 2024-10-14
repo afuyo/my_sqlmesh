@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'attributedatavalue_');
 
 SELECT
-  @prefix_columns(iceberg.agreement.stg_attributedatavalue, @prefix),
+  @prefix_columns(iceberg.agreement.rhs_attributedatavalue, @prefix),
   meta_load_dts
-FROM iceberg.agreement.stg_attributedatavalue
+FROM iceberg.agreement.rhs_attributedatavalue

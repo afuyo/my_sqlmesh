@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'contactmethod_');
 
 SELECT
-  @prefix_columns(iceberg.party.stg_contactmethod, @prefix),
+  @prefix_columns(iceberg.party.rhs_contactmethod, @prefix),
   meta_load_dts
-FROM iceberg.party.stg_contactmethod
+FROM iceberg.party.rhs_contactmethod

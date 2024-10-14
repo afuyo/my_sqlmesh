@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'questiontemplate_');
 
 SELECT
-  @prefix_columns(iceberg.document_and_communication.stg_questiontemplate, @prefix),
+  @prefix_columns(iceberg.document_and_communication.rhs_questiontemplate, @prefix),
   meta_load_dts
-FROM iceberg.document_and_communication.stg_questiontemplate
+FROM iceberg.document_and_communication.rhs_questiontemplate

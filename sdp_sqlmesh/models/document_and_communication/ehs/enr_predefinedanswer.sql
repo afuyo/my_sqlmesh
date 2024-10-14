@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'predefinedanswer_');
 
 SELECT
-  @prefix_columns(iceberg.document_and_communication.stg_predefinedanswer, @prefix),
+  @prefix_columns(iceberg.document_and_communication.rhs_predefinedanswer, @prefix),
   meta_load_dts
-FROM iceberg.document_and_communication.stg_predefinedanswer
+FROM iceberg.document_and_communication.rhs_predefinedanswer
