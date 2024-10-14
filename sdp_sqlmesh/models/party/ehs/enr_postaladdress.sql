@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'postaladdress_');
 
 SELECT
-  @prefix_columns(iceberg.party.stg_postaladdress, @prefix),
+  @prefix_columns(iceberg.party.rhs_postaladdress, @prefix),
   meta_load_dts
-FROM iceberg.party.stg_postaladdress
+FROM iceberg.party.rhs_postaladdress

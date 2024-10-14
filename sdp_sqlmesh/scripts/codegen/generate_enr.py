@@ -35,7 +35,7 @@ for _, row in tab_names.iterrows():
     domain = args.domain
     fileName = "enr_" + tab_name + ".sql"
     ehsModel = "enr_" + tab_name
-    rhsModel = "stg_" + tab_name
+    rhsModel = "rhs_" + tab_name
 
     if dedup == "Y":
         enriched_model_file = Path(os.path.join(rhs_model_path, f"enr_{tab_name}.sql"))

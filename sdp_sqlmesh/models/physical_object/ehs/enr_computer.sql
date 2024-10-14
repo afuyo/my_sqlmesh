@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'computer_');
 
 SELECT
-  @prefix_columns(iceberg.physical_object.stg_computer, @prefix),
+  @prefix_columns(iceberg.physical_object.rhs_computer, @prefix),
   meta_load_dts
-FROM iceberg.physical_object.stg_computer
+FROM iceberg.physical_object.rhs_computer

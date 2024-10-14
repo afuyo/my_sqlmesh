@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'freetextanswer_');
 
 SELECT
-  @prefix_columns(iceberg.document_and_communication.stg_freetextanswer, @prefix),
+  @prefix_columns(iceberg.document_and_communication.rhs_freetextanswer, @prefix),
   meta_load_dts
-FROM iceberg.document_and_communication.stg_freetextanswer
+FROM iceberg.document_and_communication.rhs_freetextanswer

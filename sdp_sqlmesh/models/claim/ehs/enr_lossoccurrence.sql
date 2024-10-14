@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'lossoccurrence_');
 
 SELECT
-  @prefix_columns(iceberg.claim.stg_lossoccurrence, @prefix),
+  @prefix_columns(iceberg.claim.rhs_lossoccurrence, @prefix),
   meta_load_dts
-FROM iceberg.claim.stg_lossoccurrence
+FROM iceberg.claim.rhs_lossoccurrence

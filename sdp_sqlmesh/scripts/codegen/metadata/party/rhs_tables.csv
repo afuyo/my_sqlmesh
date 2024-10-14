@@ -1,4 +1,4 @@
-tab_name,predicate,dedup,column,unique_key,,batch_size
+tab_name,predicate,dedup,column,unique_key,batch_size
 assignedidentifier,,N,"[id,kafka_partition]",,
 childorganization,,Y,"[id,kafka_partition]",,
 contactmethod,,Y,"[id,kafka_partition]",,
@@ -12,5 +12,5 @@ groupmember,"txmetasource in ('SUCCESSFACTOR') ",Y,"[id,kafka_partition]",,
 parentorganization,,Y,"[id,kafka_partition]",,
 partyname,"txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR', 'PMS', 'KN','GWAFF', 'GWNO', 'GWDK') and id not in ('CVR.Enhedsnummer:4006202323','CVR.Enhedsnummer:4000481588','CVR.Enhedsnummer:4003972035','CVR.Enhedsnummer:4003934505','CVR.Enhedsnummer:4006188261','CVR.Enhedsnummer:4006450744')",Y,"[id,kafka_partition]",,
 party,"txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR', 'PMS', 'KN','GWAFF', 'GWNO', 'GWDK')  and id not in ('CVR.Enhedsnummer:4003799093','CVR.Enhedsnummer:4000506855','CVR.Enhedsnummer:4000667776','CVR.Enhedsnummer:4003989495') ",Y,"[id,kafka_partition]",,
-partyroleinactivity,,Y,"[id,kafka_partition]",,
+partyroleinactivity,,Y,"[id,kafka_partition]",,180
 postaladdress,,Y,"[id,kafka_partition]",,

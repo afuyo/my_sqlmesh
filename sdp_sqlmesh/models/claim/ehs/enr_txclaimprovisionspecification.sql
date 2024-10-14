@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'txclaimprovisionspecification_');
 
 SELECT
-  @prefix_columns(iceberg.claim.stg_txclaimprovisionspecification, @prefix),
+  @prefix_columns(iceberg.claim.rhs_txclaimprovisionspecification, @prefix),
   meta_load_dts
-FROM iceberg.claim.stg_txclaimprovisionspecification
+FROM iceberg.claim.rhs_txclaimprovisionspecification

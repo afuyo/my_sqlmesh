@@ -1,4 +1,4 @@
-ENV?=dev
+ENV?=prod
 IMAGE?=IMAGENAME:v1
 PROJ_PATH:=sdp_sqlmesh
 DOMAIN?=
