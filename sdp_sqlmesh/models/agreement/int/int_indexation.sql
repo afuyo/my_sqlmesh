@@ -25,7 +25,7 @@ MODEL (
 WITH indexation AS (
   SELECT
     SPLIT_PART(SPLIT_PART(attributedatavalue_id, ':', 2), '|', 1) AS code,
-    SUBSTR(SPLIT_PART(SPLIT_PART(attributedatavalue_id, ':', 2), '|', 2), 1, 4)::INTEGER AS year,
+    SUBSTRING(SPLIT_PART(SPLIT_PART(attributedatavalue_id, ':', 2), '|', 2), 1, 4)::INTEGER AS year,
     attributedatavalue_datavalue::DOUBLE AS datavalue,
     attributedatavalue_typename AS typename
   FROM agreement.enr_attributedatavalue
