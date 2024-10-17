@@ -4,6 +4,6 @@ metadata:
   name: sqlmesh-plan-postgres-ingress
   namespace: ws-sdp-nordic-group  # Change this to the namespace where your PostgreSQL is deployed
 spec:
-  databaseName: sqlmesh_planw35
+  databaseName: sqlmesh_planw35_khors
   serviceName: postgres-service
   servicePort: 5432

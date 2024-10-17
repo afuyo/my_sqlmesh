@@ -3,7 +3,7 @@ MODEL (
   name finance.rhs_premium,
   kind INCREMENTAL_BY_PARTITION,
   partitioned_by kafka_partition,
-  start '2020-06-01',
+  start '2024-04-01',
   cron '@daily',
   grain (
     id
