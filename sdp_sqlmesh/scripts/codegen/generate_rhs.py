@@ -55,7 +55,7 @@ MODEL (
     unique_key ARRAY[{unique_key}],
     batch_size {batch_size}
   ),
-  start '2020-06-01',
+  start '2024-04-01',
   cron '@daily',
   grain ({unique_key}),
   depends_on ARRAY[{domain}.{modelName}],
