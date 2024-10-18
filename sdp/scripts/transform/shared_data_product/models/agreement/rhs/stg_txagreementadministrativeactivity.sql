@@ -11,7 +11,7 @@
         table_="txagreementadministrativeactivity",
         column_=['id'],
         source_="dbo",
-        filter_="  txmetasource='TOSCA' and typename not in ('DOPA','DOPP') "
+        filter_="  txmetasource='TOSCA' and typename not in ('DOPA','DOPP') and 1=2 "
      )
        }}
 

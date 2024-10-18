@@ -42,7 +42,7 @@ with claimcoveragebase as (
 ), tripgenexpensetypelist as (
     select
     *
-    from {{ ref('int_tripgenericexpensetype') }}
+    from {{ ref('int_gwdk_tripgenericexpensetype') }}
 
 
 ), final as (

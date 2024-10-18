@@ -15,7 +15,7 @@
         table_="claim",
         column_=['id'],
         source_="dbo",
-        filter_="  lossoccurrence_initiatinglossoccurrenceid is not null and txmetasource is not null"
+        filter_="  lossoccurrence_initiatinglossoccurrenceid is not null and txmetasource is not null and txmetasource in ('GWNO', 'GWDK', 'PMS')"
      )
        }}
 

@@ -15,7 +15,7 @@
         table_="activitystatus",
         column_=['id'],
         source_="dbo",
-        filter_="  txmetasource is not null"
+        filter_="  txmetasource is not null and txmetasource in ('GWNO', 'GWDK', 'PMS')"
      )
        }}
 

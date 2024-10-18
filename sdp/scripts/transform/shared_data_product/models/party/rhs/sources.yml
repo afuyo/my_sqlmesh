@@ -25,3 +25,8 @@ sources:
        - name: telephonenumber
        - name: txsocialsecuritynumber
        - name: jt_party_txsocialsecuritynumber       
+    - name: sdp
+      database: iceberg
+      tables:
+        - name: jt_party_txsocialsecuritynumber
+

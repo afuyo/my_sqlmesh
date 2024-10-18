@@ -11,7 +11,7 @@
         table_="telephonenumber",
         column_=['id'],
         source_="dbo",
-        filter_="  1=1"
+        filter_="  txmetasource in ('TRYG360','PMS', 'KN', 'GWNO', 'GWDK') "
      )
        }}
 

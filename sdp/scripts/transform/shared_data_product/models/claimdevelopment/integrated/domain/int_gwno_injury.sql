@@ -67,7 +67,7 @@ with claim as (
 
 ), final as (
     select 
-    'GWDK.ClaimID:'||cast(claimid as varchar) claim_id,
+    'GWNO.ClaimID:'||cast(claimid as varchar) claim_id,
     incidentid,
     injurytype_typecode, 
     injurytype_name,
