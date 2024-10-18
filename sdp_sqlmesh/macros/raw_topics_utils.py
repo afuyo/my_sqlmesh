@@ -16,6 +16,19 @@ def _tuple_to_dict(columns_tuple) -> dict:
     return {topic_name: columns_list}
 
 
+def convert_tosca_ts():
+    return """cast(
+        substr(t2, 1, 4) || '-' ||    -- Year
+        substr(t2, 5, 2) || '-' ||    -- Month
+        substr(t2, 7, 2) || ' ' ||    -- Day
+        substr(t2, 9, 2) || ':' ||    -- Hour
+        substr(t2, 11, 2) || ':' ||   -- Minute
+        substr(t2, 13, 2) || '.' ||   -- Second
+        substr(t2, 15, 6)             -- Microseconds
+        AS timestamp(6)
+    ) AS meta_load_dts"""
+
+
 @macro()
 def unpack_raw_record(evaluator, kafka_topic, record) -> str:
     """
