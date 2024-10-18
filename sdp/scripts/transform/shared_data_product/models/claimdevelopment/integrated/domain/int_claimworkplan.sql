@@ -46,6 +46,12 @@ with int_claimworkplan_obt as (
     *
     from {{ ref('int_claimworkplanactivityrole_updateuser') }}
 
+), claimworkplanactivityrole_assignedgroup as (
+    select
+    *
+    from {{ ref('int_claimworkplanactivityrole_assignedgroup') }}
+
+
 ), final as (
     select
     int_claimworkplan_obt.*,
@@ -64,7 +70,9 @@ with int_claimworkplan_obt as (
     claimworkplanactivityrole_assigneduser.partyname_fullname claimworkplanactivityrole_assigneduser_fullname,
 
     claimworkplanactivityrole_assignedbyuser.assignedidentifier_identifier claimworkplanactivityrole_assignedbyuser_username,
-    claimworkplanactivityrole_assignedbyuser.partyname_fullname claimworkplanactivityrole_assignedbyuser_fullname
+    claimworkplanactivityrole_assignedbyuser.partyname_fullname claimworkplanactivityrole_assignedbyuser_fullname,
+
+    claimworkplanactivityrole_assignedgroup.partyname_fullname claimworkplanactivityrole_assignedgroup_fullname
 
     from
     int_claimworkplan_obt
@@ -85,12 +93,14 @@ with int_claimworkplan_obt as (
     claimworkplanactivityrole_assignedbyuser
     on int_claimworkplan_obt.claimactivity_id = claimworkplanactivityrole_assignedbyuser.claimactivity_id
     left join
+    claimworkplanactivityrole_assignedgroup
+    on int_claimworkplan_obt.claimactivity_id = claimworkplanactivityrole_assignedgroup.claimactivity_id
+    left join
     activitydependency
     on int_claimworkplan_obt.claimactivity_id = activitydependency.activitydependency_claimactivity_fulfillingactivityid
     left join 
     int_claimworkplan_template_obt
     on activitydependency.activitydependency_claimactivity_dependentactivityid = int_claimworkplan_template_obt.claimactivitytemplate_id
-
 )
 
 select * from final

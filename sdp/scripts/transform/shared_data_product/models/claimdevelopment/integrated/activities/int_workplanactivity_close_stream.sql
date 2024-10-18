@@ -113,6 +113,7 @@ with int_claimworkplan as (
     int_claimworkplan.claimworkplanactivityrole_assigneduser_fullname,
     int_claimworkplan.claimworkplanactivityrole_assignedbyuser_username,
     int_claimworkplan.claimworkplanactivityrole_assignedbyuser_fullname,
+    int_claimworkplan.claimworkplanactivityrole_assignedgroup_fullname,
 
     int_claimbase.lossnotification_id,
     int_claimbase.lossnotification_lossoccurrence_describedlossoccurrenceid,
@@ -221,6 +222,8 @@ with int_claimworkplan as (
             '"activity_assigneduser_fullname":'||'"'|| if(claimworkplanactivityrole_assigneduser_fullname is not null, claimworkplanactivityrole_assigneduser_fullname, '') || '",' ||
             '"activity_assignedbyuser_username":'||'"'|| if(claimworkplanactivityrole_assignedbyuser_username is not null, claimworkplanactivityrole_assignedbyuser_username, '') || '",' ||
             '"activity_assignedbyuser_fullname":'||'"'|| if(claimworkplanactivityrole_assignedbyuser_fullname is not null, claimworkplanactivityrole_assignedbyuser_fullname, '') || '",' ||
+
+            '"activity_assignedgroup":'||'"'|| if(claimworkplanactivityrole_assignedgroup_fullname is not null, claimworkplanactivityrole_assignedgroup_fullname, '') || '",' ||
 
             '"activity_performer_username":'||'"'|| if(claimworkplanactivityrole_closeuser_username is not null, claimworkplanactivityrole_closeuser_username, '') || '",' ||
             '"activity_performer_fullname":'||'"'|| if(claimworkplanactivityrole_closeuser_username is not null, claimworkplanactivityrole_closeuser_username, '') || '",' ||

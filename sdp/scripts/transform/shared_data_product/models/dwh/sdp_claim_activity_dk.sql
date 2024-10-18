@@ -39,6 +39,7 @@ with rtp_claim_activity as (
     cast(activity_assignedbyuser_fullname as varchar(255)) activity_assignedbyuser_fullname,
     cast(activity_performer_username as varchar(255)) activity_performer_username,
     cast(activity_performer_fullname as varchar(255)) activity_performer_fullname,
+    cast(activity_assignedgroup as varchar(255)) activity_assignedgroup,
     cast(activity_escalationdate as timestamp(3)) activity_escalationdate,
     cast(activity_assignmentdate as timestamp(3)) activity_assignmentdate,
     cast(activity_targetdate as timestamp(3)) activity_targetdate,

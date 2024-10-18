@@ -44,6 +44,7 @@ with int_claim_activity as (
     json_extract_scalar(feature_json, '$.activity_assigneduser_fullname') as activity_assigneduser_fullname,
     json_extract_scalar(feature_json, '$.activity_assignedbyuser_username') as activity_assignedbyuser_username,
     json_extract_scalar(feature_json, '$.activity_assignedbyuser_fullname') as activity_assignedbyuser_fullname,
+    json_extract_scalar(feature_json, '$.activity_assignedgroup') as activity_assignedgroup,
     json_extract_scalar(feature_json, '$.activity_performer_username') as activity_performer_username,
     json_extract_scalar(feature_json, '$.activity_performer_fullname') as activity_performer_fullname,
     {{ convert_string_to_timestamp("json_extract_scalar(feature_json, '$.activity_escalationdate')") }} as activity_escalationdate,
