@@ -11,7 +11,7 @@
         table_="jt_insuranceagreement_premium",
         column_=['premium','insuranceagreement'],
         source_="dbo",
-        filter_=" kafka_topic like '%TOSCA%'"
+        filter_=" kafka_topic like '%TOSCA%' and 1=2 "
      )
        }}
 

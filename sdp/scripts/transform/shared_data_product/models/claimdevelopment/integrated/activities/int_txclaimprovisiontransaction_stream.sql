@@ -124,7 +124,7 @@ with int_txclaimprovisiontransaction as (
         '"paymenttypecode":'||'"'|| if(int_txclaimprovisiontransaction.txclaimprovisiontransaction_txpaymenttypecode is not null, int_txclaimprovisiontransaction.txclaimprovisiontransaction_txpaymenttypecode, '') || '",' ||
         '"paymenttypename":'||'"'|| if(int_txclaimprovisiontransaction.txclaimprovisiontransaction_txpaymenttypename is not null, int_txclaimprovisiontransaction.txclaimprovisiontransaction_txpaymenttypename, '') || '"' ||
         if(int_txclaimprovisiontransactioncategories.category_json is not null, ',', '') ||
-        if(int_txclaimprovisiontransactioncategories.category_json is not null, int_lossoccurrencecategories.category_json, '')  
+        if(int_txclaimprovisiontransactioncategories.category_json is not null, int_txclaimprovisiontransactioncategories.category_json, '')  
     ||'}' as feature_json
     from
     int_txclaimprovisiontransaction

@@ -11,7 +11,7 @@
         table_="contactmethod",
         column_=['id'],
         source_="dbo",
-        filter_="  1=1"
+        filter_=" txmetasource in ('GWNO','GWDK', 'KN', 'SUCCESSFACTOR')"
      )
        }}
 

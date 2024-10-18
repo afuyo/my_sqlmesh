@@ -11,7 +11,7 @@
         table_="coveragespecification",
         column_=['id'],
         source_="dbo",
-        filter_="  1=1"
+        filter_="  1=1 and txmetasource = 'PMS' "
      )
        }}
 

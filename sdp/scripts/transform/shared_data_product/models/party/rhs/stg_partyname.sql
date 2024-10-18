@@ -15,7 +15,7 @@
         table_="partyname",
         column_=['id'],
         source_="dbo",
-        filter_=" txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR', 'PMS', 'KN', 'GWNO', 'GWDK')"
+        filter_=" txmetasource in ('SUCCESSFACTOR','PMS', 'KN', 'GWNO', 'GWDK', 'TRYG360')"
      )
        }}
 

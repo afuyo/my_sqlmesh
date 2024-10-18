@@ -15,7 +15,7 @@
         table_="partyroleinagreement",
         column_=['id'],
         source_="dbo",
-        filter_=" txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR','PMS') "
+        filter_=" txmetasource in ('PMS') "
      )
        }}
 

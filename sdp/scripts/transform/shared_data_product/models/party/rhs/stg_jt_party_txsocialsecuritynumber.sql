@@ -10,7 +10,7 @@
     (
         table_="jt_party_txsocialsecuritynumber",
         column_=['party','txsocialsecuritynumber'],
-        source_="dbo",
+        source_="sdp",
         filter_="  1=1"
      )
        }}
