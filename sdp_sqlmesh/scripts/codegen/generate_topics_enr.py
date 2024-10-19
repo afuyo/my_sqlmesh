@@ -66,23 +66,37 @@ def get_cast_statement(topic_name, column_name):
         return """ cast(json_parse(bj) as map(varchar,varchar)) as @column_as_map"""
 
 
+def get_macro_variables(column_name, business_key, topic_name):
+    return f"""
+@DEF(bk,ARRAY{business_key});
+@DEF(unpack_json, {column_name});
+@DEF(kafka_topic, {topic_name});
+@DEF(column_as_map, {column_name}_map);
+"""
+
+
 def get_with_statement(cast_statment, column_name, source_table):
     return f"""
 with base as (
     select
       @EACH(@bk, x->x as x),
        {cast_statment},
-       operation as operation
+       operation as operation,
+        kafka_key,
+        kafka_offset,
+        kafka_partition,
+        kafka_timestamp,
+        kafka_topic
 
-    from iceberg.default.raw_v5h
+    from {source_table}
 ),"""
 
 
-def get_macro_variables(column_name, business_key):
+def get_select_columns(select_columns):
+    if pd.isna(select_columns) or select_columns == "":
+        return None
     return f"""
-@DEF(bk,ARRAY{business_key});
-@DEF(unpack_json, {column_name});
-@DEF(column_as_map, {column_name}_map);
+@DEF(select_columns, ARRAY{select_columns});
 """
 
 
@@ -91,11 +105,16 @@ def get_unnested_map(topic_name, column_name):
         return """
 unnested_map as (
     select
-       @EACH(@bk, x->x as x),
-       @unpack_json,
-       key AS index,
-       cast(value as map(varchar, varchar)) AS @column_as_map,
-       operation
+        @EACH(@bk, x->x as x),
+        @unpack_json,
+        key AS index,
+        cast(value as map(varchar, varchar)) AS @column_as_map,
+        operation,
+        kafka_key,
+        kafka_offset,
+        kafka_partition,
+        kafka_timestamp,
+        kafka_topic
     from base
     cross join unnest(@unpack_json) as t(key, value)
 ),"""
@@ -107,7 +126,12 @@ unnested_map as (
         @column_as_map,
         key AS index,
         value as bj,
-        operation
+        operation,
+        kafka_key,
+        kafka_offset,
+        kafka_partition,
+        kafka_timestamp,
+        kafka_topic
     from base
     cross join unnest(@column_as_map) as t(key, value)
 ),"""
@@ -118,11 +142,19 @@ def get_renamed_statement(topic_name, column_name):
         return """
 renamed as (
     select
-        @EACH(@bk, x->@rename_raw_columns6(@x)),
-        @rename_raw_columns7(@unpack_json)
-        index,
+        @EACH(@bk, x->@rename_simple_types(@x,@kafka_topic)),
+        @rename_complex_types(@unpack_json,@kafka_topic),
 
-        operation
+        operation,
+        kafka_key,
+        kafka_offset,
+        kafka_partition,
+        kafka_timestamp,
+        kafka_topic,
+        cast(
+        from_unixtime(kafka_timestamp/1000)
+        AS timestamp(6)
+    ) AS meta_kafka_dts
     from unnested_map
 )
 """
@@ -131,17 +163,26 @@ renamed as (
 renamed as (
     select
 
-        @EACH(@bk, x->@rename_raw_columns6(@x)),
-        @rename_raw_columns6(BJ),
+        @EACH(@bk, x->@rename_simple_types(@x,@kafka_topic)),
+        @rename_simple_types(@unpack_json,@kafka_topic),
         index,
-        operation
+        operation,
+        kafka_key,
+        kafka_offset,
+        kafka_partition,
+        kafka_timestamp,
+        kafka_topic,
+        cast(
+        from_unixtime(kafka_timestamp/1000)
+        AS timestamp(6)
+    ) AS meta_kafka_dts
     from unnested_map
 )"""
 
 
-def generate_ehs_topics(domain, column_name):
+def generate_ehs_topics(domain):
     CSV_PATH = os.path.join(
-        "sdp_sqlmesh/scripts/codegen/metadata", domain, "rhs_topics2.csv"
+        "sdp_sqlmesh/scripts/codegen/metadata", domain, "rhs_topics.csv"
     )
     topic_names = pd.read_csv(CSV_PATH, dtype={"batch_size": str})
     ehs_model_path = os.path.join("sdp_sqlmesh/models", domain, "ehs")
@@ -151,12 +192,17 @@ def generate_ehs_topics(domain, column_name):
         file_id = row["file_id"]
         unpack_column = row["unpack_column"]
         business_key = row["business_key"]
+        select_columns = row["select_columns"]
 
-        source_table = "iceberg.{domain}.rhs_{file_id}"
-        model_name = f"raw_ehs_{file_id}_{unpack_column}"
+        # Skip rows where unpack_column is empty or NaN
+        if pd.isna(unpack_column) or unpack_column == "":
+            continue
 
+        source_table = f"iceberg.{domain}.rhs_{file_id}"
+        model_name = f"enr_{file_id}_{unpack_column}"
+        print(model_name)
         ehs_model_file = Path(
-            os.path.join(ehs_model_path, f"enr_{file_id}_{column_name}.sql")
+            os.path.join(ehs_model_path, f"enr_{file_id}_{unpack_column}.sql")
         )
 
         incremental_model_decorator = f"""
@@ -164,25 +210,37 @@ def generate_ehs_topics(domain, column_name):
 MODEL (
   name {domain}.{model_name},
   kind INCREMENTAL_BY_TIME_RANGE(
-    time_column meta_load_dts
+    time_column meta_kafka_dts,
+    batch_size 30
   ),
   start '2024-04-01',
   cron '@daily',
-  partitioned_by DAY(meta_load_dts)
+  partitioned_by DAY(meta_kafka_dts)
 );
 """
-        macro_variables = get_macro_variables(column_name, business_key)
-        cast_statement = get_cast_statement(kafka_topic, column_name)
-        with_statement = get_with_statement(cast_statement, column_name, source_table)
-        unnested_map = get_unnested_map(kafka_topic, column_name)
-        renamed_statement = get_renamed_statement(kafka_topic, column_name)
+        macro_variables = get_macro_variables(unpack_column, business_key, kafka_topic)
+        select_columns = get_select_columns(
+            select_columns
+        )  # This is not used in the code, need to figure out how to add it.
+        cast_statement = get_cast_statement(kafka_topic, unpack_column)
+        with_statement = get_with_statement(cast_statement, unpack_column, source_table)
+        unnested_map = get_unnested_map(kafka_topic, unpack_column)
+        renamed_statement = get_renamed_statement(kafka_topic, unpack_column)
         ehs_topics_model = f"""
         {incremental_model_decorator}
         {macro_variables}
         {with_statement}
         {unnested_map}
         {renamed_statement}
-        select * from renamed"""
+select *
+from renamed
+where
+    meta_kafka_dts
+between
+    @start_dt
+and
+    @end_dt
+        """
         with ehs_model_file.open("w") as f:
             f.write(dedent(ehs_topics_model).lstrip())
 
@@ -191,8 +249,8 @@ MODEL (
 
 def main():
     args = get_args()
-    column_name = "CE"
-    generate_ehs_topics(args.domain, column_name)
+
+    generate_ehs_topics(args.domain)
 
 
 if __name__ == "__main__":
