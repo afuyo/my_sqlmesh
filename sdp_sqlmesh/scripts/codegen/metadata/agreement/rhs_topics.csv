@@ -1,6 +1,7 @@
-kafka_topic,file_id,unpack_column,business_key
-raw.eir.tosca.v15.F036,F036,CE,"[ZB,HC]"
+kafka_topic,file_id,unpack_column,business_key,select_columns,
+raw.eir.tosca.v15.F036,F036,CE,"[ZB,HC]","[AB,AC]"
 raw.eir.tosca.v15.F036,F036,BJ,"[ZB,HC]"
+raw.eir.tosca.v15.F036,F036,IR,"[ZB,HC]"
 raw.eir.tosca.v15.F231,F231
 raw.eir.tosca.v15.F243,F243
 raw.eir.tosca.v15.F028,F028

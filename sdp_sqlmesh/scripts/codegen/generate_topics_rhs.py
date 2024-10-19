@@ -42,13 +42,13 @@ for _, row in topic_names.iterrows():
 MODEL (
   name {domain}.{modelName},
   kind INCREMENTAL_BY_TIME_RANGE(
-    time_column meta_load_dts,
-    batch_size 30
+    time_column meta_kafka_dts,
+    batch_size 10
   ),
 
-  start '2024-04-01',
+  start '2024-10-01',
   cron '@daily',
-  partitioned_by DAY(meta_load_dts)
+  partitioned_by DAY(meta_kafka_dts)
 );
 """
     macro_variables = f"""
@@ -81,10 +81,10 @@ SELECT
   cast(
         from_unixtime(kafka_timestamp/1000)
         AS timestamp(6)
-    ) AS meta_load_dts
+    ) AS meta_kafka_dts
 FROM base
 WHERE
-  meta_load_dts
+  meta_kafka_dts
 BETWEEN
   @start_dt
 AND
