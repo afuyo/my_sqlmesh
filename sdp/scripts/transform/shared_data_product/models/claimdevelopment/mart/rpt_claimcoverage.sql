@@ -63,7 +63,8 @@ with claimcoverage as (
     partyname_surname owner_surname,
     partyname_fullname owner_fullname,
     assignedidentifier_identifier owner_number,
-    tripgenexpensetypelist
+    tripgenexpensetypelist,
+    falckclaimnumber_tco
     from {{ ref('int_claimcoverage') }}
 
 ), final as (

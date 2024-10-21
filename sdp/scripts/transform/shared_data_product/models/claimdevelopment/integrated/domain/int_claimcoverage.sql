@@ -44,6 +44,10 @@ with claimcoveragebase as (
     *
     from {{ ref('int_gwdk_tripgenericexpensetype') }}
 
+), int_gwdk_claim_raw_attributes as (
+    select
+    *
+    from {{ ref('int_gwdk_claim_raw_attributes') }}
 
 ), final as (
     select
@@ -104,7 +108,8 @@ with claimcoveragebase as (
     coveragetoinsuranceagreement.partyname_surname,
     coveragetoinsuranceagreement.partyname_fullname,
     coveragetoinsuranceagreement.assignedidentifier_identifier,
-    tripgenexpensetypelist.tripgenexpensetypelist
+    tripgenexpensetypelist.tripgenexpensetypelist,
+    int_gwdk_claim_raw_attributes.falckclaimnumber_tco
     from
     claimcoveragebase
     left join
@@ -129,7 +134,9 @@ with claimcoveragebase as (
     left join
     tripgenexpensetypelist
     on claimcoveragebase.claimcoverage_id = tripgenexpensetypelist.claimcoverage_id
-
+    left join
+    int_gwdk_claim_raw_attributes
+    on claimcoveragebase.claim_id = int_gwdk_claim_raw_attributes.claim_id
 
 )
 
