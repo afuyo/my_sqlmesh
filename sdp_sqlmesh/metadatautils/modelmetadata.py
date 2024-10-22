@@ -46,7 +46,6 @@ def get_select_columns(table_name):
                 formatted_column = f"{column_name}::{data_type} as {column_name}"
                 columns_list.append(formatted_column)
             break  # Exit the loop once the table is found and processed
-
     return columns_list
 
 

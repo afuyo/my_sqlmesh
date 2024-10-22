@@ -21,5 +21,9 @@ models:
       predicate:
         - field: enr_premium.premium_typename
           exp: 'in' #optional; default '='; '=','<>','>','>'
-          value: "('Policy_Level_Coverage_Net_Premium','HELÅRLIG-IALT-PRM')"
-          optional: ''
+          value:
+           - 'Policy_Level_Coverage_Net_Premium'
+           - 'HELÅRLIG-IALT-PRM'
+       # - field: enr_premium.premium_amount
+        #  exp: '>'
+         # value: "0"

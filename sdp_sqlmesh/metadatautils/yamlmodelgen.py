@@ -1,5 +1,20 @@
 import yaml
 from typing import Dict, Any, List
+from sqlglot import expressions as exp
+import re
+
+OPERATOR_MAP = {
+    "=": exp.EQ,
+    "<>": exp.NEQ,
+    ">": exp.GT,
+    ">=": exp.GTE,
+    "<": exp.LT,
+    "<=": exp.LTE,
+    "IN": exp.In,
+    "NOT IN": lambda this, expressions: exp.Not(
+        this=exp.In(this=this, expressions=expressions)
+    ),
+}
 
 
 def get_parsed_yaml(yaml_file_path: str) -> Dict[str, Any]:
@@ -41,6 +56,11 @@ def get_predicates(parsed_yaml: Dict[str, Any]) -> List[str]:
         for predicate in parsed_yaml["meta"]["predicate"]
     ]
     return predicates_list
+
+
+def get_predicate_dict(parsed_yaml: Dict[str, Any]) -> List[str]:
+    predicate_dict = parsed_yaml["meta"]["predicate"]
+    return predicate_dict
 
 
 # Root element and base query
@@ -161,6 +181,83 @@ def get_closing_bracket():
     return "    )"
 
 
+def remove_inner_quotes(s):
+    # Regular expression to find inner quotes
+    pattern = r'"\s*([^"]+)\s*"'
+    # Replace inner quotes with the content inside the quotes
+    return re.sub(pattern, r"\1", s)
+
+
+def build_expression(node):
+    if isinstance(node, dict):
+        return build_condition_from_dict(node)
+    elif isinstance(node, list):
+        return build_condition_from_list(node)
+    else:
+        raise ValueError(f"Unsupported node type: {type(node)}")
+
+
+def build_condition_from_dict(node):
+    if "operator" in node and "conditions" in node:
+        return build_composite_condition(node)
+    elif "field" in node and "value" in node:
+        return build_simple_condition(node)
+    else:
+        raise ValueError(f"Invalid condition node: {node}")
+
+
+def build_composite_condition(node):
+    operator = node.get("operator", "AND").upper()
+    conditions = [build_expression(cond) for cond in node["conditions"]]
+    if operator == "AND":
+        return exp.and_(*conditions)
+    elif operator == "OR":
+        return exp.or_(*conditions)
+    else:
+        raise ValueError(f"Unsupported operator: {operator}")
+
+
+def build_simple_condition(node):
+    field = exp.to_identifier(node["field"])
+    operator_str = node.get("exp", "=").upper()
+    operator_class = OPERATOR_MAP.get(operator_str)
+    if not operator_class:
+        raise ValueError(f"Unsupported operator: {operator_str}")
+
+    value_raw = node["value"]
+    print(f"Processing node: {node}")
+    print(f"Field: {field}")
+    print(f"Operator: {operator_str}")
+    print(f"Value raw: {value_raw}")
+
+    if operator_str in ("IN", "NOT IN"):
+        if not isinstance(value_raw, list):
+            raise ValueError(f"Value for {operator_str} operator must be a list.")
+        # Create a list of expressions
+        values = [exp.Literal.string(str(v).strip("'\"")) for v in value_raw]
+        # values_str = ', '.join(f"'{v}'" if not v.replace('.', '', 1).isdigit() else v for v in values)
+        print(f"----------Values---------------: {values}")
+        return operator_class(this=field, expressions=values)
+    else:
+        # Handle other operators
+        if str(value_raw).isdigit():
+            value = exp.Literal.number(float(value_raw))
+        else:
+            value = exp.Literal.string(str(value_raw).strip("'\""))
+        print(f"Value build simple condition : {value}")
+        return operator_class(this=field, expression=value)
+
+
+def build_condition_from_list(node_list):
+    # Assume 'AND' if not specified
+    conditions = [build_expression(item) for item in node_list]
+    return exp.and_(*conditions)
+
+
+def format_predicate(predicate):
+    return f"        .where({predicate})"
+
+
 def generate_sql(parsed_yaml: Dict[str, Any]) -> str:
     """
     Generates an SQL query based on the parsed YAML input.
@@ -173,7 +270,17 @@ def generate_sql(parsed_yaml: Dict[str, Any]) -> str:
     """
     # Assuming the existence of the functions called in the original code snippet,
     # this function will call them in the same order to construct the SQL query.
-    predicates_list = get_predicates(parsed_yaml)
+    # predicates_list = get_predicates(parsed_yaml)
+    predicate = get_predicate_dict(parsed_yaml)
+    where_expression = build_expression(predicate)
+    # Generate the SQL WHERE clause
+    print("where_expression", where_expression)
+    sql_where_clause = where_expression.sql()
+    sql_where_clause = remove_inner_quotes(sql_where_clause)
+    sql_where_clause = f'"{sql_where_clause}"'
+    print("WHERE " + f"({sql_where_clause})")
+    sql_where_clause = f"        .where({sql_where_clause})"
+
     list_of_joins = get_joins(parsed_yaml)
     models = get_model_names(parsed_yaml)
     model_names_list = get_model_names_list(parsed_yaml)
@@ -190,8 +297,8 @@ def generate_sql(parsed_yaml: Dict[str, Any]) -> str:
         + get_select_statements(models)
         + get_from(models)
         + get_join_statements(list_of_joins)
-        + get_where_and_element(predicates_list)
+        + sql_where_clause
         + get_closing_bracket()
     )
-
+    print("sql_query", sql_query)
     return sql_query

@@ -24,11 +24,11 @@ models:
               exp: '='
               to_field: enr_partyname.partyname_id
       predicate:
-        - field: enr_partyroleinagreement.partyroleinagreement_partyroleinagreementkind
-          exp: '=' #optional; default '='; '=','<>','>','>'
-          value: "'Seller'"
-          optional: ''
-        - field: enr_partyroleinagreement.partyroleinagreement_partyroleinagreementkind
-          exp: '<>' #optional; default '='; '=','<>','>','>'
-          value: "'Forsikringstager'"
-          optional: ''
+        - operator: 'AND'
+          conditions:
+            - field: enr_partyroleinagreement.partyroleinagreement_partyroleinagreementkind
+              exp: '=' #optional; default '='; '=','<>','>','>'
+              value: "'Seller'"
+            - field: enr_partyroleinagreement.partyroleinagreement_rolekind
+              exp: '=' #optional; default '='; '=','<>','>','>'
+              value: "'Party Role'"
