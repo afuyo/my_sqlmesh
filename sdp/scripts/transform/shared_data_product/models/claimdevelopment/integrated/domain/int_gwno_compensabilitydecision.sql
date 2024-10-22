@@ -26,6 +26,7 @@ with cc_claim as (
     select 
     cc_claim.id claimid, 
     cc_claim.claimnumber, 
+    cc_workcomp.id workcompid,
     cctl_compensabilitydecision.typecode compensabilitydecision_typecode, 
     cctl_compensabilitydecision.l_nb_no compensabilitydecision_name
     from 
@@ -41,6 +42,7 @@ with cc_claim as (
 ), final as (
     select 
     'GWNO.ClaimID:'||cast(claimid as varchar) claim_id,
+    workcompid,
     compensabilitydecision_typecode, 
     compensabilitydecision_name
     from

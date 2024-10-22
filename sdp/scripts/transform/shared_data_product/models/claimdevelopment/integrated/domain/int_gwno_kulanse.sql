@@ -1,0 +1,41 @@
+{{
+  config(
+    materialized = 'table',
+    )
+}}
+
+with int_claim_activity_no as (
+    select 
+    activity_id,
+    anonymous_claim_id claim_id,
+    json_extract_scalar(feature_json, '$.line_category_name') kulanse
+    from {{ ref('int_claim_activity_no') }}
+    where json_extract_scalar(feature_json, '$.line_category_name') like 'Kulanse%'
+
+), enr_gwno_cc_transactionlineitem as (
+    select
+    'GWNO.TransactionLineItemID:'||cast(id as varchar) activity_id,
+    transactionamount
+    from {{ ref('enr_gwno_cc_transactionlineitem') }}
+
+), combine as (
+    select 
+    int_claim_activity_no.activity_id,
+    int_claim_activity_no.claim_id,
+    int_claim_activity_no.kulanse,
+    enr_gwno_cc_transactionlineitem.transactionamount
+    from 
+    int_claim_activity_no
+    inner join
+    enr_gwno_cc_transactionlineitem
+    on int_claim_activity_no.activity_id = enr_gwno_cc_transactionlineitem.activity_id 
+
+), final as (
+    select 
+    *
+    --'GWNO.ClaimID:'||cast(claimid as varchar) claim_id,
+    from
+    combine
+)
+
+select * from final
