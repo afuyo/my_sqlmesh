@@ -68,9 +68,6 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
             join_type="LEFT",
         )
         .where(
-            "enr_partyroleinagreement.partyroleinagreement_partyroleinagreementkind = 'Seller'"
-        )
-        .and_(
-            "enr_partyroleinagreement.partyroleinagreement_partyroleinagreementkind <> 'Forsikringstager'"
+            "enr_partyroleinagreement.partyroleinagreement_partyroleinagreementkind = 'Seller' AND enr_partyroleinagreement.partyroleinagreement_rolekind = 'Party Role'"
         )
     )

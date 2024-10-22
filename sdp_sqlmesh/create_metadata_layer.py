@@ -55,14 +55,22 @@ conn = trino.dbapi.connect(
     ),
 )
 
-# Execute the query
+# Make sure on dev branch is included in the query
+
 query = """
- SELECT table_catalog, table_schema, table_name, column_name, data_type
+SELECT table_catalog, table_schema, table_name, column_name, data_type
  FROM iceberg.information_schema.columns
  WHERE table_schema <> 'sdp' AND table_name like ('enr_%')
+ and table_schema in ('activity','agreement','claim','finance','marketing','party','physical_object','place','role_and_relationship')
 """
-# Execute this query when switching plans, for example when moving from w17 to w35.
-# As long as we use <table_name>_<column_name> relying on dbo is fine.
+
+# Execute the query
+# query = """
+# SELECT table_catalog, table_schema, table_name, column_name, data_type
+# FROM iceberg.information_schema.columns
+# WHERE table_schema <> 'sdp' AND table_name like ('enr_%')
+# """
+
 # query = """
 # SELECT table_catalog, table_schema, table_name, column_name, data_type
 # FROM iceberg.information_schema.columns
