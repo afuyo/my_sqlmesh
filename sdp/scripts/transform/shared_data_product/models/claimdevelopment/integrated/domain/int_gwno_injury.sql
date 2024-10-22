@@ -14,6 +14,11 @@ with claim as (
     *
     from {{ ref('enr_gwno_cc_incident') }}
 
+), exposure as (
+    select
+    *
+    from {{ ref('enr_gwno_cc_exposure') }}
+
 ), injurytype as (
     select
     distinct
@@ -44,6 +49,7 @@ with claim as (
     claim.claimnumber, 
     incident.claimid claimid, 
     incident.id incidentid, 
+    exposure.id exposureid,
     injurytype.typecode injurytype_typecode, 
     injurytype.l_nb_no injurytype_name,
     detailedinjurytype.typecode detailedinjurytype_typecode, 
@@ -51,10 +57,13 @@ with claim as (
     severitytype.typecode severitytype_typecode, 
     severitytype.l_nb_no severitytype_name
     from 
-    incident
-    inner join
     claim
-    on incident.claimid = claim.id
+    inner join
+    incident
+    on claim.id = incident.claimid
+    inner join
+    exposure
+    on incident.id = exposure.incidentid
     left join
     injurytype
     on incident.generalinjurytype = injurytype.id
@@ -67,8 +76,10 @@ with claim as (
 
 ), final as (
     select 
+    distinct
     'GWNO.ClaimID:'||cast(claimid as varchar) claim_id,
     incidentid,
+    'GWNO.ExposureID:'||cast(exposureid as varchar) claimcoverage_id,
     injurytype_typecode, 
     injurytype_name,
     detailedinjurytype_typecode, 
@@ -77,6 +88,13 @@ with claim as (
     severitytype_name
     from
     combine
+    where 
+    injurytype_typecode is not null
+    or injurytype_name is not null
+    or detailedinjurytype_typecode is not null
+    or detailedinjurytype_name is not null
+    or severitytype_typecode is not null
+    or severitytype_name is not null
 )
 
 select * from final

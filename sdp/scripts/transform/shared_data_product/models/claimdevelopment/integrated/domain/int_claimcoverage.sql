@@ -78,6 +78,7 @@ with claimcoveragebase as (
     claimcoveragelevelamounts.claim_reserve,
     claimcoveragelevelamounts.claim_payment,
     claimcoveragelevelamounts.expense_reserve,
+    claimcoveragelevelamounts.total_amount_balance,
     claimrole_assignedgroup.partyname_fullname claim_assigned_group,
     claimrole_assigneduser.partyname_fullname claim_assigned_user_fullname,
     claimrole_assigneduser.assignedidentifier_identifier claim_assigned_user_username,

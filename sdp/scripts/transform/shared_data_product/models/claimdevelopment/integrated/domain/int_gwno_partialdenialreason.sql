@@ -28,6 +28,7 @@ with cc_claim as (
     cc_claim.claimnumber, 
     cc_claim.claimworkcompid,
     cc_workcomp.partialdenialreason,
+    cc_workcomp.id workcompid,
     cctl_partialdenialreason.typecode partialdenialreason_typecode, 
     cctl_partialdenialreason.l_nb_no partialdenialreason_name
     from 
@@ -43,6 +44,7 @@ with cc_claim as (
 ), final as (
     select 
     'GWNO.ClaimID:'||cast(claimid as varchar) claim_id,
+    workcompid,
     partialdenialreason_typecode, 
     partialdenialreason_name
     from

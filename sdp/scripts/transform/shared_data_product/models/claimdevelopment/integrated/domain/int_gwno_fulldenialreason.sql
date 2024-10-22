@@ -31,7 +31,9 @@ with cc_claim as (
     select 
     cc_claim.id claimid, 
     cc_claim.claimnumber, 
+    cc_workcomp.id workcompid,
     cc_workcomp.partialdenialreason,
+    cc_fulldenialreason.id fulldenialreasonid,
     cctl_fulldenialreason.typecode fulldenialreason_typecode, 
     cctl_fulldenialreason.l_nb_no fulldenialreason_name
     from 
@@ -50,6 +52,8 @@ with cc_claim as (
 ), final as (
     select 
     'GWNO.ClaimID:'||cast(claimid as varchar) claim_id,
+    workcompid,
+    fulldenialreasonid,
     fulldenialreason_typecode, 
     fulldenialreason_name
     from

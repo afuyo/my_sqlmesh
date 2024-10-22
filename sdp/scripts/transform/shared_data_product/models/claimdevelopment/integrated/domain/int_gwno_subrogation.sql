@@ -70,9 +70,8 @@ with cc_claim as (
 ), final as (
     select 
     'GWNO.ClaimID:'||cast(claimid as varchar) claim_id,
-    claimid,
     incidentid,
-    exposureid,
+    'GWNO.ExposureID:'||cast(exposureid as varchar) claimcoverage_id,
     subrogationid,
     adverseparty_tco_name,
     subrogation_typecode,
