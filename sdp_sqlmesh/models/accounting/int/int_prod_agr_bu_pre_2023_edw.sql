@@ -1,5 +1,7 @@
 MODEL (
-  name agreement.int_prod_agr_bu_pre_2023_edw,
+  name accounting.int_prod_agr_bu_pre_2023_edw,
+  cron '@daily',
+  start '1900-01-01',
   kind INCREMENTAL_BY_TIME_RANGE (
     time_column DWH_STARTDATE
   )
@@ -21,4 +23,6 @@ SELECT
   DWH_SRC
 FROM oracle.tv_dm_bus.SDP_PROD_AGR_BU
 WHERE
-  SQN_STARTDATE < DATE('2023-01-01') AND dwh_Src <> 'TR'
+  DWH_STARTDATE BETWEEN @start_dt AND @end_dt
+  AND SQN_STARTDATE < DATE('2023-01-01')
+  AND dwh_Src <> 'TR'
