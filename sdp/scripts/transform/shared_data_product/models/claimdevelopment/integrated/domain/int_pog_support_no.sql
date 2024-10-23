@@ -61,31 +61,21 @@ with int_claimcoverage as (
     *
     from {{ ref('int_gwno_claim_raw_attributes') }}
 
-
-), int_gwno_subrogation as (
-    select
-    *
-    from {{ ref('int_gwno_subrogation') }}
-
-), int_gwno_partialdenialreason as (
-    select
-    *
-    from {{ ref('int_gwno_partialdenialreason') }}
-
-), int_gwno_fulldenialreason as (
-    select
-    *
-    from {{ ref('int_gwno_fulldenialreason') }}
-
 ), int_gwno_migrated_claims as (
     select
     *
     from {{ ref('int_gwno_migrated_claims') }}
+    where claim_txmetasource = 'GWNO' 
+    and txclaimidentifier_txmetasource = 'PMS'
 
-), int_gwno_injury as (
+
+), pms_migrated_to_gwno as (
     select
-    *
-    from {{ ref('int_gwno_injury') }}
+    distinct 
+    txclaimidentifier_id
+    from {{ ref('int_gwno_migrated_claims') }}
+    where claim_txmetasource = 'GWNO' 
+    and txclaimidentifier_txmetasource = 'PMS'    
 
 ), int_gwno_policy as (
     select
@@ -94,10 +84,25 @@ with int_claimcoverage as (
     productnumber_tco
     from {{ ref('int_gwno_policy') }}
 
+), int_gwno_coveragepolicy as (
+    select
+    *
+    from {{ ref('int_gwno_coveragepolicy') }}
+    
+), int_gwno_injury as (
+    select
+    *
+    from {{ ref('int_gwno_injury') }}    
+
 ), int_gwno_compensabilitydecision as (
     select
     *
     from {{ ref('int_gwno_compensabilitydecision') }}
+
+), int_gwno_damagespecification as (
+    select
+    *
+    from {{ ref('int_gwno_damagespecification') }}
 
 ), final as (
     select
@@ -105,18 +110,20 @@ with int_claimcoverage as (
 
     int_gwno_claim_raw_attributes.incidentreport,
 
-    int_gwno_subrogation.adverseparty_tco_name,
-    int_gwno_subrogation.subrogation_typecode,
-    int_gwno_subrogation.subrogation_name,
-    
-    int_gwno_partialdenialreason.partialdenialreason_typecode,
-    int_gwno_partialdenialreason.partialdenialreason_name,
-
-    int_gwno_fulldenialreason.fulldenialreason_typecode,
-    int_gwno_fulldenialreason.fulldenialreason_name,
-
     int_gwno_migrated_claims.txclaimidentifier_identifier,
     int_gwno_migrated_claims.txclaimidentifier_txmetasource,
+
+    if(pms_migrated_to_gwno.txclaimidentifier_id is not null, 1, 0) as pms_migrated_to_gwno,
+    if(int_gwno_migrated_claims.txclaimidentifier_identifier is not null, 1, 0) as gwno_migrated_from_pms,
+    int_gwno_policy.productnumber_tco,
+    int_gwno_policy.policynumber,
+
+    int_gwno_coveragepolicy.objektnr_tco,
+    int_gwno_coveragepolicy.productsequencenumber_tno,
+    int_gwno_coveragepolicy.stednr_tco,
+    int_gwno_coveragepolicy.modulenr_tno,
+    int_gwno_coveragepolicy.customertype_tco,
+    int_gwno_coveragepolicy.policysystemid,
 
     int_gwno_injury.injurytype_typecode,
     int_gwno_injury.injurytype_name,
@@ -128,45 +135,27 @@ with int_claimcoverage as (
     int_gwno_compensabilitydecision.compensabilitydecision_typecode,
     int_gwno_compensabilitydecision.compensabilitydecision_name,
 
-    int_gwno_policy.productnumber_tco,
-    int_gwno_policy.policynumber,
-
-    int_gwno_coveragepolicy.objektnr_tco,
-    int_gwno_coveragepolicy.productsequencenumber_tno,
-    int_gwno_coveragepolicy.stednr_tco,
-    int_gwno_coveragepolicy.modulenr_tno,
-    int_gwno_coveragepolicy.customertype_tco,
-    int_gwno_coveragepolicy.policysystemid
+    int_gwno_damagespecification.damagelocation_typecode,
+    int_gwno_damagespecification.damagelocation_name,
+    int_gwno_damagespecification.damagesource_typecode,
+    int_gwno_damagespecification.damagesource_name,
+    int_gwno_damagespecification.damagecause_typecode,
+    int_gwno_damagespecification. damagecause_name
 
     from
     int_claimcoverage
-    left join
-    int_gwno_subrogation 
-    on int_claimcoverage.claim_id = int_gwno_subrogation.claim_id
 
     left join
     int_gwno_claim_raw_attributes
     on int_claimcoverage.claim_id = int_gwno_claim_raw_attributes.claim_id 
 
     left join
-    int_gwno_partialdenialreason  
-    on int_claimcoverage.claim_id = int_gwno_partialdenialreason.claim_id
-
-    left join
-    int_gwno_fulldenialreason  
-    on int_claimcoverage.claim_id = int_gwno_fulldenialreason.claim_id
-
-    left join
     int_gwno_migrated_claims
     on int_claimcoverage.claim_id = int_gwno_migrated_claims.claim_id
 
     left join
-    int_gwno_injury 
-    on int_claimcoverage.claim_id = int_gwno_injury.claim_id
-
-    left join
-    int_gwno_compensabilitydecision  
-    on int_claimcoverage.claim_id = int_gwno_compensabilitydecision.claim_id    
+    pms_migrated_to_gwno
+    on int_claimcoverage.claim_id = pms_migrated_to_gwno.txclaimidentifier_id
 
     left join
     int_gwno_policy  
@@ -175,6 +164,18 @@ with int_claimcoverage as (
     left join
     int_gwno_coveragepolicy  
     on int_claimcoverage.claimcoverage_id = int_gwno_coveragepolicy.claimcoverage_id  
+
+    left join
+    int_gwno_injury 
+    on int_claimcoverage.claimcoverage_id = int_gwno_injury.claimcoverage_id
+
+    left join
+    int_gwno_compensabilitydecision  
+    on int_claimcoverage.claim_id = int_gwno_compensabilitydecision.claim_id  
+
+    left join
+    int_gwno_damagespecification  
+    on int_claimcoverage.claim_id = int_gwno_damagespecification.claim_id  
 
 )
 

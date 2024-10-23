@@ -1,0 +1,12 @@
+"S_NB_NO","L_EN_US","PRIORITY","TYPECODE","S_EN_US","RETIRED","NAME","L_DA_DK","L_NB_NO","ID","DESCRIPTION","S_DA_DK"
+3,"D: Drain inside hidden",3,"D",3,0,"D: Drain inside hidden","D: Drain inside hidden","D: Avløp innvendig skjult",10004,"D: Drain inside hidden",3
+4,"E: Wet room (consequential damages)",4,"E",4,0,"E: Wet room (consequential damages)","E: Wet room (consequential damages)","E: Våtrom (følgeskader)",10005,"E: Wet room (consequential damages) ",4
+8,"I: Water step drawing from the outside above ground",8,"I",8,0,"I: Water step drawing from the outside above ground","I: Water step drawing from the outside above ground","I: Vannintrinntregning utenfra over grunn",10009,"I: Water step drawing from the outside above ground ",8
+9,"J:Heating system, underfloor heating, radiator",9,"J",9,0,"J:Heating system, underfloor heating, radiator","J:Heating system, underfloor heating, radiator","J: Varmeanlegg, gulvvarme, radiatorer",10010,"J:Heating system, underfloor heating, radiator",9
+1,"B: Water pipe hidden inside",1,"B",1,0,"B: Water pipe hidden inside","B: Water pipe hidden inside","B: Vannrør innvendig skjult",10002,"B: Water pipe hidden inside",1
+2,"C: Drain inside open",2,"C",2,0,"C: Drain inside open","C: Drain inside open","C: Avløp innvendig åpent",10003,"C: Drain inside open",2
+6,"G: Exterior water and drainage system",6,"G",6,0,"G: Exterior water and drainage system","G: Exterior water and drainage system","G: Utvendig vann og avløpslanlegg",10007,"G: Exterior water and drainage system",6
+7,"H: Water penetration from outside through ground",7,"H",7,0,"H: Water penetration from outside through ground","H: Water penetration from outside through ground","H: Vanninntrengning utenfra gjennom grunn",10008,"H: Water penetration from outside through ground",7
+10,"K: Sprinkler system",10,"K",10,0,"K: Sprinkler system","K: Sprinkler system","K: Sprinkleranlegg",10011,"K: Sprinkler system",10
+0,"A: Water pipe inside open",0,"A",0,0,"A: Water pipe inside open","A: Water pipe inside open","A: Vannrør innvendig åpen",10001,"A: Water pipe inside open",0
+5,"F: Washing machine / dishwasher / container",5,"F",5,0,"F: Washing machine / dishwasher / container","F: Washing machine / dishwasher / container","F: Vaskemaskin/oppvaskmaskin/beholder",10006,"F: Washing machine / dishwasher / container ",5
