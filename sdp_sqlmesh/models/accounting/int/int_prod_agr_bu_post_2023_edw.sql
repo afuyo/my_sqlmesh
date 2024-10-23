@@ -1,7 +1,9 @@
 MODEL (
-  name agreement.int_prod_agr_bu_post_2023_edw,
-  kind INCREMENTAL_BY_TIME_RANGE (
-    time_column DWH_STARTDATE
+  name accounting.int_prod_agr_bu_post_2023_edw,
+  cron '@daily',
+  start '1900-01-01',
+  kind INCREMENTAL_BY_UNIQUE_KEY (
+    unique_key (PROD_AGR_BK, PROD_AGR_SQN_BK)
   )
 );
 
