@@ -9,7 +9,10 @@ with cc_claim as (
     id,
     claimnumber,
     stoptms_ext, 
-    incidentreport
+    incidentreport,
+    damagelocation_tco,
+    damagesource_tco,
+    damagecause_tco
     from {{ ref('enr_gwno_cc_claim') }}
 
 
@@ -18,7 +21,10 @@ with cc_claim as (
     'GWNO.ClaimID:'||cast(id as varchar) claim_id,
     claimnumber,
     stoptms_ext, 
-    incidentreport
+    incidentreport,
+    damagelocation_tco,
+    damagesource_tco,
+    damagecause_tco
     from
     cc_claim
 )
