@@ -12,6 +12,7 @@ sources:
        - name: claim
        - name: claimactivity
        - name: claimcoverage
+       - name: claimgrouping
        - name: claimstatus
        - name: goal
        - name: lossnotification
@@ -36,4 +37,5 @@ sources:
       database: iceberg
       tables:
         - name: jt_claim_txclaimidentifier       
+        - name: jt_claim_claimgrouping 
 
