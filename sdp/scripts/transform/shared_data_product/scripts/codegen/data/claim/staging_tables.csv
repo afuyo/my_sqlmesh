@@ -6,6 +6,7 @@ categorymembership," txmetasource is not null",Y,"['id']",
 claim," lossoccurrence_initiatinglossoccurrenceid is not null and txmetasource is not null",Y,"['id']",
 claimactivity," txmetasource is not null",Y,"['id']",
 claimcoverage," txmetasource is not null",Y,"['id']",
+claimgrouping," txmetasource is not null",Y,"['id']",
 claimstatus," txmetasource is not null",Y,"['id']",
 goal," txmetasource is not null",Y,"['id']",
 jt_claim_txclaimidentifier,,Y,"['claim','txclaimidentifier']","['claim','txclaimidentifier']"
