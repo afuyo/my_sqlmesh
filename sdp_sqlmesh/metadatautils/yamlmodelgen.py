@@ -225,10 +225,6 @@ def build_simple_condition(node):
         raise ValueError(f"Unsupported operator: {operator_str}")
 
     value_raw = node["value"]
-    print(f"Processing node: {node}")
-    print(f"Field: {field}")
-    print(f"Operator: {operator_str}")
-    print(f"Value raw: {value_raw}")
 
     if operator_str in ("IN", "NOT IN"):
         if not isinstance(value_raw, list):
@@ -236,7 +232,6 @@ def build_simple_condition(node):
         # Create a list of expressions
         values = [exp.Literal.string(str(v).strip("'\"")) for v in value_raw]
         # values_str = ', '.join(f"'{v}'" if not v.replace('.', '', 1).isdigit() else v for v in values)
-        print(f"----------Values---------------: {values}")
         return operator_class(this=field, expressions=values)
     else:
         # Handle other operators
@@ -244,7 +239,6 @@ def build_simple_condition(node):
             value = exp.Literal.number(float(value_raw))
         else:
             value = exp.Literal.string(str(value_raw).strip("'\""))
-        print(f"Value build simple condition : {value}")
         return operator_class(this=field, expression=value)
 
 
@@ -274,11 +268,9 @@ def generate_sql(parsed_yaml: Dict[str, Any]) -> str:
     predicate = get_predicate_dict(parsed_yaml)
     where_expression = build_expression(predicate)
     # Generate the SQL WHERE clause
-    print("where_expression", where_expression)
     sql_where_clause = where_expression.sql()
     sql_where_clause = remove_inner_quotes(sql_where_clause)
     sql_where_clause = f'"{sql_where_clause}"'
-    print("WHERE " + f"({sql_where_clause})")
     sql_where_clause = f"        .where({sql_where_clause})"
 
     list_of_joins = get_joins(parsed_yaml)
@@ -300,5 +292,5 @@ def generate_sql(parsed_yaml: Dict[str, Any]) -> str:
         + sql_where_clause
         + get_closing_bracket()
     )
-    print("sql_query", sql_query)
+
     return sql_query

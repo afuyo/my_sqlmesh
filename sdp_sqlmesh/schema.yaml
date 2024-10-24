@@ -48,6 +48,8 @@
     dunningactivity_fulfillingactivityid: VARCHAR
     financialservicesagreementactivity_dependentactivityid: VARCHAR
     financialservicesagreementactivity_fulfillingactivityid: VARCHAR
+    financialtransaction_dependentactivityid: VARCHAR
+    financialtransaction_fulfillingactivityid: VARCHAR
     fraudinvestigation_dependentactivityid: VARCHAR
     fraudinvestigation_fulfillingactivityid: VARCHAR
     hazardousmaterialhandling_dependentactivityid: VARCHAR
@@ -64,6 +66,10 @@
     marketingcampaign_fulfillingactivityid: VARCHAR
     medicalassessment_dependentactivityid: VARCHAR
     medicalassessment_fulfillingactivityid: VARCHAR
+    paymentdue_dependentactivityid: VARCHAR
+    paymentdue_fulfillingactivityid: VARCHAR
+    payment_dependentactivityid: VARCHAR
+    payment_fulfillingactivityid: VARCHAR
     persontreatmentactivity_dependentactivityid: VARCHAR
     persontreatmentactivity_fulfillingactivityid: VARCHAR
     productactivity_dependentactivityid: VARCHAR
@@ -199,17 +205,33 @@
 - name: '"iceberg"."dbo"."attributedatavalue"'
   columns:
     id: VARCHAR
+    attributedatavaluekey: VARCHAR
+    basicdatacompletecode: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
     datatypecode: VARCHAR
     datavalue: VARCHAR
+    defaultindicator: BOOLEAN
+    informationmodelobjectkind: VARCHAR
     txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
     txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
+    txtypecode: VARCHAR
     typename: VARCHAR
+    attributeenumerationrule_allowingattributeenumerationruleid: VARCHAR
+    txagreementrequestedcontent_referencingcommunicationcontenid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -218,20 +240,49 @@
 - name: '"iceberg"."dbo"."category"'
   columns:
     id: VARCHAR
+    availableperiodend: VARCHAR
+    availableperiodendlocal: TIMESTAMP(6)
+    availableperiodstart: VARCHAR
+    availableperiodstartlocal: TIMESTAMP(6)
+    basicdatacompletecode: VARCHAR
     categorykey: VARCHAR
     categorykind: VARCHAR
+    claimgroupcostamount: DOUBLE
+    claimgroupcostamountcurrency: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
     description: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    lineofbusiness: VARCHAR
+    maximumcount: DOUBLE
     name: VARCHAR
+    officialdeclarationdatetime: VARCHAR
+    officialdeclarationdatetimelocal: TIMESTAMP(6)
+    officialdeclarationsource: VARCHAR
+    officialdeclaredindicator: BOOLEAN
+    populationnature: VARCHAR
+    refreshdatetime: VARCHAR
+    refreshdatetimelocal: TIMESTAMP(6)
     txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
     txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
+    categoryscheme_categorizedcategoryid: VARCHAR
+    categoryscheme_categorizingcategoryid: VARCHAR
+    categoryscheme_parentschemeid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -240,32 +291,79 @@
 - name: '"iceberg"."dbo"."categorymembership"'
   columns:
     id: VARCHAR
+    basicdatacompletecode: VARCHAR
     categorymembershipkey: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    effectiveperiodend: VARCHAR
+    effectiveperiodendlocal: TIMESTAMP(6)
+    effectiveperiodstart: VARCHAR
+    effectiveperiodstartlocal: TIMESTAMP(6)
+    informationmodelobjectkind: VARCHAR
     txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
+    txtypecode: VARCHAR
+    typename: VARCHAR
     category_includingcategoryid: VARCHAR
     claimactivity_categorizedsubjectid: VARCHAR
     claimcomponent_categorizedsubjectid: VARCHAR
     claimcoverage_categorizedsubjectid: VARCHAR
+    claimgrouping_categorizedsubjectid: VARCHAR
+    claimoffer_categorizedsubjectid: VARCHAR
     claim_categorizedsubjectid: VARCHAR
+    country_categorizedsubjectid: VARCHAR
     coveragespecification_categorizedsubjectid: VARCHAR
+    customeractivity_categorizedsubjectid: VARCHAR
+    customerrelationship_categorizedsubjectid: VARCHAR
     document_categorizedsubjectid: VARCHAR
+    employmentrelationship_categorizedsubjectid: VARCHAR
+    financialactivity_categorizedsubjectid: VARCHAR
+    financialprovision_categorizedsubjectid: VARCHAR
+    fraudinvestigation_categorizedsubjectid: VARCHAR
+    generalaccountentry_categorizedsubjectid: VARCHAR
+    generalaccount_categorizedsubjectid: VARCHAR
+    insuranceagreement_categorizedsubjectid: VARCHAR
+    landvehiclespecification_categorizedsubjectid: VARCHAR
     lossadjustmentcaseassessment_categorizedsubjectid: VARCHAR
+    lossevent_categorizedsubjectid: VARCHAR
     lossnotification_categorizedsubjectid: VARCHAR
     lossoccurrence_categorizedsubjectid: VARCHAR
+    machineryspecification_categorizedsubjectid: VARCHAR
+    marketingcampaign_categorizedsubjectid: VARCHAR
+    medicalcondition_categorizedsubjectid: VARCHAR
+    networth_categorizedsubjectid: VARCHAR
+    operations_categorizedsubjectid: VARCHAR
     paidloss_categorizedsubjectid: VARCHAR
+    partyroleinagreement_categorizedsubjectid: VARCHAR
+    partyroleinclaim_categorizedsubjectid: VARCHAR
+    party_categorizedsubjectid: VARCHAR
     productassociation_categorizedsubjectid: VARCHAR
     productspecification_categorizedsubjectid: VARCHAR
+    questiontemplate_categorizedsubjectid: VARCHAR
+    questionnaire_categorizedsubjectid: VARCHAR
     reserve_categorizedsubjectid: VARCHAR
+    riskestimate_categorizedsubjectid: VARCHAR
+    streetaddress_categorizedsubjectid: VARCHAR
     structuralcomponentspecification_categorizedsubjectid: VARCHAR
+    supervision_categorizedsubjectid: VARCHAR
     txclaimprovisionsummary_categorizedsubjectid: VARCHAR
     txclaimprovisiontransaction_categorizedsubjectid: VARCHAR
+    txphonecall_categorizedsubjectid: VARCHAR
+    txsalesopportunity_categorizedsubjectid: VARCHAR
+    txservicerequest_categorizedsubjectid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -274,16 +372,38 @@
 - name: '"iceberg"."dbo"."childorganization"'
   columns:
     id: VARCHAR
+    basicdatacompletecode: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    description: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    partyroleinrelationshipkind: VARCHAR
+    partyrolekind: VARCHAR
     rolekey: VARCHAR
+    rolekind: VARCHAR
+    roleplayerperiodend: VARCHAR
+    roleplayerperiodendlocal: TIMESTAMP(6)
+    roleplayerperiodstart: VARCHAR
+    roleplayerperiodstartlocal: TIMESTAMP(6)
     txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
     txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
+    txtypecode: VARCHAR
+    typename: VARCHAR
     partyname_nameid: VARCHAR
+    partyroleinrelationshipspecification_basingpartyroleinrelaid: VARCHAR
     party_playingpartyid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
@@ -293,7 +413,11 @@
 - name: '"iceberg"."dbo"."claim"'
   columns:
     id: VARCHAR
+    basicdatacompletecode: VARCHAR
     claimbasekey: VARCHAR
+    claimbasekind: VARCHAR
+    claimkind: VARCHAR
+    coveragepercentage: DOUBLE
     creationdatetime: VARCHAR
     creationdatetimelocal: TIMESTAMP(6)
     decisionreasondescription: VARCHAR
@@ -302,21 +426,74 @@
     effectiveperiodstart: VARCHAR
     effectiveperiodstartlocal: TIMESTAMP(6)
     identifier: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    txaccess: VARCHAR
     txbonuslossindicator: BOOLEAN
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
     txstplevel: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
+    administrativeactivity_utilizedactivityid: VARCHAR
+    assignedidentifier_identifyingassignedidentifierid: VARCHAR
+    audit_utilizedactivityid: VARCHAR
+    capabilityrestriction_causingconditionid: VARCHAR
+    characterreputation_causingconditionid: VARCHAR
+    claimactivity_utilizedactivityid: VARCHAR
     claimgrouping_includingclaimgroupingid: VARCHAR
+    condition_causingconditionid: VARCHAR
+    customeractivity_utilizedactivityid: VARCHAR
+    damageassessment_utilizedactivityid: VARCHAR
+    dispute_involveddisputeid: VARCHAR
+    documentactivity_utilizedactivityid: VARCHAR
+    financialactivity_utilizedactivityid: VARCHAR
+    financialprovision_involvedfinancialprovisionid: VARCHAR
+    financialvaluation_involvedassessmentresultid: VARCHAR
+    fraudinvestigationresult_involvedassessmentresultid: VARCHAR
+    fraudinvestigation_utilizedactivityid: VARCHAR
+    inspection_utilizedactivityid: VARCHAR
     insuranceagreement_claimedfinancialservicesagreementid: VARCHAR
+    legalactivity_utilizedactivityid: VARCHAR
+    lossadjustmentcaseassessment_utilizedactivityid: VARCHAR
+    lossestimation_involvedassessmentresultid: VARCHAR
     lossoccurrence_initiatinglossoccurrenceid: VARCHAR
+    medicalassessment_utilizedactivityid: VARCHAR
     medicalcondition_causingconditionid: VARCHAR
+    operatingcondition_causingconditionid: VARCHAR
+    paidloss_involvedfinancialprovisionid: VARCHAR
+    persontreatmentactivity_utilizedactivityid: VARCHAR
+    repair_utilizedactivityid: VARCHAR
+    reserve_involvedfinancialprovisionid: VARCHAR
+    salesactivity_utilizedactivityid: VARCHAR
+    salvageactivity_utilizedactivityid: VARCHAR
+    supervision_involvedassessmentresultid: VARCHAR
+    testimony_utilizedactivityid: VARCHAR
+    txagreementidentifier_referencedassignedidentifierid: VARCHAR
+    txclaimidentifier_identifyingassignedidentifierid: VARCHAR
     txclaimidentifier_referencedassignedidentifierid: VARCHAR
+    txclaimprovision_involvedfinancialprovisionid: VARCHAR
+    txclaimstpassessment_utilizedactivityid: VARCHAR
+    txclaimstpresult_involvedassessmentresultid: VARCHAR
+    txexpenseprovision_involvedfinancialprovisionid: VARCHAR
+    txfraudassessmentresult_involvedassessmentresultid: VARCHAR
+    txfraudassessment_utilizedactivityid: VARCHAR
+    txlossspecifiedcontent_referencingcommunicationcontentid: VARCHAR
+    txraw_referencingcommunicationcontentid: VARCHAR
+    txsubrogationprovision_involvedfinancialprovisionid: VARCHAR
+    txsurvey_utilizedactivityid: VARCHAR
+    txtravel_utilizedactivityid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -394,26 +571,56 @@
 - name: '"iceberg"."dbo"."claimcoverage"'
   columns:
     id: VARCHAR
+    basicdatacompletecode: VARCHAR
     claimbasekey: VARCHAR
+    claimbasekind: VARCHAR
+    claimcomponentkind: VARCHAR
+    coinsuranceapplicableindicator: BOOLEAN
     creationdatetime: VARCHAR
     creationdatetimelocal: TIMESTAMP(6)
+    decisionreasondescription: VARCHAR
+    decisiontypecode: VARCHAR
     effectiveperiodend: VARCHAR
     effectiveperiodendlocal: TIMESTAMP(6)
     effectiveperiodstart: VARCHAR
     effectiveperiodstartlocal: TIMESTAMP(6)
     identifier: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    reinsuranceapplicableindicator: BOOLEAN
     txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
+    claimactivity_utilizedactivityid: VARCHAR
+    claimoffer_utilizingclaimofferid: VARCHAR
     claim_includingclaimid: VARCHAR
+    commission_involvedfinancialprovisionid: VARCHAR
     coverage_authorizingagreementcomponentid: VARCHAR
+    financialprovision_involvedfinancialprovisionid: VARCHAR
+    lossadjustmentcaseassessment_utilizedactivityid: VARCHAR
+    lossestimation_involvedassessmentresultid: VARCHAR
+    medicalcondition_involvedconditionid: VARCHAR
+    paidloss_involvedfinancialprovisionid: VARCHAR
+    premium_involvedfinancialprovisionid: VARCHAR
+    reserve_involvedfinancialprovisionid: VARCHAR
+    tax_involvedfinancialprovisionid: VARCHAR
+    txagreementidentifier_referencedassignedidentifierid: VARCHAR
     txclaimcoveragespecification_basedonid: VARCHAR
+    txclaimidentifier_identifyingassignedidentifierid: VARCHAR
+    txclaimidentifier_referencedassignedidentifierid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -422,14 +629,31 @@
 - name: '"iceberg"."dbo"."claimstatus"'
   columns:
     id: VARCHAR
+    basicdatacompletecode: VARCHAR
     code: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    effectivedatetime: VARCHAR
+    effectivedatetimelocal: TIMESTAMP(6)
+    informationmodelobjectkind: VARCHAR
     name: VARCHAR
+    reason: VARCHAR
     statuskey: VARCHAR
+    statuskind: VARCHAR
+    txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -442,9 +666,28 @@
 - name: '"iceberg"."dbo"."communicationcontentspecificationcomposition"'
   columns:
     id: VARCHAR
+    basicdatacompletecode: VARCHAR
+    communicationcontentspecificationcompositionkey: VARCHAR
     creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    informationmodelobjectkind: VARCHAR
+    sequencenumber: INTEGER
+    txaccess: VARCHAR
     txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
+    txprimarykey: VARCHAR
+    txtypecode: VARCHAR
     typename: VARCHAR
     questiontemplate_includedcommunicationcontentspecificationid: VARCHAR
     questionnaire_includedcommunicationcontenttemplateid: VARCHAR
@@ -456,15 +699,55 @@
 - name: '"iceberg"."dbo"."computer"'
   columns:
     id: VARCHAR
+    basicdatacompletecode: VARCHAR
+    brandname: VARCHAR
+    colourcode: VARCHAR
     creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    description: VARCHAR
+    identifier: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    manufactureddatetime: VARCHAR
+    manufactureddatetimelocal: TIMESTAMP(6)
+    manufactureditemkind: VARCHAR
+    name: VARCHAR
+    physicalobjectkey: VARCHAR
+    physicalobjectkind: VARCHAR
+    txaccess: VARCHAR
     txbrowser: VARCHAR
     txbrowserversion: VARCHAR
     txglobaltypename: VARCHAR
     txipaddress: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txoperatingsystem: VARCHAR
+    txprimarykey: VARCHAR
     txscreenresolution: VARCHAR
+    txtypecode: VARCHAR
     typename: VARCHAR
+    administrativeactivity_usingactivityid: VARCHAR
+    claimactivity_usingactivityid: VARCHAR
+    claimoffer_utilizingclaimbaseid: VARCHAR
+    claim_utilizingclaimbaseid: VARCHAR
+    computerspecification_isbasedonspecificationid: VARCHAR
+    damageassessment_usingactivityid: VARCHAR
+    generalownershipinformation_owningid: VARCHAR
+    lossevent_causedlosseventid: VARCHAR
+    lossevent_involvinglosseventid: VARCHAR
+    physicalobjectgroup_includingphysicalobjectid: VARCHAR
+    salesactivity_usingactivityid: VARCHAR
+    txsurvey_usingactivityid: VARCHAR
+    webpage_usingactivityid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -549,17 +832,51 @@
 - name: '"iceberg"."dbo"."country"'
   columns:
     id: VARCHAR
+    abbreviation: VARCHAR
     alphaisocode: VARCHAR
+    availableperiodend: VARCHAR
+    availableperiodendlocal: TIMESTAMP(6)
+    availableperiodstart: VARCHAR
+    availableperiodstartlocal: TIMESTAMP(6)
+    basicdatacompletecode: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    description: VARCHAR
+    extendedisocode: VARCHAR
+    informationmodelobjectkind: VARCHAR
     name: VARCHAR
     placekey: VARCHAR
+    placekind: VARCHAR
+    surfaceareameasurementunitcode: VARCHAR
+    surfaceareameasurementvalue: DOUBLE
+    telephoneprefixcode: VARCHAR
     txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
     txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
+    txtypecode: VARCHAR
+    typename: VARCHAR
+    catastropheregistration_identifyingcatastropheregistrationid: VARCHAR
+    marketplace_identifyingmarketplaceid: VARCHAR
+    nationality_nationalityid: VARCHAR
+    operations_occurringoperationsid: VARCHAR
+    partyroleinregistration_authorizingregistryauthorityid: VARCHAR
+    productdistributioncomponent_authorizingproductdistributioid: VARCHAR
+    residency_residencyid: VARCHAR
+    txplaceidentifier_identifyingassignedidentifierid: VARCHAR
+    txplaceidentifier_referencedassignedidentifierid: VARCHAR
+    txwebimpression_referencingcommunicationcontentid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -673,23 +990,58 @@
 - name: '"iceberg"."dbo"."coveragespecification"'
   columns:
     id: VARCHAR
+    agedateusecode: VARCHAR
+    basicdatacompletecode: VARCHAR
+    benefitspecificationkind: VARCHAR
+    broadlineofbusinesscode: VARCHAR
+    claimbasiscode: VARCHAR
+    classificationcode: VARCHAR
     coveragespecificationkind: VARCHAR
+    coveredriskoccurrencecount: DOUBLE
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
     currencycode: VARCHAR
     description: VARCHAR
+    filedformnumber: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    internalname: VARCHAR
+    kindofelementname: VARCHAR
+    lineofbusinesscode: VARCHAR
+    marketableindicator: BOOLEAN
+    marketableperiodend: VARCHAR
+    marketableperiodendlocal: TIMESTAMP(6)
+    marketableperiodstart: VARCHAR
+    marketableperiodstartlocal: TIMESTAMP(6)
+    marketingname: VARCHAR
     name: VARCHAR
     productcode: VARCHAR
+    productcomponentspecificationkind: VARCHAR
+    productspecificationbasekind: VARCHAR
+    productspecificationkind: VARCHAR
+    renewalprovisioncode: VARCHAR
     shortname: VARCHAR
     specificationkey: VARCHAR
+    specificationkind: VARCHAR
+    txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typecode: VARCHAR
     typename: VARCHAR
+    version: VARCHAR
+    peril_includedperilid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -708,10 +1060,31 @@
 - name: '"iceberg"."dbo"."distributionchannel"'
   columns:
     id: VARCHAR
+    basicdatacompletecode: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    distributionchannelkey: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    txaccess: VARCHAR
     txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
+    txprimarykey: VARCHAR
     txtypecode: VARCHAR
+    typecode: VARCHAR
     typename: VARCHAR
+    marketingcampaign_supportedmarketingcampaignid: VARCHAR
+    structuralcomponentspecification_distributedproductid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -766,9 +1139,27 @@
     typename: VARCHAR
     version: VARCHAR
     claimactivity_utilizingactivityid: VARCHAR
+    claimcomponent_utilizingclaimbaseid: VARCHAR
     claimcoverage_utilizingclaimbaseid: VARCHAR
     claim_utilizingclaimbaseid: VARCHAR
+    consentcomponent_utilizingagreementbaseid: VARCHAR
+    customeractivity_utilizingactivityid: VARCHAR
+    damageassessment_utilizingactivityid: VARCHAR
+    documentactivity_targetingactivityid: VARCHAR
+    financialactivity_utilizingactivityid: VARCHAR
+    financialservicesagreementactivity_utilizingactivityid: VARCHAR
+    financialtransaction_utilizingactivityid: VARCHAR
+    fraudinvestigation_utilizingactivityid: VARCHAR
+    inspection_utilizingactivityid: VARCHAR
+    insuranceagreement_utilizingagreementbaseid: VARCHAR
+    language_utilizedlanguageid: VARCHAR
     lossadjustmentcaseassessment_utilizingactivityid: VARCHAR
+    medicalassessment_utilizingactivityid: VARCHAR
+    paymentdue_utilizingactivityid: VARCHAR
+    payment_utilizingactivityid: VARCHAR
+    txagreementidentifier_referencedassignedidentifierid: VARCHAR
+    txconsentquestion_includedcommunicationcontentid: VARCHAR
+    txfraudassessment_utilizingactivityid: VARCHAR
     txfreetext_includedcommunicationcontentid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
@@ -779,23 +1170,36 @@
   columns:
     id: VARCHAR
     actualtimeperiodend: VARCHAR
+    actualtimeperiodendlocal: TIMESTAMP(6)
     actualtimeperiodstart: VARCHAR
+    actualtimeperiodstartlocal: TIMESTAMP(6)
     basicdatacompletecode: VARCHAR
     communicationcontentkey: VARCHAR
     communicationcontentkind: VARCHAR
+    content: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
     description: VARCHAR
     informationmodelobjectkind: VARCHAR
     name: VARCHAR
     txaccess: VARCHAR
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
+    txtypecode: VARCHAR
     typename: VARCHAR
+    unspecifiedcontentkind: VARCHAR
     txsurveyquestion_includingcommunicationcontentid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
@@ -806,24 +1210,54 @@
   columns:
     id: VARCHAR
     addresskey: VARCHAR
+    addresskind: VARCHAR
+    basicdatacompletecode: VARCHAR
     coordinatesystemcode: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
     elevation: VARCHAR
+    informationmodelobjectkind: VARCHAR
     latitude: VARCHAR
     longitude: VARCHAR
+    placeaddresskind: VARCHAR
     txaccess: VARCHAR
+    txcoordinatequality: VARCHAR
+    txcoordinatequalityname: VARCHAR
     txcoordinatesystemname: VARCHAR
+    txcoordinatetype: VARCHAR
     txcoordinatex: VARCHAR
     txcoordinatey: VARCHAR
+    txcoordinatez: VARCHAR
     txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
+    txtypecode: VARCHAR
     typename: VARCHAR
+    unstructuredaddress: VARCHAR
+    assignedidentifier_identifyingassignedidentifierid: VARCHAR
+    place_identifiedplaceid: VARCHAR
+    txarea_identifiedplaceid: VARCHAR
     txcell_identifiedplaceid: VARCHAR
+    txlocationofloss_identifiedplaceid: VARCHAR
+    txlocationofpropertyaccess_identifiedplaceid: VARCHAR
     txlocationofpropertyunit_identifiedplaceid: VARCHAR
+    txlocationofproperty_identifiedplaceid: VARCHAR
+    txlocationofrisk_identifiedplaceid: VARCHAR
+    txplaceaddressidentifier_identifyingassignedidentifierid: VARCHAR
+    txplaceaddressidentifier_referencedassignedidentifierid: VARCHAR
     txpropertyaccess_identifiedplaceid: VARCHAR
+    txpropertyunit_identifiedplaceid: VARCHAR
     txproperty_identifiedplaceid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
@@ -881,16 +1315,37 @@
 - name: '"iceberg"."dbo"."group"'
   columns:
     id: VARCHAR
+    accountingperiodend: VARCHAR
+    accountingperiodendlocal: TIMESTAMP(6)
+    accountingperiodstart: VARCHAR
+    accountingperiodstartlocal: TIMESTAMP(6)
+    foundationdatetime: VARCHAR
+    foundationdatetimelocal: TIMESTAMP(6)
+    membercount: DOUBLE
     organizationkind: VARCHAR
     partykey: VARCHAR
+    txaccess: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
+    txprofession: VARCHAR
+    txworkinghours: VARCHAR
+    civilrelationship_definingpartyrolerelationshipid: VARCHAR
+    familyrelationship_definingpartyrolerelationshipid: VARCHAR
     groupmembership_definingpartyrolerelationshipid: VARCHAR
+    householdrelationship_definingpartyrolerelationshipid: VARCHAR
+    legalrepresentation_definingpartyrolerelationshipid: VARCHAR
+    organizationrelationship_definingpartyrolerelationshipid: VARCHAR
     party_isid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
@@ -900,19 +1355,42 @@
 - name: '"iceberg"."dbo"."groupmember"'
   columns:
     id: VARCHAR
+    basicdatacompletecode: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
     description: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    partyroleinrelationshipkind: VARCHAR
+    partyrolekind: VARCHAR
     rolekey: VARCHAR
+    rolekind: VARCHAR
+    roleplayerperiodend: VARCHAR
+    roleplayerperiodendlocal: TIMESTAMP(6)
+    roleplayerperiodstart: VARCHAR
+    roleplayerperiodstartlocal: TIMESTAMP(6)
+    txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txindicator: BOOLEAN
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
+    employee_playerroleid: VARCHAR
     groupmembership_groupid: VARCHAR
     partyname_nameid: VARCHAR
+    partyroleinagreement_playerroleid: VARCHAR
+    partyroleinrelationshipspecification_basingpartyroleinrelaid: VARCHAR
     party_playingpartyid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
@@ -1045,23 +1523,40 @@
 - name: '"iceberg"."dbo"."insuranceagreementstatus"'
   columns:
     id: VARCHAR
+    agreementbasestatuskind: VARCHAR
+    basicdatacompletecode: VARCHAR
     code: VARCHAR
     creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
     effectivedatetime: VARCHAR
+    effectivedatetimelocal: TIMESTAMP(6)
+    informationmodelobjectkind: VARCHAR
     name: VARCHAR
     reason: VARCHAR
+    reasoncode: VARCHAR
     statuskey: VARCHAR
     statuskind: VARCHAR
     txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
     txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
+    typename: VARCHAR
+    coverage_owningagreementbaseid: VARCHAR
+    frontingagreement_owningagreementbaseid: VARCHAR
     insuranceagreement_owningagreementbaseid: VARCHAR
+    structuralcomponent_owningagreementbaseid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -1152,6 +1647,7 @@
     txsubrogationtype: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
+    claimcomponent_utilizingclaimbaseid: VARCHAR
     claimcoverage_utilizingclaimbaseid: VARCHAR
     claim_utilizingclaimbaseid: VARCHAR
     document_utilizeddocumentid: VARCHAR
@@ -1165,23 +1661,68 @@
   columns:
     id: VARCHAR
     activitykey: VARCHAR
+    activitykind: VARCHAR
+    activityperiodend: VARCHAR
+    activityperiodendlocal: TIMESTAMP(6)
+    activityperiodstart: VARCHAR
+    activityperiodstartlocal: TIMESTAMP(6)
+    actualcostamount: DOUBLE
+    actualcostamountcurrency: VARCHAR
+    actualtimeperiodend: VARCHAR
+    actualtimeperiodendlocal: TIMESTAMP(6)
+    actualtimeperiodstart: VARCHAR
+    actualtimeperiodstartlocal: TIMESTAMP(6)
+    basicdatacompletecode: VARCHAR
+    claimactivitykind: VARCHAR
+    completeddatetime: VARCHAR
+    completeddatetimelocal: TIMESTAMP(6)
     creationdatetime: VARCHAR
     creationdatetimelocal: TIMESTAMP(6)
     declarationdatetime: VARCHAR
     declarationdatetimelocal: TIMESTAMP(6)
+    description: VARCHAR
+    effectivedatetime: VARCHAR
+    effectivedatetimelocal: TIMESTAMP(6)
+    estimationamount: DOUBLE
+    estimationamountcurrency: VARCHAR
+    followupdatetime: VARCHAR
+    followupdatetimelocal: TIMESTAMP(6)
+    frequencycode: VARCHAR
+    identifier: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    issuemode: VARCHAR
     method: VARCHAR
+    name: VARCHAR
+    plannedperiodend: VARCHAR
+    plannedperiodendlocal: TIMESTAMP(6)
+    plannedperiodstart: VARCHAR
+    plannedperiodstartlocal: TIMESTAMP(6)
+    priority: VARCHAR
+    reasonforendingcode: VARCHAR
     receptiondatetime: VARCHAR
     receptiondatetimelocal: TIMESTAMP(6)
+    requestdatetime: VARCHAR
+    requestdatetimelocal: TIMESTAMP(6)
     txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
+    typename: VARCHAR
     lossoccurrence_describedlossoccurrenceid: VARCHAR
+    txlossspecifiedcontent_referencingcommunicationcontentid: VARCHAR
+    txwebpagetracking_referencingcommunicationcontentid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -1190,19 +1731,44 @@
 - name: '"iceberg"."dbo"."lossoccurrence"'
   columns:
     id: VARCHAR
+    accidentindicator: BOOLEAN
+    basicdatacompletecode: VARCHAR
     creationdatetime: VARCHAR
     creationdatetimelocal: TIMESTAMP(6)
     datetime: VARCHAR
     datetimelocal: TIMESTAMP(6)
+    description: VARCHAR
+    informationmodelobjectkind: VARCHAR
     lossoccurrencekey: VARCHAR
+    policereportindicator: BOOLEAN
+    thirdpartyinvolvedindicator: BOOLEAN
+    trafficaccidentindicator: BOOLEAN
+    txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txidentifier: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
+    txoriginaldatetime: VARCHAR
+    txoriginaldatetimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
+    txtypecode: VARCHAR
+    typename: VARCHAR
+    workaccidentindicator: BOOLEAN
+    country_occurringplaceid: VARCHAR
+    lossevent_originatinglosseventid: VARCHAR
+    peril_involvedperilid: VARCHAR
     txlocationofloss_occurringplaceid: VARCHAR
+    txlossspecifiedcontent_referencingcommunicationcontentid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -1211,14 +1777,35 @@
 - name: '"iceberg"."dbo"."organizationrelationship"'
   columns:
     id: VARCHAR
+    basicdatacompletecode: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    description: VARCHAR
+    effectiveperiodend: VARCHAR
+    effectiveperiodendlocal: TIMESTAMP(6)
+    effectiveperiodstart: VARCHAR
+    effectiveperiodstartlocal: TIMESTAMP(6)
+    informationmodelobjectkind: VARCHAR
     partyrolerelationshipkey: VARCHAR
+    partyrolerelationshipkind: VARCHAR
+    txaccess: VARCHAR
+    txchildlevel: INTEGER
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
+    txtypecode: VARCHAR
+    typename: VARCHAR
     childorganization_childid: VARCHAR
     parentorganization_parentid: VARCHAR
     kafka_key: VARCHAR
@@ -1229,19 +1816,38 @@
 - name: '"iceberg"."dbo"."parentorganization"'
   columns:
     id: VARCHAR
+    basicdatacompletecode: VARCHAR
     creationdatetime: VARCHAR
     creationdatetimelocal: TIMESTAMP(6)
+    description: VARCHAR
+    informationmodelobjectkind: VARCHAR
     partyroleinrelationshipkind: VARCHAR
+    partyrolekind: VARCHAR
     rolekey: VARCHAR
+    rolekind: VARCHAR
+    roleplayerperiodend: VARCHAR
+    roleplayerperiodendlocal: TIMESTAMP(6)
+    roleplayerperiodstart: VARCHAR
+    roleplayerperiodstartlocal: TIMESTAMP(6)
     txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
     txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
+    txtypecode: VARCHAR
+    typename: VARCHAR
+    partyname_nameid: VARCHAR
+    partyroleinrelationshipspecification_basingpartyroleinrelaid: VARCHAR
     party_playingpartyid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
@@ -1251,20 +1857,40 @@
 - name: '"iceberg"."dbo"."party"'
   columns:
     id: VARCHAR
+    basicdatacompletecode: VARCHAR
     creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    informationmodelobjectkind: VARCHAR
     partykey: VARCHAR
     partykind: VARCHAR
     txaccess: VARCHAR
     txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
+    assignedidentifier_identifyingassignedidentifierid: VARCHAR
+    generalaccount_ownedaccountid: VARCHAR
+    generalaccount_subjectaccountid: VARCHAR
+    riskexposure_identifyingriskexposureid: VARCHAR
+    txcustomeridentifier_referencedassignedidentifierid: VARCHAR
+    txemployeeidentifier_referencedassignedidentifierid: VARCHAR
+    txorganizationidentifier_identifyingassignedidentifierid: VARCHAR
+    txorganizationidentifier_referencedassignedidentifierid: VARCHAR
+    txraw_referencingcommunicationcontentid: VARCHAR
+    txsocialsecuritynumber_referencedassignedidentifierid: VARCHAR
+    txusernameidentifier_referencedassignedidentifierid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -1273,25 +1899,51 @@
 - name: '"iceberg"."dbo"."partyname"'
   columns:
     id: VARCHAR
+    basicdatacompletecode: VARCHAR
     creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    defaultindicator: BOOLEAN
     description: VARCHAR
+    effectiveperiodend: VARCHAR
+    effectiveperiodendlocal: TIMESTAMP(6)
+    effectiveperiodstart: VARCHAR
+    effectiveperiodstartlocal: TIMESTAMP(6)
     fullname: VARCHAR
     givenname: VARCHAR
+    informationmodelobjectkind: VARCHAR
     middlename: VARCHAR
     partynamekey: VARCHAR
     partynamekind: VARCHAR
+    prefixtitlecode: VARCHAR
+    suffix: VARCHAR
     surname: VARCHAR
     txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
+    txtypecode: VARCHAR
+    typename: VARCHAR
+    usagecode: VARCHAR
+    company_ownerid: VARCHAR
+    financialtransactioncard_identifyingfinancialtransactioncaid: VARCHAR
+    governmentbody_ownerid: VARCHAR
+    group_ownerid: VARCHAR
     organizationunit_ownerid: VARCHAR
+    organization_ownerid: VARCHAR
     party_ownerid: VARCHAR
     person_ownerid: VARCHAR
+    virtualparty_ownerid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -1330,23 +1982,69 @@
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
+    actuarialanalysis_includingactivityid: VARCHAR
+    administrativeactivity_includingactivityid: VARCHAR
     agreementactivity_includingactivityid: VARCHAR
+    agreementstatuschangeactivity_includingactivityid: VARCHAR
     assessmentactivity_includingactivityid: VARCHAR
+    audit_includingactivityid: VARCHAR
+    cargotransportation_includingactivityid: VARCHAR
     claimactivity_includingactivityid: VARCHAR
+    constructionactivity_includingactivityid: VARCHAR
     customeractivity_includingactivityid: VARCHAR
+    customer_playerroleid: VARCHAR
     damageassessment_includingactivityid: VARCHAR
+    dispute_includingactivityid: VARCHAR
     documentactivity_includingactivityid: VARCHAR
+    dunningactivity_includingactivityid: VARCHAR
+    employee_playerroleid: VARCHAR
+    employmentactivity_includingactivityid: VARCHAR
+    financialactivity_includingactivityid: VARCHAR
+    financialservicesagreementactivity_includingactivityid: VARCHAR
+    financialtransaction_includingactivityid: VARCHAR
+    fraudinvestigation_includingactivityid: VARCHAR
     groupmember_playerroleid: VARCHAR
+    hazardousmaterialhandling_includingactivityid: VARCHAR
+    inspection_includingactivityid: VARCHAR
+    languagetranslation_includingactivityid: VARCHAR
+    legalactivity_includingactivityid: VARCHAR
     lossadjustmentcaseassessment_includingactivityid: VARCHAR
+    marketingcampaign_includingactivityid: VARCHAR
+    medicalassessment_includingactivityid: VARCHAR
     partyname_nameid: VARCHAR
     partyroleinagreement_playerroleid: VARCHAR
     partyroleinclaim_playerroleid: VARCHAR
     party_playingpartyid: VARCHAR
+    paymentdue_includingactivityid: VARCHAR
+    payment_includingactivityid: VARCHAR
+    persontreatmentactivity_includingactivityid: VARCHAR
+    physicalobjectstorage_includingactivityid: VARCHAR
+    productactivity_includingactivityid: VARCHAR
+    repair_includingactivityid: VARCHAR
+    riskassessment_includingactivityid: VARCHAR
+    salesactivity_includingactivityid: VARCHAR
+    salvageactivity_includingactivityid: VARCHAR
+    securityactivity_includingactivityid: VARCHAR
+    serviceprovider_playerroleid: VARCHAR
+    servicerequest_includingactivityid: VARCHAR
+    testimony_includingactivityid: VARCHAR
+    training_includingactivityid: VARCHAR
+    txagreementadministrativeactivity_includingactivityid: VARCHAR
     txclaimstpassessment_includingactivityid: VARCHAR
+    txcustomersupport_includingactivityid: VARCHAR
     txfraudassessment_includingactivityid: VARCHAR
+    txphonecall_includingactivityid: VARCHAR
     txpoliceinvestigation_includingactivityid: VARCHAR
+    txsalesopportunity_includingactivityid: VARCHAR
+    txservicerequest_includingactivityid: VARCHAR
+    txservicerequest_receivedcommunicationid: VARCHAR
+    txservicerequest_sentcommunicationid: VARCHAR
     txsurvey_includingactivityid: VARCHAR
     txtravel_includingactivityid: VARCHAR
+    txwebcookie_receivedcommunicationid: VARCHAR
+    txwebcookie_sentcommunicationid: VARCHAR
+    vehicletowing_includingactivityid: VARCHAR
+    webpage_includingactivityid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -1355,21 +2053,134 @@
 - name: '"iceberg"."dbo"."partyroleinagreement"'
   columns:
     id: VARCHAR
+    acceptedindicator: BOOLEAN
+    agreementservicerkind: VARCHAR
+    agreementterminatedbyinsurerindicator: BOOLEAN
+    agreementterminationreason: VARCHAR
+    basicdatacompletecode: VARCHAR
+    benefitdistributioncalculationcode: VARCHAR
+    borrowerquality: VARCHAR
+    capacityamount: DOUBLE
+    capacityamountcurrency: VARCHAR
+    capacitydescription: VARCHAR
+    claimcount: DOUBLE
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    currentvehicleinsurancereductionrate: DOUBLE
+    daystoepostcount: DOUBLE
+    declaredaccidentcount: DOUBLE
+    declaredclaimamount: DOUBLE
+    declaredclaimamountcurrency: VARCHAR
+    declaredclaimcount: DOUBLE
+    declareddrivingviolationcount: DOUBLE
+    description: VARCHAR
+    designationcode: VARCHAR
+    driverkind: VARCHAR
+    flightmeasurementdurationunitcode: VARCHAR
+    flightmeasurementdurationvalue: DOUBLE
+    flighttimedurationunitcode: VARCHAR
+    flighttimedurationvalue: DOUBLE
+    guaranteelimitamount: DOUBLE
+    guaranteelimitamountcurrency: VARCHAR
+    helicopterotherflightdurationunitcode: VARCHAR
+    helicopterotherflightdurationvalue: DOUBLE
+    helicopterpistonflightdurationunitcode: VARCHAR
+    helicopterpistonflightdurationvalue: DOUBLE
+    helicopterturbineflightdurationunitcode: VARCHAR
+    helicopterturbineflightdurationvalue: DOUBLE
+    informationmodelobjectkind: VARCHAR
+    insurableinterestcode: VARCHAR
+    insureddurationunitcode: VARCHAR
+    insureddurationvalue: DOUBLE
+    insurerkind: VARCHAR
+    interestpercentage: DOUBLE
+    internalindicator: BOOLEAN
+    irrevocableindicator: BOOLEAN
+    leaderindicator: BOOLEAN
+    legalwording: VARCHAR
+    loansharepercentage: DOUBLE
+    losstimeperioddurationunitcode: VARCHAR
+    losstimeperioddurationvalue: DOUBLE
+    managementbyaperitorindicator: BOOLEAN
+    noclaimdiscountdurationunitcode: VARCHAR
+    noclaimdiscountdurationvalue: DOUBLE
+    partexemptfromtaxespercentage: DOUBLE
     partyroleinagreementkind: VARCHAR
     partyrolekind: VARCHAR
+    placementdescription: VARCHAR
+    planejetflightdurationunitcode: VARCHAR
+    planejetflightdurationvalue: DOUBLE
+    planeotherflightdurationunitcode: VARCHAR
+    planeotherflightdurationvalue: DOUBLE
+    planepistonflightdurationunitcode: VARCHAR
+    planepistonflightdurationvalue: DOUBLE
+    planeturbopropflightdurationunitcode: VARCHAR
+    planeturbopropflightdurationvalue: DOUBLE
+    prenoterequiredindicator: BOOLEAN
+    rank: INTEGER
+    reason: VARCHAR
+    reinsurertype: VARCHAR
+    rejectionreasoncode: VARCHAR
+    representativetypecode: VARCHAR
     rolekey: VARCHAR
     rolekind: VARCHAR
+    roleplayerperiodend: VARCHAR
+    roleplayerperiodendlocal: TIMESTAMP(6)
+    roleplayerperiodstart: VARCHAR
+    roleplayerperiodstartlocal: TIMESTAMP(6)
+    sharepercentage: DOUBLE
+    signaturedatetime: VARCHAR
+    signaturedatetimelocal: TIMESTAMP(6)
+    signedlinepercentage: DOUBLE
+    timesinceagreementtermination: VARCHAR
+    totalflightdurationunitcode: VARCHAR
+    totalflightdurationvalue: DOUBLE
+    totalhelicopterflightdurationunitcode: VARCHAR
+    totalhelicopterflightdurationvalue: DOUBLE
+    totalhotairballoonflightdurationunitcode: VARCHAR
+    totalhotairballoonflightdurationvalue: DOUBLE
+    totalplanedurationunitcode: VARCHAR
+    totalplanedurationvalue: DOUBLE
     txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
+    txtypecode: VARCHAR
+    typecode: VARCHAR
     typename: VARCHAR
+    writtenlinepercentage: DOUBLE
+    accountagreement_includingagreementbaseid: VARCHAR
+    clause_includingagreementbaseid: VARCHAR
+    commutationagreement_includingagreementbaseid: VARCHAR
+    consentcomponent_includingagreementbaseid: VARCHAR
+    coverage_includingagreementbaseid: VARCHAR
+    customer_playerroleid: VARCHAR
+    employee_playerroleid: VARCHAR
+    frontingagreement_includingagreementbaseid: VARCHAR
+    insuranceagency_playerroleid: VARCHAR
     insuranceagreement_includingagreementbaseid: VARCHAR
+    insurancecompany_playerroleid: VARCHAR
+    masteragreement_includingagreementbaseid: VARCHAR
+    partyname_nameid: VARCHAR
+    partyroleinagreementspecification_basingpartyroleinagreemeid: VARCHAR
     party_playingpartyid: VARCHAR
+    provideragreement_includingagreementbaseid: VARCHAR
+    reinsurancearrangement_includingagreementbaseid: VARCHAR
+    reinsurancecompany_playerroleid: VARCHAR
+    structuralcomponent_includingagreementbaseid: VARCHAR
+    txsubjectofrisk_includingagreementbaseid: VARCHAR
+    txusernameidentifier_referencedassignedidentifierid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -1378,25 +2189,67 @@
 - name: '"iceberg"."dbo"."partyroleinclaim"'
   columns:
     id: VARCHAR
+    agreementnumber: VARCHAR
+    basicdatacompletecode: VARCHAR
+    claimexpertkind: VARCHAR
+    confirmationdatetime: VARCHAR
+    confirmationdatetimelocal: TIMESTAMP(6)
+    confirmationindicator: BOOLEAN
     creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
     description: VARCHAR
+    homeboundindicator: BOOLEAN
+    identifier: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    insuredrelationshipcode: VARCHAR
+    insurername: VARCHAR
+    lastdischargefacilitytype: VARCHAR
+    liabilitypercentage: DOUBLE
     partyroleinclaimkind: VARCHAR
     partyrolekind: VARCHAR
+    patientkind: VARCHAR
+    responsibilitypercentage: DOUBLE
     rolekey: VARCHAR
     rolekind: VARCHAR
+    roleplayerperiodend: VARCHAR
+    roleplayerperiodendlocal: TIMESTAMP(6)
+    roleplayerperiodstart: VARCHAR
+    roleplayerperiodstartlocal: TIMESTAMP(6)
     txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
+    txtypecode: VARCHAR
     typename: VARCHAR
+    claimcomponent_involvingclaimbaseid: VARCHAR
+    claimcoverage_involvingclaimbaseid: VARCHAR
+    claimdeductible_involvingclaimbaseid: VARCHAR
+    claimgrouping_involvingclaimbaseid: VARCHAR
+    claimlimitcomponent_involvingclaimbaseid: VARCHAR
+    claimoffer_involvingclaimbaseid: VARCHAR
     claim_involvingclaimbaseid: VARCHAR
+    customer_playerroleid: VARCHAR
+    employee_playerroleid: VARCHAR
     partyname_nameid: VARCHAR
     party_playingpartyid: VARCHAR
+    professionalservicerelationship_servicedlossadjusterrelatiid: VARCHAR
+    repairserviceprovider_playerroleid: VARCHAR
+    serviceprovider_playerroleid: VARCHAR
+    txclaimprovisionsummary_involvingclaimbaseid: VARCHAR
     txclaimprovisiontransaction_involvingclaimbaseid: VARCHAR
+    txclaimtaxdeduction_involvingclaimbaseid: VARCHAR
+    txusernameidentifier_referencedassignedidentifierid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -1405,11 +2258,64 @@
 - name: '"iceberg"."dbo"."physicalobjectroleonplace"'
   columns:
     id: VARCHAR
+    basicdatacompletecode: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    description: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    parkingcode: VARCHAR
+    parkinghourscode: VARCHAR
+    parkingplacetypecode: VARCHAR
+    physicalobjectrolekind: VARCHAR
+    physicalobjectroleonplacekind: VARCHAR
+    rolekey: VARCHAR
+    rolekind: VARCHAR
+    roleplayerperiodend: VARCHAR
+    roleplayerperiodendlocal: TIMESTAMP(6)
+    roleplayerperiodstart: VARCHAR
+    roleplayerperiodstartlocal: TIMESTAMP(6)
+    txaccess: VARCHAR
     txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
+    txprimarykey: VARCHAR
+    txtypecode: VARCHAR
     typename: VARCHAR
+    agriculturalequipment_playingphysicalobjectid: VARCHAR
+    buildingentity_playingphysicalobjectid: VARCHAR
+    building_playingphysicalobjectid: VARCHAR
     computer_playingphysicalobjectid: VARCHAR
+    constructionequipment_playingphysicalobjectid: VARCHAR
+    country_includingplaceid: VARCHAR
+    crafteditem_playingphysicalobjectid: VARCHAR
+    electricmotor_playingphysicalobjectid: VARCHAR
+    engine_playingphysicalobjectid: VARCHAR
+    householditem_playingphysicalobjectid: VARCHAR
+    landvehicle_playingphysicalobjectid: VARCHAR
+    land_playingphysicalobjectid: VARCHAR
+    machinery_playingphysicalobjectid: VARCHAR
+    manufactureditempart_playingphysicalobjectid: VARCHAR
+    physicalobjectgroup_playingphysicalobjectid: VARCHAR
+    postcode_includingplaceid: VARCHAR
+    structurecomponent_playingphysicalobjectid: VARCHAR
+    txfishfarm_playingphysicalobjectid: VARCHAR
+    txlocationofpropertyaccess_includingplaceid: VARCHAR
+    txlocationofpropertyunit_includingplaceid: VARCHAR
+    txlocationofproperty_includingplaceid: VARCHAR
+    txpropertyaccess_includingplaceid: VARCHAR
+    txpropertyunit_includingplaceid: VARCHAR
     txproperty_includingplaceid: VARCHAR
+    watercraft_playingphysicalobjectid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -1419,13 +2325,28 @@
   columns:
     id: VARCHAR
     addresskey: VARCHAR
+    addresskind: VARCHAR
+    basicdatacompletecode: VARCHAR
+    boxnumber: VARCHAR
+    buildingname: VARCHAR
+    carrierroute: VARCHAR
     creationdatetime: VARCHAR
     creationdatetimelocal: TIMESTAMP(6)
     floornumber: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    placeaddresskind: VARCHAR
+    postalbarcode: VARCHAR
     txaccess: VARCHAR
+    txboxname: VARCHAR
+    txboxoffice: VARCHAR
     txentrance: VARCHAR
+    txglobaltypename: VARCHAR
     txkvhx: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
@@ -1434,15 +2355,25 @@
     txmetastarteventtime: VARCHAR
     txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
+    txtypecode: VARCHAR
     typename: VARCHAR
     unitnumber: VARCHAR
     unstructuredaddress: VARCHAR
+    assignedidentifier_identifyingassignedidentifierid: VARCHAR
     countrysubdivision_postalcountrysubdivisionid: VARCHAR
     country_postalcountryid: VARCHAR
     municipality_postalmunicipalityid: VARCHAR
     place_identifiedplaceid: VARCHAR
     postcode_postalpostcodeid: VARCHAR
+    postaladdress_replacedbyid: VARCHAR
+    postaladdress_replacingid: VARCHAR
     streetaddress_postalstreetaddressid: VARCHAR
+    txlocationofloss_identifiedplaceid: VARCHAR
+    txlocationofpropertyunit_identifiedplaceid: VARCHAR
+    txlocationofproperty_identifiedplaceid: VARCHAR
+    txlocationofrisk_identifiedplaceid: VARCHAR
+    txplaceaddressidentifier_identifyingassignedidentifierid: VARCHAR
+    txplaceaddressidentifier_referencedassignedidentifierid: VARCHAR
     txpropertyunit_identifiedplaceid: VARCHAR
     txproperty_identifiedplaceid: VARCHAR
     kafka_key: VARCHAR
@@ -1456,7 +2387,13 @@
     basicdatacompletecode: VARCHAR
     communicationcontentspecificationkind: VARCHAR
     contentcode: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    description: VARCHAR
     informationmodelobjectkind: VARCHAR
+    kindofelementname: VARCHAR
+    name: VARCHAR
+    shortname: VARCHAR
     specificationkey: VARCHAR
     specificationkind: VARCHAR
     statictextblockkind: VARCHAR
@@ -1465,13 +2402,22 @@
     txaccess: VARCHAR
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
+    txtypecode: VARCHAR
     typename: VARCHAR
+    version: VARCHAR
+    language_utilizedlanguageid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -1549,11 +2495,26 @@
 - name: '"iceberg"."dbo"."premiumprovisionspecification"'
   columns:
     id: VARCHAR
+    basicdatacompletecode: VARCHAR
+    broadlineofbusinesscode: VARCHAR
+    claimbasiscode: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
     currencycode: VARCHAR
+    description: VARCHAR
+    exposurebase: VARCHAR
+    filedformnumber: VARCHAR
     financialprovisionspecificationkind: VARCHAR
     informationmodelobjectkind: VARCHAR
     internalname: VARCHAR
     kindofelementname: VARCHAR
+    lineofbusinesscode: VARCHAR
+    marketableindicator: BOOLEAN
+    marketableperiodend: VARCHAR
+    marketableperiodendlocal: TIMESTAMP(6)
+    marketableperiodstart: VARCHAR
+    marketableperiodstartlocal: TIMESTAMP(6)
+    marketingname: VARCHAR
     name: VARCHAR
     productcode: VARCHAR
     productcomponentspecificationkind: VARCHAR
@@ -1563,14 +2524,24 @@
     specificationkey: VARCHAR
     specificationkind: VARCHAR
     txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
+    typecode: VARCHAR
+    typename: VARCHAR
+    version: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -1579,22 +2550,59 @@
 - name: '"iceberg"."dbo"."productassociation"'
   columns:
     id: VARCHAR
+    basicdatacompletecode: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    effectiveperiodend: VARCHAR
+    effectiveperiodendlocal: TIMESTAMP(6)
+    effectiveperiodstart: VARCHAR
+    effectiveperiodstartlocal: TIMESTAMP(6)
     informationmodelobjectkind: VARCHAR
+    maximumcomponentcount: DOUBLE
+    minimumcomponentcount: DOUBLE
     productassociationkey: VARCHAR
     productassociationkind: VARCHAR
     txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
+    txtypecode: VARCHAR
     typename: VARCHAR
+    attributeenumerationrule_associatedproductspecificationbasid: VARCHAR
+    attributeenumerationrule_includingproductspecificationbaseid: VARCHAR
+    calculationrule_associatedproductspecificationbaseid: VARCHAR
+    calculationrule_includingproductspecificationbaseid: VARCHAR
+    consentcomponentspecification_associatedproductspecificatiid: VARCHAR
+    consentcomponentspecification_includingproductspecificatioid: VARCHAR
     coveragespecification_associatedproductspecificationbaseid: VARCHAR
+    coveragespecification_includingproductspecificationbaseid: VARCHAR
+    deductiblespecification_associatedproductspecificationbaseid: VARCHAR
+    deductiblespecification_includingproductspecificationbaseid: VARCHAR
+    feespecification_associatedproductspecificationbaseid: VARCHAR
+    feespecification_includingproductspecificationbaseid: VARCHAR
+    financialoptionspecification_associatedproductspecificatioid: VARCHAR
+    financialoptionspecification_includingproductspecificationid: VARCHAR
+    limitspecification_associatedproductspecificationbaseid: VARCHAR
+    limitspecification_includingproductspecificationbaseid: VARCHAR
+    payoutbenefitspecification_associatedproductspecificationbid: VARCHAR
+    payoutbenefitspecification_includingproductspecificationbaid: VARCHAR
+    productattributespecification_associatedproductspecificatiid: VARCHAR
     productattributespecification_includingproductspecificatioid: VARCHAR
     productspecification_associatedproductspecificationbaseid: VARCHAR
     productspecification_includingproductspecificationbaseid: VARCHAR
+    structuralcomponentspecification_associatedproductspecificid: VARCHAR
+    structuralcomponentspecification_includingproductspecificaid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -1603,10 +2611,25 @@
 - name: '"iceberg"."dbo"."productattributespecification"'
   columns:
     id: VARCHAR
+    attributereference: VARCHAR
+    basicdatacompletecode: VARCHAR
+    broadlineofbusinesscode: VARCHAR
+    claimbasiscode: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    currencycode: VARCHAR
     description: VARCHAR
+    filedformnumber: VARCHAR
     informationmodelobjectkind: VARCHAR
     internalname: VARCHAR
     kindofelementname: VARCHAR
+    lineofbusinesscode: VARCHAR
+    marketableindicator: BOOLEAN
+    marketableperiodend: VARCHAR
+    marketableperiodendlocal: TIMESTAMP(6)
+    marketableperiodstart: VARCHAR
+    marketableperiodstartlocal: TIMESTAMP(6)
+    marketingname: VARCHAR
     name: VARCHAR
     productcode: VARCHAR
     productspecificationbasekind: VARCHAR
@@ -1615,16 +2638,24 @@
     specificationkey: VARCHAR
     specificationkind: VARCHAR
     txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
     version: VARCHAR
+    txagreementrequestedcontent_referencingcommunicationcontenid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -1633,25 +2664,50 @@
 - name: '"iceberg"."dbo"."productspecification"'
   columns:
     id: VARCHAR
+    basicdatacompletecode: VARCHAR
     broadlineofbusinesscode: VARCHAR
     claimbasiscode: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    currencycode: VARCHAR
     description: VARCHAR
+    filedformnumber: VARCHAR
+    informationmodelobjectkind: VARCHAR
     internalname: VARCHAR
     kindofelementname: VARCHAR
     lineofbusinesscode: VARCHAR
+    marketableindicator: BOOLEAN
+    marketableperiodend: VARCHAR
+    marketableperiodendlocal: TIMESTAMP(6)
+    marketableperiodstart: VARCHAR
+    marketableperiodstartlocal: TIMESTAMP(6)
+    marketingname: VARCHAR
     name: VARCHAR
     productcode: VARCHAR
+    productspecificationbasekind: VARCHAR
+    productspecificationkind: VARCHAR
     shortname: VARCHAR
     specificationkey: VARCHAR
+    specificationkind: VARCHAR
+    txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
+    txtypecode: VARCHAR
     typename: VARCHAR
     version: VARCHAR
+    marketingcampaign_marketingmarketingcampaignid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -1660,11 +2716,40 @@
 - name: '"iceberg"."dbo"."questionnaire"'
   columns:
     id: VARCHAR
+    basicdatacompletecode: VARCHAR
+    communicationcontentspecificationkind: VARCHAR
+    communicationcontenttemplatekind: VARCHAR
+    contentcode: VARCHAR
     creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    description: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    kindofelementname: VARCHAR
     name: VARCHAR
+    shortname: VARCHAR
+    specificationkey: VARCHAR
+    specificationkind: VARCHAR
+    title: VARCHAR
+    txaccess: VARCHAR
     txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
+    txprimarykey: VARCHAR
+    txtypecode: VARCHAR
     typename: VARCHAR
+    version: VARCHAR
+    language_utilizedlanguageid: VARCHAR
+    txraw_referencingcommunicationcontentid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -1677,22 +2762,39 @@
     communicationcontentspecificationkind: VARCHAR
     contentcode: VARCHAR
     creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    description: VARCHAR
     informationmodelobjectkind: VARCHAR
     kindofelementname: VARCHAR
+    name: VARCHAR
+    shortname: VARCHAR
     specificationkey: VARCHAR
     specificationkind: VARCHAR
     statictextblockkind: VARCHAR
     text: VARCHAR
+    title: VARCHAR
     txaccess: VARCHAR
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
+    txtemplatename: VARCHAR
+    txtypecode: VARCHAR
+    txvalidnoofdays: INTEGER
     typename: VARCHAR
+    version: VARCHAR
+    language_utilizedlanguageid: VARCHAR
+    predefinedanswer_defaultedpredefinedanswerid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -1702,30 +2804,65 @@
   columns:
     id: VARCHAR
     agreementbasekey: VARCHAR
+    agreementbasekind: VARCHAR
+    agreementcomponentkind: VARCHAR
+    applicabilitytypecode: VARCHAR
+    basicdatacompletecode: VARCHAR
     creationdatetime: VARCHAR
     creationdatetimelocal: TIMESTAMP(6)
+    description: VARCHAR
+    durationunitcode: VARCHAR
+    durationvalue: DOUBLE
     effectiveperiodend: VARCHAR
     effectiveperiodendlocal: TIMESTAMP(6)
     effectiveperiodstart: VARCHAR
     effectiveperiodstartlocal: TIMESTAMP(6)
     identifier: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    issuedatetime: VARCHAR
+    issuedatetimelocal: TIMESTAMP(6)
     name: VARCHAR
+    originalinceptiondatetime: VARCHAR
+    originalinceptiondatetimelocal: TIMESTAMP(6)
+    purposecode: VARCHAR
+    taxqualificationcode: VARCHAR
     txaccess: VARCHAR
     txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
     txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
+    version: VARCHAR
+    commission_providedfinancialprovisionid: VARCHAR
+    driverrating_includingagreementbaseid: VARCHAR
+    fee_providedfinancialprovisionid: VARCHAR
+    frontingagreement_includingagreementbaseid: VARCHAR
     insuranceagreement_includingagreementbaseid: VARCHAR
+    insuredrating_includingagreementbaseid: VARCHAR
+    premium_providedfinancialprovisionid: VARCHAR
+    ratingcomponent_includingagreementbaseid: VARCHAR
+    reinsurancearrangement_arrangedreinsuranceid: VARCHAR
     structuralcomponentspecification_isbasedonspecificationid: VARCHAR
     structuralcomponent_includingagreementbaseid: VARCHAR
+    structurerating_includingagreementbaseid: VARCHAR
+    tax_providedfinancialprovisionid: VARCHAR
+    txagreementidentifier_identifyingassignedidentifierid: VARCHAR
+    txagreementidentifier_referencedassignedidentifierid: VARCHAR
+    txagreementrequestedcontent_referencingcommunicationcontenid: VARCHAR
     txlocationofrisk_governingplaceid: VARCHAR
+    txraw_referencingcommunicationcontentid: VARCHAR
+    vehiclerating_includingagreementbaseid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -1735,25 +2872,114 @@
   columns:
     id: VARCHAR
     activitykey: VARCHAR
+    activitykind: VARCHAR
     activityperiodend: VARCHAR
     activityperiodendlocal: TIMESTAMP(6)
     activityperiodstart: VARCHAR
     activityperiodstartlocal: TIMESTAMP(6)
+    actualcostamount: DOUBLE
+    actualcostamountcurrency: VARCHAR
+    agreementactivitykind: VARCHAR
+    basicdatacompletecode: VARCHAR
+    completeddatetime: VARCHAR
+    completeddatetimelocal: TIMESTAMP(6)
     creationdatetime: VARCHAR
     creationdatetimelocal: TIMESTAMP(6)
     description: VARCHAR
+    effectivedatetime: VARCHAR
+    effectivedatetimelocal: TIMESTAMP(6)
+    estimationamount: DOUBLE
+    estimationamountcurrency: VARCHAR
+    followupdatetime: VARCHAR
+    followupdatetimelocal: TIMESTAMP(6)
+    frequencycode: VARCHAR
     identifier: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    issuemode: VARCHAR
     name: VARCHAR
+    plannedperiodend: VARCHAR
+    plannedperiodendlocal: TIMESTAMP(6)
+    plannedperiodstart: VARCHAR
+    plannedperiodstartlocal: TIMESTAMP(6)
     priority: VARCHAR
+    reasoncode: VARCHAR
+    reasonforendingcode: VARCHAR
+    requestdatetime: VARCHAR
+    requestdatetimelocal: TIMESTAMP(6)
+    txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
+    validcode: VARCHAR
     insuranceagreement_subjectid: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"iceberg"."dbo"."txagreementidentifier"'
+  columns:
+    id: VARCHAR
+    assignedidentifierkey: VARCHAR
+    assignedidentifierkind: VARCHAR
+    assignorcode: VARCHAR
+    basicdatacompletecode: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    identifier: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
+    txprimarykey: VARCHAR
+    txtypecode: VARCHAR
+    typename: VARCHAR
+    agreementregistration_identifiedobjectid: VARCHAR
+    claimcoverage_referencingobjectid: VARCHAR
+    claim_referencingobjectid: VARCHAR
+    clause_referencingobjectid: VARCHAR
+    commission_referencingobjectid: VARCHAR
+    coverage_identifiedobjectid: VARCHAR
+    coverage_referencingobjectid: VARCHAR
+    document_referencingobjectid: VARCHAR
+    fee_referencingobjectid: VARCHAR
+    financialprovision_referencingobjectid: VARCHAR
+    insuranceagreement_identifiedobjectid: VARCHAR
+    insuranceagreement_referencingobjectid: VARCHAR
+    masteragreement_identifiedobjectid: VARCHAR
+    masteragreement_referencingobjectid: VARCHAR
+    paidloss_referencingobjectid: VARCHAR
+    premium_referencingobjectid: VARCHAR
+    reserve_referencingobjectid: VARCHAR
+    structuralcomponent_identifiedobjectid: VARCHAR
+    structuralcomponent_referencingobjectid: VARCHAR
+    tax_referencingobjectid: VARCHAR
+    txsubjectofrisk_identifiedobjectid: VARCHAR
+    txsubjectofrisk_referencingobjectid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -1762,19 +2988,34 @@
 - name: '"iceberg"."dbo"."txclaimcoveragespecification"'
   columns:
     id: VARCHAR
+    basicdatacompletecode: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
     description: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    kindofelementname: VARCHAR
     name: VARCHAR
     shortname: VARCHAR
     specificationkey: VARCHAR
+    specificationkind: VARCHAR
+    txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
+    version: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -1783,16 +3024,34 @@
 - name: '"iceberg"."dbo"."txclaimprovisionspecification"'
   columns:
     id: VARCHAR
+    basicdatacompletecode: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    description: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    kindofelementname: VARCHAR
+    name: VARCHAR
+    shortname: VARCHAR
+    specificationkey: VARCHAR
     specificationkind: VARCHAR
+    txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
+    version: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -1801,23 +3060,50 @@
 - name: '"iceberg"."dbo"."txclaimprovisionsummary"'
   columns:
     id: VARCHAR
+    basicdatacompletecode: VARCHAR
     claimbasekey: VARCHAR
+    claimbasekind: VARCHAR
+    claimcomponentkind: VARCHAR
     creationdatetime: VARCHAR
     creationdatetimelocal: TIMESTAMP(6)
+    effectiveperiodend: VARCHAR
+    effectiveperiodendlocal: TIMESTAMP(6)
+    effectiveperiodstart: VARCHAR
+    effectiveperiodstartlocal: TIMESTAMP(6)
+    identifier: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    txaccess: VARCHAR
     txamount: DOUBLE
     txamountcurrency: VARCHAR
+    txamountexcltax: DOUBLE
+    txamountexcltaxcurrency: VARCHAR
+    txapprovaldatetime: VARCHAR
+    txapprovaldatetimelocal: TIMESTAMP(6)
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
+    txtaxamount: DOUBLE
+    txtaxamountcurrency: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
     claimcomponent_comprisedclaimcomponentid: VARCHAR
     claimcoverage_comprisedclaimcomponentid: VARCHAR
     claim_includingclaimid: VARCHAR
+    damageassessment_utilizedactivityid: VARCHAR
+    inspection_utilizedactivityid: VARCHAR
+    repair_utilizedactivityid: VARCHAR
+    salvageactivity_utilizedactivityid: VARCHAR
     txclaimprovisionspecification_basedonid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
@@ -1868,6 +3154,8 @@
     txquantityunitcode: VARCHAR
     txquantityvalue: DOUBLE
     txremark: VARCHAR
+    txreservetypecode: VARCHAR
+    txreservetypename: VARCHAR
     txtransactionstatus: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -1875,7 +3163,11 @@
     claimcomponent_comprisedclaimcomponentid: VARCHAR
     claimcoverage_comprisedclaimcomponentid: VARCHAR
     claim_includingclaimid: VARCHAR
+    financialprovision_involvedfinancialprovisionid: VARCHAR
     lossadjustmentcaseassessment_utilizedactivityid: VARCHAR
+    lossestimation_involvedassessmentresultid: VARCHAR
+    paidloss_involvedfinancialprovisionid: VARCHAR
+    reserve_involvedfinancialprovisionid: VARCHAR
     txclaimprovisionspecification_basedonid: VARCHAR
     txclaimprovisionsummary_comprisedclaimcomponentid: VARCHAR
     txclaimprovisiontransaction_comprisedclaimcomponentid: VARCHAR
@@ -1951,7 +3243,17 @@
     txtypecode: VARCHAR
     typename: VARCHAR
     unspecifiedcontentkind: VARCHAR
+    customer_owningpartyroleid: VARCHAR
     document_includingdocumentid: VARCHAR
+    fee_subjectid: VARCHAR
+    insurancebrokerage_owningpartyroleid: VARCHAR
+    partyroleinagreement_declaringpartyroleid: VARCHAR
+    paymentdue_subjectid: VARCHAR
+    payment_subjectid: VARCHAR
+    premium_subjectid: VARCHAR
+    txcustomersupport_includingcommunicationid: VARCHAR
+    txcustomersupport_subjectid: VARCHAR
+    txservicerequest_includingcommunicationid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -1960,8 +3262,52 @@
 - name: '"iceberg"."dbo"."txproperty"'
   columns:
     id: VARCHAR
+    abbreviation: VARCHAR
+    availableperiodend: VARCHAR
+    availableperiodendlocal: TIMESTAMP(6)
+    availableperiodstart: VARCHAR
+    availableperiodstartlocal: TIMESTAMP(6)
+    basicdatacompletecode: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    description: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    name: VARCHAR
+    placekey: VARCHAR
+    placekind: VARCHAR
+    surfaceareameasurementunitcode: VARCHAR
+    surfaceareameasurementvalue: DOUBLE
+    txaccess: VARCHAR
+    txaddresscount: INTEGER
+    txarea: DOUBLE
+    txareasource: VARCHAR
+    txareasourcename: VARCHAR
+    txbuildingcount: INTEGER
+    txbuildingtype: VARCHAR
+    txbuildingtypename: VARCHAR
+    txbusinessareacode: VARCHAR
+    txbusinessareaname: VARCHAR
+    txestablisheddate: TIMESTAMP(6)
+    txestablisheddatestring: VARCHAR
+    txglobaltypename: VARCHAR
+    txlandsectioncount: INTEGER
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
+    txprimarykey: VARCHAR
+    txregisteredindicator: BOOLEAN
+    txtypecode: VARCHAR
     typename: VARCHAR
+    riskexposure_identifyingriskexposureid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -1970,28 +3316,68 @@
 - name: '"iceberg"."dbo"."txsurvey"'
   columns:
     id: VARCHAR
+    activitykey: VARCHAR
+    activitykind: VARCHAR
+    activityperiodend: VARCHAR
+    activityperiodendlocal: TIMESTAMP(6)
     activityperiodstart: VARCHAR
+    activityperiodstartlocal: TIMESTAMP(6)
+    actualcostamount: DOUBLE
+    actualcostamountcurrency: VARCHAR
+    assessmentactivitykind: VARCHAR
+    basicdatacompletecode: VARCHAR
+    completeddatetime: VARCHAR
+    completeddatetimelocal: TIMESTAMP(6)
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
     description: VARCHAR
+    effectivedatetime: VARCHAR
+    effectivedatetimelocal: TIMESTAMP(6)
+    estimationamount: DOUBLE
+    estimationamountcurrency: VARCHAR
+    followupdatetime: VARCHAR
+    followupdatetimelocal: TIMESTAMP(6)
+    frequencycode: VARCHAR
+    identifier: VARCHAR
     informationmodelobjectkind: VARCHAR
+    issuemode: VARCHAR
+    methodcode: VARCHAR
     name: VARCHAR
+    plannedperiodend: VARCHAR
+    plannedperiodendlocal: TIMESTAMP(6)
+    plannedperiodstart: VARCHAR
+    plannedperiodstartlocal: TIMESTAMP(6)
+    priority: VARCHAR
+    reasonforendingcode: VARCHAR
+    requestdatetime: VARCHAR
+    requestdatetimelocal: TIMESTAMP(6)
     txaccess: VARCHAR
     txdurationinseconds: DOUBLE
     txfinishedindicator: BOOLEAN
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
     txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
     txprogress: VARCHAR
     txresponsestatus: VARCHAR
+    txtypecode: VARCHAR
     typename: VARCHAR
     claim_utilizingclaimbaseid: VARCHAR
     computer_usedphysicalobjectid: VARCHAR
     distributionchannel_channelid: VARCHAR
+    insuranceagreement_referencingid: VARCHAR
+    telephonenumber_usedinsurveyid: VARCHAR
+    txemailaddress_usedinsurveyid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -2001,22 +3387,33 @@
   columns:
     id: VARCHAR
     actualtimeperiodend: VARCHAR
+    actualtimeperiodendlocal: TIMESTAMP(6)
     actualtimeperiodstart: VARCHAR
+    actualtimeperiodstartlocal: TIMESTAMP(6)
     basicdatacompletecode: VARCHAR
     communicationcontentkey: VARCHAR
     communicationcontentkind: VARCHAR
+    content: VARCHAR
     creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
     informationmodelobjectkind: VARCHAR
     specifiedcontentkind: VARCHAR
     txaccess: VARCHAR
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
     txmetaloadtime: TIMESTAMP(6)
     txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
     txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
+    txtypecode: VARCHAR
     typename: VARCHAR
     predefinedanswer_isbasedonspecificationid: VARCHAR
     questiontemplate_isbasedonspecificationid: VARCHAR
