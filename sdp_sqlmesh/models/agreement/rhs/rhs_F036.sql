@@ -25,15 +25,19 @@ WITH base AS (
     kafka_partition,
     kafka_timestamp,
     kafka_topic
-  FROM iceberg.dbo.datarecord
+  FROM iceberg.dbo.raw_eir_tosca_v15_F036
   WHERE
     kafka_topic = @kafka_topic
+), final AS (
+  SELECT
+    *,
+    @generate_invocation_id(raw.eir.tosca.v15.F036) AS invocation_id,
+    @generate_invocation_ts()::TIMESTAMP(6) AS invocation_ts,
+    FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) AS meta_kafka_dts
+  FROM base
 )
 SELECT
-  *,
-  @generate_invocation_id(raw.eir.tosca.v15.F036) AS invocation_id,
-  @generate_invocation_ts()::TIMESTAMP(6) AS invocation_ts,
-  FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) AS meta_kafka_dts
-FROM base
+  *
+FROM final
 WHERE
   meta_kafka_dts BETWEEN @start_dt AND @end_dt

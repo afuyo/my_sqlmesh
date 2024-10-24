@@ -70,10 +70,11 @@ WITH base AS (
         kafka_partition,
         kafka_timestamp,
         kafka_topic
-  FROM iceberg.dbo.datarecord
+  FROM iceberg.dbo.{kafka_topic.replace('.','_')}
   WHERE
     kafka_topic = @kafka_topic
-)
+), final AS
+(
 SELECT
   *,
   @generate_invocation_id({kafka_topic}) AS invocation_id,
@@ -83,6 +84,8 @@ SELECT
         AS timestamp(6)
     ) AS meta_kafka_dts
 FROM base
+)
+SELECT * FROM final
 WHERE
   meta_kafka_dts
 BETWEEN

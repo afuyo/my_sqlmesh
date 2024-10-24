@@ -41,7 +41,6 @@ def process_topics(yaml_data):
 
     for topic in avro_topics:
         subject = f"{topic}-value"
-        print(f"\nProcessing subject: {subject}")
 
         try:
             schema_str = get_schema_for_version(subject)
