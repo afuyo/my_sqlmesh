@@ -10,6 +10,7 @@ with cc_claim as (
     claimnumber,
     stoptms_ext, 
     incidentreport,
+    clonedclaim_ext,
     damagelocation_tco,
     damagesource_tco,
     damagecause_tco
@@ -22,6 +23,7 @@ with cc_claim as (
     claimnumber,
     stoptms_ext, 
     incidentreport,
+    clonedclaim_ext,
     damagelocation_tco,
     damagesource_tco,
     damagecause_tco
