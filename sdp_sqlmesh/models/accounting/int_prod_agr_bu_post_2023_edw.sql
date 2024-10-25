@@ -4,7 +4,8 @@ MODEL (
   start '1900-01-01',
   kind INCREMENTAL_BY_UNIQUE_KEY (
     unique_key (PROD_AGR_BK, PROD_AGR_SQN_BK)
-  )
+  ),
+  partitioned_by DAY(DWH_STARTDATE)
 );
 
 SELECT
