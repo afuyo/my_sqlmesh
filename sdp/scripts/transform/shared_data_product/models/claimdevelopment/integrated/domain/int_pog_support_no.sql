@@ -119,6 +119,7 @@ with int_claimcoverage as (
     int_gwno_migrated_claims.txclaimidentifier_identifier,
     int_gwno_migrated_claims.txclaimidentifier_txmetasource,
 
+    int_gwno_claim_raw_attributes.clonedclaim_ext,
     int_clonedpetclaims.primaryclaim,
     int_clonedpetclaims.primaryclaimnumber,
 
