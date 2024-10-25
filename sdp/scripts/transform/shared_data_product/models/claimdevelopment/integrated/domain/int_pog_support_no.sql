@@ -104,6 +104,12 @@ with int_claimcoverage as (
     *
     from {{ ref('int_gwno_damagespecification') }}
 
+), int_clonedpetclaims as (
+    select
+    *
+    from {{ ref('int_clonedpetclaims') }}
+
+
 ), final as (
     select
     int_claimcoverage.*,
@@ -112,6 +118,9 @@ with int_claimcoverage as (
 
     int_gwno_migrated_claims.txclaimidentifier_identifier,
     int_gwno_migrated_claims.txclaimidentifier_txmetasource,
+
+    int_clonedpetclaims.primaryclaim,
+    int_clonedpetclaims.primaryclaimnumber,
 
     if(pms_migrated_to_gwno.txclaimidentifier_id is not null, 1, 0) as pms_migrated_to_gwno,
     if(int_gwno_migrated_claims.txclaimidentifier_identifier is not null, 1, 0) as gwno_migrated_from_pms,
@@ -140,7 +149,7 @@ with int_claimcoverage as (
     int_gwno_damagespecification.damagesource_typecode,
     int_gwno_damagespecification.damagesource_name,
     int_gwno_damagespecification.damagecause_typecode,
-    int_gwno_damagespecification. damagecause_name
+    int_gwno_damagespecification.damagecause_name
 
     from
     int_claimcoverage
@@ -176,6 +185,11 @@ with int_claimcoverage as (
     left join
     int_gwno_damagespecification  
     on int_claimcoverage.claim_id = int_gwno_damagespecification.claim_id  
+
+    left join
+    int_clonedpetclaims
+    on int_claimcoverage.claim_id = int_clonedpetclaims.claim_id  
+
 
 )
 
