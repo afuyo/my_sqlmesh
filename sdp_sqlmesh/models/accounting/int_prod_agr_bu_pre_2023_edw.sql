@@ -4,7 +4,8 @@ MODEL (
   start '1900-01-01',
   kind INCREMENTAL_BY_TIME_RANGE (
     time_column DWH_STARTDATE
-  )
+  ),
+  partitioned_by DAY(DWH_STARTDATE)
 );
 
 SELECT
