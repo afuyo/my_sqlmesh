@@ -33,8 +33,10 @@ topic_names = pd.read_csv(csv_path, dtype={"batch_size": str})
 for _, row in topic_names.iterrows():
     kafka_topic = row["kafka_topic"]
     file_id = row["file_id"]
+    start = row["start"]
     domain = args.domain
     modelName = "rhs_" + file_id
+
     rhs_model_file = Path(os.path.join(rhs_model_path, f"rhs_{file_id}.sql"))
 
     incremental_model_decorator = f"""
@@ -46,7 +48,7 @@ MODEL (
     batch_size 10
   ),
 
-  start '2024-10-01',
+  start '{start}',
   cron '@daily',
   partitioned_by DAY(meta_kafka_dts)
 );
