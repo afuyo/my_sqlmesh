@@ -3,7 +3,8 @@ MODEL (
   cron '@daily',
   start '1900-01-01',
   kind INCREMENTAL_BY_TIME_RANGE (
-    time_column DWH_STARTDATE
+    time_column DWH_STARTDATE,
+    batch_size 360
   ),
   partitioned_by DAY(DWH_STARTDATE)
 );
