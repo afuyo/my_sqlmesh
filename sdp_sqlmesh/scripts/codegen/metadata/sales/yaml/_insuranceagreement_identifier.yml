@@ -1,0 +1,17 @@
+
+models:
+  - name: enr_insuranceagreement
+    meta:
+      hidden: false
+      joins:
+        - to: 'enr_jt_insuranceagreement_txagreementidentifier'
+          type: left #inner, left, right, full
+          join_on: #allows for multiple columns
+            - from_field: enr_insuranceagreement.insuranceagreement_id
+              exp: '=' #optional; default '='; '=','<>'
+              to_field: enr_jt_insuranceagreement_txagreementidentifier.jt_insuranceagreement_txagreementidentifier_insuranceagreement
+            #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
+      predicate:
+        - field: enr_insuranceagreement.insuranceagreement_id
+          exp: '<>' #optional; default '='; '=','<>','>','>'
+          value: "'TOSCA.ZB|A6:8200015218765|998'"
