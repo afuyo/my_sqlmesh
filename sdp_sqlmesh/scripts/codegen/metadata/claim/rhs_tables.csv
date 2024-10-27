@@ -1,4 +1,4 @@
-tab_name,predicate,dedup,column,unique_key,batch_size
+tab_name,predicate,dedup,column,unique_key,batch_size,start
 activitydependency," txmetasource is not null",Y,"[id,kafka_partition]",,
 activitystatus," txmetasource is not null",Y,"[id,kafka_partition]",,
 category," txmetasource is not null",Y,"[id,kafka_partition]",,

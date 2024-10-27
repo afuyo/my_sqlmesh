@@ -1,4 +1,4 @@
-tab_name,predicate,dedup,column,unique_key,batch_size
+tab_name,predicate,dedup,column,unique_key,batch_size,start
 assignedidentifier,,N,"[id,kafka_partition]",,
 childorganization,,Y,"[id,kafka_partition]",,
 contactmethod,,Y,"[id,kafka_partition]",,
