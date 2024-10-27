@@ -193,6 +193,7 @@ def generate_ehs_topics(domain):
         unpack_column = row["unpack_column"]
         business_key = row["business_key"]
         select_columns = row["select_columns"]
+        start = row["start"]
 
         # Skip rows where unpack_column is empty or NaN
         if pd.isna(unpack_column) or unpack_column == "":
@@ -213,7 +214,8 @@ MODEL (
     time_column meta_kafka_dts,
     batch_size 30
   ),
-  start '2024-04-01',
+  tags {domain}_raw_ehs,
+  start '{start}',
   cron '@daily',
   partitioned_by DAY(meta_kafka_dts)
 );
