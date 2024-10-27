@@ -27,7 +27,13 @@ csv_path = os.path.join(
 )
 tab_names = pd.read_csv(csv_path, dtype={"batch_size": str})
 
-defaults = {"predicate": "1 = 1", "dedup": "N", "unique_key": "id", "batch_size": "360"}
+defaults = {
+    "predicate": "1 = 1",
+    "dedup": "N",
+    "unique_key": "id",
+    "batch_size": "360",
+    "start": "2024-04-01",
+}
 tab_names = tab_names.fillna(defaults)
 
 for _, row in tab_names.iterrows():
@@ -38,6 +44,7 @@ for _, row in tab_names.iterrows():
     column = row["column"]
     unique_key = row["unique_key"]
     batch_size = row["batch_size"]
+    start = row["start"]
     domain = args.domain
     fileName = "rhs_" + tab_name + ".sql"
     modelName = "rhs_" + tab_name
@@ -55,7 +62,7 @@ MODEL (
     unique_key ARRAY[{unique_key}],
     batch_size {batch_size}
   ),
-  start '2024-04-01',
+  start '{start}',
   cron '@daily',
   grain ({unique_key}),
   depends_on ARRAY[{domain}.{modelName}],

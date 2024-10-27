@@ -1,4 +1,4 @@
-tab_name,predicate,dedup,column,unique_key,batch_size
+tab_name,predicate,dedup,column,unique_key,batch_size,start
 attributedatavalue,,Y,"[id,kafka_partition]",,
 insuranceagreement," typename not in ('MASTER') ",Y,"[id,kafka_partition]",,30
 coverage,,Y,"[id,kafka_partition]",,30

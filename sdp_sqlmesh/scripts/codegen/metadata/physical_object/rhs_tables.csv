@@ -1,2 +1,2 @@
-tab_name,predicate,dedup,column,unique_key,batch_size
+tab_name,predicate,dedup,column,unique_key,batch_size,start
 computer,"txMetaSource = 'QUALTRICS'",Y,"[id,kafka_partition]",,
