@@ -10,7 +10,7 @@ MODEL (
   partitioned_by DAY(meta_kafka_dts)
 );
 
-@DEF(kafka_topic, 'raw.sun.DB2N.TNKU016');
+@DEF(kafka_topic, 'raw.sun.DB2N.TNKU085');
 
 @DEF(payload, 'data');
 
@@ -25,13 +25,13 @@ WITH base AS (
     kafka_partition,
     kafka_timestamp,
     kafka_topic
-  FROM iceberg.dbo.raw_sun_DB2N_TNKU016
+  FROM iceberg.dbo.raw_sun_DB2N_TNKU085
   WHERE
     kafka_topic = @kafka_topic
 ), final AS (
   SELECT
     *,
-    @generate_invocation_id(raw.sun.DB2N.TNKU016) AS invocation_id,
+    @generate_invocation_id(raw.sun.DB2N.TNKU085) AS invocation_id,
     @generate_invocation_ts()::TIMESTAMP(6) AS invocation_ts,
     FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) AS meta_kafka_dts
   FROM base
