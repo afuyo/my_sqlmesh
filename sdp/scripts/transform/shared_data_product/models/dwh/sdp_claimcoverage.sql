@@ -65,7 +65,7 @@ with claimcoverage as (
     cast(owner_fullname as varchar(255)) owner_fullname,
     cast(owner_number as varchar(255)) owner_number,
     cast(tripgenexpensetypelist as varchar(255)) tripgenexpensetypelist,
-    cast(falckclaimnumber_tco as varchar(255)) falckclaimnumber_tco,
+    cast(falckclaimnumber_tco as varchar(255)) falckclaimnumber_tco
     from {{ ref('rpt_claimcoverage') }}
 
 ), final as (
