@@ -43,6 +43,7 @@ with int_claim_activity_no as (
 
 ), final as (
     select 
+    *
     from
     combine
 )

@@ -20,7 +20,7 @@ with int_claimgrouping as (
 ), combine as (
     select
     *,
-    if(claim_identifier = primaryclaimnumber,1,0) primaryclaim
+    if(claim_identifier = primaryclaimnumber,true,false) primaryclaim
     from
     int_claimgrouping
 
