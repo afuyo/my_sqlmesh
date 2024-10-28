@@ -11,6 +11,8 @@ with int_claim_activity_no as (
     json_extract_scalar(feature_json, '$.line_category_name') kulanse
     from {{ ref('int_claim_activity_no') }}
     where json_extract_scalar(feature_json, '$.line_category_name') like 'Kulanse%'
+    or json_extract_scalar(feature_json, '$.line_category_name') = 'Avtalefeil'
+    or json_extract_scalar(feature_json, '$.line_category_name') = 'Skadefeil'
 
 ), enr_gwno_cc_transactionlineitem as (
     select
