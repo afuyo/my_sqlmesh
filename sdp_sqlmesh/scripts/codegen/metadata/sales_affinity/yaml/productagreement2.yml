@@ -1,0 +1,33 @@
+version: 2
+models:
+  - name: enr_structuralcomponent
+    meta:
+      hidden: false
+      joins:
+        - to: enr_coverage
+          type: left
+          join_on:
+            - from_field: enr_structuralcomponent.structuralcomponent_id
+              exp: '='
+              to_field: enr_coverage.coverage_structuralcomponent_includingagreementbaseid
+        - to: enr_premium_gwaff
+          type: left
+          join_on:
+            - from_field: enr_coverage.coverage_id
+              exp: '='
+              to_field: enr_premium_gwaff.premium_gwaffcoverage_providingagreementbaseid
+        - to: enr_premiumprovisionspecification_gwaff
+          type: left
+          join_on:
+            - from_field: enr_premium_GWAFF.premium_gwaffpremiumprovisionspecification_isbasedonspecificationid
+              exp: '='
+              to_field: enr_premiumprovisionspecification_gwaff.premiumprovisionspecification_gwaffid
+      predicate:
+        - operator: 'AND'
+          conditions:
+            - field: enr_structuralcomponent.structuralcomponent_txmetasource
+              exp: '=' #optional; default '='; '=','<>','>','>'
+              value: "'GWAFF'"
+            - field: enr_coverage.coverage_txmetasource
+              exp: '='
+              value: "'GWAFF'"

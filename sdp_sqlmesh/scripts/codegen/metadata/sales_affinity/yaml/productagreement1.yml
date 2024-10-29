@@ -1,0 +1,45 @@
+version: 2
+models:
+  - name: enr_insuranceagreement
+    meta:
+      hidden: false
+      joins:
+        - to: enr_insuranceagreement_policyterm
+          type: left
+          join_on:
+            - from_field: enr_insuranceagreement.insuranceagreement_id
+              exp: '='
+              to_field: enr_insuranceagreement_policyterm.insuranceagreement_policyterminsuranceagreement_includingagreementid
+        - to: enr_premium
+          type: left
+          join_on:
+            - from_field: enr_insuranceagreement_policyterm.insuranceagreement_policytermid
+              exp: '='
+              to_field: enr_premium.premium_insuranceagreement_providingagreementbaseid
+        - to: enr_premiumprovisionspecification
+          type: left
+          join_on:
+            - from_field: enr_premium.premium_premiumprovisionspecification_isbasedonspecificationid
+              exp: '='
+              to_field: enr_premiumprovisionspecification.premiumprovisionspecification_id
+        - to: enr_insuranceagreement_policyperiod
+          type: left
+          join_on:
+            - from_field: enr_insuranceagreement_policyterm.insuranceagreement_policytermid
+              exp: '='
+              to_field: enr_insuranceagreement_policyperiod.insuranceagreement_policyperiodinsuranceagreement_includingagreementid
+        - to: enr_insuranceagreementstatus
+          type: left
+          join_on:
+            - from_field: enr_insuranceagreement_policyperiod.insuranceagreement_policyperiodid
+              exp: '='
+              to_field: enr_insuranceagreementstatus.insuranceagreementstatus_insuranceagreement_owningagreementbaseid
+      predicate:
+        - operator: 'AND'
+          conditions:
+            - field: enr_insuranceagreement.insuranceagreement_txmetasource
+              exp: '='
+              value: "'GWAFF'"
+            - field: enr_premium.premium_txmetasource
+              exp: '='
+              value: "'GWAFF'"

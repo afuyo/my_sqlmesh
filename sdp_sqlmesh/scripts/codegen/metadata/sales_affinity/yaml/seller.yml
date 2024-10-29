@@ -1,0 +1,48 @@
+version: 2
+models:
+  - name: enr_partyroleinagreement
+    meta:
+      hidden: false
+      joins:
+        - to: enr_party
+          type: inner
+          join_on:
+            - from_field: enr_partyroleinagreement.partyroleinagreement_party_playingpartyid
+              exp: '='
+              to_field: enr_party.party_id
+        - to: enr_partyname
+          type: inner
+          join_on:
+            - from_field: enr_party.party_id
+              exp: '='
+              to_field: enr_partyname.partyname_id
+        - to: enr_contactmethod
+          type: left
+          join_on:
+            - from_field: enr_party.party_id
+              exp: '='
+              to_field: enr_contactmethod.contactmethod_party_preferringpartyid
+        - to: enr_postaladdress
+          type: left
+          join_on:
+            - from_field: enr_contactmethod.contactmethod_postaladdress_deliveryaddressid
+              exp: '='
+              to_field: enr_postaladdress.postaladdress_id
+        - to: enr_country
+          type: left
+          join_on:
+            - from_field: enr_postaladdress.postaladdress_country_postalcountryid
+              exp: '='
+              to_field: enr_country.country_id
+      predicate:
+        - operator: 'AND'
+          conditions:
+            - field: enr_partyroleinagreement.partyroleinagreement_txmetasource
+              exp: '='
+              value: "'GWAFF'"
+            - field: enr_partyroleinagreement.partyroleinagreement_partyRoleInAgreementKind
+              exp: 'IN'
+              value:
+               - 'Seller'
+               - 'Agreement Producer'
+               - 'Agreement Servicer'

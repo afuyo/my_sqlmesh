@@ -1,0 +1,5 @@
+model_name,yaml_path,integrated_model_directory,domain
+object,object.yml,models/sales_affinity/,sales_affinity
+productagreement2,productagreement2.yml,models/sales_affinity/,sales_affinity
+productagreement1,productagreement1.yml,models/sales_affinity/,sales_affinity
+seller,seller.yml,models/sales_affinity/,sales_affinity
