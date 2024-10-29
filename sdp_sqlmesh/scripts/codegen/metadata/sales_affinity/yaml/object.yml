@@ -1,0 +1,50 @@
+models:
+  - name: enr_coveragespecification
+    meta:
+      hidden: false
+      joins:
+        - to: enr_productassociation
+          type: left
+          join_on:
+            - from_field: enr_coveragespecification.coveragespecification_id
+              exp: '='
+              to_field: enr_productassociation.productassociation_coveragespecification_associatedproductspecificationbaseid
+        - to: enr_productspecification
+          type: left
+          join_on:
+            - from_field: enr_productassociation.productassociation_coveragespecification_associatedproductspecificationbaseid
+              exp: '='
+              to_field: enr_productspecification.productspecification_id
+        - to: enr_productassociation_gwaff2
+          type: left
+          join_on:
+            - from_field: enr_productspecification.productspecification_id
+              exp: '='
+              to_field: enr_productassociation_gwaff2.productassociation_gwaff2id
+        - to: enr_productspecification_gwaff2
+          type: left
+          join_on:
+            - from_field: enr_productassociation_gwaff2.productassociation_gwaff2coveragespecification_associatedproductspecificationbaseid
+              exp: '='
+              to_field: enr_productspecification_gwaff2.productspecification_gwaff2id
+        - to: enr_categorymembership
+          type: inner
+          join_on:
+            - from_field: enr_productspecification.productspecification_id
+              exp: '='
+              to_field: enr_categorymembership.categorymembership_productspecification_categorizedsubjectid
+        - to: enr_category
+          type: inner
+          join_on:
+            - from_field: enr_categorymembership.categorymembership_category_includingcategoryid
+              exp: '='
+              to_field: enr_category.category_id
+      predicate:
+        - operator: 'AND'
+          conditions:
+            - field: enr_coveragespecification.coveragespecification_txmetasource
+              exp: '='
+              value: "'GWAFF'"
+            - field: enr_productassociation.productassociation_txmetasource
+              exp: '='
+              value: "'GWAFF'"
