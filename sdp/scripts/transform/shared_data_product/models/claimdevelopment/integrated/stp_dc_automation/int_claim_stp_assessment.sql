@@ -153,7 +153,7 @@ with int_claim_activity as (
 	where activity = 'Kundekorrespondanse' 
 	and json_extract_scalar(feature_json, '$.productcode') in {{ health_products_stp_override }}
 	and upper(json_extract_scalar(feature_json, '$.line_of_business')) like {{ gw_health_lob_stp_override() }} 
-	and json_extract_scalar(feature_json, '$.claim_stplevel') <> 'Manuell behandling'
+	and json_extract_scalar(feature_json, '$.claim_hist_stplevel') <> 'Manuell behandling'
 	and upper(json_extract_scalar(feature_json, '$.activity_performer_username')) in {{automated_users}}
 	and json_extract_scalar(feature_json, '$.activity_impact_level') = 'Claim'
 	group by 1,2
