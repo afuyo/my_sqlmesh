@@ -9,7 +9,7 @@ with jt_party_txsocialsecuritynumber as (
     a as party,
     b as txsocialsecuritynumber,
     *
-    from iceberg.dbo._mn_55249192
+    from w41.dbo._mn_55249192
 
 ), final as (
     select *

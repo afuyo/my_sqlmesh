@@ -3,7 +3,7 @@ version: 2
 
 sources:
     - name: dbo
-      database: iceberg
+      database: w41
       tables:
        - name: assignedidentifier
        - name: childorganization
@@ -14,7 +14,6 @@ sources:
        - name: partyroleinactivity
        - name: partyroleinagreement
        - name: partyroleinclaim
-       - name: jt_assignedidentifier_party
        - name: contactmethod
        - name: group
          quoting:
@@ -24,9 +23,5 @@ sources:
        - name: uniformresourcelocator
        - name: telephonenumber
        - name: txsocialsecuritynumber
-       - name: jt_party_txsocialsecuritynumber       
-    - name: sdp
-      database: iceberg
-      tables:
-        - name: jt_party_txsocialsecuritynumber
-
+       - name: jt_party_txsocialsecuritynumber
+       - name: jt_assignedidentifier_party

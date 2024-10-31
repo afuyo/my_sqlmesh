@@ -6,7 +6,7 @@
 
 with source as (
     select *
-    from "iceberg"."sdp"."stg_jt_insuranceagreement_txagreementidentifier"
+    from "sdp"."sdp"."stg_jt_insuranceagreement_txagreementidentifier"
 
 
 ),
@@ -30,7 +30,7 @@ final as (
     renamed.jt_txagreementidentifier_fk = (
         select
             max(insuranceagreement_fk)
-        from "iceberg"."sdp"."enr_txagreementadministrativeactivity" t
+        from "sdp"."sdp"."enr_txagreementadministrativeactivity" t
         where
             renamed.jt_txagreementidentifier_fk = t.insuranceagreement_fk
         group by insuranceagreement_fk

@@ -10,7 +10,7 @@
     (
         table_="jt_claim_claimgrouping",
         column_=['claim','claimgrouping'],
-        source_="sdp",
+        source_="dbo",
         filter_="  1=1"
      )
        }}

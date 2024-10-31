@@ -9,7 +9,7 @@ with jt_assignedidentifier_party as (
     a as assignedidentifier,
     b as party,
     *
-    from iceberg.dbo._mn_170928076
+    from w41.dbo._mn_170928076
 
 ), final as (
     select *

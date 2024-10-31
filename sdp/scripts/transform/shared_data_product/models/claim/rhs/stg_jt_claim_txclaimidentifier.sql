@@ -10,7 +10,7 @@
     (
         table_="jt_claim_txclaimidentifier",
         column_=['claim','txclaimidentifier'],
-        source_="sdp",
+        source_="dbo",
         filter_="  1=1"
      )
        }}

@@ -75,3 +75,11 @@
     {% do return(gw_activity_average_duration_period) %}
 
 {% endmacro %}
+
+
+{% macro gw_raw_database_and_schema() %}
+
+    {% set gw_raw_database_and_schema = "raw.dbo" %}
+    {% do return(gw_raw_database_and_schema) %}
+
+{% endmacro %}

@@ -7,14 +7,14 @@
 with base as (
     select
     *
-    from iceberg.dbo.ui_guidewire_cda_topics_ncs_gwno_cc_cctl_claimassoctype dedup_sub
+    from {{gw_raw_database_and_schema()}}.ui_guidewire_cda_topics_ncs_gwno_cc_cctl_claimassoctype dedup_sub
     where
           1=1
     and
         dedup_sub.kafka_offset =
         (
             select max(kafka_offset) as kafka_offset
-            from iceberg.dbo.ui_guidewire_cda_topics_ncs_gwno_cc_cctl_claimassoctype dedup_at --at point in time snapshot
+            from {{gw_raw_database_and_schema()}}.ui_guidewire_cda_topics_ncs_gwno_cc_cctl_claimassoctype dedup_at --at point in time snapshot
             where
                 dedup_at.id = dedup_sub.id
             and
