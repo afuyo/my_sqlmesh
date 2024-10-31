@@ -7,7 +7,7 @@
 with base as (
     select
     *
-    from iceberg.dbo.ui_guidewire_cda_topics_ncs_gwno_cc_cc_claim dedup_sub
+    from {{gw_raw_database_and_schema()}}.ui_guidewire_cda_topics_ncs_gwno_cc_cc_claim dedup_sub
 
 ), dedup as (
     select

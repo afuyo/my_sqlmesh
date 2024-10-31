@@ -3,7 +3,7 @@ version: 2
 
 sources:
     - name: dbo
-      database: iceberg
+      database: w41
       tables:
        - name: coverage
        - name: coveragespecification

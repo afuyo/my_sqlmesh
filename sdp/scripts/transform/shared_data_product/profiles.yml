@@ -3,21 +3,21 @@ shared_data_product:
   outputs:
     default:
       type: trino
-      user: "{{ env_var('scoped_db_user') }}"
-      password: "{{ env_var('scoped_db_pass') }}"
+      user: "{{ env_var('scoped_db_user', env_var('shared_data_product_BI_DB_USERNAME', '')) }}"
+      password: "{{ env_var('scoped_db_pass', env_var('shared_data_product_BI_DB_PASSWORD', '')) }}"
       method: ldap
-      host: "{{ env_var('TRINO_URL') }}"
+      host: "{{ env_var('TRINO_URL', env_var('shared_data_product_BI_DB_URL', '')) }}"
       port: 443
-      database: iceberg
+      database: sdp
       schema: sdp
       threads: 4
       http_scheme: https
     dwh:
       type: trino
-      user: "{{ env_var('scoped_db_user') }}"
-      password: "{{ env_var('scoped_db_pass') }}"
+      user: "{{ env_var('scoped_db_user', env_var('shared_data_product_BI_DB_USERNAME', '')) }}"
+      password: "{{ env_var('scoped_db_pass', env_var('shared_data_product_BI_DB_PASSWORD', '')) }}"
       method: ldap
-      host: "{{ env_var('TRINO_URL') }}"
+      host: "{{ env_var('TRINO_URL', env_var('shared_data_product_BI_DB_URL', '')) }}"
       port: 443
       database: oracle
       schema: sdp

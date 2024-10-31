@@ -3,7 +3,7 @@ version: 2
 
 sources:
     - name: dbo
-      database: iceberg
+      database: w41
       tables:
        - name: activitydependency
        - name: activitystatus
@@ -33,9 +33,5 @@ sources:
        - name: ui_guidewire_cda_topics_ncs_gwdk_cc_ccx_tripgenericexpense_tco
        - name: ui_guidewire_cda_topics_ncs_gwno_cc_cctl_stplevel_tco
        - name: ui_guidewire_cda_topics_ncs_gwno_cc_cc_history
-    - name: sdp
-      database: iceberg
-      tables:
-        - name: jt_claim_txclaimidentifier       
-        - name: jt_claim_claimgrouping 
-
+       - name: jt_claim_txclaimidentifier       
+       - name: jt_claim_claimgrouping 

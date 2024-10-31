@@ -4,16 +4,16 @@
     )
 }}
 
-with jt_claim_claimgrouping as (
+with jt_claim_txclaimidentifier as (
     select
     a as claim,
-    b as claimgrouping,
+    b as txclaimidentifier,
     *
-    from iceberg.dbo._mn_205630485
+    from w41.dbo._mn_34615714
 
 ), final as (
     select *
-    from jt_claim_claimgrouping
+    from jt_claim_txclaimidentifier
 )
 
 select * from final
