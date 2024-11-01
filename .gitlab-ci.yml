@@ -106,7 +106,7 @@ apply_to_prod:
   environment:
     name: dev
   script:
-    - poetry run sqlmesh -p sdp_sqlmesh plan --skip-tests --auto-apply
+    - make apply
 
 build_and_push_sdp_image:
   extends: .tags

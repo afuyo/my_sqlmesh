@@ -46,6 +46,9 @@ diff:
 plan:
 	poetry run sqlmesh -p $(PROJ_PATH) plan -v
 
+apply:
+	poetry run sqlmesh -p $(PROJ_PATH) plan --skip-tests --auto-apply
+
 run:
 	poetry run sqlmesh -p $(PROJ_PATH) run
 
