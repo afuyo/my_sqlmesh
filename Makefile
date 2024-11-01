@@ -46,9 +46,6 @@ diff:
 plan:
 	poetry run sqlmesh -p $(PROJ_PATH) plan -v
 
-apply:
-	poetry run sqlmesh -p $(PROJ_PATH) plan --skip-tests --auto-apply
-
 run:
 	poetry run sqlmesh -p $(PROJ_PATH) run
 
@@ -59,7 +56,7 @@ create-metadata-layer:
 	poetry run python $(PROJ_PATH)/create_metadata_layer.py
 
 create-schema-registry:
-	poetry run python $(PROJ_PATH)/create_schema_registry.py	
+	poetry run python $(PROJ_PATH)/create_schema_registry.py
 
 generate-%:
 	$(if $(filter $*, $(LAYER_ALLOWED)),,@echo "$* layer does not exist, use either: $(LAYER_ALLOWED)" && exit 1)
