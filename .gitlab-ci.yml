@@ -108,6 +108,7 @@ apply_to_prod:
   script:
     - make apply
   resource_group: deploy_group
+  process_mode: oldest_first
 
 build_and_push_sdp_image:
   extends: .tags
