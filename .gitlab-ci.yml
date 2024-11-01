@@ -107,6 +107,7 @@ apply_to_prod:
     name: dev
   script:
     - make apply
+  resource_group: deploy_group
 
 build_and_push_sdp_image:
   extends: .tags
