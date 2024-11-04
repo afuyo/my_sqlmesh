@@ -1,0 +1,14 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: finance
+  name: paymentdue
+spec:
+  gql: ' { PaymentDue { creationDateTime creationDateTimeLocal dueDateTime dueDateTimeLocal
+    financialTransactionKey netAmount netAmountCurrency typeName txAccess txInvoiceSentTime
+    txMetaChange txMetaSource txMetaSourceKey txMetaSourceEventTime txMetaSourceEventTimeLocal
+    txMetaLoadTime txPrimaryKey } }
+
+    '
+  mode: versioned

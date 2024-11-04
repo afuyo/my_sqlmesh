@@ -1,0 +1,16 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: cross_domain_and_teams
+  name: building
+spec:
+  gql: '
+
+    { Building { identifier id typeCode txMetaSource txMetaSourceEventTime txMetaLoadTime
+    txMetaStartEventTime txMetaChange PhysicalObjectGroup_IncludingPhysicalObjectId
+    AssignedIdentifier_IdentifyingAssignedIdentifierId ConstructionActivity_UsingActivityId
+    identifier manufacturedDateTime name StructureStatus_StatusId description unitCount
+    typeName buildingKind txAccess txMetaSourceKey txPrimaryKey txMetaSourceEventTimeLocal
+    txMetaStartEventTimeLocal txTypeCode physicalObjectKey } } '
+  mode: versioned

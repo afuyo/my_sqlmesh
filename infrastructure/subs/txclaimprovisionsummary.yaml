@@ -1,0 +1,13 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: claim
+  name: txclaimprovisionsummary
+spec:
+  gql: ' { TxClaimProvisionSummary { claimBaseKey Claim_IncludingClaimId ClaimCoverage_ComprisedClaimComponentId
+    ClaimComponent_ComprisedClaimComponentId creationDateTime creationDateTimeLocal
+    id txTypeCode typeName txAmount txAmountCurrency TxClaimProvisionSpecification_BasedOnId
+    txMetaChange txMetaSource txMetaSourceKey txMetaStartEventTime txMetaSourceEventTime
+    txMetaLoadTime txPrimaryKey } } '
+  mode: versioned

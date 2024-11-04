@@ -1,0 +1,11 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: claim
+  name: claimstatus
+spec:
+  gql: ' { ClaimStatus { Claim_OwningClaimId code id name statusKey txMetaChange txMetaSource
+    txMetaSourceKey txMetaSourceEventTime txMetaLoadTime txPrimaryKey txTypeCode typeName
+    } } '
+  mode: versioned

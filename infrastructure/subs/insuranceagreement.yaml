@@ -1,0 +1,19 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: agreement
+  name: insuranceagreement
+spec:
+  gql: ' {
+   InsuranceAgreement(limit:10) {Premium_ProvidedFinancialProvision{
+    id
+    }
+    TxAgreementIdentifier_IdentifyingAssignedIdentifier{
+    id
+    }
+    } 
+    }
+
+    '
+  mode: versioned

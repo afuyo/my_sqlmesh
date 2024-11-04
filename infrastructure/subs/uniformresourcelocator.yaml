@@ -1,0 +1,16 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: party
+  name: uniformresourcelocator
+spec:
+  gql: ' { UniformResourceLocator { TxConsentQuestion_ReferencingCommunicationContentId
+    TxNetworkAddressIdentifier_IdentifyingAssignedIdentifierId TxNetworkAddressIdentifier_ReferencedAssignedIdentifierId
+    addressKey addressKind basicDataCompleteCode creationDateTime creationDateTimeLocal
+    id identifier informationModelObjectKind networkAddressKind txAccess txGlobalTypeName
+    txMetaAccessFilter txMetaCaptureTime txMetaCaptureTimeLocal txMetaChange txMetaCorrection
+    txMetaLoadTime txMetaSource txMetaSourceEventTime txMetaSourceEventTimeLocal txMetaSourceKey
+    txMetaStartEventTime txMetaStartEventTimeLocal txPrimaryKey txTypeCode typeName
+    uniformResourceLocatorKind } } '
+  mode: versioned

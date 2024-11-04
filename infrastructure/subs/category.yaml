@@ -1,0 +1,11 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: claim
+  name: category
+spec:
+  gql: ' { Category { categoryKey categoryKind description id name typeName txAccess
+    txMetaChange txMetaSource txMetaSourceKey txMetaSourceEventTime txMetaSourceEventTimeLocal
+    txMetaLoadTime txPrimaryKey txTypeCode } } '
+  mode: versioned

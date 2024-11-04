@@ -1,0 +1,12 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: claim
+  name: lossnotification
+spec:
+  gql: ' { LossNotification { activityKey creationDateTime creationDateTimeLocal declarationDateTime
+    declarationDateTimeLocal id LossOccurrence_DescribedLossOccurrenceId method receptionDateTime
+    receptionDateTimeLocal txAccess txMetaChange txMetaSource txMetaSourceKey txMetaStartEventTime
+    txMetaSourceEventTime txMetaLoadTime txPrimaryKey txTypeCode } } '
+  mode: versioned

@@ -1,0 +1,15 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: agreement
+  name: fee
+spec:
+  gql: ' { Fee { estimateIndicator FeeProvisionSpecification_IsBasedOnSpecificationId
+    financialProvisionKey financialProvisionKind grandfatheredIndicator id informationModelObjectKind
+    rate txAccess txMetaChange txMetaSource txMetaSourceEventTime txMetaSourceEventTimeLocal
+    txMetaSourceKey txMetaLoadTime txPrimaryKey } }
+
+
+    '
+  mode: versioned

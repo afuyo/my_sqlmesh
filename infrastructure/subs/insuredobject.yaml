@@ -1,0 +1,15 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: agreement
+  name: insuredobject
+spec:
+  gql: ' { InsuredObject{ id creationDateTime txTypeCode roleKey Building_PlayingPhysicalObjectId
+    LandVehicle_PlayingPhysicalObjectId ManufacturedItem_PlayingPhysicalObjectId PhysicalObjectGroup_PlayingPhysicalObjectId
+    StructuralComponent_IncludingAgreementBaseId txAccess txMetaChange txMetaSource
+    txMetaSourceKey txMetaSourceEventTime txMetaSourceEventTimeLocal txMetaLoadTime
+    txPrimaryKey
+
+    } } '
+  mode: versioned

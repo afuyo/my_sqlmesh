@@ -1,0 +1,89 @@
+apiVersion: bi-factory.tryg.com/v2
+kind: Flink
+metadata:
+  name: sdp-mal-w35-subs-cross-domain-and-teams
+  namespace: ws-sdp-nordic-group
+spec:
+  config:
+    jobMemory: 5Gi
+    maxReplicas: 5
+    minReplicas: 1
+    parallelism: 2
+    stateFolderPath: flink-subs-cross-domain-and-teams
+    taskMemory: 25Gi
+  fromS3:
+    credentials:
+      name: bf-database.sdp
+    metaStoreURL: thrift://bc-hive-meta-sdp-mal-w35:9083
+    s3URL: http://bc-minio-sdp-mal-w35:9000
+  kafkaCredentials:
+    name: subscription-strimzi
+  tablesNamedByTopics: false
+  topics:
+    avro:
+    - name: t360.AttributeDataValue.GWAFF-1.edhgwaffproduct.2435
+    - name: t360.AttributeDataValue.PMS-1.edhpmscoverageperson.2435
+    - name: t360.AttributeDataValue.PMS-1.edhpmsdekning.2435
+    - name: t360.AttributeDataValue.TOSCA-1.edhtoscaindextable.2435
+    - name: t360.AttributeDataValue.TOSCA-1.edhtoscakodetab.2435
+    - name: t360.Building.GEOMATIC-1.edhgeomaticbuilding.2435
+    - name: t360.Building.NORKART-1.edhnorkartbuilding.2435
+    - name: t360.Building.PMS-1.edhpmsobjecteiendom.2435
+    - name: t360.Building.PMS-1.edhpmsobjectfiskeopp.2435
+    - name: t360.Building.PMS-1.edhpmsobjectlandbruk.2435
+    - name: t360.Building.PMS-1.edhpmsobjectprivkomb.2435
+    - name: t360.Building.TOSCA-1.edhtoscaobject.2435
+    - name: t360.Building.TOSCA-1.edhtoscapolicecommercialbuilding.2435
+    - name: t360.Building.TOSCA-1.edhtoscappcbuilding.2435
+    - name: t360.Building.TOSCA-1.edhtoscappcrinsurance.2435
+    - name: t360.CommunicationContentSpecificationComposition.QUALTRICS-1.edhqualtricsmetadata.2435
+    - name: t360.CommunicationContentSpecificationComposition.TIACODAN-1.edhtiacodanclaquestions.2435
+    - name: t360.Computer.QUALTRICS-2.edhqualtricsresponsemeta.2435
+    - name: t360.Dimension.BILSTATISTIK-1.edhbilstatistikapp.2435
+    - name: t360.Dimension.GEOMATIC-1.edhgeomaticbuilding.2435
+    - name: t360.Dimension.GEOMATIC-1.edhgeomaticpricing.2435
+    - name: t360.Dimension.NORKART-1.edhnorkartbuilding.2435
+    - name: t360.Dimension.NORKART-1.edhnorkartbuildingentity.2435
+    - name: t360.Dimension.NORKART-1.edhnorkartfloordimensions.2435
+    - name: t360.Dimension.NORKART-1.edhnorkartporchdimensions.2435
+    - name: t360.Dimension.NORKART-1.edhnorkartroofdimensions.2435
+    - name: t360.Dimension.NORKART-1.edhnorkartwalldimensions.2435
+    - name: t360.Dimension.PMS-1.edhpmsobjecteiendom.2435
+    - name: t360.Dimension.TOSCA-1.edhtoscaobject.2435
+    - name: t360.Dimension.TOSCA-1.edhtoscapolicecommercialbuilding.2435
+    - name: t360.Dimension.TOSCA-1.edhtoscappcbuilding.2435
+    - name: t360.DistributionChannel.HAC-1.edhhacinsuranceagreement.2435
+    - name: t360.DistributionChannel.MOTOR-1.edhmotorsaleschannel.2435
+    - name: t360.DistributionChannel.QUALTRICS-1.edhqualtricsresponsemeta.2435
+    - name: t360.DistributionChannel.SOL-1.edhsolinsuranceagreement.2435
+    - name: t360.GlobalPositionAddress.DAWA-1.edhdawaaccessadresse.2435
+    - name: t360.GlobalPositionAddress.GEOMATIC-1.edhgeomaticbuilding.2435
+    - name: t360.GlobalPositionAddress.GEOMATIC-1.edhgeomaticunitaddress.2435
+    - name: t360.GlobalPositionAddress.NORKART-1.edhnorkartadresse.2435
+    - name: t360.GlobalPositionAddress.QUALTRICS-1.edhqualtricsresponsemeta.2435
+    - name: t360.GlobalPositionAddress.TRYG360-1.edhbisnodecompany.2435
+    - name: t360.PhysicalObjectGroup.GEOMATIC-1.edhgeomaticunitaddress.2435
+    - name: t360.PhysicalObjectGroup.NORKART-1.edhnorkarttxproperty.2435
+    - name: t360.PhysicalObjectGroup.PMS-1.edhpmsobjecteiendom.2435
+    - name: t360.PhysicalObjectGroup.PMS-1.edhpmsobjecttransport.2435
+    - name: t360.PhysicalObjectGroup.TOSCA-1.edhtoscaobject.2435
+    - name: t360.PhysicalObjectGroup.TOSCA-1.edhtoscapolicecommercialbuilding.2435
+    - name: t360.PhysicalObjectGroup.TOSCA-1.edhtoscappcbuilding.2435
+    - name: t360.PhysicalObjectRoleOnPlace.GEOMATIC-2.edhgeomaticbuilding.2435
+    - name: t360.PhysicalObjectRoleOnPlace.GEOMATIC-2.edhgeomaticunitaddress.2435
+    - name: t360.PhysicalObjectRoleOnPlace.QUALTRICS-2.edhqualtricsresponsemeta.2435
+    - name: t360.PhysicalObjectRoleOnPlace.TOSCA-2.edhtoscaobject.2435
+    - name: t360.PhysicalObjectRoleOnPlace.TOSCA-2.edhtoscapolicecommercialbuilding.2435
+    - name: t360.PhysicalObjectRoleOnPlace.TOSCA-2.edhtoscappcbuilding.2435
+    - name: t360.PhysicalObjectRoleOnPlace.TOSCA-2.edhtoscappcrinsurance.2435
+    - name: t360.Questionnaire.QUALTRICS-1.edhqualtricsmetadata.2435
+    - name: t360.Questionnaire.TIACODAN-1.edhtiacodanclaquestions.2435
+    - name: t360.TxProperty.FKS-2.edhtoscaproperty.2435
+    - name: t360.TxProperty.GEOMATIC-2.edhgeomaticunitaddress.2435
+    - name: t360.TxProperty.NORKART-2.edhnorkarttxproperty.2435
+    - name: t360.TxProperty.PMS-2.edhpmslocations.2435
+    - name: t360.TxProperty.QUALTRICS-2.edhqualtricsresponsemeta.2435
+    - name: t360.TxProperty.TOSCA-2.edhtoscapolicecommercialbuilding.2435
+    - name: t360.TxProperty.TOSCA-2.edhtoscappcbuilding.2435
+    - name: t360.TxProperty.TRYG360-2.edhbisnodecompany.2435
+    subscriptionVersion: '2435'

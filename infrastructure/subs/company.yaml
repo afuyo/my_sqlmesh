@@ -1,0 +1,9 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: party
+  name: company
+spec:
+  gql: ' { Company { id } }'
+  mode: versioned

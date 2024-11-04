@@ -1,0 +1,35 @@
+apiVersion: bi-factory.tryg.com/v2
+kind: Trino
+metadata:
+  name: sdp
+  namespace: ws-sdp-nordic-group
+spec:
+  authentication: # credentials for logging in to trino
+    credentials:
+      name: bf-database.sdp
+  catalogs:
+  - fromConfig:
+      name: trino-catalog-sdp-mal-raw
+      key: iceberg.properties
+    name: raw
+  - fromConfig:
+      name: trino-catalog-sdp-mal-w35
+      key: iceberg.properties
+    name: w35
+  - fromConfig:
+      name: trino-catalog-sdp-mal
+      key: iceberg.properties
+    name: sdp
+  - fromConfig:
+      name: trino-catalog-sdp-mal-w41
+      key: iceberg.properties
+    name: w41
+  - fromConfig:
+      name: oracle-cm
+      key: oracle.properties
+    name: oracle
+  config:
+    minMemory: 2000Gi
+  scaleDown:
+    afterInactivitySeconds: 3600
+    enabled: true

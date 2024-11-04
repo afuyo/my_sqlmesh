@@ -1,0 +1,10 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: claim
+  name: activitydependency
+spec:
+  gql: ' { ActivityDependency { id } }
+    '
+  mode: versioned

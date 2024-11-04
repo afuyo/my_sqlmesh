@@ -3,6 +3,7 @@ repos:
     rev: v4.6.0
     hooks:
       - id: check-added-large-files
+        exclude: golinters/.*
       - id: check-case-conflict
       - id: check-merge-conflict
       - id: detect-private-key
@@ -21,6 +22,12 @@ repos:
         files: sdp_sqlmesh/.*
   - repo: local
     hooks:
+      - id: flink-yaml-lint
+        name: flink-yaml-lint
+        entry: ./golinters/oslessflink.sh
+        language: system
+        always_run: true
+        pass_filenames: false
       - id: sqlmesh-format
         name: sqlmesh-format
         entry: make format

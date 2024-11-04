@@ -1,0 +1,15 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: claim
+  name: txfreetext
+spec:
+  gql: ' { TxFreeText { basicDataCompleteCode communicationContentKey communicationContentKind
+    content creationDateTime creationDateTimeLocal description id informationModelObjectKind
+    name txAccess txGlobalTypeName txMetaAccessFilter txMetaCaptureTime txMetaCaptureTimeLocal
+    txMetaChange txMetaCorrection txMetaLoadTime txMetaSource txMetaSourceEventTime
+    txMetaSourceEventTimeLocal txMetaSourceKey txMetaStartEventTime txMetaStartEventTimeLocal
+    txPrimaryKey txText txTypeCode typeName unspecifiedContentKind Document_IncludingDocumentId
+    } } '
+  mode: versioned

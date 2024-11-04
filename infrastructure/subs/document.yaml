@@ -1,0 +1,20 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: claim
+  name: document
+spec:
+  gql: ' { Document { basicDataCompleteCode creationDateTime creationDateTimeLocal
+    documentKey documentKind effectivePeriodEnd effectivePeriodEndLocal effectivePeriodStart
+    effectivePeriodStartLocal emissionDateTime emissionDateTimeLocal freeContentIndicator
+    id identifier informationModelObjectKind modifiableIndicator name receptionDateTime
+    receptionDateTimeLocal signatureRequiredIndicator signedIndicator storageLocation
+    txAccess txAuthor txDescription txDocumentSecurity txGlobalTypeName txMetaAccessFilter
+    txMetaCaptureTime txMetaCaptureTimeLocal txMetaChange txMetaCorrection txMetaLoadTime
+    txMetaSource txMetaSourceEventTime txMetaSourceEventTimeLocal txMetaSourceKey
+    txMetaStartEventTime txMetaStartEventTimeLocal txMimeType txPrimaryKey txTemplateId
+    txTypeCode typeCode typeName version ClaimActivity_UtilizingActivityId ClaimCoverage_UtilizingClaimBaseId
+    Claim_UtilizingClaimBaseId LossAdjustmentCaseAssessment_UtilizingActivityId TxFreeText_IncludedCommunicationContentId
+    } } '
+  mode: versioned

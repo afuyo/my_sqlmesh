@@ -1,0 +1,13 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: agreement
+  name: manufactureditem
+spec:
+  gql: ' { ManufacturedItem { physicalObjectKey ManufacturedItemSpecification_IsBasedOnSpecificationId
+    brandName name txAccess txMetaChange txMetaSource txMetaSourceKey txMetaSourceEventTime
+    txMetaSourceEventTimeLocal txMetaLoadTime txPrimaryKey } }
+
+    '
+  mode: versioned

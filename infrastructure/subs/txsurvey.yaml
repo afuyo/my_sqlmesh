@@ -1,0 +1,35 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: customer
+  name: txsurvey
+spec:
+  gql: ' { TxSurvey { id typeName txResponseStatus txProgress txPrimaryKey txMetaStartEventTimeLocal
+    txMetaSource txMetaLoadTime txMetaCorrection txMetaChange txMetaAccessFilter txGlobalTypeName
+    txFinishedIndicator txDurationInSeconds activityPeriodStart txAccess name description
+    informationModelObjectKind Claim_UtilizingClaimBaseId DistributionChannel_ChannelId
+    Computer_UsedPhysicalObjectId TxSurveyQuestion_IncludedCommunicationContent {
+    id TxSurvey_IncludedCommunicationContentId actualTimePeriodEnd actualTimePeriodStart
+    basicDataCompleteCode communicationContentKey communicationContentKind creationDateTime
+    informationModelObjectKind specifiedContentKind txAccess txGlobalTypeName txMetaAccessFilter
+    txMetaChange txMetaCorrection txMetaLoadTime txMetaSource txMetaSourceKey txPrimaryKey
+    typeName Questionnaire_IsBasedOnSpecificationId PredefinedAnswer_IsBasedOnSpecification
+    { id text typeName txPrimaryKey txMetaSourceKey txMetaSource txMetaLoadTime txMetaCorrection
+    txMetaChange txMetaAccessFilter txGlobalTypeName txAccess title staticTextBlockKind
+    specificationKind specificationKey informationModelObjectKind contentCode communicationContentSpecificationKind
+    basicDataCompleteCode }
+
+    QuestionTemplate_IsBasedOnSpecification { id text basicDataCompleteCode communicationContentSpecificationKind
+    contentCode creationDateTime informationModelObjectKind kindOfElementName specificationKey
+    specificationKind staticTextBlockKind txAccess txGlobalTypeName txMetaAccessFilter
+    txMetaChange txMetaCorrection txMetaLoadTime txMetaSource txMetaSourceKey txPrimaryKey
+    typeName
+
+    } FreeTextAnswer_Included { id TxSurveyQuestion_IncludingCommunicationContentId
+    actualTimePeriodEnd actualTimePeriodStart basicDataCompleteCode communicationContentKey
+    communicationContentKind description typeName txPrimaryKey txMetaSourceKey txMetaSource
+    txMetaLoadTime txMetaCorrection txMetaChange txMetaAccessFilter txGlobalTypeName
+    txAccess name informationModelObjectKind } } txMetaSourceKey Claim_UtilizingClaimBaseId
+    } } '
+  mode: versioned

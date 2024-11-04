@@ -1,0 +1,27 @@
+apiVersion: user-interface.tryg.com/v1
+kind: KafkaUI
+metadata:
+  name: subscription-cluster
+spec:
+  oauthEnabled: true
+  kafkaClusters:
+    - name: subscription-cluster
+      readonly: true
+      bootstrapServersSecret:
+        name: subscription-strimzi
+        key: bootstrap_servers
+      schemaRegistrySecret:
+        name: subscription-strimzi
+        key: schema_registry_url
+      saslMechanismSecret:
+        name: subscription-strimzi
+        key: sasl_mechanism
+      usernameSecret: 
+        name: subscription-strimzi
+        key: sasl_username
+      passwordSecret:
+        name: subscription-strimzi
+        key: sasl_password
+      caCertSecret:
+        name: subscription-strimzi
+        key: ca.crt

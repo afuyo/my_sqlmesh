@@ -1,0 +1,12 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: party
+  name: partyroleinclaim
+spec:
+  gql: ' { PartyRoleInClaim { Claim_InvolvingClaimBaseId creationDateTime TxClaimProvisionTransaction_InvolvingClaimBaseId
+    description id PartyName_NameId Party_PlayingPartyId partyRoleInClaimKind partyRoleKind
+    roleKey roleKind txAccess txMetaChange txMetaSource txMetaSourceKey txMetaStartEventTime
+    txMetaSourceEventTime txMetaLoadTime txPrimaryKey typeName } } '
+  mode: versioned

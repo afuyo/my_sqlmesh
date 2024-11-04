@@ -1,0 +1,9 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: claim
+  name: activitystatus
+spec:
+  gql: ' { ActivityStatus { id } } '
+  mode: versioned

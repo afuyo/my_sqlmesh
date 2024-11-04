@@ -1,0 +1,15 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: agreement
+  name: agreementstatuschangeactivity
+spec:
+  gql: '
+
+    { AgreementStatusChangeActivity{ activityKey agreementStatusChangeActivityKind
+    description effectiveDateTime estimationAmount name typeName InsuranceAgreement_SubjectId
+    name StructuralComponent_SubjectId txAccess txMetaChange txMetaSource txMetaSourceKey
+    txMetaSourceEventTime txMetaSourceEventTimeLocal txMetaLoadTime txPrimaryKey }
+    } '
+  mode: versioned

@@ -1,0 +1,17 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: claim
+  name: categorymembership
+spec:
+  gql: ' { CategoryMembership { id txPrimaryKey categoryMembershipKey Category_IncludingCategoryId
+    ClaimActivity_CategorizedSubjectId ClaimComponent_CategorizedSubjectId ClaimCoverage_CategorizedSubjectId
+    Claim_CategorizedSubjectId CoverageSpecification_CategorizedSubjectId Document_CategorizedSubjectId
+    LossAdjustmentCaseAssessment_CategorizedSubjectId LossNotification_CategorizedSubjectId
+    PaidLoss_CategorizedSubjectId ProductAssociation_CategorizedSubjectId ProductSpecification_CategorizedSubjectId
+    Reserve_CategorizedSubjectId StructuralComponentSpecification_CategorizedSubjectId
+    TxClaimProvisionSummary_CategorizedSubjectId TxClaimProvisionTransaction_CategorizedSubjectId
+    LossOccurrence_CategorizedSubjectId txAccess txMetaChange txMetaLoadTime txMetaStartEventTime
+    txMetaSourceEventTime txMetaSource txMetaSourceKey } } '
+  mode: versioned

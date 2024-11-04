@@ -1,0 +1,15 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: finance
+  name: comission
+spec:
+  gql: ' { Commission { amount amountCurrency Commission_ComprisedFinancialProvisionId
+    effectivePeriodEnd effectivePeriodEndLocal effectivePeriodStart effectivePeriodStartLocal
+    financialProvisionKey txIdentifier txAccess txMetaChange txMetaSource txMetaSourceKey
+    txMetaSourceEventTime txMetaSourceEventTimeLocal txMetaLoadTime txPrimaryKey }
+    }
+
+    '
+  mode: versioned

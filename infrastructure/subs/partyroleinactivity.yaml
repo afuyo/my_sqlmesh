@@ -1,0 +1,21 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: party
+  name: partyroleinactivity
+spec:
+  gql: ' { PartyRoleInActivity { basicDataCompleteCode creationDateTime creationDateTimeLocal
+    description id informationModelObjectKind partyRoleInActivityKind partyRoleKind
+    roleKey roleKind rolePlayerPeriodEnd rolePlayerPeriodEndLocal rolePlayerPeriodStart
+    rolePlayerPeriodStartLocal txAccess txGlobalTypeName txMetaAccessFilter txMetaCaptureTime
+    txMetaCaptureTimeLocal txMetaChange txMetaCorrection txMetaLoadTime txMetaSource
+    txMetaSourceEventTime txMetaSourceEventTimeLocal txMetaSourceKey txMetaStartEventTime
+    txMetaStartEventTimeLocal txPrimaryKey txTypeCode typeName AgreementActivity_IncludingActivityId
+    AssessmentActivity_IncludingActivityId ClaimActivity_IncludingActivityId CustomerActivity_IncludingActivityId
+    DamageAssessment_IncludingActivityId DocumentActivity_IncludingActivityId GroupMember_PlayerRoleId
+    LossAdjustmentCaseAssessment_IncludingActivityId PartyName_NameId PartyRoleInAgreement_PlayerRoleId
+    PartyRoleInClaim_PlayerRoleId Party_PlayingPartyId TxClaimStpAssessment_IncludingActivityId
+    TxFraudAssessment_IncludingActivityId TxPoliceInvestigation_IncludingActivityId
+    TxTravel_IncludingActivityId TxSurvey_IncludingActivityId } } '
+  mode: versioned

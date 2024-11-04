@@ -1,0 +1,13 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: cross_domain_and_teams
+  name: txproperty
+spec:
+  gql: '
+
+    { TxProperty { id txMetaSource typeName } }
+
+    '
+  mode: versioned

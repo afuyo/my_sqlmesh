@@ -1,0 +1,14 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: tax
+  name: taxregistration
+spec:
+  gql: ' { TaxRegistration { creationDateTime creationDateTimeLocal identifier Party_RegistrantId
+    registrationKey Registry_IncludedInRegistryId taxRegistrationKind txAccess txMetaChange
+    txMetaSource txMetaSourceEventTime txMetaSourceEventTimeLocal txMetaSourceKey
+    txMetaLoadTime txPrimaryKey } }
+
+    '
+  mode: versioned
