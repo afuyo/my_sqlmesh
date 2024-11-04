@@ -25,7 +25,7 @@ WITH base AS (
     kafka_partition,
     kafka_timestamp,
     kafka_topic
-  FROM iceberg.dbo.raw_sun_DB2N_TNKU021
+  FROM raw.dbo.raw_sun_DB2N_TNKU021
   WHERE
     kafka_topic = @kafka_topic
 ), final AS (

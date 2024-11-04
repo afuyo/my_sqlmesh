@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'txdocumentstatus_');
 
 SELECT
-  @prefix_columns(iceberg.claim.rhs_txdocumentstatus, @prefix),
+  @prefix_columns(w41.claim.rhs_txdocumentstatus, @prefix),
   meta_load_dts
-FROM iceberg.claim.rhs_txdocumentstatus
+FROM w41.claim.rhs_txdocumentstatus

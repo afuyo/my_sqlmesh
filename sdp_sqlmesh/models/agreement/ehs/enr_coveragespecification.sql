@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'coveragespecification_');
 
 SELECT
-  @prefix_columns(iceberg.agreement.rhs_coveragespecification, @prefix),
+  @prefix_columns(w41.agreement.rhs_coveragespecification, @prefix),
   meta_load_dts
-FROM iceberg.agreement.rhs_coveragespecification
+FROM w41.agreement.rhs_coveragespecification

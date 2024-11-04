@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'lossadjustmentcaseassessment_');
 
 SELECT
-  @prefix_columns(iceberg.claim.rhs_lossadjustmentcaseassessment, @prefix),
+  @prefix_columns(w41.claim.rhs_lossadjustmentcaseassessment, @prefix),
   meta_load_dts
-FROM iceberg.claim.rhs_lossadjustmentcaseassessment
+FROM w41.claim.rhs_lossadjustmentcaseassessment

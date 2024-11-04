@@ -1,4 +1,140 @@
-- name: '"iceberg"."dbo"."activitydependency"'
+- name: '"oracle"."tv_dm_bus"."sdp_prod_agr_bu"'
+  columns:
+    hub_prod_agr_id: DECIMAL(38, 0)
+    dwh_src: VARCHAR(100)
+    prod_agr_bk: VARCHAR(200)
+    prod_agr_sqn_bk: VARCHAR(100)
+    sqn_startdate: TIMESTAMP(0)
+    sqn_enddate: TIMESTAMP(0)
+    bu_bk: VARCHAR(100)
+    bu_name: VARCHAR(100)
+    sbu_bk: VARCHAR(100)
+    sbu_name: VARCHAR(100)
+    dwh_startdate: TIMESTAMP(0)
+    dwh_enddate: TIMESTAMP(0)
+    written_prem_amount: DECIMAL(38, 2)
+    curr_type: VARCHAR(100)
+- name: '"raw"."dbo"."raw_eir_tosca_v15_f028"'
+  columns:
+    data: VARCHAR
+    beforedata: VARCHAR
+    headers: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"raw"."dbo"."raw_eir_tosca_v15_f036"'
+  columns:
+    data: VARCHAR
+    beforedata: VARCHAR
+    headers: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"raw"."dbo"."raw_eir_tosca_v15_f037"'
+  columns:
+    data: VARCHAR
+    beforedata: VARCHAR
+    headers: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"raw"."dbo"."raw_eir_tosca_v15_f038"'
+  columns:
+    data: VARCHAR
+    beforedata: VARCHAR
+    headers: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"raw"."dbo"."raw_eir_tosca_v15_f229"'
+  columns:
+    data: VARCHAR
+    beforedata: VARCHAR
+    headers: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"raw"."dbo"."raw_eir_tosca_v15_f230"'
+  columns:
+    data: VARCHAR
+    beforedata: VARCHAR
+    headers: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"raw"."dbo"."raw_eir_tosca_v15_f231"'
+  columns:
+    data: VARCHAR
+    beforedata: VARCHAR
+    headers: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"raw"."dbo"."raw_eir_tosca_v15_f243"'
+  columns:
+    data: VARCHAR
+    beforedata: VARCHAR
+    headers: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"raw"."dbo"."raw_sun_db2n_tnku016"'
+  columns:
+    data: VARCHAR
+    beforedata: VARCHAR
+    headers: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"raw"."dbo"."raw_sun_db2n_tnku017"'
+  columns:
+    data: VARCHAR
+    beforedata: VARCHAR
+    headers: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"raw"."dbo"."raw_sun_db2n_tnku021"'
+  columns:
+    data: VARCHAR
+    beforedata: VARCHAR
+    headers: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"raw"."dbo"."raw_sun_db2n_tnku085"'
+  columns:
+    data: VARCHAR
+    beforedata: VARCHAR
+    headers: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"w41"."dbo"."activitydependency"'
   columns:
     id: VARCHAR
     activitydependencykey: VARCHAR
@@ -46,6 +182,8 @@
     documentactivity_fulfillingactivityid: VARCHAR
     dunningactivity_dependentactivityid: VARCHAR
     dunningactivity_fulfillingactivityid: VARCHAR
+    email_dependentactivityid: VARCHAR
+    email_fulfillingactivityid: VARCHAR
     financialservicesagreementactivity_dependentactivityid: VARCHAR
     financialservicesagreementactivity_fulfillingactivityid: VARCHAR
     financialtransaction_dependentactivityid: VARCHAR
@@ -86,6 +224,10 @@
     securityactivity_fulfillingactivityid: VARCHAR
     servicerequest_dependentactivityid: VARCHAR
     servicerequest_fulfillingactivityid: VARCHAR
+    sms_dependentactivityid: VARCHAR
+    sms_fulfillingactivityid: VARCHAR
+    telephone_dependentactivityid: VARCHAR
+    telephone_fulfillingactivityid: VARCHAR
     testimony_dependentactivityid: VARCHAR
     testimony_fulfillingactivityid: VARCHAR
     training_dependentactivityid: VARCHAR
@@ -94,8 +236,6 @@
     txagreementadministrativeactivity_fulfillingactivityid: VARCHAR
     txclaimstpassessment_dependentactivityid: VARCHAR
     txclaimstpassessment_fulfillingactivityid: VARCHAR
-    txcustomersupport_dependentactivityid: VARCHAR
-    txcustomersupport_fulfillingactivityid: VARCHAR
     txfraudassessment_dependentactivityid: VARCHAR
     txfraudassessment_fulfillingactivityid: VARCHAR
     txphonecall_dependentactivityid: VARCHAR
@@ -106,6 +246,10 @@
     txsalesopportunity_fulfillingactivityid: VARCHAR
     txservicerequest_dependentactivityid: VARCHAR
     txservicerequest_fulfillingactivityid: VARCHAR
+    txsurveyassessment_dependentactivityid: VARCHAR
+    txsurveyassessment_fulfillingactivityid: VARCHAR
+    txsurveycommunication_dependentactivityid: VARCHAR
+    txsurveycommunication_fulfillingactivityid: VARCHAR
     txsurvey_dependentactivityid: VARCHAR
     txsurvey_fulfillingactivityid: VARCHAR
     txtravel_dependentactivityid: VARCHAR
@@ -119,7 +263,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."activitystatus"'
+- name: '"w41"."dbo"."activitystatus"'
   columns:
     id: VARCHAR
     activitystatuskind: VARCHAR
@@ -190,7 +334,6 @@
     training_owningactivityid: VARCHAR
     txagreementadministrativeactivity_owningactivityid: VARCHAR
     txclaimstpassessment_owningactivityid: VARCHAR
-    txcustomersupport_owningactivityid: VARCHAR
     txfraudassessment_owningactivityid: VARCHAR
     txpoliceinvestigation_owningactivityid: VARCHAR
     txsalesopportunity_owningactivityid: VARCHAR
@@ -202,7 +345,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."attributedatavalue"'
+- name: '"w41"."dbo"."attributedatavalue"'
   columns:
     id: VARCHAR
     attributedatavaluekey: VARCHAR
@@ -237,7 +380,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."category"'
+- name: '"w41"."dbo"."category"'
   columns:
     id: VARCHAR
     availableperiodend: VARCHAR
@@ -288,7 +431,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."categorymembership"'
+- name: '"w41"."dbo"."categorymembership"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -369,7 +512,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."childorganization"'
+- name: '"w41"."dbo"."childorganization"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -410,7 +553,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."claim"'
+- name: '"w41"."dbo"."claim"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -499,7 +642,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."claimactivity"'
+- name: '"w41"."dbo"."claimactivity"'
   columns:
     id: VARCHAR
     activitykey: VARCHAR
@@ -568,7 +711,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."claimcoverage"'
+- name: '"w41"."dbo"."claimcoverage"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -626,7 +769,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."claimstatus"'
+- name: '"w41"."dbo"."claimstatus"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -663,7 +806,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."communicationcontentspecificationcomposition"'
+- name: '"w41"."dbo"."communicationcontentspecificationcomposition"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -696,7 +839,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."computer"'
+- name: '"w41"."dbo"."computer"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -741,11 +884,14 @@
     claim_utilizingclaimbaseid: VARCHAR
     computerspecification_isbasedonspecificationid: VARCHAR
     damageassessment_usingactivityid: VARCHAR
+    email_usingactivityid: VARCHAR
     generalownershipinformation_owningid: VARCHAR
     lossevent_causedlosseventid: VARCHAR
     lossevent_involvinglosseventid: VARCHAR
     physicalobjectgroup_includingphysicalobjectid: VARCHAR
     salesactivity_usingactivityid: VARCHAR
+    sms_usingactivityid: VARCHAR
+    telephone_usingactivityid: VARCHAR
     txsurvey_usingactivityid: VARCHAR
     webpage_usingactivityid: VARCHAR
     kafka_key: VARCHAR
@@ -753,7 +899,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."contactmethod"'
+- name: '"w41"."dbo"."contactmethod"'
   columns:
     id: VARCHAR
     answerback: VARCHAR
@@ -804,6 +950,8 @@
     communicationprofile_preferredcommunicationprofileid: VARCHAR
     contactmethod_identifiedcontactmethodid: VARCHAR
     customer_preferringpartyroleid: VARCHAR
+    email_replyingcommunicationid: VARCHAR
+    email_sentcommunicationid: VARCHAR
     employee_preferringpartyroleid: VARCHAR
     groupmember_preferringpartyroleid: VARCHAR
     languageprofile_preferredcommunicationprofileid: VARCHAR
@@ -814,8 +962,12 @@
     party_preferringpartyid: VARCHAR
     postaladdress_deliveryaddressid: VARCHAR
     postaladdress_meetingaddressid: VARCHAR
+    sms_replyingcommunicationid: VARCHAR
+    sms_sentcommunicationid: VARCHAR
     streetaddress_meetingaddressid: VARCHAR
     telephonenumber_telephonenumberid: VARCHAR
+    telephone_replyingcommunicationid: VARCHAR
+    telephone_sentcommunicationid: VARCHAR
     txconsentquestion_referencingcommunicationcontentid: VARCHAR
     txemailaddress_emailaddressid: VARCHAR
     txlossspecifiedcontent_referencingcommunicationcontentid: VARCHAR
@@ -829,7 +981,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."country"'
+- name: '"w41"."dbo"."country"'
   columns:
     id: VARCHAR
     abbreviation: VARCHAR
@@ -882,7 +1034,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."coverage"'
+- name: '"w41"."dbo"."coverage"'
   columns:
     id: VARCHAR
     agreementbasekey: VARCHAR
@@ -987,7 +1139,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."coveragespecification"'
+- name: '"w41"."dbo"."coveragespecification"'
   columns:
     id: VARCHAR
     agedateusecode: VARCHAR
@@ -1047,17 +1199,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."datarecord"'
-  columns:
-    data: VARCHAR
-    beforedata: VARCHAR
-    headers: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."distributionchannel"'
+- name: '"w41"."dbo"."distributionchannel"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -1090,7 +1232,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."document"'
+- name: '"w41"."dbo"."document"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -1166,7 +1308,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."freetextanswer"'
+- name: '"w41"."dbo"."freetextanswer"'
   columns:
     id: VARCHAR
     actualtimeperiodend: VARCHAR
@@ -1206,7 +1348,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."globalpositionaddress"'
+- name: '"w41"."dbo"."globalpositionaddress"'
   columns:
     id: VARCHAR
     addresskey: VARCHAR
@@ -1221,13 +1363,9 @@
     longitude: VARCHAR
     placeaddresskind: VARCHAR
     txaccess: VARCHAR
-    txcoordinatequality: VARCHAR
-    txcoordinatequalityname: VARCHAR
     txcoordinatesystemname: VARCHAR
-    txcoordinatetype: VARCHAR
     txcoordinatex: VARCHAR
     txcoordinatey: VARCHAR
-    txcoordinatez: VARCHAR
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
@@ -1247,7 +1385,6 @@
     unstructuredaddress: VARCHAR
     assignedidentifier_identifyingassignedidentifierid: VARCHAR
     place_identifiedplaceid: VARCHAR
-    txarea_identifiedplaceid: VARCHAR
     txcell_identifiedplaceid: VARCHAR
     txlocationofloss_identifiedplaceid: VARCHAR
     txlocationofpropertyaccess_identifiedplaceid: VARCHAR
@@ -1264,7 +1401,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."goal"'
+- name: '"w41"."dbo"."goal"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -1312,7 +1449,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."group"'
+- name: '"w41"."dbo"."group"'
   columns:
     id: VARCHAR
     accountingperiodend: VARCHAR
@@ -1339,7 +1476,6 @@
     txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
     txprofession: VARCHAR
-    txworkinghours: VARCHAR
     civilrelationship_definingpartyrolerelationshipid: VARCHAR
     familyrelationship_definingpartyrolerelationshipid: VARCHAR
     groupmembership_definingpartyrolerelationshipid: VARCHAR
@@ -1352,7 +1488,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."groupmember"'
+- name: '"w41"."dbo"."groupmember"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -1397,7 +1533,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."insuranceagreement"'
+- name: '"w41"."dbo"."insuranceagreement"'
   columns:
     id: VARCHAR
     accountfrequencycode: VARCHAR
@@ -1464,11 +1600,7 @@
     thresholdamountcurrency: VARCHAR
     treatyreinsuranceagreementkind: VARCHAR
     txaccess: VARCHAR
-    txbenefitagreement: VARCHAR
     txglobaltypename: VARCHAR
-    txirrevocableperiodend: TIMESTAMP(6)
-    txirrevocableperiodendstring: VARCHAR
-    txirrevocabletype: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
     txmetacapturetimelocal: TIMESTAMP(6)
@@ -1520,76 +1652,31 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."insuranceagreementstatus"'
-  columns:
-    id: VARCHAR
-    agreementbasestatuskind: VARCHAR
-    basicdatacompletecode: VARCHAR
-    code: VARCHAR
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    effectivedatetime: VARCHAR
-    effectivedatetimelocal: TIMESTAMP(6)
-    informationmodelobjectkind: VARCHAR
-    name: VARCHAR
-    reason: VARCHAR
-    reasoncode: VARCHAR
-    statuskey: VARCHAR
-    statuskind: VARCHAR
-    txaccess: VARCHAR
-    txglobaltypename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txtypecode: VARCHAR
-    typename: VARCHAR
-    coverage_owningagreementbaseid: VARCHAR
-    frontingagreement_owningagreementbaseid: VARCHAR
-    insuranceagreement_owningagreementbaseid: VARCHAR
-    structuralcomponent_owningagreementbaseid: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."jt_assignedidentifier_party"'
+- name: '"w41"."dbo"."jt_assignedidentifier_party"'
   columns:
     assignedidentifier: VARCHAR
     party: VARCHAR
+    a: VARCHAR
+    b: VARCHAR
+    txmetachange: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."jt_insuranceagreement_premium"'
-  columns:
-    insuranceagreement: VARCHAR
-    premium: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."jt_insuranceagreement_txagreementidentifier"'
+- name: '"w41"."dbo"."jt_insuranceagreement_txagreementidentifier"'
   columns:
     insuranceagreement: VARCHAR
     txagreementidentifier: VARCHAR
+    a: VARCHAR
+    b: VARCHAR
+    txmetachange: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."lossadjustmentcaseassessment"'
+- name: '"w41"."dbo"."lossadjustmentcaseassessment"'
   columns:
     id: VARCHAR
     activitykey: VARCHAR
@@ -1657,7 +1744,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."lossnotification"'
+- name: '"w41"."dbo"."lossnotification"'
   columns:
     id: VARCHAR
     activitykey: VARCHAR
@@ -1728,7 +1815,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."lossoccurrence"'
+- name: '"w41"."dbo"."lossoccurrence"'
   columns:
     id: VARCHAR
     accidentindicator: BOOLEAN
@@ -1774,7 +1861,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."organizationrelationship"'
+- name: '"w41"."dbo"."organizationrelationship"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -1789,7 +1876,6 @@
     partyrolerelationshipkey: VARCHAR
     partyrolerelationshipkind: VARCHAR
     txaccess: VARCHAR
-    txchildlevel: INTEGER
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
@@ -1813,7 +1899,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."parentorganization"'
+- name: '"w41"."dbo"."parentorganization"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -1854,7 +1940,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."party"'
+- name: '"w41"."dbo"."party"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -1890,13 +1976,15 @@
     txorganizationidentifier_referencedassignedidentifierid: VARCHAR
     txraw_referencingcommunicationcontentid: VARCHAR
     txsocialsecuritynumber_referencedassignedidentifierid: VARCHAR
+    txstakeholderidentifier_identifyingassignedidentifierid: VARCHAR
+    txstakeholderidentifier_referencedassignedidentifierid: VARCHAR
     txusernameidentifier_referencedassignedidentifierid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."partyname"'
+- name: '"w41"."dbo"."partyname"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -1949,7 +2037,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."partyroleinactivity"'
+- name: '"w41"."dbo"."partyroleinactivity"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -2031,7 +2119,7 @@
     training_includingactivityid: VARCHAR
     txagreementadministrativeactivity_includingactivityid: VARCHAR
     txclaimstpassessment_includingactivityid: VARCHAR
-    txcustomersupport_includingactivityid: VARCHAR
+    txconsentcommunication_includingactivityid: VARCHAR
     txfraudassessment_includingactivityid: VARCHAR
     txphonecall_includingactivityid: VARCHAR
     txpoliceinvestigation_includingactivityid: VARCHAR
@@ -2050,7 +2138,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."partyroleinagreement"'
+- name: '"w41"."dbo"."partyroleinagreement"'
   columns:
     id: VARCHAR
     acceptedindicator: BOOLEAN
@@ -2167,6 +2255,7 @@
     coverage_includingagreementbaseid: VARCHAR
     customer_playerroleid: VARCHAR
     employee_playerroleid: VARCHAR
+    financialoption_includingagreementbaseid: VARCHAR
     frontingagreement_includingagreementbaseid: VARCHAR
     insuranceagency_playerroleid: VARCHAR
     insuranceagreement_includingagreementbaseid: VARCHAR
@@ -2186,7 +2275,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."partyroleinclaim"'
+- name: '"w41"."dbo"."partyroleinclaim"'
   columns:
     id: VARCHAR
     agreementnumber: VARCHAR
@@ -2255,7 +2344,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."physicalobjectroleonplace"'
+- name: '"w41"."dbo"."physicalobjectroleonplace"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -2321,7 +2410,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."postaladdress"'
+- name: '"w41"."dbo"."postaladdress"'
   columns:
     id: VARCHAR
     addresskey: VARCHAR
@@ -2337,8 +2426,6 @@
     placeaddresskind: VARCHAR
     postalbarcode: VARCHAR
     txaccess: VARCHAR
-    txboxname: VARCHAR
-    txboxoffice: VARCHAR
     txentrance: VARCHAR
     txglobaltypename: VARCHAR
     txkvhx: VARCHAR
@@ -2381,7 +2468,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."predefinedanswer"'
+- name: '"w41"."dbo"."predefinedanswer"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -2423,7 +2510,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."premium"'
+- name: '"w41"."dbo"."premium"'
   columns:
     id: VARCHAR
     amount: DOUBLE
@@ -2473,6 +2560,7 @@
     coverage_providingagreementbaseid: VARCHAR
     financialactivity_utilizingfinancialactivityid: VARCHAR
     financialprovisionsummary_includingfinancialprovisionid: VARCHAR
+    financialprovision_comprisedfinancialprovisionid: VARCHAR
     financialscheduler_schedulingfinancialschedulerid: VARCHAR
     financialtransaction_utilizingfinancialtransactionid: VARCHAR
     frontingagreement_providingagreementbaseid: VARCHAR
@@ -2492,62 +2580,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."premiumprovisionspecification"'
-  columns:
-    id: VARCHAR
-    basicdatacompletecode: VARCHAR
-    broadlineofbusinesscode: VARCHAR
-    claimbasiscode: VARCHAR
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    currencycode: VARCHAR
-    description: VARCHAR
-    exposurebase: VARCHAR
-    filedformnumber: VARCHAR
-    financialprovisionspecificationkind: VARCHAR
-    informationmodelobjectkind: VARCHAR
-    internalname: VARCHAR
-    kindofelementname: VARCHAR
-    lineofbusinesscode: VARCHAR
-    marketableindicator: BOOLEAN
-    marketableperiodend: VARCHAR
-    marketableperiodendlocal: TIMESTAMP(6)
-    marketableperiodstart: VARCHAR
-    marketableperiodstartlocal: TIMESTAMP(6)
-    marketingname: VARCHAR
-    name: VARCHAR
-    productcode: VARCHAR
-    productcomponentspecificationkind: VARCHAR
-    productspecificationbasekind: VARCHAR
-    productspecificationkind: VARCHAR
-    shortname: VARCHAR
-    specificationkey: VARCHAR
-    specificationkind: VARCHAR
-    txaccess: VARCHAR
-    txglobaltypename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txtypecode: VARCHAR
-    typecode: VARCHAR
-    typename: VARCHAR
-    version: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."productassociation"'
+- name: '"w41"."dbo"."productassociation"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -2593,6 +2626,8 @@
     feespecification_includingproductspecificationbaseid: VARCHAR
     financialoptionspecification_associatedproductspecificatioid: VARCHAR
     financialoptionspecification_includingproductspecificationid: VARCHAR
+    financialscheduleroptionspecification_associatedproductspeid: VARCHAR
+    financialscheduleroptionspecification_includingproductspecid: VARCHAR
     limitspecification_associatedproductspecificationbaseid: VARCHAR
     limitspecification_includingproductspecificationbaseid: VARCHAR
     payoutbenefitspecification_associatedproductspecificationbid: VARCHAR
@@ -2608,7 +2643,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."productattributespecification"'
+- name: '"w41"."dbo"."productattributespecification"'
   columns:
     id: VARCHAR
     attributereference: VARCHAR
@@ -2661,7 +2696,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."productspecification"'
+- name: '"w41"."dbo"."productspecification"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -2713,7 +2748,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."questionnaire"'
+- name: '"w41"."dbo"."questionnaire"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -2755,7 +2790,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."questiontemplate"'
+- name: '"w41"."dbo"."questiontemplate"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -2788,9 +2823,7 @@
     txmetastarteventtime: VARCHAR
     txmetastarteventtimelocal: TIMESTAMP(6)
     txprimarykey: VARCHAR
-    txtemplatename: VARCHAR
     txtypecode: VARCHAR
-    txvalidnoofdays: INTEGER
     typename: VARCHAR
     version: VARCHAR
     language_utilizedlanguageid: VARCHAR
@@ -2800,7 +2833,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."structuralcomponent"'
+- name: '"w41"."dbo"."structuralcomponent"'
   columns:
     id: VARCHAR
     agreementbasekey: VARCHAR
@@ -2868,7 +2901,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."txagreementadministrativeactivity"'
+- name: '"w41"."dbo"."txagreementadministrativeactivity"'
   columns:
     id: VARCHAR
     activitykey: VARCHAR
@@ -2930,7 +2963,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."txagreementidentifier"'
+- name: '"w41"."dbo"."txagreementidentifier"'
   columns:
     id: VARCHAR
     assignedidentifierkey: VARCHAR
@@ -2985,7 +3018,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."txclaimcoveragespecification"'
+- name: '"w41"."dbo"."txclaimcoveragespecification"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -3021,7 +3054,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."txclaimprovisionspecification"'
+- name: '"w41"."dbo"."txclaimprovisionspecification"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -3057,7 +3090,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."txclaimprovisionsummary"'
+- name: '"w41"."dbo"."txclaimprovisionsummary"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -3110,7 +3143,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."txclaimprovisiontransaction"'
+- name: '"w41"."dbo"."txclaimprovisiontransaction"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -3176,7 +3209,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."txdocumentstatus"'
+- name: '"w41"."dbo"."txdocumentstatus"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -3212,7 +3245,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."txfreetext"'
+- name: '"w41"."dbo"."txfreetext"'
   columns:
     id: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -3251,15 +3284,14 @@
     paymentdue_subjectid: VARCHAR
     payment_subjectid: VARCHAR
     premium_subjectid: VARCHAR
-    txcustomersupport_includingcommunicationid: VARCHAR
-    txcustomersupport_subjectid: VARCHAR
     txservicerequest_includingcommunicationid: VARCHAR
+    txsurveyanswer_includingcommunicationcontentid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."txproperty"'
+- name: '"w41"."dbo"."txproperty"'
   columns:
     id: VARCHAR
     abbreviation: VARCHAR
@@ -3278,19 +3310,7 @@
     surfaceareameasurementunitcode: VARCHAR
     surfaceareameasurementvalue: DOUBLE
     txaccess: VARCHAR
-    txaddresscount: INTEGER
-    txarea: DOUBLE
-    txareasource: VARCHAR
-    txareasourcename: VARCHAR
-    txbuildingcount: INTEGER
-    txbuildingtype: VARCHAR
-    txbuildingtypename: VARCHAR
-    txbusinessareacode: VARCHAR
-    txbusinessareaname: VARCHAR
-    txestablisheddate: TIMESTAMP(6)
-    txestablisheddatestring: VARCHAR
     txglobaltypename: VARCHAR
-    txlandsectioncount: INTEGER
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
     txmetacapturetimelocal: TIMESTAMP(6)
@@ -3313,7 +3333,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."txsurvey"'
+- name: '"w41"."dbo"."txsurvey"'
   columns:
     id: VARCHAR
     activitykey: VARCHAR
@@ -3383,7 +3403,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"iceberg"."dbo"."txsurveyquestion"'
+- name: '"w41"."dbo"."txsurveyquestion"'
   columns:
     id: VARCHAR
     actualtimeperiodend: VARCHAR
@@ -3415,28 +3435,18 @@
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
+    email_includingcommunicationid: VARCHAR
     predefinedanswer_isbasedonspecificationid: VARCHAR
     questiontemplate_isbasedonspecificationid: VARCHAR
     questionnaire_isbasedonspecificationid: VARCHAR
+    sms_includingcommunicationid: VARCHAR
+    telephone_includingcommunicationid: VARCHAR
+    txsurveycommunication_includingcommunicationid: VARCHAR
+    txsurveyquestionnaire_includingcommunicationcontentid: VARCHAR
     txsurvey_includedcommunicationcontentid: VARCHAR
+    webpage_includingcommunicationid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"oracle"."tv_dm_bus"."sdp_prod_agr_bu"'
-  columns:
-    hub_prod_agr_id: DECIMAL(38, 0)
-    dwh_src: VARCHAR(100)
-    prod_agr_bk: VARCHAR(200)
-    prod_agr_sqn_bk: VARCHAR(100)
-    sqn_startdate: TIMESTAMP(0)
-    sqn_enddate: TIMESTAMP(0)
-    bu_bk: VARCHAR(100)
-    bu_name: VARCHAR(100)
-    sbu_bk: VARCHAR(100)
-    sbu_name: VARCHAR(100)
-    dwh_startdate: TIMESTAMP(0)
-    dwh_enddate: TIMESTAMP(0)
-    written_prem_amount: DECIMAL(38, 2)
-    curr_type: VARCHAR(100)

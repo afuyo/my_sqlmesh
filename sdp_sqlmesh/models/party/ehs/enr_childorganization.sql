@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'childorganization_');
 
 SELECT
-  @prefix_columns(iceberg.party.rhs_childorganization, @prefix),
+  @prefix_columns(w41.party.rhs_childorganization, @prefix),
   meta_load_dts
-FROM iceberg.party.rhs_childorganization
+FROM w41.party.rhs_childorganization

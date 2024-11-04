@@ -7,7 +7,7 @@ gateways:
             user: {{ env_var('scoped_db_user') }}
             password: {{ env_var('scoped_db_pass') }}
             host: "{{ env_var('TRINO_URL') }}"
-            catalog: iceberg
+            catalog: w41
             http_scheme: https
             port: 443
             verify: true
@@ -18,7 +18,7 @@ gateways:
             user: postgres
             password: {{ env_var('state_db_pass') }}
             port: 5432
-            database: sqlmesh_planw35_khors # Change this to the database name where your state is stored
+            database: sqlmesh_planw41_thor # Change this to the database name where your state is stored
 
 default_gateway: trino_gateway
 disable_anonymized_analytics: true # Suppress log entries for tobiko telemetrics

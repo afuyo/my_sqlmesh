@@ -34,6 +34,8 @@ for _, row in topic_names.iterrows():
     kafka_topic = row["kafka_topic"]
     file_id = row["file_id"]
     start = row["start"]
+    catalog = "raw"
+    schema = "dbo"
     domain = args.domain
     modelName = "rhs_" + file_id
 
@@ -72,7 +74,7 @@ WITH base AS (
         kafka_partition,
         kafka_timestamp,
         kafka_topic
-  FROM iceberg.dbo.{kafka_topic.replace('.','_')}
+  FROM {catalog}.{schema}.{kafka_topic.replace('.','_')}
   WHERE
     kafka_topic = @kafka_topic
 ), final AS

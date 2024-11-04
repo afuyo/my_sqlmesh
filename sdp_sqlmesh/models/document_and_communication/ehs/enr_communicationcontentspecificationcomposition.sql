@@ -8,8 +8,8 @@ MODEL (
 
 SELECT
   @prefix_columns(
-    iceberg.document_and_communication.rhs_communicationcontentspecificationcomposition,
+    w41.document_and_communication.rhs_communicationcontentspecificationcomposition,
     @prefix
   ),
   meta_load_dts
-FROM iceberg.document_and_communication.rhs_communicationcontentspecificationcomposition
+FROM w41.document_and_communication.rhs_communicationcontentspecificationcomposition

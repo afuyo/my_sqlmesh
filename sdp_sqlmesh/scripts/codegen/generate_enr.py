@@ -31,6 +31,7 @@ tab_names = tab_names.fillna(defaults)
 for _, row in tab_names.iterrows():
     tab_name = row["tab_name"]
     dedup = row["dedup"]
+    catalog = "w41"
     schema = "dbo"
     domain = args.domain
     fileName = "enr_" + tab_name + ".sql"
@@ -53,9 +54,9 @@ MODEL (
 {macro_variables}
 
 SELECT
-  @prefix_columns(iceberg.{domain}.{rhsModel}, @prefix),
+  @prefix_columns({catalog}.{domain}.{rhsModel}, @prefix),
   meta_load_dts
-FROM iceberg.{domain}.{rhsModel}
+FROM {catalog}.{domain}.{rhsModel}
 """
 
         with enriched_model_file.open("w") as f:
