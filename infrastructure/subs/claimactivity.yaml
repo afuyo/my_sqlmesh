@@ -1,0 +1,25 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: claim
+  name: claimactivity
+spec:
+  gql: ' { ClaimActivity { ClaimComponent_UtilizingClaimBaseId ClaimCoverage_UtilizingClaimBaseId
+    Claim_UtilizingClaimBaseId Computer_UsedPhysicalObjectId Condition_CausedConditionId
+    Condition_ProducingAssessmentResultId Document_UtilizedDocumentId Goal_SupportedGoalId
+    HouseholdItem_UsedPhysicalObjectId TxClaimProvisionTransaction_UtilizingClaimBaseId
+    activityKey activityKind activityPeriodEnd activityPeriodEndLocal activityPeriodStart
+    activityPeriodStartLocal actualCostAmount actualCostAmountCurrency basicDataCompleteCode
+    claimActivityKind completedDateTime completedDateTimeLocal creationDateTime creationDateTimeLocal
+    description effectiveDateTime effectiveDateTimeLocal estimationAmount estimationAmountCurrency
+    followUpDateTime followUpDateTimeLocal frequencyCode id identifier informationModelObjectKind
+    issueMode name plannedPeriodEnd plannedPeriodEndLocal plannedPeriodStart plannedPeriodStartLocal
+    priority reasonForEndingCode requestDateTime requestDateTimeLocal txAccess txGlobalTypeName
+    txMetaAccessFilter txMetaCaptureTime txMetaCaptureTimeLocal txMetaChange txMetaCorrection
+    txMetaLoadTime txMetaSource txMetaSourceEventTime txMetaSourceEventTimeLocal txMetaSourceKey
+    txMetaStartEventTime txMetaStartEventTimeLocal txPrimaryKey txTypeCode typeName
+    } }
+
+    '
+  mode: versioned

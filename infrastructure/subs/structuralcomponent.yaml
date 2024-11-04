@@ -1,0 +1,15 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: agreement
+  name: structuralcomponent
+spec:
+  gql: ' { StructuralComponent { agreementBaseKey creationDateTime creationDateTimeLocal
+    effectivePeriodStart effectivePeriodStartLocal effectivePeriodEnd effectivePeriodEndLocal
+    TxLocationOfRisk_GoverningPlaceId id identifier InsuranceAgreement_IncludingAgreementBaseId
+    name StructuralComponent_IncludingAgreementBaseId StructuralComponentSpecification_IsBasedOnSpecificationId
+    typeName txAccess txMetaChange txMetaSource txMetaSourceEventTime txMetaSourceEventTimeLocal
+    txMetaSourceKey txMetaStartEventTime txMetaLoadTime txPrimaryKey txTypeCode txGlobalTypeName
+    } } '
+  mode: versioned

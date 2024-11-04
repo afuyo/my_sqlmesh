@@ -1,0 +1,19 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: claim
+  name: claimgrouping
+spec:
+  gql: ' { ClaimGrouping { Claim_IncludedClaimId LossEvent_OriginatingLossEventId
+    TxClaimIdentifier_IdentifyingAssignedIdentifierId TxClaimIdentifier_ReferencedAssignedIdentifierId
+    basicDataCompleteCode claimBaseKey claimBaseKind creationDateTime creationDateTimeLocal
+    effectivePeriodEnd effectivePeriodEndLocal effectivePeriodStart effectivePeriodStartLocal
+    id identifier incurredButNotReportedIndicator informationModelObjectKind name
+    overlappingCoverageIndicator txAccess txGlobalTypeName txMetaAccessFilter txMetaCaptureTime
+    txMetaCaptureTimeLocal txMetaChange txMetaCorrection txMetaLoadTime txMetaSource
+    txMetaSourceEventTime txMetaSourceEventTimeLocal txMetaSourceKey txMetaStartEventTime
+    txMetaStartEventTimeLocal txPrimaryKey txTypeCode typeName } }
+
+    '
+  mode: versioned

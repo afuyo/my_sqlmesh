@@ -12,7 +12,6 @@ stages:
   - format_check
   - test
   - deploy
-  - delete
 
 .tags:
   tags:
@@ -90,7 +89,7 @@ diff_with_prod:
       changes:
         - sdp_sqlmesh/**/*
   environment:
-    name: dev
+    name: prod
   script:
     - make diff
 
@@ -104,7 +103,7 @@ apply_to_prod:
       changes:
         - sdp_sqlmesh/**/*
   environment:
-    name: dev
+    name: prod
   script:
     - make apply
   resource_group: deploy_group

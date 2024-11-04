@@ -1,0 +1,27 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: party
+  name: contactmethod
+spec:
+  gql: ' { ContactMethod { CommunicationProfile_PreferredCommunicationProfileId ContactMethod_IdentifiedContactMethodId
+    Customer_PreferringPartyRoleId Employee_PreferringPartyRoleId GroupMember_PreferringPartyRoleId
+    LanguageProfile_PreferredCommunicationProfileId PartyName_PreferredPartyNameId
+    PartyRoleInActivity_PreferringPartyRoleId PartyRoleInAgreement_PreferringPartyRoleId
+    PartyRoleInClaim_PreferringPartyRoleId Party_PreferringPartyId PostalAddress_DeliveryAddressId
+    PostalAddress_MeetingAddressId StreetAddress_MeetingAddressId TelephoneNumber_TelephoneNumberId
+    TxConsentQuestion_ReferencingCommunicationContentId TxEmailAddress_EmailAddressId
+    TxLossSpecifiedContent_ReferencingCommunicationContentId TxPhoneCall_SentCommunicationId
+    TxPreference_ReferencingCommunicationContentId UniformResourceLocator_UniformResourceLocatorId
+    WebPage_ReplyingCommunicationId WebPage_SentCommunicationId answerBack attentionLine
+    availablePeriodEnd availablePeriodEndLocal availablePeriodStart availablePeriodStartLocal
+    basicDataCompleteCode contactInstructions contactMethodKey contactMethodKind creationDateTime
+    creationDateTimeLocal electronicContactKind id informationModelObjectKind lastValidatedDateTime
+    lastValidatedDateTimeLocal messagingContactKind networkTypeCode priorityLevel
+    purpose purposeCode redListIndicator solicitableIndicator txAccess txGlobalTypeName
+    txMetaAccessFilter txMetaCaptureTime txMetaCaptureTimeLocal txMetaChange txMetaCorrection
+    txMetaLoadTime txMetaSource txMetaSourceEventTime txMetaSourceEventTimeLocal txMetaSourceKey
+    txMetaStartEventTime txMetaStartEventTimeLocal txPrimaryKey txRestrictedAddressIndicator
+    txTypeCode typeCode typeName usageCode validationResultCode wruCode } } '
+  mode: versioned

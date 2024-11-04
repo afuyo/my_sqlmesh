@@ -1,0 +1,12 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: party
+  name: producerrelationship
+spec:
+  gql: ' { ProducerRelationship { creationDateTime creationDateTimeLocal identifier
+    InsuranceAgency_InsuranceProducerId InsuranceCompany_InsuranceProviderId partyRoleRelationshipKey
+    txAccess txMetaChange txMetaSource txMetaSourceKey txMetaSourceEventTime txMetaSourceEventTimeLocal
+    txMetaLoadTime txPrimaryKey } } '
+  mode: versioned

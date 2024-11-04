@@ -1,0 +1,14 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: cross_domain_and_teams
+  name: physicalobjectroleonplace
+spec:
+  gql: '
+
+    { PhysicalObjectRoleOnPlace { id txMetaSource typeName txGlobalTypeName TxProperty_IncludingPlaceId
+    Computer_PlayingPhysicalObjectId } }
+
+    '
+  mode: versioned

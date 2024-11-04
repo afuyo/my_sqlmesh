@@ -1,0 +1,11 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: cross_domain_and_teams
+  name: dimension
+spec:
+  gql: ' { Dimension{ id txMetaChange BuildingEntity_SizedPhysicalObjectId LandVehicle_SizedPhysicalObjectId
+    Building_SizedPhysicalObjectId StructureComponent_SizedPhysicalObjectId typeCode
+    typeName measureValue measureUnitCode txMetaStartEventTime } } '
+  mode: versioned

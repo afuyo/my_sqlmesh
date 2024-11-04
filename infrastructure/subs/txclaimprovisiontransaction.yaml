@@ -1,0 +1,21 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: claim
+  name: txclaimprovisiontransaction
+spec:
+  gql: ' { TxClaimProvisionTransaction { basicDataCompleteCode claimBaseKey claimBaseKind
+    claimComponentKind creationDateTime creationDateTimeLocal effectivePeriodEnd effectivePeriodEndLocal
+    effectivePeriodStart effectivePeriodStartLocal id identifier informationModelObjectKind
+    txAccess txAmount txAmountCurrency txCalculationBaseAmount txCalculationBaseAmountCurrency
+    txCostTypeCode txCostTypeName txDoesNotErodeReservesIndicator txGlobalTypeName
+    txLifeCycleStateCode txLifeCycleStateName txMetaAccessFilter txMetaCaptureTime
+    txMetaCaptureTimeLocal txMetaChange txMetaCorrection txMetaLoadTime txMetaSource
+    txMetaSourceEventTime txMetaSourceEventTimeLocal txMetaSourceKey txMetaStartEventTime
+    txMetaStartEventTimeLocal txPaymentTypeCode txPaymentTypeName txPrimaryKey txQuantityUnitCode
+    txQuantityValue txRemark txTransactionStatus txTypeCode typeName TxClaimProvisionTransaction_ComprisedClaimComponentId
+    TxClaimProvisionSummary_ComprisedClaimComponentId TxClaimProvisionSpecification_BasedOnId
+    LossAdjustmentCaseAssessment_UtilizedActivityId Claim_IncludingClaimId ClaimCoverage_ComprisedClaimComponentId
+    ClaimComponent_ComprisedClaimComponentId ClaimActivity_UtilizedActivityId } } '
+  mode: versioned

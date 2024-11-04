@@ -1,0 +1,11 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: customer
+  name: txcustomeridentifier
+spec:
+  gql: ' { TxCustomerIdentifier { assignedIdentifierKey identifier txAccess txMetaChange
+    txMetaSource txMetaSourceEventTime txMetaSourceEventTimeLocal txMetaSourceKey
+    txMetaStartEventTime txMetaLoadTime txPrimaryKey } } '
+  mode: versioned

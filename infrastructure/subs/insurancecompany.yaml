@@ -1,0 +1,16 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: party
+  name: insurancecompany
+spec:
+  gql: ' {
+
+    InsuranceCompany { creationDateTime creationDateTimeLocal PartyName_NameId Party_PlayingPartyId
+    partyRoleInRelationshipKind roleKey serviceProviderKind txAccess txMetaChange
+    txMetaSource txMetaSourceEventTime txMetaSourceEventTimeLocal txMetaSourceKey
+    txMetaLoadTime txPrimaryKey } }
+
+    '
+  mode: versioned

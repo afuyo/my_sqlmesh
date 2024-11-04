@@ -1,0 +1,40 @@
+apiVersion: bi-factory.tryg.com/v2
+kind: Flink
+metadata:
+  name: sdp-mal-raw-fks
+  namespace: ws-sdp-nordic-group
+spec:
+  config:
+    jobMemory: 5Gi
+    maxReplicas: 5
+    minReplicas: 1
+    parallelism: 2
+    stateFolderPath: flink-raw-fks
+    taskMemory: 25Gi
+  fromS3: # this determines which minio / hive-metastore you connect to 
+    credentials:
+      name: bf-database.sdp
+    metaStoreURL: thrift://bc-hive-meta-sdp-mal-raw:9083
+    s3URL: http://bc-minio-sdp-mal-raw:9000
+  kafkaCredentials:
+    name: subscription-strimzi
+  tablesNamedByTopics: true
+  transformations:
+  - name: coerce
+    function: CoerceUnsupportedFields
+  topics:
+    avro:
+    - name: raw.sun.DB2N.TNKU001
+    - name: raw.sun.DB2N.TNKU010
+    - name: raw.sun.DB2N.TNKU013
+    - name: raw.sun.DB2N.TNKU015
+    - name: raw.sun.DB2N.TNKU016
+    - name: raw.sun.DB2N.TNKU017
+    - name: raw.sun.DB2N.TNKU019
+    - name: raw.sun.DB2N.TNKU020
+    - name: raw.sun.DB2N.TNKU021
+    - name: raw.sun.DB2N.TNKU079
+    - name: raw.sun.DB2N.TNKU085
+    - name: raw.sun.DB2N.TNBJ001
+    - name: raw.sun.DB2N.TNBJ002
+    

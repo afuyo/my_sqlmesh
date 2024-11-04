@@ -1,0 +1,21 @@
+apiVersion: bi-factory.tryg.com/v2
+kind: Trino
+metadata:
+  name: sdp-mal-w41
+  namespace: ws-sdp-nordic-group
+spec:
+  authentication: # credentials for logging in to trino
+    credentials:
+      name: bf-database.sdp
+  catalogs:
+  - fromS3: 
+      credentials:
+        name: bf-database.sdp
+      metaStoreURL: thrift://bc-hive-meta-sdp-mal-w41:9083
+      s3URL: http://bc-minio-sdp-mal-w41:9000
+    name: iceberg
+  config:
+    minMemory: 1Gi
+  scaleDown:
+    afterInactivitySeconds: 10
+    enabled: true

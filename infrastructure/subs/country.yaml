@@ -1,0 +1,11 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: party
+  name: country
+spec:
+  gql: ' { Country{ alphaIsoCode name placeKey txAccess txMetaChange txMetaSource
+    txMetaSourceEventTime txMetaSourceEventTimeLocal txMetaSourceKey txMetaLoadTime
+    txPrimaryKey } } '
+  mode: versioned

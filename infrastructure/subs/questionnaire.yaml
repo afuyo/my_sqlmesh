@@ -1,0 +1,14 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: cross_domain_and_teams
+  name: questionnaire
+spec:
+  gql: '
+
+    { Questionnaire { id txMetaSource typeName name txGlobalTypeName creationDateTime
+    } }
+
+    '
+  mode: versioned

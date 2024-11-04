@@ -12,14 +12,7 @@ spec:
     - cap
     - docker-pool
 
-# Applies kafka secrets into a secret named bf-kafka if CICD variables are set.
-.apply_kafka_secret: &apply_kafka_secret
-  - if [ ! -n $KAFKA_USER ] && [ ! -n $KAFKA_PASSWORD ] && [ ! -n $BOOTSTRAP_SERVERS ] ; then  echo "using BOOTSTRAP_SERVERS=$BOOTSTRAP_SERVERS" && kubectl --kubeconfig $k8sconf create secret generic bf-kafka --from-literal=sasl_username=$KAFKA_USER --from-literal=sasl_password=$KAFKA_PASSWORD --from-literal=bootstrap_servers=$BOOTSTRAP_SERVERS --dry-run=client -o yaml | kubectl --kubeconfig $k8sconf apply -f - ; fi
-
-.apply_gitlab_token: &apply_gitlab_token
-  - sh framework/pipeline/apply_gitlab.sh
-
-deploy_$[[ inputs.environment ]]_sdp:
+deploy_$[[ inputs.environment ]]_sdp_dbt:
   <<: *job_definition
   stage: deploy
   rules:
@@ -28,34 +21,42 @@ deploy_$[[ inputs.environment ]]_sdp:
     name: $[[ inputs.environment ]]
   script:
    - *init_kubeconfig
-   - *apply_kafka_secret
-   - *apply_gitlab_token
-   - export PYTHONPATH="$PYTHONPATH:."
    - export NAMESPACE=$(kubectl --kubeconfig $k8sconf config view --output 'jsonpath={..namespace}') && echo $NAMESPACE
    - image="$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/sdp:$CI_COMMIT_SHA"
-   - python3 framework/pipeline/template_config.py sdp $image
-   - kubectl --kubeconfig $k8sconf apply -f sdp/
-   - while [[ $(kubectl --kubeconfig $k8sconf get pod --selector bicomponent_cr=sdp,deployment_type=trino,component=coordinator -o 'jsonpath={..status.conditions[?(@.type=="Ready")].status}') != "True" ]]; do echo "waiting..." && sleep 10; done
-   - |
-     kubectl --kubeconfig $k8sconf patch configmap trino-catalog-sdp --type=merge -p '{"data": {"oracle.properties": "connector.name=oracle\n connection-url=jdbc:oracle:thin:@//'$ORA_STG_HOST':1521/'$ORA_STG_DSVC'\n connection-user='$ORA_STG_USER'\n connection-password='$ORA_STG_PASS'\n oracle.number.default-scale=0\n"}}'
-   - kubectl --kubeconfig $k8sconf delete pod -l bicomponent_cr=sdp -l deployment_type=trino
    - curl -s "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh" | bash && mv kustomize /usr/local/bin/
-   - if [ "$[[ inputs.environment ]]" = "dev" ]; then make cronjob IMAGE=$SQLMESH_IMAGE ENV=$[[ inputs.environment ]] | kubectl --kubeconfig $k8sconf apply -f - && cd ..; fi
-
+   - cd sdp/cronjob
+   - kustomize edit set image IMAGENAME=$(image)
+   - kubectl --kubeconfig $k8sconf apply -k .
   artifacts:
     paths:
       - sdp/*.yaml
     expire_in: 1 week
   when: manual
 
-delete_$[[ inputs.environment ]]_sdp: # cleans up everything
+deploy_$[[ inputs.environment ]]_sqlmesh_image:
   <<: *job_definition
-  stage: delete
+  stage: deploy
   rules:
     - if: $CI_COMMIT_BRANCH  == "master"
   environment:
     name: $[[ inputs.environment ]]
   script:
-    - *init_kubeconfig
-    - kubectl --kubeconfig $k8sconf delete -f sdp/
+   - *init_kubeconfig
+   - curl -s "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh" | bash && mv kustomize /usr/local/bin/
+   - make cronjob IMAGE=$SQLMESH_IMAGE ENV=$[[ inputs.environment ]] | kubectl --kubeconfig $k8sconf apply -f -
+  when: manual
+
+
+deploy_$[[ inputs.environment ]]_infrastructure:
+  <<: *job_definition
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH  == "master"
+  environment:
+    name: $[[ inputs.environment ]]
+  script:
+   - *init_kubeconfig
+   - export NAMESPACE=$(kubectl --kubeconfig $k8sconf config view --output 'jsonpath={..namespace}') && echo $NAMESPACE
+   - image="$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/sdp:$CI_COMMIT_SHA"
+   - kubectl --kubeconfig $k8sconf apply -f infrastructure/ -R
   when: manual
