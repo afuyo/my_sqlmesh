@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'structuralcomponent_');
 
 SELECT
-  @prefix_columns(iceberg.agreement.rhs_structuralcomponent, @prefix),
+  @prefix_columns(w41.agreement.rhs_structuralcomponent, @prefix),
   meta_load_dts
-FROM iceberg.agreement.rhs_structuralcomponent
+FROM w41.agreement.rhs_structuralcomponent

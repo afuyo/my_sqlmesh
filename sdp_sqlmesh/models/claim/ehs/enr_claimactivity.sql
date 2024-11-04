@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'claimactivity_');
 
 SELECT
-  @prefix_columns(iceberg.claim.rhs_claimactivity, @prefix),
+  @prefix_columns(w41.claim.rhs_claimactivity, @prefix),
   meta_load_dts
-FROM iceberg.claim.rhs_claimactivity
+FROM w41.claim.rhs_claimactivity

@@ -5,7 +5,7 @@ MODEL (
     time_column meta_kafka_dts,
     batch_size 10
   ),
-  start '2022-07-01',
+  start '2024-07-01',
   cron '@daily',
   partitioned_by DAY(meta_kafka_dts)
 );
@@ -25,7 +25,7 @@ WITH base AS (
     kafka_partition,
     kafka_timestamp,
     kafka_topic
-  FROM iceberg.dbo.raw_eir_tosca_v15_F231
+  FROM raw.dbo.raw_eir_tosca_v15_F231
   WHERE
     kafka_topic = @kafka_topic
 ), final AS (

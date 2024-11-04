@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'organizationrelationship_');
 
 SELECT
-  @prefix_columns(iceberg.party.rhs_organizationrelationship, @prefix),
+  @prefix_columns(w41.party.rhs_organizationrelationship, @prefix),
   meta_load_dts
-FROM iceberg.party.rhs_organizationrelationship
+FROM w41.party.rhs_organizationrelationship

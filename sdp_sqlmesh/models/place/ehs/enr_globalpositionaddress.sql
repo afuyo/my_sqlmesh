@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'globalpositionaddress_');
 
 SELECT
-  @prefix_columns(iceberg.place.rhs_globalpositionaddress, @prefix),
+  @prefix_columns(w41.place.rhs_globalpositionaddress, @prefix),
   meta_load_dts
-FROM iceberg.place.rhs_globalpositionaddress
+FROM w41.place.rhs_globalpositionaddress

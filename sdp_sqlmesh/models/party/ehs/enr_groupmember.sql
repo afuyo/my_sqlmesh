@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'groupmember_');
 
 SELECT
-  @prefix_columns(iceberg.party.rhs_groupmember, @prefix),
+  @prefix_columns(w41.party.rhs_groupmember, @prefix),
   meta_load_dts
-FROM iceberg.party.rhs_groupmember
+FROM w41.party.rhs_groupmember

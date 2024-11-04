@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'productassociation_');
 
 SELECT
-  @prefix_columns(iceberg.agreement.rhs_productassociation, @prefix),
+  @prefix_columns(w41.agreement.rhs_productassociation, @prefix),
   meta_load_dts
-FROM iceberg.agreement.rhs_productassociation
+FROM w41.agreement.rhs_productassociation

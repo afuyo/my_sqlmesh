@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'activitydependency_');
 
 SELECT
-  @prefix_columns(iceberg.activity.rhs_activitydependency, @prefix),
+  @prefix_columns(w41.activity.rhs_activitydependency, @prefix),
   meta_load_dts
-FROM iceberg.activity.rhs_activitydependency
+FROM w41.activity.rhs_activitydependency

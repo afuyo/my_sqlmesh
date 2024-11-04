@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'partyroleinagreement_');
 
 SELECT
-  @prefix_columns(iceberg.party.rhs_partyroleinagreement, @prefix),
+  @prefix_columns(w41.party.rhs_partyroleinagreement, @prefix),
   meta_load_dts
-FROM iceberg.party.rhs_partyroleinagreement
+FROM w41.party.rhs_partyroleinagreement

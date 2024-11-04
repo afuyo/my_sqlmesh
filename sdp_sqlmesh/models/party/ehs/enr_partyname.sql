@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'partyname_');
 
 SELECT
-  @prefix_columns(iceberg.party.rhs_partyname, @prefix),
+  @prefix_columns(w41.party.rhs_partyname, @prefix),
   meta_load_dts
-FROM iceberg.party.rhs_partyname
+FROM w41.party.rhs_partyname
