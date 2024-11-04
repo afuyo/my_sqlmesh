@@ -28,8 +28,8 @@ with enr_claim as (
     int_partyroleinclaim_obt.party_partykind,
     int_partyroleinclaim_obt.partyname_fullname,
     int_partyroleinclaim_obt.partyname_givenname,
-    int_partyroleinclaim_obt.partyname_surname
-    --int_partyroleinclaim_obt.assignedidentifier_identifier
+    int_partyroleinclaim_obt.partyname_surname,
+    int_partyroleinclaim_obt.assignedidentifier_identifier
     from
     enr_claim
     inner join

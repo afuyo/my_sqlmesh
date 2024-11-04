@@ -15,13 +15,25 @@ with int_claimcoverage as (
     claimstatus_typename,
     coverage_id,
     lossnotification_method lossnotification_method,    
+    claim_decisionreasondescription,
     json_value(feature_json, 'strict $.loss_cause_typecode') as loss_cause_typecode,
     json_value(feature_json, 'strict $.loss_cause_name') as loss_cause_name,
     json_value(feature_json, 'strict $.loss_type_typecode') as loss_type_typecode,
     json_value(feature_json, 'strict $.loss_type_name') as loss_type_name,
     {{ convert_string_to_timestamp('lossoccurrence_datetime') }} as lossdate,
     {{ convert_string_to_timestamp('lossnotification_receptiondatetime') }} as notificationdate,
-    {{ convert_string_to_timestamp('claim_effectiveperiodend') }} as closedate
+    {{ convert_string_to_timestamp('claim_effectiveperiodend') }} as closedate,
+
+    productspecification_productcode productcode,
+    productspecification_name productname,
+    productgroupspecification_productcode productgroupcode,
+    productgroupspecification_name productgroupname,
+
+    claim_assigned_user_username,
+    claim_assigned_group,
+    claim_assigned_user_fullname,
+    versionedagreement_insuranceagreement_identifier insuranceagreement_identifier
+
     from {{ ref('int_claimcoverage') }}
     where claim_source = 'GWNO'
     and coverage_id is not null
@@ -33,7 +45,9 @@ with int_claimcoverage as (
     int_claimrole_maincontact.partyroleinclaim_typename,
     int_claimrole_maincontact.partyname_fullname,
     int_claimrole_maincontact.partyname_givenname,
-    int_claimrole_maincontact.partyname_surname
+    int_claimrole_maincontact.partyname_surname,
+    int_claimrole_maincontact.assignedidentifier_identifier,
+    int_claimrole_maincontact.party_partykind
     from {{ ref('int_claimrole_maincontact') }}
 
 ), int_party_contactmethods_email as (
@@ -60,10 +74,11 @@ with int_claimcoverage as (
     select
     claim_id,
     stoptms_ext,
-    incidentreport
+    incidentreport,
+    clonedclaim_ext
     from {{ ref('int_gwno_claim_raw_attributes') }}
 
-), int_claim_activity_no as (
+), reopen_activity as (
     select
     distinct
     anonymous_claim_id,
@@ -71,6 +86,32 @@ with int_claimcoverage as (
     activity
     from {{ ref('int_claim_activity_no') }}
     where activity = 'Gjenåpnet'
+
+), customer_process_complete as (
+    select
+    distinct
+    anonymous_claim_id,
+    claim_number,
+    min(ts) customer_process_complete
+    from {{ ref('int_claim_activity_no') }}
+    where upper(json_extract_scalar(feature_json, '$.activity_description')) like '%AVSLUTTET MOT%'
+    group by 1,2
+
+), int_gwno_policy as (
+    select
+    *
+    from {{ ref('int_gwno_policy') }}    
+
+), int_gwno_migrated_claims as (
+    select
+    *
+    from {{ ref('int_gwno_migrated_claims') }}    
+), int_claim_stp_assessment as (
+    select
+    claim_id,
+    stp_indicator
+    from {{ ref('int_claim_stp_assessment') }}  
+
 
 ), final as (
     select 
@@ -84,22 +125,48 @@ with int_claimcoverage as (
     int_claimcoverage.notificationdate,
     int_claimcoverage.closedate,
     int_claimcoverage.lossnotification_method,
+    int_claimcoverage.claim_decisionreasondescription,
     --int_claimcoverage.coverage_id,
     --int_claimrole_maincontact.party_id,
     int_claimcoverage.loss_cause_typecode,
     int_claimcoverage.loss_cause_name,
     int_claimcoverage.loss_type_typecode,
     int_claimcoverage.loss_type_name,
+
+    int_claimcoverage.productcode,
+    int_claimcoverage.productname,
+    int_claimcoverage.productgroupcode,
+    int_claimcoverage.productgroupname,
+
+    int_claimcoverage.claim_assigned_user_username,
+    int_claimcoverage.claim_assigned_user_fullname,
+    int_claimcoverage.claim_assigned_group,
+
+    insuranceagreement_identifier,
+
     --int_claimrole_maincontact.partyroleinclaim_typename,
-    int_claimrole_maincontact.partyname_fullname,
-    int_claimrole_maincontact.partyname_givenname,
-    int_claimrole_maincontact.partyname_surname,
+    int_claimrole_maincontact.party_partykind,
+    int_claimrole_maincontact.partyname_fullname maincontact_fullname,
+    int_claimrole_maincontact.partyname_givenname maincontact_givename,
+    int_claimrole_maincontact.partyname_surname maincontact_surname,
+    int_claimrole_maincontact.assignedidentifier_identifier maincontact_customernumber,
     int_party_contactmethods_email.uniformresourcelocator_identifier email,
     int_party_contactmethods_mobile.telephonenumber_identifier telephone,
     int_party_socialsecuritynumber_no.txsocialsecuritynumber_identifier,
     int_gwno_claim_raw_attributes.stoptms_ext,
-    int_gwno_claim_raw_attributes.incidentreport
-    --int_claim_activity_no.activity
+    int_gwno_claim_raw_attributes.incidentreport,
+    int_gwno_claim_raw_attributes.clonedclaim_ext,
+    int_gwno_policy.policytype_typecode,
+    int_gwno_policy.policytype_name,
+    int_gwno_policy.brandid_ext,
+
+    int_gwno_migrated_claims.txclaimidentifier_identifier migrated_claimnumber,
+    int_gwno_migrated_claims.txclaimidentifier_txmetasource migrated_claim_source,
+    --reopen_activity.activity
+
+    customer_process_complete.customer_process_complete,
+    int_claim_stp_assessment.stp_indicator
+
     from int_claimcoverage
     inner join
     int_claimrole_maincontact 
@@ -117,9 +184,23 @@ with int_claimcoverage as (
     int_gwno_claim_raw_attributes 
     on int_claimcoverage.claim_id = int_gwno_claim_raw_attributes.claim_id
     left join
-    int_claim_activity_no
-    on int_claimcoverage.claim_id = int_claim_activity_no.anonymous_claim_id
-    and int_claim_activity_no.activity is null
+    reopen_activity
+    on int_claimcoverage.claim_id = reopen_activity.anonymous_claim_id
+    and reopen_activity.activity is null
+    left join
+    int_gwno_policy
+    on int_claimcoverage.claim_id = int_gwno_policy.claim_id
+    left join
+    int_gwno_migrated_claims
+    on int_claimcoverage.claim_id = int_gwno_migrated_claims.claim_id
+    left join
+    customer_process_complete
+    on int_claimcoverage.claim_id = customer_process_complete.anonymous_claim_id
+
+    left join
+    int_claim_stp_assessment
+    on int_claimcoverage.claim_id = int_claim_stp_assessment.claim_id
+    
 
 )
 
