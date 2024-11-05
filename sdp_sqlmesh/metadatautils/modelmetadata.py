@@ -96,6 +96,6 @@ def get_cte_query(table_name, select_columns, filter_condition="1=1"):
     schema = get_table_schema(table_name)
     return (
         exp.select(*select_columns)
-        .from_(f"iceberg.{schema}.{table_name}")
+        .from_(f"w41.{schema}.{table_name}")
         .where(filter_condition)
     )
