@@ -14,18 +14,19 @@ spec:
         spec:
           containers:
           - args:
-            - cd ./transform/shared_data_product &&\
-                dbt deps && \
-                dbt seed && \
-                dbt run --models claim.rhs && \
-                dbt run --models party.rhs &&  \
-                dbt run --models agreement.rhs && \
-                dbt run --models claim.ehs &&  \
-                dbt run --models party.ehs &&  \
-                dbt run --models agreement.ehs &&  \
-                dbt run --models claimdevelopment &&  \
-                dbt run --select sdp_claim_stp --target dwh &&  \
-                dbt run --select sdp_claimcoverage --target dwh &&  \
+            - cd ./scripts/transform/shared_data_product && 
+                export TRINO_URL=$db_endpoint &&
+                dbt deps &&
+                dbt seed &&
+                dbt run --models claim.rhs &&
+                dbt run --models party.rhs && 
+                dbt run --models agreement.rhs &&
+                dbt run --models claim.ehs && 
+                dbt run --models party.ehs && 
+                dbt run --models agreement.ehs && 
+                dbt run --models claimdevelopment && 
+                dbt run --select sdp_claim_stp --target dwh && 
+                dbt run --select sdp_claimcoverage --target dwh && 
                 dbt run --select sdp_claim_activity_dk --target dwh
             command:
             - /bin/sh
