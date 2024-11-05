@@ -25,7 +25,7 @@ deploy_$[[ inputs.environment ]]_sdp_dbt:
    - image="$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/sdp:$CI_COMMIT_SHA"
    - curl -s "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh" | bash && mv kustomize /usr/local/bin/
    - cd sdp/cronjob
-   - kustomize edit set image IMAGENAME=$(image)
+   - kustomize edit set image IMAGENAME=$image
    - kubectl --kubeconfig $k8sconf apply -k .
   artifacts:
     paths:
