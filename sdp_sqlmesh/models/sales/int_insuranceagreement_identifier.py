@@ -19,10 +19,10 @@ from metadatautils.modelmetadata import (
         name=ModelKindName.INCREMENTAL_BY_TIME_RANGE,
         time_column="meta_load_dts",
         batch_size=30,
-        # partitioned_by=['month(meta_load_dts)']
     ),
     partitioned_by=["month(meta_load_dts)"],
     cron="@daily",
+    start="2024-10-01",
 )
 
 # Not supported in 3.9

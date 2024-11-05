@@ -98,10 +98,14 @@ def get_base_parent(models: Dict[str, Any]) -> str:
 
 
 # Loop to add CTE queries for each join
-def get_cte_queries(models: Dict[str, Any]) -> str:
+def get_cte_queries(models: Dict[str, Any], cte_filter) -> str:
     cte_queries = ""
-    for join in models["joins"]:
-        cte_queries += f"""    cte_{join}_query = get_cte_query("{join}", select_columns_{join})
+
+    for model in models["joins"]:
+        filter = get_cte_filter_for_model(cte_filter, model)
+        print(filter)
+        # cte_queries += f"""    cte_{model}_query = get_cte_query("{model}", select_columns_{model})
+        cte_queries += f"""    cte_{model}_query = get_cte_query("{model}", select_columns_{model},"{filter}")
 """
     return cte_queries
 
@@ -111,6 +115,39 @@ def get_return_statement() -> str:
     return """    return (
         exp.select()
 """
+
+
+def get_cte_filter_for_model(filters_dict, model_name):
+    # Extract filters for the given model name
+    filters = filters_dict.get(model_name, [])
+
+    # If the list is empty, return None
+    if not filters:
+        return "1=1"
+
+    # Build the WHERE clause
+    where_clause = " AND ".join(
+        f"{filter['field']} {filter['exp']} {filter['value']}" for filter in filters
+    )
+
+    return where_clause
+
+
+def get_cte_filter(parsed_yaml):
+    result = {}
+
+    # Extract the joins list from the input dictionary
+    joins = parsed_yaml.get("meta", {}).get("joins", [])
+
+    # Iterate through the joins list
+    for join in joins:
+        join_to = join.get("to")
+        filters = join.get("filter", [])
+
+        # Add the join_to and filters to the result dictionary
+        result[join_to] = filters
+
+    return result
 
 
 def get_with_ctes(models: Dict[str, Any]) -> str:
@@ -154,12 +191,13 @@ def get_join_statements(list_of_joins: List[str]) -> str:
         join_to = join["to"]
         join_conditions = " AND ".join(
             [
-                f"{condition['from_field']} {condition['exp']} {condition['to_field']}"
+                f"{condition['from_field']} {condition['exp']} {condition.get('to_field', condition.get('value'))}"
                 for condition in join["join_on"]
             ]
         )
         join_statement += f"""        .join("{join_to}", on="{join_conditions}", join_type="{join_type}")
 """
+
     return join_statement
 
 
@@ -273,8 +311,10 @@ def generate_sql(parsed_yaml: Dict[str, Any]) -> str:
     sql_where_clause = f'"{sql_where_clause}"'
     sql_where_clause = f"        .where({sql_where_clause})"
 
+    cte_filter_dict = get_cte_filter(parsed_yaml)
     list_of_joins = get_joins(parsed_yaml)
     models = get_model_names(parsed_yaml)
+
     model_names_list = get_model_names_list(parsed_yaml)
 
     # Construct the SQL query by concatenating the results of the helper functions.
@@ -283,7 +323,7 @@ def generate_sql(parsed_yaml: Dict[str, Any]) -> str:
         + get_join_tables(models)
         + get_greatest_ts(model_names_list)
         + get_base_parent(models)
-        + get_cte_queries(models)
+        + get_cte_queries(models, cte_filter_dict)
         + get_return_statement()
         + get_with_ctes(models)
         + get_select_statements(models)

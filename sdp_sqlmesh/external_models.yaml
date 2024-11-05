@@ -1664,6 +1664,18 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+- name: '"w41"."dbo"."jt_insuranceagreement_premium"'
+  columns:
+    insuranceagreement: VARCHAR
+    premium: VARCHAR
+    a: VARCHAR
+    b: VARCHAR
+    txmetachange: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
 - name: '"w41"."dbo"."jt_insuranceagreement_txagreementidentifier"'
   columns:
     insuranceagreement: VARCHAR

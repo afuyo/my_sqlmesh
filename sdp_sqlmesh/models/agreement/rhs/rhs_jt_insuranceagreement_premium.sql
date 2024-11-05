@@ -2,20 +2,19 @@
 MODEL (
   name agreement.rhs_jt_insuranceagreement_premium,
   kind INCREMENTAL_BY_UNIQUE_KEY (
-    unique_key ARRAY[premium,insuranceagreement],
+    unique_key ARRAY[premium, insuranceagreement],
     batch_size 60
   ),
-  start '2024-04-01',
+  start '2024-10-01',
   cron '@daily',
-  grain (premium,insuranceagreement),
+  grain (premium, insuranceagreement),
   depends_on ARRAY[agreement.rhs_jt_insuranceagreement_premium],
   partitioned_by DAY(meta_load_dts)
 );
 
-
 @DEF(filter_, 1 = 1);
 
-@DEF(column_, [premium,insuranceagreement,kafka_partition]);
+@DEF(column_, ARRAY[premium, insuranceagreement, kafka_partition]);
 
 WITH base AS (
   SELECT
