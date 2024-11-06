@@ -1,4 +1,4 @@
-FROM python:3.10.14-slim
+FROM capcr.azurecr.io/docker.io/library/python:3.10.14-slim
 
 RUN apt-get update
 RUN apt-get install -y make libpq-dev git
