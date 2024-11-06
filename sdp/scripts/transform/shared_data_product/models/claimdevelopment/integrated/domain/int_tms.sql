@@ -14,6 +14,7 @@ with int_claimcoverage as (
     claimstatus_txtypecode,
     claimstatus_typename,
     coverage_id,
+    versionedagreement_insuranceagreement_id,
     lossnotification_method lossnotification_method,    
     claim_decisionreasondescription,
     json_value(feature_json, 'strict $.loss_cause_typecode') as loss_cause_typecode,
@@ -37,6 +38,17 @@ with int_claimcoverage as (
     from {{ ref('int_claimcoverage') }}
     where claim_source = 'GWNO'
     and coverage_id is not null
+
+), int_insuranceagreementrole_owner as (
+    select
+    insuranceagreement_id,
+    partyroleinagreement_partyroleinagreementkind,
+    party_partykind,
+    partyname_fullname,
+    partyname_givenname,
+    partyname_surname,
+    assignedidentifier_identifier
+    from {{ ref('int_insuranceagreementrole_owner') }}
 
 ), int_claimrole_maincontact as (
     select
@@ -63,12 +75,6 @@ with int_claimcoverage as (
     telephonenumber_identifier
     from {{ ref('int_party_contactmethods') }}
     where contactmethod_txglobaltypename = 'Mobile Phone Contact'
-
-), int_party_socialsecuritynumber_no as (
-    select
-    party_id,
-    txsocialsecuritynumber_identifier
-    from {{ ref('int_party_socialsecuritynumber_no') }}
 
 ), int_gwno_claim_raw_attributes as (
     select
@@ -115,19 +121,16 @@ with int_claimcoverage as (
 
 ), final as (
     select 
-    --int_claimcoverage.claim_id,
     int_claimcoverage.claim_identifier,
-    --int_claimcoverage.claimstatus_code,
-    --int_claimcoverage.claimstatus_name,
-    --int_claimcoverage.claimstatus_txtypecode,
     int_claimcoverage.claimstatus_typename,
     int_claimcoverage.lossdate,
     int_claimcoverage.notificationdate,
     int_claimcoverage.closedate,
+    customer_process_complete.customer_process_complete,
+    least(coalesce(customer_process_complete.customer_process_complete, int_claimcoverage.closedate), coalesce(int_claimcoverage.closedate, customer_process_complete.customer_process_complete)) first_closedate,
+
     int_claimcoverage.lossnotification_method,
     int_claimcoverage.claim_decisionreasondescription,
-    --int_claimcoverage.coverage_id,
-    --int_claimrole_maincontact.party_id,
     int_claimcoverage.loss_cause_typecode,
     int_claimcoverage.loss_cause_name,
     int_claimcoverage.loss_type_typecode,
@@ -144,15 +147,19 @@ with int_claimcoverage as (
 
     insuranceagreement_identifier,
 
-    --int_claimrole_maincontact.partyroleinclaim_typename,
-    int_claimrole_maincontact.party_partykind,
+    int_insuranceagreementrole_owner.party_partykind owner_partykind,
+    int_insuranceagreementrole_owner.partyname_fullname owner_fullname,
+    int_insuranceagreementrole_owner.partyname_givenname owner_givenname,
+    int_insuranceagreementrole_owner.partyname_surname owner_surname,
+    int_insuranceagreementrole_owner.assignedidentifier_identifier owner_customernumber,
+
+    int_claimrole_maincontact.party_partykind maincontact_partykind,
     int_claimrole_maincontact.partyname_fullname maincontact_fullname,
     int_claimrole_maincontact.partyname_givenname maincontact_givename,
     int_claimrole_maincontact.partyname_surname maincontact_surname,
     int_claimrole_maincontact.assignedidentifier_identifier maincontact_customernumber,
     int_party_contactmethods_email.uniformresourcelocator_identifier email,
     int_party_contactmethods_mobile.telephonenumber_identifier telephone,
-    int_party_socialsecuritynumber_no.txsocialsecuritynumber_identifier,
     int_gwno_claim_raw_attributes.stoptms_ext,
     int_gwno_claim_raw_attributes.incidentreport,
     int_gwno_claim_raw_attributes.clonedclaim_ext,
@@ -162,9 +169,7 @@ with int_claimcoverage as (
 
     int_gwno_migrated_claims.txclaimidentifier_identifier migrated_claimnumber,
     int_gwno_migrated_claims.txclaimidentifier_txmetasource migrated_claim_source,
-    --reopen_activity.activity
 
-    customer_process_complete.customer_process_complete,
     int_claim_stp_assessment.stp_indicator
 
     from int_claimcoverage
@@ -177,9 +182,6 @@ with int_claimcoverage as (
     left join
     int_party_contactmethods_mobile
     on int_claimrole_maincontact.party_id = int_party_contactmethods_mobile.contactmethod_party_preferringpartyid
-    left join
-    int_party_socialsecuritynumber_no 
-    on int_claimrole_maincontact.party_id = int_party_socialsecuritynumber_no.party_id
     left join
     int_gwno_claim_raw_attributes 
     on int_claimcoverage.claim_id = int_gwno_claim_raw_attributes.claim_id
@@ -200,6 +202,10 @@ with int_claimcoverage as (
     left join
     int_claim_stp_assessment
     on int_claimcoverage.claim_id = int_claim_stp_assessment.claim_id
+
+    left join
+    int_insuranceagreementrole_owner
+    on int_claimcoverage.versionedagreement_insuranceagreement_id = int_insuranceagreementrole_owner.insuranceagreement_id
     
 
 )

@@ -100,6 +100,7 @@ with claimcoveragebase as (
     coveragetoinsuranceagreement.productgroup_productspecification_productcode productgroupspecification_productcode,
     coveragetoinsuranceagreement.productgroup_productspecification_name productgroupspecification_name,
     
+    coveragetoinsuranceagreement.versionedagreement_insuranceagreement_id,
     coveragetoinsuranceagreement.versionedagreement_insuranceagreement_identifier,
     coveragetoinsuranceagreement.versionedagreement_insuranceagreement_version,
     coveragetoinsuranceagreement.versionedagreement_insuranceagreement_effectiveperiodstart,
