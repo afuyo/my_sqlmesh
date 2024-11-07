@@ -47,6 +47,7 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
     cte_enr_jt_insuranceagreement_txagreementidentifier_query = get_cte_query(
         "enr_jt_insuranceagreement_txagreementidentifier",
         select_columns_enr_jt_insuranceagreement_txagreementidentifier,
+        "1=1",
     )
     return (
         exp.select()

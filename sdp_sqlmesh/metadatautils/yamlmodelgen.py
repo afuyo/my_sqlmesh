@@ -103,7 +103,6 @@ def get_cte_queries(models: Dict[str, Any], cte_filter) -> str:
 
     for model in models["joins"]:
         filter = get_cte_filter_for_model(cte_filter, model)
-        print(filter)
         # cte_queries += f"""    cte_{model}_query = get_cte_query("{model}", select_columns_{model})
         cte_queries += f"""    cte_{model}_query = get_cte_query("{model}", select_columns_{model},"{filter}")
 """
@@ -133,8 +132,35 @@ def get_cte_filter_for_model(filters_dict, model_name):
     return where_clause
 
 
-def get_cte_filter(parsed_yaml):
+"""def get_cte_filter_org(parsed_yaml):
     result = {}
+
+    # Extract the joins list from the input dictionary
+    joins = parsed_yaml.get("meta", {}).get("joins", [])
+
+    # Iterate through the joins list
+    for join in joins:
+        join_to = join.get("to")
+        filters = join.get("filter", [])
+
+        # Add the join_to and filters to the result dictionary
+        result[join_to] = filters
+
+    return result"""
+
+
+def get_cte_filters(parsed_yaml: Dict[str, Any]) -> Dict[str, List[Dict[str, Any]]]:
+    result = {}
+
+    # Extract top-level filters
+    top_level_filters = parsed_yaml.get("filter", [])
+    if top_level_filters:
+        result[parsed_yaml["name"]] = top_level_filters
+
+    # Extract predicate filters
+    # predicate_filters = parsed_yaml.get('meta', {}).get('predicate', [])
+    # if predicate_filters:
+    #   result[parsed_yaml['name']] = result.get(parsed_yaml['name'], []) + predicate_filters
 
     # Extract the joins list from the input dictionary
     joins = parsed_yaml.get("meta", {}).get("joins", [])
@@ -226,8 +252,21 @@ def remove_inner_quotes(s):
     return re.sub(pattern, r"\1", s)
 
 
-def build_expression(node):
+def build_expression_org(node):
     if isinstance(node, dict):
+        return build_condition_from_dict(node)
+    elif isinstance(node, list):
+        return build_condition_from_list(node)
+    else:
+        raise ValueError(f"Unsupported node type: {type(node)}")
+
+
+def build_expression(node):
+    if node is None:
+        return exp.EQ(
+            this=exp.Literal.number(1), expression=exp.Literal.number(1)
+        )  ## predictate none 1=1
+    elif isinstance(node, dict):
         return build_condition_from_dict(node)
     elif isinstance(node, list):
         return build_condition_from_list(node)
@@ -304,14 +343,18 @@ def generate_sql(parsed_yaml: Dict[str, Any]) -> str:
     # this function will call them in the same order to construct the SQL query.
     # predicates_list = get_predicates(parsed_yaml)
     predicate = get_predicate_dict(parsed_yaml)
+    print("---------")
+    print(predicate)
     where_expression = build_expression(predicate)
+    print(where_expression)
     # Generate the SQL WHERE clause
     sql_where_clause = where_expression.sql()
     sql_where_clause = remove_inner_quotes(sql_where_clause)
     sql_where_clause = f'"{sql_where_clause}"'
     sql_where_clause = f"        .where({sql_where_clause})"
 
-    cte_filter_dict = get_cte_filter(parsed_yaml)
+    cte_filter_dict = get_cte_filters(parsed_yaml)
+    print(cte_filter_dict)
     list_of_joins = get_joins(parsed_yaml)
     models = get_model_names(parsed_yaml)
 
