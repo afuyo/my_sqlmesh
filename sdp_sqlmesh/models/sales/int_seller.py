@@ -14,7 +14,7 @@ from metadatautils.modelmetadata import (
 @model(
     name="sales.int_seller",
     is_sql=True,
-    depends_on=["sales.int_jt_product_premium"],
+    depends_on=["sales.int_seller"],
     kind=dict(
         name=ModelKindName.INCREMENTAL_BY_TIME_RANGE,
         time_column="meta_load_dts",
@@ -46,12 +46,12 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
     cte_enr_partyroleinagreement_query = get_cte_query(
         "enr_partyroleinagreement", select_columns_enr_partyroleinagreement
     )
-    cte_enr_group_query = get_cte_query("enr_group", select_columns_enr_group)
+    cte_enr_group_query = get_cte_query("enr_group", select_columns_enr_group, "1=1")
     cte_enr_groupmember_query = get_cte_query(
-        "enr_groupmember", select_columns_enr_groupmember
+        "enr_groupmember", select_columns_enr_groupmember, "1=1"
     )
     cte_enr_partyname_query = get_cte_query(
-        "enr_partyname", select_columns_enr_partyname
+        "enr_partyname", select_columns_enr_partyname, "1=1"
     )
     return (
         exp.select()

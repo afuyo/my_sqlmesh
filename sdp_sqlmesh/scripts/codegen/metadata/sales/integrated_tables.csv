@@ -1,4 +1,5 @@
-model_name,yaml_path,integrated_model_directory,domain
-seller,seller.yml,models/sales/,sales
-jt_product_premium,jt_product_premium.yml,models/sales/,sales
-insuranceagreement_identifier,_insuranceagreement_identifier.yml,models/sales/,sales
+model_name,yaml_path,integrated_model_directory,domain,start
+seller,seller.yml,models/sales/,sales,2024-10-01
+jt_product_premium,jt_product_premium.yml,models/sales/,sales,2024-10-01
+insuranceagreement_identifier,_insuranceagreement_identifier.yml,models/sales/,sales,2024-10-01
+int_pol_product,int_pol_product.yml,models/sales/,sales,2024-10-01
