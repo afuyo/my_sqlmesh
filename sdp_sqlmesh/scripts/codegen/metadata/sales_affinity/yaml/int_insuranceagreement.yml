@@ -1,0 +1,10 @@
+version: 2
+models:
+  - name: enr_insuranceagreement
+    meta:
+      hidden: false
+      joins: []
+      predicate:
+        - field: enr_insuranceagreement.insuranceagreement_txmetasource
+          exp: '=' #optional; default '='; '=','<>','>','>'
+          value: 'GWAFF'

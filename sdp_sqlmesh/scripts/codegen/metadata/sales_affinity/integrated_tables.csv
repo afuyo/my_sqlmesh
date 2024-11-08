@@ -1,0 +1,3 @@
+model_name,yaml_path,integrated_model_directory,domain,start
+int_insuranceagreement,int_insuranceagreement.yml,models/sales_affinity/,sales_affinity,2024-01-01
+int_configuredproduct,int_configuredproduct.yml,models/sales_affinity/,sales_affinity,2024-01-01
