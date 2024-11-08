@@ -6,6 +6,7 @@ variables:
   PROJECT_PREFIX: "bi-factory"
   NAMESPACE: "ws-sdp-nordic-group"
   SQLMESH_IMAGE: "$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/sqlmesh:$CI_COMMIT_SHA"
+  WEBIDE_IMAGE: "$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/user-interface-codeserver:sdp"
 
 stages:
   - build
@@ -41,6 +42,22 @@ build_and_push_sqlmesh_image:
     - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
     - docker build --load -f Dockerfile -t "$SQLMESH_IMAGE" .
     - docker push "$SQLMESH_IMAGE"
+
+build_and_push_webide_image:
+  extends: .tags
+  image: docker:25.0.5
+  stage: build
+  rules:
+    - if: $CI_COMMIT_BRANCH == "master"
+      changes:
+        - framework/webide/**/*
+  environment:
+    name: dev
+  script:
+    - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
+    - docker build --load -f framework/webide/Dockerfile -t "$WEBIDE_IMAGE" .
+    - docker push "$WEBIDE_IMAGE"
+  when: manual
 
 format_check:
   extends: .tags
