@@ -1,0 +1,17 @@
+version: 2
+models:
+  - name: enr_productassociation
+    meta:
+      hidden: false
+      transformations: true
+      joins:
+        - to: enr_productspecification
+          type: left
+          join_on:
+            - from_field: enr_productassociation.productassociation_coveragespecification_associatedproductspecificationbaseid
+              exp: '='
+              to_field: enr_productspecification.productspecification_id
+      predicate:
+        - field: enr_productassociation.productassociation_txmetasource
+          exp: '='
+          value: "'GWAFF'"

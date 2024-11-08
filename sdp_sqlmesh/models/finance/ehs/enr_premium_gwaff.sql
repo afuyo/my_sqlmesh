@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'premium_');
 
 SELECT
-  @prefix_columns(iceberg.finance.rhs_premium_gwaff, @prefix),
+  @prefix_columns(w41.finance.rhs_premium_gwaff, @prefix),
   meta_load_dts
-FROM iceberg.finance.rhs_premium_gwaff
+FROM w41.finance.rhs_premium_gwaff

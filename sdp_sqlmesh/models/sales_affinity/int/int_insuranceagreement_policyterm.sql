@@ -7,8 +7,8 @@ MODEL (
 @DEF(prefix, 'insuranceagreement_policyterm');
 
 SELECT
-  @prefix_columns(iceberg.agreement.rhs_insuranceagreement, @prefix),
+  @prefix_columns(w41.agreement.rhs_insuranceagreement, @prefix),
   meta_load_dts
-FROM iceberg.agreement.rhs_insuranceagreement
+FROM w41.agreement.rhs_insuranceagreement
 WHERE
-  rhs_insuranceagreement.id LIKE 'GWAFF.policytermid:%'
+  rhs_insuranceagreement.typename = 'Policy Term Agreement'
