@@ -1,0 +1,2 @@
+model_name,yaml_path,integrated_model_directory,domain,start
+object,object.yml,models/sales_se/,sales_se,
