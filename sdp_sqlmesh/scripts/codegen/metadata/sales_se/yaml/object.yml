@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: enr_coveragespecification
+    meta:
+      hidden: false
+      joins:
+        - to: enr_productassociation
+          type: left #inner, left, right, full
+          join_on: #allows for multiple columns
+            - from_field: enr_coveragespecification.coveragespecification_id
+              exp: '=' #optional; default '='; '=','<>'
+              to_field: enr_productassociation.productassociation_coveragespecification_associatedproductspecificationbaseid
+        - to: enr_productspecification
+          type: left #inner, left, right, full
+          join_on: #allows for multiple columns
+            - from_field: enr_productassociation.productassociation_productspecification_includingproductspecificationbaseid
+              exp: '=' #optional; default '='; '=','<>'
+              to_field: enr_productspecification.productspecification_id
+      predicate:
+        - field: enr_coveragespecification.coveragespecification_txmetasource
+          exp: '=' #optional; default '='; '=','<>','>','>'
+          value: "HAC"
