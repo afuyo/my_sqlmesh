@@ -10,24 +10,27 @@ models:
             - from_field: enr_structuralcomponent.structuralcomponent_id
               exp: '='
               to_field: enr_coverage.coverage_structuralcomponent_includingagreementbaseid
-        - to: enr_premium_gwaff
+        - to: enr_premium
           type: left
           join_on:
             - from_field: enr_coverage.coverage_id
               exp: '='
-              to_field: enr_premium_gwaff.premium_gwaffcoverage_providingagreementbaseid
-        - to: enr_premiumprovisionspecification_gwaff
+              to_field: enr_premium.premium_coverage_providingagreementbaseid
+        - to: enr_premiumprovisionspecification
           type: left
           join_on:
-            - from_field: enr_premium_GWAFF.premium_gwaffpremiumprovisionspecification_isbasedonspecificationid
+            - from_field: enr_premium.premium_premiumprovisionspecification_isbasedonspecificationid
               exp: '='
-              to_field: enr_premiumprovisionspecification_gwaff.premiumprovisionspecification_gwaffid
+              to_field: enr_premiumprovisionspecification.premiumprovisionspecification_id
       predicate:
         - operator: 'AND'
           conditions:
             - field: enr_structuralcomponent.structuralcomponent_txmetasource
-              exp: '=' #optional; default '='; '=','<>','>','>'
+              exp: '='
               value: "'GWAFF'"
             - field: enr_coverage.coverage_txmetasource
+              exp: '='
+              value: "'GWAFF'"
+            - field: enr_premium.premium_txmetasource
               exp: '='
               value: "'GWAFF'"
