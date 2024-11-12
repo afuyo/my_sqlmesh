@@ -22,7 +22,7 @@ from metadatautils.modelmetadata import (
     ),
     partitioned_by=["month(meta_load_dts)"],
     cron="@daily",
-    start="2024-01-01 ",
+    start="2024-01-01",
 )
 
 # Not supported in 3.9
