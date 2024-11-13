@@ -2,7 +2,6 @@ from typing import Union
 from sqlglot import exp
 from sqlmesh.core.model import model
 from sqlmesh.core.macros import MacroEvaluator
-from sqlmesh.core.model.kind import ModelKindName
 from metadatautils.modelmetadata import (
     get_select_columns,
     get_select_column_no_dts,
@@ -11,19 +10,7 @@ from metadatautils.modelmetadata import (
 )
 
 
-@model(
-    name="sales_affinity.int_seller",
-    is_sql=True,
-    depends_on=["sales_affinity.int_seller"],
-    kind=dict(
-        name=ModelKindName.INCREMENTAL_BY_TIME_RANGE,
-        time_column="meta_load_dts",
-        batch_size=30,
-    ),
-    partitioned_by=["month(meta_load_dts)"],
-    cron="@daily",
-    start="2024-01-01",
-)
+@model(name="sales_affinity.int_seller", is_sql=True, kind="FULL")
 
 # Not supported in 3.9
 # def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
