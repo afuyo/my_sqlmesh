@@ -8,7 +8,7 @@ from utils import get_args
 def generate_model(row, metadata_path):
     integrated_model_directory = row["integrated_model_directory"]
     model_name = "int_" + row["model_name"]
-    start = row["start"]
+    # start = row["start"] only used by incremental
     integrated_model_path = os.path.join(
         "sdp_sqlmesh", integrated_model_directory, model_name + ".py"
     )
@@ -31,23 +31,27 @@ from metadatautils.modelmetadata import (
 )
 """
 
-    integrated_model_decorator = f"""
-@model(name="{domain}.{model_name}",
-    is_sql=True,
-    depends_on=["{domain}.{model_name}"],
-     kind=dict(
-        name=ModelKindName.INCREMENTAL_BY_TIME_RANGE,
-        time_column="meta_load_dts",
-        batch_size=30,
-    ),
-    partitioned_by=["month(meta_load_dts)"],
-    cron="@daily",
-    start="{start}",
-    )
+    #    integrated_model_decorator_incremental = f"""
+    # @model(name="{domain}.{model_name}",
+    #    is_sql=True,
+    #    depends_on=["{domain}.{model_name}"],
+    #     kind=dict(
+    #        name=ModelKindName.INCREMENTAL_BY_TIME_RANGE,
+    #        time_column="meta_load_dts",
+    #        batch_size=30,
+    #    ),
+    #    partitioned_by=["month(meta_load_dts)"],
+    #    cron="@daily",
+    #    start="{start}",
+    #    )
+    # """
+    integrated_model_decorator_full = f"""
+@model(name="{domain}.{model_name}", is_sql=True, kind="FULL")
+
 """
 
     integrated_model = f"""{import_packages}
-{integrated_model_decorator}
+{integrated_model_decorator_full}
 {sqlmesh_model}
 """
 
