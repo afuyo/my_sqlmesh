@@ -5,7 +5,7 @@ MODEL (
     unique_key ARRAY[insuranceagreement, txagreementidentifier],
     batch_size 360
   ),
-  start '2024-04-01',
+  start '2022-07-01',
   cron '@daily',
   grain (insuranceagreement, txagreementidentifier),
   depends_on ARRAY[agreement.rhs_jt_insuranceagreement_txagreementidentifier],

@@ -134,6 +134,103 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+- name: '"w35"."dbo"."insuranceagreementstatus"'
+  columns:
+    id: VARCHAR
+    agreementbasestatuskind: VARCHAR
+    basicdatacompletecode: VARCHAR
+    code: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    effectivedatetime: VARCHAR
+    effectivedatetimelocal: TIMESTAMP(6)
+    informationmodelobjectkind: VARCHAR
+    name: VARCHAR
+    reason: VARCHAR
+    reasoncode: VARCHAR
+    statuskey: VARCHAR
+    statuskind: VARCHAR
+    txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
+    txprimarykey: VARCHAR
+    txtypecode: VARCHAR
+    typename: VARCHAR
+    coverage_owningagreementbaseid: VARCHAR
+    frontingagreement_owningagreementbaseid: VARCHAR
+    insuranceagreement_owningagreementbaseid: VARCHAR
+    structuralcomponent_owningagreementbaseid: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"w35"."dbo"."premiumprovisionspecification"'
+  columns:
+    id: VARCHAR
+    basicdatacompletecode: VARCHAR
+    broadlineofbusinesscode: VARCHAR
+    claimbasiscode: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    currencycode: VARCHAR
+    description: VARCHAR
+    exposurebase: VARCHAR
+    filedformnumber: VARCHAR
+    financialprovisionspecificationkind: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    internalname: VARCHAR
+    kindofelementname: VARCHAR
+    lineofbusinesscode: VARCHAR
+    marketableindicator: BOOLEAN
+    marketableperiodend: VARCHAR
+    marketableperiodendlocal: TIMESTAMP(6)
+    marketableperiodstart: VARCHAR
+    marketableperiodstartlocal: TIMESTAMP(6)
+    marketingname: VARCHAR
+    name: VARCHAR
+    productcode: VARCHAR
+    productcomponentspecificationkind: VARCHAR
+    productspecificationbasekind: VARCHAR
+    productspecificationkind: VARCHAR
+    shortname: VARCHAR
+    specificationkey: VARCHAR
+    specificationkind: VARCHAR
+    txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
+    txprimarykey: VARCHAR
+    txtypecode: VARCHAR
+    typecode: VARCHAR
+    typename: VARCHAR
+    version: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
 - name: '"w41"."dbo"."activitydependency"'
   columns:
     id: VARCHAR
@@ -1647,6 +1744,48 @@
     txbenefitagreementspecification_isbasedonspecificationid: VARCHAR
     txbenefitagreement_referencedagreementbaseid: VARCHAR
     txraw_referencingcommunicationcontentid: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"w41"."dbo"."insuranceagreementstatus"'
+  columns:
+    id: VARCHAR
+    agreementbasestatuskind: VARCHAR
+    basicdatacompletecode: VARCHAR
+    code: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    effectivedatetime: VARCHAR
+    effectivedatetimelocal: TIMESTAMP(6)
+    informationmodelobjectkind: VARCHAR
+    name: VARCHAR
+    reason: VARCHAR
+    reasoncode: VARCHAR
+    statuskey: VARCHAR
+    statuskind: VARCHAR
+    txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
+    txprimarykey: VARCHAR
+    txtypecode: VARCHAR
+    typename: VARCHAR
+    coverage_owningagreementbaseid: VARCHAR
+    frontingagreement_owningagreementbaseid: VARCHAR
+    insuranceagreement_owningagreementbaseid: VARCHAR
+    structuralcomponent_owningagreementbaseid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
