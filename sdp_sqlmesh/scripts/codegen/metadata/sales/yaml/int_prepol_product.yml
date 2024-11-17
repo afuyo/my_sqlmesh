@@ -1,0 +1,31 @@
+version: 2
+models:
+  - name: int_insuranceagreement_identifier
+    filter:
+      - field: int_insuranceagreementidentifier.int_insuranceagreement_typename
+        exp: '='
+        value: "'PREPOLICY'"
+    meta:
+      hidden: false
+      transformations: true
+      joins:
+        - to: enr_txagreementadministrativeactivity
+          filter:
+            - field: enr_txagreementadministrativeactivity.txagreementadministrativeactivity_txtypecode
+              exp: '='
+              value: "'PREP'"
+          type: left #inner, left, right, full
+          join_on: #allows for multiple columns
+            - from_field:  int_insuranceagreement_identifier.jt_insuranceagreement_txagreementidentifier_txagreementidentifier
+              exp: '=' # '=','<>'
+              to_field: enr_txagreementadministrativeactivity.txagreementadministrativeactivity_insuranceagreement_subjectid
+        - to: enr_insuranceagreementstatus
+          type: left
+          join_on:
+            - from_field: int_insuranceagreement_identifier.insuranceagreement_id
+              exp: '='
+              to_field: enr_insuranceagreementstatus.insuranceagreementstatus_id
+      predicate:
+      #  - field: int_insuranceagreementidentifier.insuranceagreement_typename
+       #   exp: '=' #optional; default '='; '=','<>','>','>'
+        #  value: "'POLICY'"
