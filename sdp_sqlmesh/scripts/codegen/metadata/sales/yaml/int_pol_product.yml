@@ -1,38 +1,30 @@
 version: 2
 models:
-  - name: _int_insuranceagreement_identifier
+  - name: int_insuranceagreement_identifier
     filter:
-      - field: _int_insuranceagreementidentifier.int_insuranceagreement_typename
+      - field: int_insuranceagreementidentifier.int_insuranceagreement_typename
         exp: '='
         value: "'POLICY'"
     meta:
       hidden: false
       transformations: true
-      # these joins are only to demonstrate the possibilities; the stg models will be hidden in BI tool;
       joins:
         - to: enr_txagreementadministrativeactivity
           filter:
-            - field: enr_txagreementadministrativeactivity.agreement_activity_txtypecode
+            - field: enr_txagreementadministrativeactivity.txagreementadministrativeactivity_txtypecode
               exp: '<>'
               value: "'PREP'"
           type: left #inner, left, right, full
           join_on: #allows for multiple columns
-            - from_field:  _int_insuranceagreement_identifier.int_jt_insuranceagreement_txagreementidentifier_txagreementidentifier
-              exp: '=' #optional; default '='; '=','<>'
+            - from_field:  int_insuranceagreement_identifier.jt_insuranceagreement_txagreementidentifier_txagreementidentifier
+              exp: '=' # '=','<>'
               to_field: enr_txagreementadministrativeactivity.txagreementadministrativeactivity_insuranceagreement_subjectid
-            - from_field: enr_txagreementadministrativeactivity.agreement_activity_txtypecode
-              exp: '<>'
-              value: "'PREP'"
-        - to: enr_insuranceagreement
-          filter:
-            - field: enr_insuranceagreement.typename
-              exp: '='
-              value: "'IN FORCE'"
+        - to: enr_insuranceagreementstatus
           type: left
           join_on:
-            - from_field: _int_insuranceagreement_identifier.int_insuranceagreement_id
+            - from_field: int_insuranceagreement_identifier.insuranceagreement_id
               exp: '='
-              to_field: enr_insuranceagreement.insuranceagreementstatus_id
+              to_field: enr_insuranceagreementstatus.insuranceagreementstatus_id
       predicate:
       #  - field: int_insuranceagreementidentifier.insuranceagreement_typename
        #   exp: '=' #optional; default '='; '=','<>','>','>'

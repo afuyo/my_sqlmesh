@@ -11,6 +11,7 @@ from metadatautils.modelmetadata import (
 
 
 @model(name="sales.int_seller", is_sql=True, kind="FULL")
+
 # Not supported in 3.9
 # def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
 def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
