@@ -2,10 +2,9 @@ from sqlglot import exp
 import yaml
 
 
-def get_dts_columns(table_names: list[str]):
+def get_dts_columns(table_names: list[str], schema):
     # Define the path to the YAML file
     yaml_file_path = "sdp_sqlmesh/metadata-layer.yaml"
-
     # Open and read the YAML file
     with open(yaml_file_path, "r") as file:
         yaml_content = yaml.safe_load(file)
@@ -27,7 +26,7 @@ def get_dts_columns(table_names: list[str]):
     return dts_columns_list
 
 
-def get_select_columns(table_name):
+def get_select_columns(table_name, schema):
     # Define the path to the YAML file
     yaml_file_path = "sdp_sqlmesh/metadata-layer.yaml"
 
@@ -37,10 +36,27 @@ def get_select_columns(table_name):
 
     # Initialize an empty list to hold columns and their data types in the specified format
     columns_list = []
-
+    core_domains = [
+        "accounting",
+        "activity",
+        "agreement",
+        "claim",
+        "finance",
+        "claims_lifecycle_managment",
+        "document_and_communication",
+        "finance",
+        "marketing",
+        "party",
+        "physical_object",
+        "place",
+        "role_and_relationship",
+    ]
     # Search for the specified table and extract its columns
     for table in yaml_content:
-        if table["name"] == table_name:
+        if (
+            table["name"] == table_name
+            and (table["schema"] == schema or table["schema"] in core_domains)
+        ):  # fetch specific schem for int layer. the other consumption pattern is from enr layer.
             for column_name, data_type in table["columns"].items():
                 # Format each column and its data type as specified
                 formatted_column = f"{column_name}::{data_type} as {column_name}"
@@ -49,13 +65,13 @@ def get_select_columns(table_name):
     return columns_list
 
 
-def get_select_column_no_dts(table_name):
-    columns = get_select_columns(table_name)
+def get_select_column_no_dts(table_name, domain):
+    columns = get_select_columns(table_name, domain)
     return [col for col in columns if "meta_load_dts" not in col]
 
 
-def generate_greatest_meta_load_dts(table_names: list[str] = []):
-    columns = get_dts_columns(table_names)
+def generate_greatest_meta_load_dts(table_names: list[str] = [], domain=None):
+    columns = get_dts_columns(table_names, domain)
 
     # Generate all rotations of the list
     rotations = [columns[i:] + columns[:i] for i in range(len(columns))]

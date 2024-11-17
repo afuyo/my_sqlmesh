@@ -16,27 +16,30 @@ from metadatautils.modelmetadata import (
 # def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
 def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
     select_columns_enr_coveragespecification = get_select_columns(
-        "enr_coveragespecification"
+        "enr_coveragespecification", "sales_se"
     )
     select_columns_enr_coveragespecification_no_dts = get_select_column_no_dts(
-        "enr_coveragespecification"
+        "enr_coveragespecification", "sales_se"
     )
-    select_columns_enr_productassociation = get_select_columns("enr_productassociation")
+    select_columns_enr_productassociation = get_select_columns(
+        "enr_productassociation", "sales_se"
+    )
     select_columns_enr_productassociation_no_dts = get_select_column_no_dts(
-        "enr_productassociation"
+        "enr_productassociation", "sales_se"
     )
     select_columns_enr_productspecification = get_select_columns(
-        "enr_productspecification"
+        "enr_productspecification", "sales_se"
     )
     select_columns_enr_productspecification_no_dts = get_select_column_no_dts(
-        "enr_productspecification"
+        "enr_productspecification", "sales_se"
     )
     select_columns_meta_load_dts = generate_greatest_meta_load_dts(
         [
             "enr_coveragespecification",
             "enr_productassociation",
             "enr_productspecification",
-        ]
+        ],
+        "sales_se",
     )
     cte_enr_coveragespecification_query = get_cte_query(
         "enr_coveragespecification", select_columns_enr_coveragespecification

@@ -15,18 +15,20 @@ from metadatautils.modelmetadata import (
 # Not supported in 3.9
 # def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
 def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
-    select_columns_enr_productassociation = get_select_columns("enr_productassociation")
+    select_columns_enr_productassociation = get_select_columns(
+        "enr_productassociation", "sales_affinity"
+    )
     select_columns_enr_productassociation_no_dts = get_select_column_no_dts(
-        "enr_productassociation"
+        "enr_productassociation", "sales_affinity"
     )
     select_columns_enr_productspecification = get_select_columns(
-        "enr_productspecification"
+        "enr_productspecification", "sales_affinity"
     )
     select_columns_enr_productspecification_no_dts = get_select_column_no_dts(
-        "enr_productspecification"
+        "enr_productspecification", "sales_affinity"
     )
     select_columns_meta_load_dts = generate_greatest_meta_load_dts(
-        ["enr_productassociation", "enr_productspecification"]
+        ["enr_productassociation", "enr_productspecification"], "sales_affinity"
     )
     cte_enr_productassociation_query = get_cte_query(
         "enr_productassociation", select_columns_enr_productassociation

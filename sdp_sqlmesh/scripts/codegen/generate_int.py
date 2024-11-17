@@ -15,7 +15,7 @@ def generate_model(row, metadata_path):
     domain = row["domain"]
     yaml_path = os.path.join(metadata_path, row["yaml_path"])
     parsed_yaml = get_parsed_yaml(yaml_path)
-    sqlmesh_model = generate_sql(parsed_yaml)
+    sqlmesh_model = generate_sql(parsed_yaml, domain)
 
     import_packages = """
 from typing import Union

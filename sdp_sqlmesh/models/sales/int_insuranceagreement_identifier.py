@@ -15,18 +15,23 @@ from metadatautils.modelmetadata import (
 # Not supported in 3.9
 # def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
 def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
-    select_columns_enr_insuranceagreement = get_select_columns("enr_insuranceagreement")
+    select_columns_enr_insuranceagreement = get_select_columns(
+        "enr_insuranceagreement", "sales"
+    )
     select_columns_enr_insuranceagreement_no_dts = get_select_column_no_dts(
-        "enr_insuranceagreement"
+        "enr_insuranceagreement", "sales"
     )
     select_columns_enr_jt_insuranceagreement_txagreementidentifier = get_select_columns(
-        "enr_jt_insuranceagreement_txagreementidentifier"
+        "enr_jt_insuranceagreement_txagreementidentifier", "sales"
     )
     select_columns_enr_jt_insuranceagreement_txagreementidentifier_no_dts = (
-        get_select_column_no_dts("enr_jt_insuranceagreement_txagreementidentifier")
+        get_select_column_no_dts(
+            "enr_jt_insuranceagreement_txagreementidentifier", "sales"
+        )
     )
     select_columns_meta_load_dts = generate_greatest_meta_load_dts(
-        ["enr_insuranceagreement", "enr_jt_insuranceagreement_txagreementidentifier"]
+        ["enr_insuranceagreement", "enr_jt_insuranceagreement_txagreementidentifier"],
+        "sales",
     )
     cte_enr_insuranceagreement_query = get_cte_query(
         "enr_insuranceagreement", select_columns_enr_insuranceagreement
