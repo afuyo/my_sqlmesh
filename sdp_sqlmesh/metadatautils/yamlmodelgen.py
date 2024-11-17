@@ -64,30 +64,30 @@ def get_predicate_dict(parsed_yaml: Dict[str, Any]) -> List[str]:
 
 
 # Root element and base query
-def get_root_element(models: Dict[str, Any]) -> str:
+def get_root_element(models: Dict[str, Any], domain: str) -> str:
     return f"""
 #Not supported in 3.9
 #def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
 def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
 
-    select_columns_{models['name']} = get_select_columns('{models['name']}')
-    select_columns_{models['name']}_no_dts = get_select_column_no_dts('{models['name']}')
+    select_columns_{models['name']} = get_select_columns('{models['name']}','{domain}')
+    select_columns_{models['name']}_no_dts = get_select_column_no_dts('{models['name']}','{domain}')
 """
 
 
-def get_join_tables(models: Dict[str, Any]) -> str:
+def get_join_tables(models: Dict[str, Any], domain: str) -> str:
     join_tables = ""
     # Loop to add select_columns and select_columns_no_dts for each join
     for join in models["joins"]:
-        join_tables += f"""    select_columns_{join} = get_select_columns('{join}')
-    select_columns_{join}_no_dts = get_select_column_no_dts('{join}')
+        join_tables += f"""    select_columns_{join} = get_select_columns('{join}','{domain}')
+    select_columns_{join}_no_dts = get_select_column_no_dts('{join}','{domain}')
 """
     return join_tables
 
 
 # Return the greatest meta load dts
-def get_greatest_ts(model_names_list) -> str:
-    return f"""    select_columns_meta_load_dts = generate_greatest_meta_load_dts({model_names_list})
+def get_greatest_ts(model_names_list, domain) -> str:
+    return f"""    select_columns_meta_load_dts = generate_greatest_meta_load_dts({model_names_list},'{domain}')
 """
 
 
@@ -329,7 +329,7 @@ def format_predicate(predicate):
     return f"        .where({predicate})"
 
 
-def generate_sql(parsed_yaml: Dict[str, Any]) -> str:
+def generate_sql(parsed_yaml: Dict[str, Any], domain: str) -> str:
     """
     Generates an SQL query based on the parsed YAML input.
 
@@ -343,10 +343,8 @@ def generate_sql(parsed_yaml: Dict[str, Any]) -> str:
     # this function will call them in the same order to construct the SQL query.
     # predicates_list = get_predicates(parsed_yaml)
     predicate = get_predicate_dict(parsed_yaml)
-    print("---------")
-    print(predicate)
     where_expression = build_expression(predicate)
-    print(where_expression)
+
     # Generate the SQL WHERE clause
     sql_where_clause = where_expression.sql()
     sql_where_clause = remove_inner_quotes(sql_where_clause)
@@ -354,7 +352,6 @@ def generate_sql(parsed_yaml: Dict[str, Any]) -> str:
     sql_where_clause = f"        .where({sql_where_clause})"
 
     cte_filter_dict = get_cte_filters(parsed_yaml)
-    print(cte_filter_dict)
     list_of_joins = get_joins(parsed_yaml)
     models = get_model_names(parsed_yaml)
 
@@ -362,9 +359,9 @@ def generate_sql(parsed_yaml: Dict[str, Any]) -> str:
 
     # Construct the SQL query by concatenating the results of the helper functions.
     sql_query = (
-        get_root_element(models)
-        + get_join_tables(models)
-        + get_greatest_ts(model_names_list)
+        get_root_element(models, domain)
+        + get_join_tables(models, domain)
+        + get_greatest_ts(model_names_list, domain)
         + get_base_parent(models)
         + get_cte_queries(models, cte_filter_dict)
         + get_return_statement()

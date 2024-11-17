@@ -16,25 +16,35 @@ from metadatautils.modelmetadata import (
 # def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
 def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
     select_columns_enr_partyroleinagreement = get_select_columns(
-        "enr_partyroleinagreement"
+        "enr_partyroleinagreement", "sales_affinity"
     )
     select_columns_enr_partyroleinagreement_no_dts = get_select_column_no_dts(
-        "enr_partyroleinagreement"
+        "enr_partyroleinagreement", "sales_affinity"
     )
-    select_columns_enr_party = get_select_columns("enr_party")
-    select_columns_enr_party_no_dts = get_select_column_no_dts("enr_party")
-    select_columns_enr_partyname = get_select_columns("enr_partyname")
-    select_columns_enr_partyname_no_dts = get_select_column_no_dts("enr_partyname")
-    select_columns_enr_contactmethod = get_select_columns("enr_contactmethod")
+    select_columns_enr_party = get_select_columns("enr_party", "sales_affinity")
+    select_columns_enr_party_no_dts = get_select_column_no_dts(
+        "enr_party", "sales_affinity"
+    )
+    select_columns_enr_partyname = get_select_columns("enr_partyname", "sales_affinity")
+    select_columns_enr_partyname_no_dts = get_select_column_no_dts(
+        "enr_partyname", "sales_affinity"
+    )
+    select_columns_enr_contactmethod = get_select_columns(
+        "enr_contactmethod", "sales_affinity"
+    )
     select_columns_enr_contactmethod_no_dts = get_select_column_no_dts(
-        "enr_contactmethod"
+        "enr_contactmethod", "sales_affinity"
     )
-    select_columns_enr_postaladdress = get_select_columns("enr_postaladdress")
+    select_columns_enr_postaladdress = get_select_columns(
+        "enr_postaladdress", "sales_affinity"
+    )
     select_columns_enr_postaladdress_no_dts = get_select_column_no_dts(
-        "enr_postaladdress"
+        "enr_postaladdress", "sales_affinity"
     )
-    select_columns_enr_country = get_select_columns("enr_country")
-    select_columns_enr_country_no_dts = get_select_column_no_dts("enr_country")
+    select_columns_enr_country = get_select_columns("enr_country", "sales_affinity")
+    select_columns_enr_country_no_dts = get_select_column_no_dts(
+        "enr_country", "sales_affinity"
+    )
     select_columns_meta_load_dts = generate_greatest_meta_load_dts(
         [
             "enr_partyroleinagreement",
@@ -43,7 +53,8 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
             "enr_contactmethod",
             "enr_postaladdress",
             "enr_country",
-        ]
+        ],
+        "sales_affinity",
     )
     cte_enr_partyroleinagreement_query = get_cte_query(
         "enr_partyroleinagreement", select_columns_enr_partyroleinagreement

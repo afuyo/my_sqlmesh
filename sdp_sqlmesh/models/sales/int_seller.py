@@ -16,19 +16,24 @@ from metadatautils.modelmetadata import (
 # def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
 def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
     select_columns_enr_partyroleinagreement = get_select_columns(
-        "enr_partyroleinagreement"
+        "enr_partyroleinagreement", "sales"
     )
     select_columns_enr_partyroleinagreement_no_dts = get_select_column_no_dts(
-        "enr_partyroleinagreement"
+        "enr_partyroleinagreement", "sales"
     )
-    select_columns_enr_group = get_select_columns("enr_group")
-    select_columns_enr_group_no_dts = get_select_column_no_dts("enr_group")
-    select_columns_enr_groupmember = get_select_columns("enr_groupmember")
-    select_columns_enr_groupmember_no_dts = get_select_column_no_dts("enr_groupmember")
-    select_columns_enr_partyname = get_select_columns("enr_partyname")
-    select_columns_enr_partyname_no_dts = get_select_column_no_dts("enr_partyname")
+    select_columns_enr_group = get_select_columns("enr_group", "sales")
+    select_columns_enr_group_no_dts = get_select_column_no_dts("enr_group", "sales")
+    select_columns_enr_groupmember = get_select_columns("enr_groupmember", "sales")
+    select_columns_enr_groupmember_no_dts = get_select_column_no_dts(
+        "enr_groupmember", "sales"
+    )
+    select_columns_enr_partyname = get_select_columns("enr_partyname", "sales")
+    select_columns_enr_partyname_no_dts = get_select_column_no_dts(
+        "enr_partyname", "sales"
+    )
     select_columns_meta_load_dts = generate_greatest_meta_load_dts(
-        ["enr_partyroleinagreement", "enr_group", "enr_groupmember", "enr_partyname"]
+        ["enr_partyroleinagreement", "enr_group", "enr_groupmember", "enr_partyname"],
+        "sales",
     )
     cte_enr_partyroleinagreement_query = get_cte_query(
         "enr_partyroleinagreement", select_columns_enr_partyroleinagreement

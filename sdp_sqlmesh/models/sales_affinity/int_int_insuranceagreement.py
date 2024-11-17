@@ -15,12 +15,14 @@ from metadatautils.modelmetadata import (
 # Not supported in 3.9
 # def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
 def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
-    select_columns_enr_insuranceagreement = get_select_columns("enr_insuranceagreement")
+    select_columns_enr_insuranceagreement = get_select_columns(
+        "enr_insuranceagreement", "sales_affinity"
+    )
     select_columns_enr_insuranceagreement_no_dts = get_select_column_no_dts(
-        "enr_insuranceagreement"
+        "enr_insuranceagreement", "sales_affinity"
     )
     select_columns_meta_load_dts = generate_greatest_meta_load_dts(
-        ["enr_insuranceagreement"]
+        ["enr_insuranceagreement"], "sales_affinity"
     )
     cte_enr_insuranceagreement_query = get_cte_query(
         "enr_insuranceagreement", select_columns_enr_insuranceagreement
