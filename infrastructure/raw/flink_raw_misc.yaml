@@ -1,0 +1,42 @@
+apiVersion: bi-factory.tryg.com/v2
+kind: Flink
+metadata:
+  name: sdp-mal-raw-misc
+  namespace: ws-sdp-nordic-group
+spec:
+  config:
+    jobMemory: 5Gi
+    maxReplicas: 5
+    minReplicas: 1
+    parallelism: 2
+    stateFolderPath: flink-raw-misc
+    taskMemory: 25Gi
+  fromS3: # this determines which minio / hive-metastore you connect to 
+    credentials:
+      name: bf-database.sdp
+    metaStoreURL: thrift://bc-hive-meta-sdp-mal-raw:9083
+    s3URL: http://bc-minio-sdp-mal-raw:9000
+  kafkaCredentials:
+    name: subscription-strimzi
+  tablesNamedByTopics: false
+  transformations:
+  - name: coerce
+    function: CoerceUnsupportedFields
+  topics:
+    avro:
+    #GWAFF RAW 
+    - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_contact
+    - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_group
+    - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_job
+    - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_organization
+    - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_orggroup
+    - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_policyperiod
+    - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_producercode
+    - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_user
+    - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pctl_policylifecycle_ext
+    - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pctl_producttype
+    - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pctl_producttype_ext
+    - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pctl_saleschannel_ext
+    - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pcx_afbpartnerproduct_ext
+    - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pcx_partnerproductcatg_ext
+    - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pcx_saleschannel_ext
