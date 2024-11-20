@@ -6,12 +6,12 @@ models:
       hidden: false
       # these joins are only to demonstrate the possibilities; the stg models will be hidden in BI tool;
       joins:
-        - to: 'int_jt_product_premium'
+        - to: '_int_jt_product_premium'
           type: left #inner, left, right, full
           join_on: #allows for multiple columns
             - from_field: int_product_agreement.insuranceagreement_id
               exp: '=' #optional; default '='; '=','<>'
-              to_field: int_jt_product_premium.jt_insuranceagreement_premium_insuranceagreement
+              to_field: _int_jt_product_premium._jt_insuranceagreement_premium_insuranceagreement
             #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
 
         - to: int_customer
@@ -20,12 +20,12 @@ models:
             - from_field: int_product_agreement.insuranceagreement_id
               exp: '='
               to_field: int_customer.partyroleinagreement_insuranceagreement_includingagreementbaseid
-        - to: int_seller
+        - to: _int_seller
           type: left
           join_on:
             - from_field: int_product_agreement.insuranceagreement_id
               exp: '='
-              to_field: enr_seller.partyroleinagreement_insuranceagreement_includingagreementbaseid
+              to_field: _int_seller._partyroleinagreement_insuranceagreement_includingagreementbaseid
       predicate:
       #  - field: enr_jt_product_premium.premium_typename
        #   exp: 'in' #optional; default '='; '=','<>','>','>'
