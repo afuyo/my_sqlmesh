@@ -1,0 +1,28 @@
+/* retrieves all Munin Branches, PC branches, TV LOBs and other LOBs from EDW for each COV_BK */ /* COV_BK is akin to Acord's coverage specification */
+MODEL (
+  name accounting.int_cov_mbr_lob_edw_tmp,
+  cron '@daily',
+  start '1900-01-01',
+  kind INCREMENTAL_BY_TIME_RANGE (
+    time_column DWH_STARTDATE,
+    batch_size 360
+  ),
+  partitioned_by DAY(DWH_STARTDATE)
+);
+
+SELECT
+  COV_BK::VARCHAR AS COV_BK,
+  COV_VERSION_BK::VARCHAR AS COV_VERSION_BK,
+  MUNIN_BRC_BK::VARCHAR AS MUNIN_BRANCH_BK,
+  MUNIN_BRANCH_NAME::VARCHAR AS MUNIN_BRANCH_NAME,
+  PC_BRANCH::VARCHAR AS PC_BRANCH,
+  PC_BRANCH_NAME::VARCHAR AS PC_BRANCH_NAME,
+  SII_LOB::VARCHAR AS SII_LOB,
+  SII_LOB_NAME::VARCHAR AS SII_LOB_NAME,
+  TH_BRANCH::VARCHAR AS TH_BRANCH,
+  TH_BRANCH_NAME::VARCHAR AS TH_BRANCH_NAME,
+  TV_LOB_BK::VARCHAR AS TV_LOB_BK,
+  TV_LOB_NAME::VARCHAR AS TV_LOB_NAME,
+  DWH_STARTDATE::TIMESTAMP(6) AS DWH_STARTDATE,
+  DWH_SRC::VARCHAR AS DWH_SRC
+FROM oracle.tv_dm_bus.sdp_cov_munin_brc_tv_lob
