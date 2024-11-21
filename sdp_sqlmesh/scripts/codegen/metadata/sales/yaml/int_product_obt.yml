@@ -14,18 +14,18 @@ models:
               to_field: _int_jt_product_premium._jt_insuranceagreement_premium_insuranceagreement
             #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
 
-        - to: int_customer
+        - to: _int_customer
           type: left
           join_on:
             - from_field: int_product_agreement.insuranceagreement_id
               exp: '='
-              to_field: int_customer.partyroleinagreement_insuranceagreement_includingagreementbaseid
+              to_field: _int_customer.customer_partyroleinagreement_insuranceagreement_includingagreementbaseid
         - to: _int_seller
           type: left
           join_on:
             - from_field: int_product_agreement.insuranceagreement_id
               exp: '='
-              to_field: _int_seller._partyroleinagreement_insuranceagreement_includingagreementbaseid
+              to_field: _int_seller.seller_partyroleinagreement_insuranceagreement_includingagreementbaseid
       predicate:
       #  - field: enr_jt_product_premium.premium_typename
        #   exp: 'in' #optional; default '='; '=','<>','>','>'
