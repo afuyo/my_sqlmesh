@@ -3,7 +3,7 @@ MODEL (
   kind VIEW
 );
 
-@DEF(prefix, '_');
+@DEF(prefix, 'seller_');
 
 SELECT
   @prefix_columns(w41.sales.int_seller, @prefix),
