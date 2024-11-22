@@ -10,7 +10,7 @@ from metadatautils.modelmetadata import (
 )
 
 
-@model(name="sales_affinity.int_premium_provspec", is_sql=True, kind="FULL")
+@model(name="sales_affinity.int_pre_premium_provspec", is_sql=True, kind="FULL")
 
 # Not supported in 3.9
 # def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
@@ -50,5 +50,5 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
             on="enr_premium.premium_premiumprovisionspecification_isbasedonspecificationid = enr_premiumprovisionspecification.premiumprovisionspecification_id",
             join_type="INNER",
         )
-        .where("1 = 1")
+        .where("enr_premium.premium_txmetasource = 'GWAFF'")
     )

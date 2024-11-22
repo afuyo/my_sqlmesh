@@ -1,10 +1,6 @@
 version: 2
 models:
   - name: enr_premium
-    filter:
-      - field: enr_premium.premium_txmetasource
-        exp: '='
-        value: "'GWAFF'"
     meta:
       hidden: false
       transformations: true
@@ -16,3 +12,6 @@ models:
               exp: '='
               to_field: enr_premiumprovisionspecification.premiumprovisionspecification_id
       predicate:
+        - field: enr_premium.premium_txmetasource
+          exp: '='
+          value: "'GWAFF'"

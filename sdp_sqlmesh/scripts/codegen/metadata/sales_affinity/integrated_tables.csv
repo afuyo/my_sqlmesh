@@ -1,5 +1,5 @@
 model_name,yaml_path,integrated_model_directory,domain,start
 insuranceagreement,int_insuranceagreement.yml,models/sales_affinity/,sales_affinity,2024-01-01
-configuredproduct,int_configuredproduct.yml,models/sales_affinity/,sales_affinity,2024-01-01
+pre_configuredproduct,pre_configuredproduct.yml,models/sales_affinity/,sales_affinity,2024-01-01
 seller,seller.yml,models/sales_affinity/,sales_affinity,2024-01-01
-premium_provspec,int_premium_provspec.yml,models/sales_affinity/,sales_affinity,2023-01-01
+pre_premium_provspec,pre_premium_provspec.yml,models/sales_affinity/,sales_affinity,2023-01-01
