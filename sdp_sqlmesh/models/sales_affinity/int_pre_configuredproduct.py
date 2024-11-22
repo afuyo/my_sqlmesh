@@ -10,7 +10,7 @@ from metadatautils.modelmetadata import (
 )
 
 
-@model(name="sales_affinity.int_configuredproduct", is_sql=True, kind="FULL")
+@model(name="sales_affinity.int_pre_configuredproduct", is_sql=True, kind="FULL")
 
 # Not supported in 3.9
 # def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
