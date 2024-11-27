@@ -1,5 +1,5 @@
-kafka_topic,file_id,unpack_column,business_key,select_columns,start,is_complex_type
-raw.sun.DB2N.TNKU017,TNKU017,,,,2022-01-01,Y
-raw.sun.DB2N.TNKU016,TNKU016,,,,2022-01-01,Y
-raw.sun.DB2N.TNKU021,TNKU021,,,,2022-01-01,Y
-raw.sun.DB2N.TNKU085,TNKU085,,,,2022-01-01,Y
+kafka_topic,file_id,unpack_column,business_key,select_columns,start,next_step
+raw.sun.DB2N.TNKU017,TNKU017,,,,2022-01-01,enr
+raw.sun.DB2N.TNKU016,TNKU016,,,,2022-01-01,enr
+raw.sun.DB2N.TNKU021,TNKU021,,,,2022-01-01,enr
+raw.sun.DB2N.TNKU085,TNKU085,,,,2022-01-01,enr

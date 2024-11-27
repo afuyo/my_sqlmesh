@@ -4,8 +4,17 @@ import requests
 
 # Base URL of the Confluent Schema Registry
 BASE_URL = (
-    "https://tryg360-subscription-schema-registry-dev-oke-khors.k8s.tryg.net/subjects/"
+    "https://tryg360-subscription-schema-registry-prod-oke-thor.k8s.tryg.net/subjects/"
 )
+
+TYPE_MAPPING = {
+    "string": "VARCHAR",
+    "int": "INTEGER",
+    "boolean": "BOOLEAN",
+    "long": "BIGINT",
+    "number": "FLOAT",  # need to verify
+    "double": "DOUBLE",  # need to verify
+}
 
 
 # Custom exception for HTTP errors
@@ -36,21 +45,31 @@ def get_schema_for_version(subject):
 
 # Function to process topics and fetch schemas
 def process_topics(yaml_data):
-    avro_topics = yaml_data["spec"]["kafka"]["topics"]["avro"]
     all_schemas = []
+    try:
+        avro_topics = yaml_data["spec"]["topics"]["avro"]
 
-    for topic in avro_topics:
-        subject = f"{topic}-value"
+        for topic in avro_topics:
+            topic_name = topic["name"]
+            subject = f"{topic_name}-value"
 
-        try:
             schema_str = get_schema_for_version(subject)
-            schema_yaml = _json_to_custom_yaml(schema_str, topic)
+            schema_yaml = _json_to_custom_yaml(schema_str, topic_name)
             all_schemas.append(schema_yaml)
 
-        except Exception as e:
-            print(f"Error processing subject {subject}: {e}")
+    except KeyError as e:
+        print(f"KeyError: {e}")
+    except Exception as e:
+        print(f"Error processing subject {subject}: {e}")
 
     return all_schemas
+
+
+def pick_non_null(values):
+    for value in values:
+        if value != "null":
+            return value
+    return "null"
 
 
 def _json_to_custom_yaml(json_input, topic):
@@ -70,9 +89,7 @@ def _json_to_custom_yaml(json_input, topic):
             field_type = field["type"]
 
             if isinstance(field_type, list):
-                field_type = (
-                    field_type[1] if isinstance(field_type[1], dict) else field_type[0]
-                )
+                field_type = pick_non_null(field_type)
 
             if isinstance(field_type, dict) and field_type.get("type") == "map":
                 if (
@@ -92,7 +109,7 @@ def _json_to_custom_yaml(json_input, topic):
                 # columns[field_name] = "ENUM" # Not supported in SQLMesh
                 columns[field_name] = "VARCHAR"
             else:
-                columns[field_name] = "VARCHAR"
+                columns[field_name] = TYPE_MAPPING.get(field_type, "VARCHAR")
         return columns
 
     # Process the main fields
