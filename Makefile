@@ -67,7 +67,6 @@ generate-%:
 	poetry run python $(PROJ_PATH)/scripts/codegen/generate_$*.py --domain $(DOMAIN)
 	@$(MAKE) format
 	@poetry run ruff format $(PROJ_PATH)/models
-	@$(MAKE) format
 
 generate-topics-%:
 	poetry run python $(PROJ_PATH)/scripts/codegen/generate_topics_$*.py --domain $(DOMAIN)

@@ -6,7 +6,7 @@ MODEL (
     batch_size 30
   ),
   tags agreement_raw_ehs,
-  start '2024-07-01',
+  start '2022-07-01',
   cron '@daily',
   partitioned_by DAY(meta_kafka_dts)
 );
