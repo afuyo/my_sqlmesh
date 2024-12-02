@@ -27,6 +27,8 @@ SELECT
   premium_txmetasourceeventtime,
   premium_txreasonforchange,
   premium_txtypecode,
+  transaksjonsdato,
+  avgangsaarsak,
   'COVERAGE CREATED' AS activity
 FROM tbd.int_sales_commission_obt
 WHERE

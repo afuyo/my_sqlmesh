@@ -9,8 +9,9 @@ spec:
 .job_template: &job_definition
   image: $RUNNER_IMAGE
   tags:
+    - k8s
     - cap
-    - docker-pool
+    - oci
 
 deploy_$[[ inputs.environment ]]_sdp_dbt:
   <<: *job_definition

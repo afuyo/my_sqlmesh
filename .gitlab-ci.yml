@@ -1,12 +1,18 @@
 variables:
-  DOCKER_API_VERSION: "1.39"
   DOCKER_HOST: tcp://docker:2375/
-  DOCKER_DRIVER: overlay2
   DOCKER_REGISTRY: "capcr.azurecr.io"
+  DOCKER_SERVICE: "${DOCKER_REGISTRY}/devops/docker:27-dind"
+  DOCKER_TLS_CERTDIR: ""
   PROJECT_PREFIX: "bi-factory"
   NAMESPACE: "ws-sdp-nordic-group"
   SQLMESH_IMAGE: "$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/sqlmesh:$CI_COMMIT_SHA"
   WEBIDE_IMAGE: "$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/user-interface-codeserver:sdp"
+
+services:
+  - name: $DOCKER_SERVICE
+    command: ["--tls=false"]
+    alias: docker
+    entrypoint: ["dockerd-entrypoint.sh"]
 
 stages:
   - build
@@ -16,19 +22,9 @@ stages:
 
 .tags:
   tags:
+    - k8s
     - cap
-    - docker-pool
-
-services:
-  - name: docker:18.09.7-dind
-    command:
-      - /bin/sh
-      - -c
-      - |
-          apk update && apk add openssl
-          mkdir -p /etc/docker/certs.d/capcr.azurecr.io
-          openssl s_client -connect capcr.azurecr.io:443 -showcerts </dev/null 2>/dev/null | openssl x509 -outform PEM > /etc/docker/certs.d/capcr.azurecr.io/ca.crt
-          dockerd-entrypoint.sh || exit
+    - oci
 
 build_and_push_sqlmesh_image:
   extends: .tags

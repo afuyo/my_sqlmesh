@@ -9,8 +9,8 @@ WITH customer_pms AS (
     partyname.partyname_fullname,
     partyname.partyname_partynamekind,
     partyroleinagreement.partyroleinagreement_insuranceagreement_includingagreementbaseid
-  FROM iceberg.party.enr_partyname AS partyname
-  JOIN iceberg.party.enr_partyroleinagreement AS partyroleinagreement
+  FROM party.enr_partyname AS partyname
+  JOIN party.enr_partyroleinagreement AS partyroleinagreement
     ON partyroleinagreement.partyroleinagreement_party_playingpartyid = partyname.partyname_id
   WHERE
     partyroleinagreement.partyroleinagreement_txmetasource = 'PMS'
@@ -30,8 +30,8 @@ SELECT
   product_agreement.insuranceagreement_effectiveperiodend AS productagreement_insuranceagreement_effectiveperiodend,
   product_agreement.insuranceagreement_insuranceagreement_includingagreementid AS productagreement_insuranceagreement_insuranceagreement_includingagreementid,
   customer_pms.partyname_partynamekind
-FROM iceberg.agreement.enr_insuranceagreement AS versioned
-INNER JOIN iceberg.agreement.enr_insuranceagreement AS product_Agreement
+FROM agreement.enr_insuranceagreement AS versioned
+INNER JOIN agreement.enr_insuranceagreement AS product_Agreement
   ON (
     product_agreement.insuranceagreement_insuranceagreement_includingagreementid = versioned.insuranceagreement_id
   )

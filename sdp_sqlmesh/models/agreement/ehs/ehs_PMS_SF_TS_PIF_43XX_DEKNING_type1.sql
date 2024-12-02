@@ -7,9 +7,7 @@ MODEL (
   ),
   start '2022-07-01',
   cron '@daily',
-  grain (
-    ARRAY[avtalenr, modulnr, stednr, produktnr, produktsekvens, objektnr, dekningsnr]
-  ),
+  grain (avtalenr, modulnr, stednr, produktnr, produktsekvens, objektnr, dekningsnr),
   partitioned_by DAY(meta_load_dts)
 );
 
