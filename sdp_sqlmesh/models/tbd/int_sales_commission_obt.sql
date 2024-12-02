@@ -8,18 +8,20 @@ WITH structural_component_object AS (
     structuralcomponent_id,
     structuralcomponent_structuralcomponent_includingagreementbaseid,
     structuralcomponent_identifier
-  FROM iceberg.agreement.enr_structuralcomponent_pms
+  FROM agreement.enr_structuralcomponent
   WHERE
     structuralcomponent_typename = 'OBJECT'
     AND structuralcomponent_txmetachange <> 'Delete'
+    AND structuralcomponent_txmetasource = 'PMS'
 ), structural_component_location AS (
   SELECT
     structuralcomponent_id,
     structuralcomponent_identifier
-  FROM iceberg.agreement.enr_structuralcomponent_pms
+  FROM agreement.enr_structuralcomponent
   WHERE
     structuralcomponent_typename = 'PRODUCT AGREEMENT LOCATION'
     AND structuralcomponent_txmetachange <> 'Delete'
+    AND structuralcomponent_txmetasource = 'PMS'
 ), coverage_pms AS (
   SELECT
     coverage_id,
@@ -28,16 +30,16 @@ WITH structural_component_object AS (
     coverage_name,
     coverage_effectiveperiodstart,
     coverage_effectiveperiodend
-  FROM iceberg.agreement.enr_coverage_pms
+  FROM agreement.enr_coverage
   WHERE
-    coverage_txmetachange <> 'Delete'
+    coverage_txmetachange <> 'Delete' AND coverage_txmetasource = 'PMS'
 ), coverage_specification_pms AS (
   SELECT
     coveragespecification_id,
     coveragespecification_name,
     coveragespecification_productcode AS coveragespecification_identifier,
     SPLIT_PART(SPLIT_PART(coveragespecification_id, ':', 2), '|', 1) AS coveragespecification_product_code
-  FROM iceberg.agreement.enr_coveragespecification
+  FROM agreement.enr_coveragespecification
   WHERE
     (
       coveragespecification_txmetasource = 'PMS'
@@ -49,7 +51,7 @@ WITH structural_component_object AS (
     productspecification_id,
     productspecification_name,
     productspecification_productcode
-  FROM iceberg.agreement.enr_productspecification
+  FROM agreement.enr_productspecification
   WHERE
     productspecification_txmetasource = 'PMS'
     AND productspecification_typename = 'PRODUKTNR'
@@ -64,10 +66,11 @@ WITH structural_component_object AS (
     premium_txreasonforchange,
     premium_txtypecode,
     premium_premium_comprisedfinancialprovisionid
-  FROM iceberg.finance.enr_premium_pms AS premium
+  FROM finance.enr_premium AS premium
   WHERE
     premium_premiumprovisionspecification_isbasedonspecificationid = 'Common:Tryg:PremiumStatistic:CurrencyCode:NOK'
     AND premium_txmetachange <> 'Delete'
+    AND premium_txmetasource <> 'PMS'
 )
 SELECT
   insurance_agreement_versioned_pms.versioned_insuranceagreement_identifier AS policy_nr,
@@ -93,8 +96,10 @@ SELECT
   premium_txn.premium_effectiveperiodend,
   premium_txn.premium_txmetasourceeventtime,
   premium_txn.premium_txreasonforchange,
-  premium_txn.premium_txtypecode
-FROM iceberg.tbd.int_insuranceagreement_versioned_pms AS insurance_agreement_versioned_pms
+  premium_txn.premium_txtypecode,
+  int_PMS_SF_TS_PIF_43XX_DEKNING.transaksjonsdato,
+  int_PMS_SF_TS_PIF_43XX_DEKNING.avgangsaarsak
+FROM tbd.int_insuranceagreement_versioned_pms AS insurance_agreement_versioned_pms
 LEFT JOIN product_specification_pms
   ON insurance_agreement_versioned_pms.productagreement_insuranceagreement_identifier = product_specification_pms.productspecification_productcode
 LEFT JOIN structural_component_object
@@ -103,6 +108,8 @@ LEFT JOIN structural_component_location
   ON insurance_agreement_versioned_pms.productagreement_insuranceagreement_id = structural_component_location.structuralcomponent_id
 LEFT JOIN coverage_pms
   ON coverage_pms.coverage_structuralcomponent_includingagreementbaseid = structural_component_object.structuralcomponent_id
+LEFT JOIN agreement.int_PMS_SF_TS_PIF_43XX_DEKNING AS int_PMS_SF_TS_PIF_43XX_DEKNING
+  ON int_PMS_SF_TS_PIF_43XX_DEKNING.id = coverage_pms.coverage_id
 LEFT JOIN coverage_specification_pms
   ON coverage_specification_pms.coveragespecification_identifier = coverage_pms.coverage_identifier
   AND insurance_agreement_versioned_pms.productagreement_insuranceagreement_identifier = coverage_specification_pms.coveragespecification_product_code

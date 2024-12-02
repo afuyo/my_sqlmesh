@@ -11,4 +11,4 @@ raw.eir.tosca.v15.F229,F229,FZ,"[ZB,HC,AC,A6,AI,AH,ZP,A0,ZO,BB,BC,T1_1,T2]","[ZB
 raw.eir.tosca.v15.F230,F230,,,,2022-07-01,enr
 raw.eir.tosca.v15.F037,F037,,,,2022-07-01,enr
 raw.eir.tosca.v15.F038,F038,,,,2022-01-01,enr
-raw.forseti.PMS.SF_TS_PIF_43XX_DEKNING,PMS_SF_TS_PIF_43XX_DEKNING,,"[avtalenr,modulnr,stednr,produktnr,produktsekvens,objektnr,dekningsnr]",,2022-07-01,ehs
+raw.forseti.PMS.SF_TS_PIF_43XX_DEKNING,PMS_SF_TS_PIF_43XX_DEKNING,,"[avtalenr,modulnr,stednr,produktnr,produktsekvens,objektnr,dekningsnr]","[transaksjonsdato,avgangsaarsak]",2022-07-01,ehs
