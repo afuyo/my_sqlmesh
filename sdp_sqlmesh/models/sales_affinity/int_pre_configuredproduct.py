@@ -46,8 +46,10 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
         .from_("enr_productassociation")
         .join(
             "enr_productspecification",
-            on="enr_productassociation.productassociation_coveragespecification_associatedproductspecificationbaseid = enr_productspecification.productspecification_id",
+            on="enr_productassociation.productassociation_productspecification_includingproductspecificationbaseid = enr_productspecification.productspecification_id",
             join_type="LEFT",
         )
-        .where("enr_productassociation.productassociation_txmetasource = 'GWAFF'")
+        .where(
+            "enr_productassociation.productassociation_txmetasource = 'GWAFF' AND enr_productspecification.productspecification_txmetasource = 'GWAFF'"
+        )
     )

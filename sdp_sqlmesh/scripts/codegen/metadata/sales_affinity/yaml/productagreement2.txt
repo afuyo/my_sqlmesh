@@ -10,18 +10,12 @@ models:
             - from_field: enr_structuralcomponent.structuralcomponent_id
               exp: '='
               to_field: enr_coverage.coverage_structuralcomponent_includingagreementbaseid
-        - to: enr_premium
+        - to: int_premium_provspec_coverage
           type: left
           join_on:
             - from_field: enr_coverage.coverage_id
               exp: '='
-              to_field: enr_premium.premium_coverage_providingagreementbaseid
-        - to: enr_premiumprovisionspecification
-          type: left
-          join_on:
-            - from_field: enr_premium.premium_premiumprovisionspecification_isbasedonspecificationid
-              exp: '='
-              to_field: enr_premiumprovisionspecification.premiumprovisionspecification_id
+              to_field: int_premium_provspec_coverage.covprem_premium_coverage_providingagreementbaseid
       predicate:
         - operator: 'AND'
           conditions:
@@ -29,8 +23,5 @@ models:
               exp: '='
               value: "'GWAFF'"
             - field: enr_coverage.coverage_txmetasource
-              exp: '='
-              value: "'GWAFF'"
-            - field: enr_premium.premium_txmetasource
               exp: '='
               value: "'GWAFF'"

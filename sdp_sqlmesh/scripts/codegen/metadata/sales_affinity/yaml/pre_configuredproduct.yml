@@ -8,10 +8,15 @@ models:
         - to: enr_productspecification
           type: left
           join_on:
-            - from_field: enr_productassociation.productassociation_coveragespecification_associatedproductspecificationbaseid
+            - from_field: enr_productassociation.productassociation_productspecification_includingproductspecificationbaseid
               exp: '='
               to_field: enr_productspecification.productspecification_id
       predicate:
-        - field: enr_productassociation.productassociation_txmetasource
-          exp: '='
-          value: "'GWAFF'"
+        - operator: 'AND'
+          conditions:
+          - field: enr_productassociation.productassociation_txmetasource
+            exp: '='
+            value: "'GWAFF'"
+          - field: enr_productspecification.productspecification_txmetasource
+            exp: '='
+            value: "'GWAFF'"

@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'confproduct_');
 
 SELECT
-  @prefix_columns(w41.sales_affinity.int_configuredproduct, @prefix),
+  @prefix_columns(w41.sales_affinity.int_pre_configuredproduct, @prefix),
   meta_load_dts
 FROM w41.sales_affinity.int_pre_configuredproduct
