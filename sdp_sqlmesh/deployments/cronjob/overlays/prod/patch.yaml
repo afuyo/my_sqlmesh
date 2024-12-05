@@ -4,5 +4,5 @@ metadata:
   name: sqlmesh-cron
   namespace: ws-sdp-nordic-group
 spec:
-  schedule: 0 4 * * *
+  schedule: 0 22 * * *
   suspend: false
