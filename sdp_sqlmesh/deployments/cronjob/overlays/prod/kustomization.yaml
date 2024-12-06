@@ -8,6 +8,8 @@ configMapGenerator:
 - envs:
   - ../../../../../config/prod.env
   name: env-config
+  options:
+    disableNameSuffixHash: true
 
 patches:
 - path: patch.yaml
