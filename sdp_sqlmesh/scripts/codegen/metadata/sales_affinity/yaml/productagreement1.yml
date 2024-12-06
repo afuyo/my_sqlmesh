@@ -1,0 +1,34 @@
+version: 2
+models:
+  - name: int_insuranceagreement
+    meta:
+      hidden: false
+      joins:
+        - to: int_insuranceagreement_policyterm
+          type: left
+          join_on:
+            - from_field: int_insuranceagreement.insuranceagreement_id
+              exp: '='
+              to_field: int_insuranceagreement_policyterm.policyterm_insuranceagreement_insuranceagreement_includingagreementid
+        - to: int_premium_provspec_policyterm
+          type: left
+          join_on:
+            - from_field: int_insuranceagreement_policyterm.policyterm_insuranceagreement_id
+              exp: '='
+              to_field: int_premium_provspec_policyterm.policyterm_premium_insuranceagreement_providingagreementbaseid
+        - to: int_insuranceagreement_policyperiod
+          type: left
+          join_on:
+            - from_field: int_insuranceagreement_policyterm.policyterm_insuranceagreement_id
+              exp: '='
+              to_field: int_insuranceagreement_policyperiod.policyperiod_insuranceagreement_insuranceagreement_includingagreementid
+        - to: enr_insuranceagreementstatus
+          type: left
+          join_on:
+            - from_field: int_insuranceagreement_policyperiod.policyperiod_insuranceagreement_id
+              exp: '='
+              to_field: enr_insuranceagreementstatus.insuranceagreementstatus_insuranceagreement_owningagreementbaseid
+      predicate:
+        - field: int_insuranceagreement.insuranceagreement_typename
+          exp: '='
+          value: "'Non-versioned Agreement'"
