@@ -1,3 +1,4 @@
+
 models:
   - name: enr_coveragespecification
     meta:
@@ -12,21 +13,15 @@ models:
         - to: enr_productspecification
           type: left
           join_on:
-            - from_field: enr_productassociation.productassociation_coveragespecification_associatedproductspecificationbaseid
+            - from_field: enr_productassociation.productassociation_productspecification_includingproductspecificationbaseid
               exp: '='
               to_field: enr_productspecification.productspecification_id
-        - to: enr_productassociation_gwaff2
+        - to: int_configuredproduct
           type: left
           join_on:
             - from_field: enr_productspecification.productspecification_id
               exp: '='
-              to_field: enr_productassociation_gwaff2.productassociation_gwaff2id
-        - to: enr_productspecification_gwaff2
-          type: left
-          join_on:
-            - from_field: enr_productassociation_gwaff2.productassociation_gwaff2coveragespecification_associatedproductspecificationbaseid
-              exp: '='
-              to_field: enr_productspecification_gwaff2.productspecification_gwaff2id
+              to_field: int_configuredproduct.confproduct_productassociation_productspecification_associatedproductspecificationbaseid
         - to: enr_categorymembership
           type: inner
           join_on:
@@ -46,5 +41,8 @@ models:
               exp: '='
               value: "'GWAFF'"
             - field: enr_productassociation.productassociation_txmetasource
+              exp: '='
+              value: "'GWAFF'"
+            - field: enr_productspecification.productspecification_txmetasource
               exp: '='
               value: "'GWAFF'"

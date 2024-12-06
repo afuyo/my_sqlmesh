@@ -22,7 +22,7 @@ models:
             exp: '='
             to_field: enr_productassociation.productassociation_id
       - to: enr_attributedatavalue
-        type: inner
+        type: left
         join_on:
           - from_field: enr_productspecification.productspecification_id
             exp: '='
