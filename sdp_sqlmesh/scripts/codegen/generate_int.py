@@ -22,7 +22,6 @@ from typing import Union
 from sqlglot import exp
 from sqlmesh.core.model import model
 from sqlmesh.core.macros import MacroEvaluator
-from sqlmesh.core.model.kind import ModelKindName
 from metadatautils.modelmetadata import (
     get_select_columns,
     get_select_column_no_dts,
