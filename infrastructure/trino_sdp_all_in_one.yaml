@@ -13,10 +13,6 @@ spec:
       key: iceberg.properties
     name: raw
   - fromConfig:
-      name: trino-catalog-sdp-mal-w35
-      key: iceberg.properties
-    name: w35
-  - fromConfig:
       name: trino-catalog-sdp-mal
       key: iceberg.properties
     name: sdp
