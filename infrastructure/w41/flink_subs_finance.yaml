@@ -120,6 +120,43 @@ spec:
     - name: t360.Premium.GWAFF-2.edhgwaffconsumeritempremium.2441
     - name: t360.Premium.HAC-2.edhhacpaymentdue.2441
     - name: t360.Premium.MOTOR-2.edhmotorobjectcoverage.2441
+    - name: t360.PremiumProvisionSpecification.CONTEMI-1.edhcontemiclinsurancepolicy.2441-value
+    - name: t360.PremiumProvisionSpecification.CONTEMI-1.edhcontemicltranshist.2441-value      
+    - name: t360.PremiumProvisionSpecification.CONTEMI-1.edhcontemiplinsurancepolicy.2441-value
+    - name: t360.PremiumProvisionSpecification.CONTEMI-1.edhcontemipltranshist.2441-value      
+    - name: t360.PremiumProvisionSpecification.GRUS-1.edhgruspayment.2441-value
+    - name: t360.PremiumProvisionSpecification.GRUS-1.edhgruspaymentdue.2441-value
+    - name: t360.PremiumProvisionSpecification.GRUS-1.edhgrussubjectofrisk.2441-value
+    - name: t360.PremiumProvisionSpecification.GWAFF-1.edhgwaffagreement.2441-value
+    - name: t360.PremiumProvisionSpecification.GWAFF-1.edhgwaffcgtransaction.2441-value        
+    - name: t360.PremiumProvisionSpecification.GWAFF-1.edhgwaffconsumeritempremium.2441-value  
+    - name: t360.PremiumProvisionSpecification.GWAFF-1.edhgwaffeceventpremium.2441-value       
+    - name: t360.PremiumProvisionSpecification.GWAFF-1.edhgwaffectransaction.2441-value        
+    - name: t360.PremiumProvisionSpecification.HAC-1.edhhacpremium.2441-value
+    - name: t360.PremiumProvisionSpecification.MOTOR-1.edhmotorcoverage.2441-value
+    - name: t360.PremiumProvisionSpecification.MOTOR-1.edhmotorobjectpremium.2441-value        
+    - name: t360.PremiumProvisionSpecification.MOTOR-1.edhmotorpremium.2441-value
+    - name: t360.PremiumProvisionSpecification.PMS-1.edhpmsdekning.2441-value
+    - name: t360.PremiumProvisionSpecification.PROSIT-1.edhprosittariffcelll.2441-value        
+    - name: t360.PremiumProvisionSpecification.SOL-1.edhsolpremium.2441-value
+    - name: t360.PremiumProvisionSpecification.TIACODAN-1.edhtiacodanagreement.2441-value
+    - name: t360.PremiumProvisionSpecification.TIACODAN-1.edhtiacodancoverage.2441-value
+    - name: t360.PremiumProvisionSpecification.TOSCA-1.edhtoscapolice.2441-value
+    - name: t360.PremiumProvisionSpecification.TOSCA-1.edhtoscapolicepremium.2441-value
+    - name: t360.PremiumProvisionSpecification.TOSCA-1.edhtoscaprepolicepremium.2441-value
+    - name: t360.PremiumProvisionSpecification.TRYG360-1.edhgrusrepayment.2441-value
+    - name: t360.PremiumProvisionSpecification.TRYG360-1.edhpmspremietrans.2441-value
+    - name: t360.PremiumProvisionSpecification.TRYG360-1.edhtiacodanpremiumstatistics.2441-value
+    - name: t360.PremiumProvisionSpecification.TRYG360-1.edhwinsurecompremiumstats.2441-value
+    - name: t360.PremiumProvisionSpecification.TRYG360-1.edhwsaffpremiumstatistics.2441-value
+    - name: t360.PremiumProvisionSpecification.TRYG360-1.edhwsprvpremiumstatistics.2441-value
+    - name: t360.PremiumProvisionSpecification.WINSUREAFFINITY-1.edhwsaffcoverage.2441-value
+    - name: t360.PremiumProvisionSpecification.WINSUREAFFINITY-1.edhwsaffhistcoverage.2441-value
+    - name: t360.PremiumProvisionSpecification.WINSUREAFFINITY-1.edhwsaffhistinsuredobject.2441-value
+    - name: t360.PremiumProvisionSpecification.WINSUREAFFINITY-1.edhwsaffinsuredobject.2441-value
+    - name: t360.PremiumProvisionSpecification.WINSURECOM-1.edhwinsurecomcoverage.2441-value
+    - name: t360.PremiumProvisionSpecification.WINSURECOM-1.edhwinsurecomhistcoverage.2441-value
+    - name: t360.PremiumProvisionSpecification.WINSUREPRV-1.edhwsprvobjectgroup.2441-value    
     - name: t360.Reserve.GWAFF-1.edhgwaffcctransactionlineitem.2441
     - name: t360.Reserve.GWDK-1.edhgwdkcloudcctransactionlineitem.2441
     - name: t360.Reserve.WINSURECOM-1.edhwinsurecomreserve.2441
