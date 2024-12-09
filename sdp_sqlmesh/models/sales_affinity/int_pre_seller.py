@@ -10,7 +10,7 @@ from metadatautils.modelmetadata import (
 )
 
 
-@model(name="sales_affinity.int_seller", is_sql=True, kind="FULL")
+@model(name="sales_affinity.int_pre_seller", is_sql=True, kind="FULL")
 
 # Not supported in 3.9
 # def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
@@ -114,6 +114,6 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
             join_type="LEFT",
         )
         .where(
-            "enr_partyroleinagreement.partyroleinagreement_txmetasource = 'GWAFF' AND enr_partyroleinagreement.partyroleinagreement_partyRoleInAgreementKind IN ('Seller', 'Agreement Producer', 'Agreement Servicer')"
+            "enr_partyroleinagreement.partyroleinagreement_txmetasource = 'GWAFF' AND enr_partyroleinagreement.partyroleinagreement_partyRoleInAgreementKind = 'Seller'"
         )
     )

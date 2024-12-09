@@ -1,0 +1,28 @@
+version: 2
+models:
+  - name: enr_partyroleinagreement
+    meta:
+      hidden: false
+      joins:
+        - to: enr_party
+          type: inner
+          join_on:
+            - from_field: enr_partyroleinagreement.partyroleinagreement_party_playingpartyid
+              exp: '='
+              to_field: enr_party.party_id
+        - to: enr_partyname
+          type: inner
+          join_on:
+            - from_field: enr_party.party_id
+              exp: '='
+              to_field: enr_partyname.partyname_id
+
+      predicate:
+        - operator: 'AND'
+          conditions:
+            - field: enr_partyroleinagreement.partyroleinagreement_txmetasource
+              exp: '='
+              value: "'GWAFF'"
+            - field: enr_partyroleinagreement.partyroleinagreement_partyRoleInAgreementKind
+              exp: '='
+              value: 'Agreement Servicer'
