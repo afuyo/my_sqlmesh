@@ -41,8 +41,5 @@ models:
               exp: '='
               value: "'GWAFF'"
             - field: enr_partyroleinagreement.partyroleinagreement_partyRoleInAgreementKind
-              exp: 'IN'
-              value:
-               - 'Seller'
-               - 'Agreement Producer'
-               - 'Agreement Servicer'
+              exp: '='
+              value: 'Seller'
