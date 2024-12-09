@@ -21,6 +21,9 @@ spec:
   tablesNamedByTopics: false
   topics:
     avro:
+    
+    #below topics are now included in agreement and finance flink
+
     - name: t360.InsuranceAgreementStatus.CONTEMI-1.edhcontemiclinsurancepolicy.2441-value    
     - name: t360.InsuranceAgreementStatus.CONTEMI-1.edhcontemiplinsurancepolicy.2441-value
     - name: t360.InsuranceAgreementStatus.GRUS-1.edhgrusagreement.2441-value        

@@ -170,6 +170,27 @@ spec:
     - name: t360._MN_194142844.TOSCA-1.edhtoscapolicevariant.2441
     - name: t360._MN_194142844.WINSUREAFFINITY-1.edhwsaffinsuredobject.2441
     - name: t360._MN_194142844.MOTOR-1.edhmotorinsuranceagreement.2441
+    - name: t360.InsuranceAgreementStatus.CONTEMI-1.edhcontemiclinsurancepolicy.2441-value    
+    - name: t360.InsuranceAgreementStatus.CONTEMI-1.edhcontemiplinsurancepolicy.2441-value
+    - name: t360.InsuranceAgreementStatus.GRUS-1.edhgrusagreement.2441-value        
+    - name: t360.InsuranceAgreementStatus.GWAFF-1.edhgwaffagreement.2441-value      
+    - name: t360.InsuranceAgreementStatus.GWDK-1.edhgwdkcloudpolicy.2441-value      
+    - name: t360.InsuranceAgreementStatus.HAC-1.edhhacinsuranceagreement.2441-value 
+    - name: t360.InsuranceAgreementStatus.MOTOR-1.edhmotorinsuranceagreement.2441-value
+    - name: t360.InsuranceAgreementStatus.PMS-1.edhpmsagreement.2441-value
+    - name: t360.InsuranceAgreementStatus.PMS-1.edhpmsproductagreement.2441-value   
+    - name: t360.InsuranceAgreementStatus.SICS-1.edhsicsinsuranceagreement.2441-value
+    - name: t360.InsuranceAgreementStatus.SN-1.edhsnagreement.2441-value
+    - name: t360.InsuranceAgreementStatus.TIACODAN-1.edhtiacodanagreement.2441-value
+    - name: t360.InsuranceAgreementStatus.TOSCA-1.edhtoscapolice.2441-value
+    - name: t360.InsuranceAgreementStatus.TOSCA-1.edhtoscapolicevariant.2441-value  
+    - name: t360.InsuranceAgreementStatus.TOSCA-1.edhtoscaprepolice.2441-value      
+    - name: t360.InsuranceAgreementStatus.WINSUREAFFINITY-1.edhwsaffhistinsuredobject.2441-value
+    - name: t360.InsuranceAgreementStatus.WINSUREAFFINITY-1.edhwsaffinsuredobject.2441-value
+    - name: t360.InsuranceAgreementStatus.WINSURECOM-1.edhwinsurecomhistinscontract.2441-value
+    - name: t360.InsuranceAgreementStatus.WINSURECOM-1.edhwinsurecominsurancecontract.2441-value
+    - name: t360.InsuranceAgreementStatus.WINSUREPRV-1.edhwsprvhistinsuredobject.2441-value
+    - name: t360.InsuranceAgreementStatus.WINSUREPRV-1.edhwsprvinsuredobject.2441-value    
     - name: t360.InsuredObject.PMS-1.edhpmsobjectbaat.2441
     - name: t360.InsuredObject.TOSCA-1.edhtoscaobject.2441
     - name: t360.InsuredObject.SN-1.edhsnobjectmotor.2441
