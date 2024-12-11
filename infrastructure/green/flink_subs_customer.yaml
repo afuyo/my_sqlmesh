@@ -1,0 +1,58 @@
+apiVersion: bi-factory.tryg.com/v2
+kind: Flink
+metadata:
+  name: sdp-mal-green-subs-customer
+  namespace: ws-sdp-nordic-group
+spec:
+  config:
+    jobMemory: 5Gi
+    maxReplicas: 5
+    minReplicas: 1
+    parallelism: 2
+    stateFolderPath: flink-subs-customer
+    taskMemory: 25Gi
+  fromS3:
+    credentials:
+      name: bf-database.sdp
+    metaStoreURL: thrift://bc-hive-meta-sdp-mal-green:9083
+    s3URL: http://bc-minio-sdp-mal-green:9000
+  kafkaCredentials:
+    name: subscription-strimzi
+  tablesNamedByTopics: false
+  topics:
+    avro:
+  
+    - name: t360.Customer.MDB-1.edhmdbcustomer.2441
+    - name: t360.Customer.WINSUREAFFINITY-1.edhwsaffcustomer.2441
+    - name: t360.Customer.CONTEMI-1.edhcontemiclcustomers.2441
+    - name: t360.Customer.TIACODAN-1.edhtiacodancustomer.2441
+    - name: t360.Customer.WINSUREPRV-1.edhwsprvcustomer.2441
+    - name: t360.Customer.FKS-1.edhfksdigitalcustomers.2441
+    - name: t360.Customer.WINSURECOM-1.edhwinsurecomclient.2441
+    - name: t360.Customer.KN-1.edhknpartyperson.2441
+    - name: t360.Customer.GWAFF-1.edhgwaffpcaccount.2441
+    - name: t360.Customer.CONTEMI-1.edhcontemiplcustomers.2441
+    - name: t360.Customer.BJ-1.edhbetjenersystemansvar.2441
+    - name: t360.Customer.KN-1.edhkncompany.2441
+    - name: t360.CustomerRelationship.CONTEMI-1.edhcontemiplcustomers.2441
+    - name: t360.CustomerRelationship.KN-1.edhkncompany.2441
+    - name: t360.CustomerRelationship.BJ-1.edhbetjenersystemansvar.2441
+    - name: t360.CustomerRelationship.CONTEMI-1.edhcontemiclcustomers.2441
+    - name: t360.CustomerRelationship.PMS-1.edhpmsproductagreement.2441
+    - name: t360.CustomerRelationship.MDB-1.edhmdbperson.2441
+    - name: t360.CustomerRelationship.WINSUREPRV-1.edhwsprvcustomer.2441
+    - name: t360.CustomerRelationship.WINSURECOM-1.edhwinsurecomclient.2441
+    - name: t360.CustomerRelationship.GWAFF-1.edhgwaffpcaccount.2441
+    - name: t360.CustomerRelationship.TIACODAN-1.edhtiacodancustomer.2441
+    - name: t360.CustomerRelationship.KN-1.edhknpartyperson.2441
+    - name: t360.CustomerRelationship.WINSUREAFFINITY-1.edhwsaffcustomer.2441
+    - name: t360.CustomerRelationship.MDB-1.edhmdbcustomer.2441
+    - name: t360.TxCustomerIdentifier.GWAFF-1.edhgwaffpcaccount.2441
+    - name: t360.FreeTextAnswer.QUALTRICS-4.edhqualtricssms.2441
+    - name: t360.TxSurveyQuestion.QUALTRICS-1.edhqualtricssms.2441
+    - name: t360.TxSurvey.QUALTRICS-2.edhqualtricssmssurvey.2441
+    - name: t360.PredefinedAnswer.QUALTRICS-1.edhqualtricssmssurvey.2441
+    - name: t360.PredefinedAnswer.FKS-1.edhfksdigitalcustomers.2441
+    - name: t360.QuestionTemplate.QUALTRICS-1.edhqualtricsmetadata.2441
+    - name: t360.QuestionTemplate.FKS-1.edhfksdigitalcustomers.2441
+    - name: t360.QuestionTemplate.TIACODAN-1.edhtiacodanclaquestions.2441

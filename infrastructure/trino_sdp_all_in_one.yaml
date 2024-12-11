@@ -21,6 +21,10 @@ spec:
       key: iceberg.properties
     name: w41
   - fromConfig:
+      name: trino-catalog-sdp-mal-green
+      key: iceberg.properties
+    name: green
+  - fromConfig:
       name: oracle-cm
       key: oracle.properties
     name: oracle
