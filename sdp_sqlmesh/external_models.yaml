@@ -1,3 +1,19 @@
+- name: '"oracle"."tv_dm_bus"."sdp_cov_munin_brc_tv_lob"'
+  columns:
+    cov_bk: VARCHAR(100)
+    cov_version_bk: VARCHAR(100)
+    dwh_src: VARCHAR(100)
+    munin_brc_bk: VARCHAR(100)
+    munin_branch_name: VARCHAR(100)
+    pc_branch: VARCHAR(100)
+    pc_branch_name: VARCHAR(100)
+    sii_lob: VARCHAR(100)
+    sii_lob_name: VARCHAR(100)
+    th_branch: VARCHAR(100)
+    th_branch_name: VARCHAR(100)
+    tv_lob_bk: VARCHAR(100)
+    tv_lob_name: VARCHAR(100)
+    dwh_startdate: TIMESTAMP(0)
 - name: '"oracle"."tv_dm_bus"."sdp_prod_agr_bu"'
   columns:
     hub_prod_agr_id: DECIMAL(38, 0)
@@ -94,7 +110,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"raw"."dbo"."raw_forseti_pms_sf_ts_pif_43xx_dekning"'
+- name: '"raw"."dbo"."raw_forseti_pms_sf_ts_pif_43gx_avtale"'
   columns:
     data: VARCHAR
     beforedata: VARCHAR
@@ -104,7 +120,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"raw"."dbo"."raw_forseti_pms_sf_ts_pif_43gx_avtale"'
+- name: '"raw"."dbo"."raw_forseti_pms_sf_ts_pif_43xx_dekning"'
   columns:
     data: VARCHAR
     beforedata: VARCHAR
@@ -2746,6 +2762,61 @@
     structuralcomponent_providingagreementbaseid: VARCHAR
     txagreementidentifier_referencedassignedidentifierid: VARCHAR
     txfreetext_referencingcommunicationcontentid: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"w41"."dbo"."premiumprovisionspecification"'
+  columns:
+    id: VARCHAR
+    basicdatacompletecode: VARCHAR
+    broadlineofbusinesscode: VARCHAR
+    claimbasiscode: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    currencycode: VARCHAR
+    description: VARCHAR
+    exposurebase: VARCHAR
+    filedformnumber: VARCHAR
+    financialprovisionspecificationkind: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    internalname: VARCHAR
+    kindofelementname: VARCHAR
+    lineofbusinesscode: VARCHAR
+    marketableindicator: BOOLEAN
+    marketableperiodend: VARCHAR
+    marketableperiodendlocal: TIMESTAMP(6)
+    marketableperiodstart: VARCHAR
+    marketableperiodstartlocal: TIMESTAMP(6)
+    marketingname: VARCHAR
+    name: VARCHAR
+    productcode: VARCHAR
+    productcomponentspecificationkind: VARCHAR
+    productspecificationbasekind: VARCHAR
+    productspecificationkind: VARCHAR
+    shortname: VARCHAR
+    specificationkey: VARCHAR
+    specificationkind: VARCHAR
+    txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
+    txprimarykey: VARCHAR
+    txtypecode: VARCHAR
+    typecode: VARCHAR
+    typename: VARCHAR
+    version: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
