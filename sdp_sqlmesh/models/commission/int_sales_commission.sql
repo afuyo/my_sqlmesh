@@ -27,8 +27,12 @@ SELECT
   premium_txmetasourceeventtime,
   premium_txreasonforchange,
   premium_txtypecode,
-  transaksjonsdato,
-  avgangsaarsak,
+  coverage_transaksjonsdato,
+  coverage_avgangsaarsak,
+  product_agentnr1,
+  product_agentnr2,
+  product_tilgangskode,
+  product_avgangsaarsak,
   'COVERAGE CREATED' AS activity
 FROM commission.int_sales_commission_obt
 WHERE
