@@ -97,8 +97,12 @@ SELECT
   premium_txn.premium_txmetasourceeventtime,
   premium_txn.premium_txreasonforchange,
   premium_txn.premium_txtypecode,
-  ehs_PMS_SF_TS_PIF_43XX_DEKNING_type1.transaksjonsdato,
-  ehs_PMS_SF_TS_PIF_43XX_DEKNING_type1.avgangsaarsak
+  ehs_PMS_SF_TS_PIF_43XX_DEKNING_type1.transaksjonsdato AS coverage_transaksjonsdato,
+  ehs_PMS_SF_TS_PIF_43XX_DEKNING_type1.avgangsaarsak AS coverage_avgangsaarsak,
+  ehs_PMS_SF_TS_PIF_43RX_PRODUKT_type1.agentnr1 AS product_agentnr1,
+  ehs_PMS_SF_TS_PIF_43RX_PRODUKT_type1.agentnr2 AS product_agentnr2,
+  ehs_PMS_SF_TS_PIF_43RX_PRODUKT_type1.tilgangskode AS product_tilgangskode,
+  ehs_PMS_SF_TS_PIF_43RX_PRODUKT_type1.avgangsaarsak AS product_avgangsaarsak
 FROM commission.int_insuranceagreement_versioned_pms AS insurance_agreement_versioned_pms
 LEFT JOIN product_specification_pms
   ON insurance_agreement_versioned_pms.productagreement_insuranceagreement_identifier = product_specification_pms.productspecification_productcode
@@ -110,6 +114,8 @@ LEFT JOIN coverage_pms
   ON coverage_pms.coverage_structuralcomponent_includingagreementbaseid = structural_component_object.structuralcomponent_id
 LEFT JOIN agreement.ehs_PMS_SF_TS_PIF_43XX_DEKNING_type1 AS ehs_PMS_SF_TS_PIF_43XX_DEKNING_type1
   ON ehs_PMS_SF_TS_PIF_43XX_DEKNING_type1.id = coverage_pms.coverage_id
+LEFT JOIN agreement.ehs_PMS_SF_TS_PIF_43RX_PRODUKT_type1 AS ehs_PMS_SF_TS_PIF_43RX_PRODUKT_type1
+  ON ehs_PMS_SF_TS_PIF_43RX_PRODUKT_type1.id = insurance_agreement_versioned_pms.productagreement_insuranceagreement_id
 LEFT JOIN coverage_specification_pms
   ON coverage_specification_pms.coveragespecification_identifier = coverage_pms.coverage_identifier
   AND insurance_agreement_versioned_pms.productagreement_insuranceagreement_identifier = coverage_specification_pms.coveragespecification_product_code
