@@ -126,6 +126,10 @@ build_and_push_sdp_image:
   stage: build
   rules:
     - if: $CI_COMMIT_BRANCH  == "master"
+      changes:
+        - sdp_sqlmesh/**/*
+      when: never
+    - when: always
   environment:
     name: dev
   script:
