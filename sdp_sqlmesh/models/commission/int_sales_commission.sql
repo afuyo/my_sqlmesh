@@ -1,5 +1,5 @@
 MODEL (
-  name tbd.int_sales_commission,
+  name commission.int_sales_commission,
   kind FULL
 );
 
@@ -30,6 +30,6 @@ SELECT
   transaksjonsdato,
   avgangsaarsak,
   'COVERAGE CREATED' AS activity
-FROM tbd.int_sales_commission_obt
+FROM commission.int_sales_commission_obt
 WHERE
   premium_txtypecode = '10' AND product_code <> '599'

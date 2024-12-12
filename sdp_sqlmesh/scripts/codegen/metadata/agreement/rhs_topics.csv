@@ -12,4 +12,9 @@ raw.eir.tosca.v15.F230,F230,,,,2022-07-01,enr
 raw.eir.tosca.v15.F037,F037,,,,2022-07-01,enr
 raw.eir.tosca.v15.F038,F038,,,,2022-07-01,enr
 raw.forseti.PMS.SF_TS_PIF_43XX_DEKNING,PMS_SF_TS_PIF_43XX_DEKNING,,"[avtalenr,modulnr,stednr,produktnr,produktsekvens,objektnr,dekningsnr]","[transaksjonsdato,avgangsaarsak]",2022-07-01,ehs
-raw.forseti.PMS.SF_TS_PIF_43GX_AVTALE,PMS_SF_TS_PIF_43GX_AVTALE,,"[avtalenr,modulnr]","[avgangsaarsak, forening]",2022-07-01,ehs
+raw.forseti.PMS.SF_TS_PIF_43GX_AVTALE,PMS_SF_TS_PIF_43GX_AVTALE,,"[avtalenr,modulnr]","[avgangsaarsak,forening]",2022-07-01,ehs
+raw.forseti.PMS.SF_TS_PIF_02_AVTALE,PMS_SF_TS_PIF_02_AVTALE,,"[avtalenr,modulnr]","[avgangs_aarsak]",2022-07-01,ehs
+raw.forseti.PMS.SF_TS_PIF_43RX_PRODUKT,PMS_SF_TS_PIF_43RX_PRODUKT,,"[avtalenr,modulnr,stednr,produktnr,produktsekvens]","[agentnr1,agentnr2,tilgangskode,avgangsaarsak]",2022-07-01,ehs
+raw.forseti.PMS.SF_TS_PIF_43UX_OBJEKT_TRANSPOR,PMS_SF_TS_PIF_43UX_OBJEKT_TRANSPOR,,"[avtalenr,modulnr,stednr,produktnr,produktsekvens,objektnr]","[kjennemerke,avgangsaarsak]",2022-07-01,ehs
+raw.forseti.PMS.SF_TS_PIF_43UX_OBJEKT_AUTO,PMS_SF_TS_PIF_43UX_OBJEKT_AUTO,,"[avtalenr,modulnr,stednr,produktnr,produktsekvens,objektnr]","[registrerings_nr,avgangsaarsak]",2022-07-01,ehs
+raw.forseti.PMS.SF_TS_PIF_43UX_OBJEKT_BAAT,PMS_SF_TS_PIF_43UX_OBJEKT_BAAT,,"[avtalenr,modulnr,stednr,produktnr,produktsekvens,objektnr]","[reg_nr,avgangsaarsak]",2022-07-01,ehs
