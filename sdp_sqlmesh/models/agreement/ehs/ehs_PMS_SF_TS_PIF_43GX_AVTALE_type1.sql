@@ -15,6 +15,7 @@ MODEL (
 
 SELECT
   *,
+  CONCAT('PMS.AVTALENR|MODULNR:', AVTALENR, '|', MODULNR) AS id,
   FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) AS meta_load_dts
 FROM agreement.rhs_PMS_SF_TS_PIF_43GX_AVTALE AS dedup_sub
 WHERE
@@ -22,6 +23,16 @@ WHERE
   AND dedup_sub.dwh_fra = (
     SELECT
       MAX(dwh_fra) AS dwh_fra
+    FROM agreement.rhs_PMS_SF_TS_PIF_43GX_AVTALE AS dedup_at
+    WHERE
+      FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
+      AND @generate_dedup_where_clause(@column_)
+    GROUP BY
+      @EACH(@column_, x -> x)
+  )
+  AND dedup_sub.kafka_offset = (
+    SELECT
+      MAX(kafka_offset) AS kafka_offset
     FROM agreement.rhs_PMS_SF_TS_PIF_43GX_AVTALE AS dedup_at
     WHERE
       FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt

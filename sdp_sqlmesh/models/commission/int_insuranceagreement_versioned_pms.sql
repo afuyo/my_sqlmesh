@@ -1,5 +1,5 @@
 MODEL (
-  name tbd.int_insuranceagreement_versioned_pms,
+  name commission.int_insuranceagreement_versioned_pms,
   kind FULL
 );
 
