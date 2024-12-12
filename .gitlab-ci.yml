@@ -72,7 +72,7 @@ functional_test:
   image: $SQLMESH_IMAGE
   stage: test
   rules:
-    - if: $CI_COMMIT_BRANCH == "master" || $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
       changes:
         - sdp_sqlmesh/**/*
   environment:
@@ -98,7 +98,7 @@ diff_with_prod:
   image: $SQLMESH_IMAGE
   stage: deploy
   rules:
-    - if: $CI_COMMIT_BRANCH == "master" || $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
       changes:
         - sdp_sqlmesh/**/*
   environment:
@@ -107,7 +107,6 @@ diff_with_prod:
     - make diff
 
 apply_to_prod:
-  needs: [diff_with_prod]
   extends: .tags
   image: $SQLMESH_IMAGE
   stage: deploy
