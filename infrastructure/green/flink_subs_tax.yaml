@@ -21,7 +21,7 @@ spec:
   tablesNamedByTopics: false
   topics:
     avro:
-    
+
     - name: t360.SalesActivity.GWAFF-1.edhgwaffinsuredobjectconsumeritem.2441
     - name: t360.SalesActivity.WINSUREAFFINITY-1.edhwsaffinsuredobject.2441
     - name: t360.SalesActivity.GWAFF-1.edhgwaffinsuredobjectecevent.2441

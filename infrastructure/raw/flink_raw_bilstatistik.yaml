@@ -11,7 +11,7 @@ spec:
     parallelism: 2
     stateFolderPath: flink-raw-bilstatistik
     taskMemory: 25Gi
-  fromS3: # this determines which minio / hive-metastore you connect to 
+  fromS3: # this determines which minio / hive-metastore you connect to
     credentials:
       name: bf-database.sdp
     metaStoreURL: thrift://bc-hive-meta-sdp-mal-raw:9083
@@ -24,4 +24,4 @@ spec:
     function: CoerceUnsupportedFields
   topics:
     avro:
-    - name: raw.perun.ui-bilstatistik-deduplicated-prod    
+    - name: raw.perun.ui-bilstatistik-deduplicated-prod

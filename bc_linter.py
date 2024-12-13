@@ -7,7 +7,7 @@ import yaml
 Simple error checker for BIComponent yaml files. Keep in mind this might not give you an exhaustive list of problems,
 but should at least catch the most common ones.
 
-Usage: 
+Usage:
 Install PyYaml if you don't have it:
 pip install --proxy tcsproxy:8080 --trusted-host pypi.org --trusted-host pypi.python.org --trusted-host files.pythonhosted.org --default-timeout=1000 pyyaml
 

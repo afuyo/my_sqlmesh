@@ -6,7 +6,7 @@ spec:
   mode: versioned
   gql: '
 {
-  TxLocationOfLoss 
+  TxLocationOfLoss
   {
     id
     description

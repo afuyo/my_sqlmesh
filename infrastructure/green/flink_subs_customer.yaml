@@ -21,7 +21,7 @@ spec:
   tablesNamedByTopics: false
   topics:
     avro:
-  
+
     - name: t360.Customer.MDB-1.edhmdbcustomer.2441
     - name: t360.Customer.WINSUREAFFINITY-1.edhwsaffcustomer.2441
     - name: t360.Customer.CONTEMI-1.edhcontemiclcustomers.2441

@@ -16,7 +16,7 @@ spec:
       saslMechanismSecret:
         name: subscription-strimzi
         key: sasl_mechanism
-      usernameSecret: 
+      usernameSecret:
         name: subscription-strimzi
         key: sasl_username
       passwordSecret:

@@ -8,7 +8,7 @@ spec:
     credentials:
       name: bf-database.sdp
   catalogs:
-  - fromS3: 
+  - fromS3:
       credentials:
         name: bf-database.sdp
       metaStoreURL: thrift://bc-hive-meta-sdp-mal:9083

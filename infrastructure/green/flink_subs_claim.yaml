@@ -21,7 +21,7 @@ spec:
   tablesNamedByTopics: false
   topics:
     avro:
-  
+
     - name: t360.ActivityDependency.HBCOMM-1.edhhbcommcalls.2441
     - name: t360.ActivityDependency.TN-1.edhtnservicerequest.2441
     - name: t360.ActivityDependency.AUTOTAKS-1.edhautotaksreport.2441

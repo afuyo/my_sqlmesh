@@ -21,7 +21,7 @@ spec:
   tablesNamedByTopics: false
   topics:
     avro:
-  
+
     - name: t360.Building.PMS-1.edhpmsobjectfiskeopp.2441
     - name: t360.Building.GEOMATIC-1.edhgeomaticbuilding.2441
     - name: t360.Building.PMS-1.edhpmsobjectlandbruk.2441

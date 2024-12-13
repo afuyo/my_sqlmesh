@@ -11,7 +11,7 @@ spec:
     parallelism: 2
     stateFolderPath: flink-raw-fks
     taskMemory: 25Gi
-  fromS3: # this determines which minio / hive-metastore you connect to 
+  fromS3: # this determines which minio / hive-metastore you connect to
     credentials:
       name: bf-database.sdp
     metaStoreURL: thrift://bc-hive-meta-sdp-mal-raw:9083
@@ -37,4 +37,3 @@ spec:
     - name: raw.sun.DB2N.TNKU085
     - name: raw.sun.DB2N.TNBJ001
     - name: raw.sun.DB2N.TNBJ002
-    

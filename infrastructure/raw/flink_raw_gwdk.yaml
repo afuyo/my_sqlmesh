@@ -11,7 +11,7 @@ spec:
     parallelism: 2
     stateFolderPath: flink-raw-gwdk
     taskMemory: 25Gi
-  fromS3: # this determines which minio / hive-metastore you connect to 
+  fromS3: # this determines which minio / hive-metastore you connect to
     credentials:
       name: bf-database.sdp
     metaStoreURL: thrift://bc-hive-meta-sdp-mal-raw:9083
@@ -23,7 +23,7 @@ spec:
   - name: coerce
     function: CoerceUnsupportedFields
   topics:
-    avro: 
+    avro:
     # GWDK raw
     - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-uat-cc-cc_deductible
     - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-uat-cc-cctl_deductiblestatus

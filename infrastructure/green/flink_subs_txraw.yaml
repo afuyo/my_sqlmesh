@@ -22,7 +22,7 @@ spec:
   topics:
     fromSubscription: []
     avro:
-    
+
     - name: t360.TxRaw.TOSCA-4.edhtoscaobjtoraw.2441
     - name: t360.TxRaw.CTZOOM-4.edhctzoomcvr.2441
     - name: t360.TxRaw.TOSCA-4.edhtoscapolicehistoryapptotxraw.2441
