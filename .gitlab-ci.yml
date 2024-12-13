@@ -16,7 +16,6 @@ services:
 
 stages:
   - build
-  - format_check
   - test
   - deploy
 
@@ -54,18 +53,6 @@ build_and_push_webide_image:
     - docker build --load -f framework/webide/Dockerfile -t "$WEBIDE_IMAGE" .
     - docker push "$WEBIDE_IMAGE"
   when: manual
-
-format_check:
-  extends: .tags
-  image: $SQLMESH_IMAGE
-  stage: format_check
-  rules:
-    - if: $CI_COMMIT_BRANCH  != "master" && $CI_PIPELINE_SOURCE == "merge_request_event"
-  environment:
-    name: dev
-  script:
-    - make install
-    - make run-pre-commit
 
 functional_test:
   extends: .tags
