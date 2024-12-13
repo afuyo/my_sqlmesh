@@ -1692,20 +1692,20 @@ files = [
 
 [[package]]
 name = "sqlglot"
-version = "25.28.0"
+version = "25.29.0"
 description = "An easily customizable SQL parser and transpiler"
 optional = false
 python-versions = ">=3.7"
 files = [
-    {file = "sqlglot-25.28.0-py3-none-any.whl", hash = "sha256:01a6b76dd916c2ce39a5f808559e337600ea261873d25be0dc7f99da3d24860d"},
-    {file = "sqlglot-25.28.0.tar.gz", hash = "sha256:1bfcadada28bcab873382b271ed30138597cbf8893d90cc259563f9498bd1b49"},
+    {file = "sqlglot-25.29.0-py3-none-any.whl", hash = "sha256:ab79c50439d77860eb49a0e5d7e0d0b8d19024796f21dec3fd607a3d969c013b"},
+    {file = "sqlglot-25.29.0.tar.gz", hash = "sha256:fcb4e2f5cb9a17ca3f003f6c165afcbe0001c0a57d477252727fef56b8f8b352"},
 ]
 
 [package.dependencies]
 sqlglotrs = {version = "0.2.13", optional = true, markers = "extra == \"rs\""}
 
 [package.extras]
-dev = ["duckdb (>=0.6)", "maturin (>=1.4,<2.0)", "mypy", "pandas", "pandas-stubs", "pdoc", "pre-commit", "python-dateutil", "pytz", "ruff (==0.4.3)", "types-python-dateutil", "types-pytz", "typing-extensions"]
+dev = ["duckdb (>=0.6)", "maturin (>=1.4,<2.0)", "mypy", "pandas", "pandas-stubs", "pdoc", "pre-commit", "python-dateutil", "pytz", "ruff (==0.7.2)", "types-python-dateutil", "types-pytz", "typing-extensions"]
 rs = ["sqlglotrs (==0.2.13)"]
 
 [[package]]
@@ -1780,13 +1780,13 @@ files = [
 
 [[package]]
 name = "sqlmesh"
-version = "0.130.2"
+version = "0.131.0"
 description = ""
 optional = false
 python-versions = "*"
 files = [
-    {file = "sqlmesh-0.130.2-py3-none-any.whl", hash = "sha256:5702278bdd469d87f87466881250fb1ea9fa8999d2f1a88751f0058a068ab2cd"},
-    {file = "sqlmesh-0.130.2.tar.gz", hash = "sha256:56727548a308abf645e8472bce225c74bb3249ad0d78fa97a8f74b2a7c5d82db"},
+    {file = "sqlmesh-0.131.0-py3-none-any.whl", hash = "sha256:0a985f746859407c5da61ebd037ae7c64e2db9fec7eba455e8cdd5ec16b64850"},
+    {file = "sqlmesh-0.131.0.tar.gz", hash = "sha256:ee18f20ea095ee9b13c3e9a829729491afacb0ad346c7e860fb6e55ea74b8963"},
 ]
 
 [package.dependencies]
@@ -1807,7 +1807,7 @@ pydantic = "*"
 requests = "*"
 rich = {version = "*", extras = ["jupyter"]}
 "ruamel.yaml" = "*"
-sqlglot = {version = ">=25.28.0,<25.29.0", extras = ["rs"]}
+sqlglot = {version = ">=25.29.0,<25.30.0", extras = ["rs"]}
 sse-starlette = {version = ">=0.2.2", optional = true, markers = "extra == \"web\""}
 tenacity = "*"
 trino = {version = "*", optional = true, markers = "extra == \"trino\""}
@@ -1821,7 +1821,7 @@ cicdtest = ["dbt-athena-community", "dbt-databricks", "dbt-redshift", "dbt-sqlse
 clickhouse = ["clickhouse-connect"]
 databricks = ["databricks-sql-connector"]
 dbt = ["dbt-core (<2)"]
-dev = ["Faker", "PyAthena[pandas]", "PyGithub", "agate (==1.7.1)", "apache-airflow (==2.9.1)", "beautifulsoup4", "clickhouse-connect", "cryptography (>=42.0.4,<42.1.0)", "custom-materializations", "databricks-sql-connector", "dbt-bigquery", "dbt-core", "dbt-duckdb (>=1.7.1)", "dbt-snowflake", "google-auth", "google-cloud-bigquery", "google-cloud-bigquery-storage", "mypy (>=1.10.0,<1.11.0)", "pandas-stubs", "pre-commit", "psycopg2-binary", "pydantic (<2.6.0)", "pyspark (>=3.5.0,<3.6.0)", "pytest", "pytest-asyncio (<0.23.0)", "pytest-mock", "pytest-retry", "pytest-xdist", "pytz", "ruff (>=0.4.0,<0.5.0)", "snowflake-connector-python[pandas,secure-local-storage] (>=3.0.2)", "sqlalchemy-stubs", "types-croniter", "types-dateparser", "types-python-dateutil", "types-pytz", "types-requests (==2.28.8)", "typing-extensions"]
+dev = ["Faker", "PyAthena[pandas]", "PyGithub", "agate (==1.7.1)", "apache-airflow (==2.9.1)", "beautifulsoup4", "clickhouse-connect", "cryptography (>=42.0.4,<42.1.0)", "custom-materializations", "databricks-sql-connector", "dbt-bigquery", "dbt-core", "dbt-duckdb (>=1.7.1)", "dbt-snowflake", "google-auth", "google-cloud-bigquery", "google-cloud-bigquery-storage", "mypy (>=1.10.0,<1.11.0)", "opentelemetry-proto (==1.27.0)", "pandas-stubs", "pre-commit", "psycopg2-binary", "pydantic (<2.6.0)", "pyspark (>=3.5.0,<3.6.0)", "pytest", "pytest-asyncio (<0.23.0)", "pytest-mock", "pytest-retry", "pytest-xdist", "pytz", "ruff (>=0.4.0,<0.5.0)", "snowflake-connector-python[pandas,secure-local-storage] (>=3.0.2)", "sqlalchemy-stubs", "types-croniter", "types-dateparser", "types-python-dateutil", "types-pytz", "types-requests (==2.28.8)", "typing-extensions"]
 dlt = ["dlt"]
 gcppostgres = ["cloud-sql-python-connector[pg8000]"]
 github = ["PyGithub"]
@@ -2303,4 +2303,4 @@ type = ["pytest-mypy"]
 [metadata]
 lock-version = "2.0"
 python-versions = "~3.10"
-content-hash = "be8328d9e053e52d9e306de72f6144c809ec0bebf9a58ee263bf18394b5740b1"
+content-hash = "f1d9ce15a3a54f2b886ada4979ab74a11dd9d65f1f9fd3c780dd0fb554dc2e4b"
