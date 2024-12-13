@@ -1,8 +1,0 @@
-apiVersion: subscription.tryg.com/v1alpha1
-kind: T360Subscription
-metadata:
-  name: structurecomponent
-spec:
-  gql: '{  StructureComponent(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    physicalObjectKey     txMetaSourceKey     txMetaStartEventTimeLocal     includingPhysicalObjectPhysicalObjectKey     typeName     txPrimaryKey     txMetaStartEventTime     description     name     materialTypeCode     id     txTypeCode     txMetaChange  }
-    }'
-  mode: versioned

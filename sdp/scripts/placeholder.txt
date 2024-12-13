@@ -1,2 +1,0 @@
-Any scripts can be put in this folder. This will be the root folder for entrypoints in BIComponent scripts.
-You can safely delete this file.

@@ -1,8 +1,0 @@
-apiVersion: subscription.tryg.com/v1alpha1
-kind: T360Subscription
-metadata:
-  name: txfraudassessment
-spec:
-  gql: '{  TxFraudAssessment(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    claim_UtilizingClaimBaseId     creationDateTimeLocal     txEscalateSiuDateTimeLocal     txMetaSourceKey     txIssueMode     txEscalateSiu     creationDateTime     txPrimaryKey     id     txMetaStartEventTime     txEscalateSiuDateTime     activityKey     txMetaStartEventTimeLocal  }
-    }'
-  mode: versioned

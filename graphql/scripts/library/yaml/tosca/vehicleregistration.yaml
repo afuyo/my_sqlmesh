@@ -1,8 +1,0 @@
-apiVersion: subscription.tryg.com/v1alpha1
-kind: T360Subscription
-metadata:
-  name: vehicleregistration
-spec:
-  gql: '{  VehicleRegistration(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    txPrimaryKey     id     registeredPhysicalObjectPhysicalObjectKey     registrationKey     txMetaSourceKey     includedInRegistryRegistryKey     registry_IncludedInRegistry     identifier     txMetaChange  }
-    }'
-  mode: versioned

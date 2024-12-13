@@ -1,2 +1,0 @@
-tab_name,yaml_path,integrated_model_path,transformations
-product,yaml/product.yml,models/workspace/product.sql,true

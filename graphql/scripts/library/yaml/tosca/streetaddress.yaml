@@ -1,8 +1,0 @@
-apiVersion: subscription.tryg.com/v1alpha1
-kind: T360Subscription
-metadata:
-  name: streetaddress
-spec:
-  gql: '{  StreetAddress(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    addressKey     txMetaSourceKey     txPrimaryKey     id     unstructuredAddress     number     identifiedPlacePlaceKey     name     txMetaStartEventTime     txMetaStartEventTimeLocal     place_IdentifiedPlace  }
-    }'
-  mode: versioned

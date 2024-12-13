@@ -1,8 +1,0 @@
-apiVersion: subscription.tryg.com/v1alpha1
-kind: T360Subscription
-metadata:
-  name: employee
-spec:
-  gql: '{  Employee(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    namePartyNameKey     txMetaStartEventTime     partyName_Name     txMetaStartEventTimeLocal     description     playingPartyPartyKey     roleKey     id     party_PlayingParty     txPrimaryKey  }
-    }'
-  mode: versioned

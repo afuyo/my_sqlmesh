@@ -1,8 +1,0 @@
-apiVersion: subscription.tryg.com/v1alpha1
-kind: T360Subscription
-metadata:
-  name: otherhouseholdmember
-spec:
-  gql: '{  OtherHouseholdMember(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    txPrimaryKey     householdRelationship_IncludingHousehold     id     typeName     txTypeCode     playingPartyPartyKey     roleKey     txMetaStartEventTimeLocal     includingHouseholdPartyRoleRelationshipKey     namePartyNameKey     party_PlayingParty     partyName_Name     txMetaStartEventTime  }
-    }'
-  mode: versioned

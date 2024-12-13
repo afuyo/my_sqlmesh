@@ -1,8 +1,0 @@
-apiVersion: subscription.tryg.com/v1alpha1
-kind: T360Subscription
-metadata:
-  name: claimcoverage
-spec:
-  gql: '{  ClaimCoverage(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    txMetaStartEventTimeLocal     identifier     authorizingAgreementComponentAgreementBaseKey     claimBaseKey     txMetaStartEventTime     id     txPrimaryKey     creationDateTime     claim_IncludingClaim     creationDateTimeLocal     txMetaSourceKey     decisionTypeCode     includingClaimClaimBaseKey     effectivePeriodStartLocal     txTypeCode     effectivePeriodEndLocal     effectivePeriodStart     effectivePeriodEnd     typeName     decisionReasonDescription     txMetaChange  }
-    }'
-  mode: versioned

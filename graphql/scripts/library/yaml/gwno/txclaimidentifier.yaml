@@ -1,8 +1,0 @@
-apiVersion: subscription.tryg.com/v1alpha1
-kind: T360Subscription
-metadata:
-  name: txclaimidentifier
-spec:
-  gql: '{  TxClaimIdentifier(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    assignedIdentifierKey     txPrimaryKey     id     txMetaStartEventTimeLocal     identifier     txMetaSourceKey     claim_ReferencingObjectId     txMetaStartEventTime     claim_IdentifiedObjectId     txMetaChange  }
-    }'
-  mode: versioned

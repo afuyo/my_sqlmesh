@@ -1,8 +1,0 @@
-apiVersion: subscription.tryg.com/v1alpha1
-kind: T360Subscription
-metadata:
-  name: insuranceagreement
-spec:
-  gql: '{  InsuranceAgreement(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    originalInceptionDateTimeLocal     txMetaSourceKey     purposeCode     isBasedOnSpecificationSpecificationKey     id     effectivePeriodEnd     productSpecification_IsBasedOnSpecification     txPrimaryKey     effectivePeriodEndLocal     includingAgreementAgreementBaseKey     agreementBaseKey     effectivePeriodStartLocal     identifier     txTypeCode     originalInceptionDateTime     version     effectivePeriodStart     txMetaStartEventTimeLocal     txMetaStartEventTime  }
-    }'
-  mode: versioned

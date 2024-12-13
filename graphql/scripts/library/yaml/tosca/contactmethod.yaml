@@ -1,8 +1,0 @@
-apiVersion: subscription.tryg.com/v1alpha1
-kind: T360Subscription
-metadata:
-  name: contactmethod
-spec:
-  gql: '{  ContactMethod(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    contactMethodKey     txMetaSourceKey     txMetaStartEventTimeLocal     telephoneNumber_TelephoneNumber     postalAddress_DeliveryAddress     txPrimaryKey     id     deliveryAddressAddressKey     party_PreferringParty     txMetaChange     preferringPartyPartyKey     txMetaStartEventTime     telephoneNumberAddressKey  }
-    }'
-  mode: versioned
