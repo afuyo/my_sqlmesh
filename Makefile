@@ -35,7 +35,7 @@ apply-vdenv: check-branch
 	poetry run sqlmesh -p $(PROJ_PATH) plan -v --no-prompts --skip-tests --auto-apply $(branch_name)
 
 format:
-	poetry run sqlmesh -p $(PROJ_PATH) format --append-newline
+	git diff --name-only --diff-filter=d | grep $(PROJ_PATH)/ | xargs -d '\n' poetry run sqlmesh -p $(PROJ_PATH) format --append-newline
 
 run-pre-commit:
 	poetry run pre-commit run --all-files
