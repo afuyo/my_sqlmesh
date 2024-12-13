@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: enr_insuranceagreement
+    meta:
+      hidden: false
+      joins:
+        - to: enr_insuranceagreementstatus
+          type: left #inner, left, right, full
+          join_on: #allows for multiple columns
+            - from_field: enr_insuranceagreement.insuranceagreement_id
+              exp: '=' #optional; default '='; '=','<>'
+              to_field: enr_insuranceagreementstatus.insuranceagreementstatus_insuranceagreement_owningagreementbaseid
+            #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
+        - to: enr_structuralcomponent
+          type: left #inner, left, right, full
+          join_on: #allows for multiple columns
+            - from_field: enr_insuranceagreement.insuranceagreement_id
+              exp: '=' #optional; default '='; '=','<>'
+              to_field: enr_structuralcomponent.structuralcomponent_insuranceagreement_includingagreementbaseid
+        - to: enr_coverage
+          type: left #inner, left, right, full
+          join_on: #allows for multiple columns
+            - from_field: enr_coverage.coverage_structuralcomponent_includingagreementbaseid
+              exp: '=' #optional; default '='; '=','<>'
+              to_field: enr_structuralcomponent.structuralcomponent_id
+        - to: enr_premium
+          type: left
+          join_on:
+            - from_field: enr_coverage.coverage_id
+              exp: '='
+              to_field: enr_premium.premium_coverage_providingagreementbaseid
+        - to: enr_premiumprovisionspecification
+          type: left
+          join_on:
+            - from_field: enr_premium.premium_premiumprovisionspecification_isbasedonspecificationid
+              exp: '='
+              to_field: enr_premiumprovisionspecification.premiumprovisionspecification_id
+      predicate:
+        - operator: 'AND'
+          conditions:
+            - field: enr_insuranceagreement.insuranceagreement_txmetasource
+              exp: '=' #optional; default '='; '=','<>','>','>'
+              value: "HAC"
+            - field: enr_premium.premium_txmetasource
+              exp: '=' #optional; default '='; '=','<>','>','>'
+              value: "HAC"
