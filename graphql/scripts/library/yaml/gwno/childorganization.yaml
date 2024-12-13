@@ -1,8 +1,0 @@
-apiVersion: subscription.tryg.com/v1alpha1
-kind: T360Subscription
-metadata:
-  name: childorganization
-spec:
-  gql: '{  ChildOrganization(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    partyName_Name     txMetaStartEventTime     txPrimaryKey     party_PlayingParty     id     txMetaStartEventTimeLocal     txMetaSourceKey     roleKey     namePartyNameKey     txMetaChange     playingPartyPartyKey  }
-    }'
-  mode: versioned

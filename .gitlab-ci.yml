@@ -107,35 +107,10 @@ apply_to_prod:
     - make apply
   resource_group: deploy_group
 
-build_and_push_sdp_image:
-  extends: .tags
-  image: $RUNNER_IMAGE
-  stage: build
-  rules:
-    - if: $CI_COMMIT_BRANCH  == "master"
-      changes:
-        - sdp_sqlmesh/**/*
-      when: never
-    - if: $CI_COMMIT_BRANCH  == "master"
-      when: always
-  environment:
-    name: dev
-  script:
-    - sh framework/pipeline/init_kubeconfig.sh
-    - export NAMESPACE=$(kubectl --kubeconfig $k8sconf config view --output 'jsonpath={..namespace}')
-    - docker login -u $ACR_USERNAME -p $ACR_PASSWORD $DOCKER_REGISTRY
-    - imageName=$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/sdp
-    - IMG_TAG=$CI_COMMIT_SHA
-    - docker build --build-arg APP=sdp -f framework/project_wrapper/Dockerfile -t "$imageName:$IMG_TAG" .
-    - docker push "$imageName"
-
 include:
   - local: framework/gitlab_template/deploy.yml
     inputs:
       environment: dev
-  - local: framework/gitlab_template/deploy.yml
-    inputs:
-      environment: test
   - local: framework/gitlab_template/deploy.yml
     inputs:
       environment: prod

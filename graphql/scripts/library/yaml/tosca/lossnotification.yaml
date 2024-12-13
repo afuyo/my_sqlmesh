@@ -1,8 +1,0 @@
-apiVersion: subscription.tryg.com/v1alpha1
-kind: T360Subscription
-metadata:
-  name: lossnotification
-spec:
-  gql: '{  LossNotification(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    lossOccurrence_DescribedLossOccurrence     txTypeCode     txMetaStartEventTimeLocal     txMetaStartEventTime     receptionDateTime     creationDateTime     describedLossOccurrenceLossOccurrenceKey     txPrimaryKey     id     receptionDateTimeLocal     method     creationDateTimeLocal     activityKey     txMetaSourceKey     declarationDateTime     declarationDateTimeLocal     txMetaChange  }
-    }'
-  mode: versioned

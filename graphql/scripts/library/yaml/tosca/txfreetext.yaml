@@ -1,8 +1,0 @@
-apiVersion: subscription.tryg.com/v1alpha1
-kind: T360Subscription
-metadata:
-  name: txfreetext
-spec:
-  gql: '{  TxFreeText(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    txPrimaryKey     txMetaChange     id     communicationContentKey     creationDateTime     content     name     creationDateTimeLocal     txMetaSourceKey     txMetaStartEventTimeLocal     document_IncludingDocumentId     txMetaStartEventTime  }
-    }'
-  mode: versioned

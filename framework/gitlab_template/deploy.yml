@@ -13,27 +13,6 @@ spec:
     - cap
     - oci
 
-deploy_$[[ inputs.environment ]]_sdp_dbt:
-  <<: *job_definition
-  stage: deploy
-  rules:
-    - if: $CI_COMMIT_BRANCH  == "master"
-  environment:
-    name: $[[ inputs.environment ]]
-  script:
-   - *init_kubeconfig
-   - export NAMESPACE=$(kubectl --kubeconfig $k8sconf config view --output 'jsonpath={..namespace}') && echo $NAMESPACE
-   - image="$DOCKER_REGISTRY/$PROJECT_PREFIX/$NAMESPACE/sdp:$CI_COMMIT_SHA"
-   - curl -s "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh" | bash && mv kustomize /usr/local/bin/
-   - cd sdp/cronjob
-   - kustomize edit set image IMAGENAME=$image
-   - kubectl --kubeconfig $k8sconf apply -k .
-  artifacts:
-    paths:
-      - sdp/*.yaml
-    expire_in: 1 week
-  when: manual
-
 deploy_$[[ inputs.environment ]]_sqlmesh_image:
   <<: *job_definition
   stage: deploy

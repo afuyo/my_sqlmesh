@@ -1,8 +1,0 @@
-apiVersion: subscription.tryg.com/v1alpha1
-kind: T360Subscription
-metadata:
-  name: attributeenumerationrule
-spec:
-  gql: '{  AttributeEnumerationRule(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    txTypeCode     txPrimaryKey     specificationKey     id     txMetaSourceEventTimeLocal     name     controlledProductSpecificationSpecificationKey     txMetaSourceEventTime     version     txMetaChange  }
-    }'
-  mode: versioned

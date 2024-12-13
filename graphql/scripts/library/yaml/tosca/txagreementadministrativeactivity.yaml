@@ -1,8 +1,0 @@
-apiVersion: subscription.tryg.com/v1alpha1
-kind: T360Subscription
-metadata:
-  name: txagreementadministrativeactivity
-spec:
-  gql: '{  TxAgreementAdministrativeActivity(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    txPrimaryKey     activityKey     activityPeriodEndLocal     id     description     creationDateTimeLocal     priority     creationDateTime     txMetaSourceKey     activityPeriodStartLocal     activityPeriodStart     name     txTypeCode     identifier     activityPeriodEnd     txMetaStartEventTime     subjectAgreementBaseKey     typeName     txMetaStartEventTimeLocal  }
-    }'
-  mode: versioned

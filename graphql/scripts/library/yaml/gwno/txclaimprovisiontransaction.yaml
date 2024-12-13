@@ -1,8 +1,0 @@
-apiVersion: subscription.tryg.com/v1alpha1
-kind: T360Subscription
-metadata:
-  name: txclaimprovisiontransaction
-spec:
-  gql: '{  TxClaimProvisionTransaction(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    txAmount     id     txPrimaryKey     txTypeCode     txLifeCycleStateName     txPaymentTypeName     creationDateTime     typeName     txMetaStartEventTimeLocal     identifier     claimBaseKey     txAmountCurrency     txMetaStartEventTime     txCostTypeName     creationDateTimeLocal     txLifeCycleStateCode     txPaymentTypeCode     comprisedClaimComponentClaimBaseKey     txCostTypeCode  }
-    }'
-  mode: versioned

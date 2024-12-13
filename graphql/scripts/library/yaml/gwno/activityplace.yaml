@@ -1,8 +1,0 @@
-apiVersion: subscription.tryg.com/v1alpha1
-kind: T360Subscription
-metadata:
-  name: activityplace
-spec:
-  gql: '{  ActivityPlace(where:{id:{_eq:"TOSCA.AC|VAID:15651456039406186385|15651454229851851153"}})  {    creationDateTimeLocal     occurringActivityActivityKey     txMetaChange     txMetaStartEventTimeLocal     activityPlaceKey     occurringPlacePlaceKey     id     txPrimaryKey     place_OccurringPlace     txMetaStartEventTime     creationDateTime     txMetaSourceKey  }
-    }'
-  mode: versioned
