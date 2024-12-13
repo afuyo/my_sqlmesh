@@ -108,10 +108,6 @@ state_db_pass=
 
 4. install needed libraries: `make install`
 
-**Note**
-- In case need to start from clean slate to get rid of venv, sqlmesh cache, logs etc. run: `make clean` Also, sometimes plan does not show backfill applied so need to do clean. And after clean need to do `make install` to get the local env setup.
-- If have deleted the repo then these [steps](#repo-setup) need to be done again.
-
 ### Workflow
 
 We'd like to follow trunk based development model, which means single branch, small incremental changes and frequent merges.
@@ -148,6 +144,20 @@ We use prod for development as well via virtual data environment. Check [here](h
 
     by applying the plan through the merge request we strive towards secure collaboration, risk reduction but maximal autonomy. This was a subject of architectural decision record[ for details see ADR0001](https://gitlab.devops.prdroot.net/service/dwh/edh/factories/bi-factory-projects/shared-data-product/-/blob/master/shared_data_product/docs/adrs/0002-centralized-plan-execution-in-sqlmesh.md?ref_type=heads)
 
+### sqlmesh upgrade / start from clean slate
+
+In case need to start from clean slate to get rid of venv, sqlmesh cache, logs etc or in case of sqlmesh upgrade, need to follow below steps, it will install and setup the venv. Also, sometimes plan does not show backfill applied so need to do clean.
+
+1. `make clean`
+2. `make install`
+
+### Documentation
+
+docs can be accessed locally based on the models in repo.
+
+1. `make docs`
+2. browse [localhost:8000](http://localhost:8000/)
+
 #### bypass make (use with caution)
 
 Only use in cases other than mentioned above
@@ -156,37 +166,6 @@ Only use in cases other than mentioned above
 2. export environment variables from `config/` as needed
 3. execute sqlmesh commands directly, example: `sqlmesh -p sdp_sqlmesh/ test`
 4. `exit` to come back to default shell
-
-
-##### kafka ui
-
-In case need to check raw topics or schema, can see that using kafka ui.
-
-Prerequisite is to create file `kafkaui/secret.env` it is needed with below variables. secrets are in vault.
-
-- [sasl_password_dev](https://vault-dev-oke-khors.k8s.tryg.net/ui/vault/secrets/ws-sdp-nordic-group/show/subscription-strimzi)
-- [sasl_password_prod](https://vault-prod-oke-thor.k8s.tryg.net/ui/vault/secrets/ws-sdp-nordic-group/show/subscription-strimzi)
-- [truststore_pass](https://docs.tryg360.net/Howto/Workplace/connect_to_kafka.html#truststore)
-
-```sh
-sasl_password_dev=
-sasl_password_prod=
-truststore_pass=
-```
-
-Secondly, generate `truststore.jks` as mentioned in [docs](https://docs.tryg360.net/Howto/Workplace/connect_to_kafka.html#truststore), and place it in folder `kafkaui`
-
-To spin up UI: `make kafkaui` then browse [localhost:8080](http://localhost:8080/)
-
-Note: `docker` & `docker compose` is required to run kafka ui
-
-
-### Documentation
-
-docs can be accessed locally based on the models in repo.
-
-1. `make docs`
-2. browse [localhost:8000](http://localhost:8000/)
 
 
 ## Create RHS layer
