@@ -70,7 +70,7 @@ WITH structural_component_object AS (
   WHERE
     premium_premiumprovisionspecification_isbasedonspecificationid = 'Common:Tryg:PremiumStatistic:CurrencyCode:NOK'
     AND premium_txmetachange <> 'Delete'
-    AND premium_txmetasource <> 'PMS'
+    AND premium_txmetasource = 'PMS'
 )
 SELECT
   insurance_agreement_versioned_pms.versioned_insuranceagreement_identifier AS policy_nr,
