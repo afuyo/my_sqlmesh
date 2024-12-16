@@ -1,0 +1,37 @@
+version: 2
+models:
+  - name: int_productagreement1
+    meta:
+      hidden: false
+      joins:
+        - to: int_productagreement2
+          type: left
+          join_on:
+            - from_field: int_productagreement1.policyperiod_insuranceagreement_id
+              exp: '='
+              to_field: int_productagreement2.structuralcomponent_insuranceagreement_includingagreementbaseid
+        - to: int_object
+          type: left
+          join_on:
+            - from_field: int_productagreement2.coverage_coveragespecification_isbasedonspecificationid
+              exp: '='
+              to_field: int_object.coveragespecification_id
+        - to: int_seller
+          type: left
+          join_on:
+            - from_field: int_productagreement1.policyperiod_insuranceagreement_id
+              exp: '='
+              to_field: int_seller.seller_partyroleinagreement_insuranceagreement_includingagreementbaseid
+        - to: int_agreement_producer
+          type: left
+          join_on:
+            - from_field: int_productagreement1.policyperiod_insuranceagreement_id
+              exp: '='
+              to_field: int_agreement_producer.organization_partyroleinagreement_insuranceagreement_includingagreementbaseid
+        - to: int_agreement_servicer
+          type: left
+          join_on:
+            - from_field: int_productagreement1.policyperiod_insuranceagreement_id
+              exp: '='
+              to_field: int_agreement_servicer.uwcompany_partyroleinagreement_insuranceagreement_includingagreementbaseid
+      predicate:
