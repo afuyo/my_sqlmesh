@@ -4,7 +4,7 @@ spec:
 ---
 
 .init_k8s: &init_kubeconfig
-  - sh framework/pipeline/init_kubeconfig.sh
+  - sh framework/gitlab_template/init_kubeconfig.sh
 
 .job_template: &job_definition
   image: $RUNNER_IMAGE
