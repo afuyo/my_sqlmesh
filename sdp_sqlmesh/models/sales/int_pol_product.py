@@ -9,53 +9,54 @@ from metadatautils.modelmetadata2 import (
     get_cte_query,
     get_cte_int_query,
 )
-import fnmatch
 
 select_columns_int_insuranceagreement_identifier = get_select_columns(
-        "int_insuranceagreement_identifier", "sales"
-    )
+    "int_insuranceagreement_identifier", "sales", reduced=True
+)
 
 select_columns_int_insuranceagreement_identifier_no_dts = get_select_column_no_dts(
-        "int_insuranceagreement_identifier", "sales"
-    )
+    "int_insuranceagreement_identifier", "sales", reduced=True
+)
 
 
 select_columns_enr_txagreementadministrativeactivity = get_select_columns(
-        "enr_txagreementadministrativeactivity", "sales"
-    )
+    "enr_txagreementadministrativeactivity", "sales", reduced=True
+)
 
-select_columns_enr_txagreementadministrativeactivity_no_dts = (
-        get_select_column_no_dts("enr_txagreementadministrativeactivity", "sales")
-    )
+select_columns_enr_txagreementadministrativeactivity_no_dts = get_select_column_no_dts(
+    "enr_txagreementadministrativeactivity", "sales", reduced=True
+)
 
 
 select_columns_enr_insuranceagreementstatus = get_select_columns(
-        "enr_insuranceagreementstatus", "sales"
-    )
+    "enr_insuranceagreementstatus", "sales", reduced=True
+)
 
 select_columns_enr_insuranceagreementstatus_no_dts = get_select_column_no_dts(
-        "enr_insuranceagreementstatus", "sales"
-    )
+    "enr_insuranceagreementstatus", "sales", reduced=True
+)
 
 
 select_columns_meta_load_dts = generate_greatest_meta_load_dts(
-        [
-            "int_insuranceagreement_identifier",
-            "enr_txagreementadministrativeactivity",
-            "enr_insuranceagreementstatus",
-        ],
-        "sales",
-    )
+    [
+        "int_insuranceagreement_identifier",
+        "enr_txagreementadministrativeactivity",
+        "enr_insuranceagreementstatus",
+    ],
+    "sales",
+)
+
 
 @model(name="sales.int_pol_product", is_sql=True, kind="FULL")
 
 # Not supported in 3.9
 # def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
 def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
-
     cte_int_insuranceagreement_identifier_query = get_cte_int_query(
         "int_insuranceagreement_identifier",
-        select_columns_int_insuranceagreement_identifier,"sales","1=1"
+        select_columns_int_insuranceagreement_identifier,
+        "sales",
+        "1=1",
     )
     cte_enr_txagreementadministrativeactivity_query = get_cte_query(
         "enr_txagreementadministrativeactivity",

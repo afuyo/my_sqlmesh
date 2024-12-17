@@ -1,3 +1,122 @@
+- name: '"green"."dbo"."insuranceagreement"'
+  columns:
+    id: VARCHAR
+    accountfrequencycode: VARCHAR
+    agreementbasekey: VARCHAR
+    agreementbasekind: VARCHAR
+    agreementkind: VARCHAR
+    atrisklimitamount: DOUBLE
+    atrisklimitamountcurrency: VARCHAR
+    attachmentpointamount: DOUBLE
+    attachmentpointamountcurrency: VARCHAR
+    basicdatacompletecode: VARCHAR
+    categorycode: VARCHAR
+    cessionrate: DOUBLE
+    commissioncalculationmode: VARCHAR
+    commissionrate: DOUBLE
+    cosubscriptionindicator: BOOLEAN
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    description: VARCHAR
+    durationunitcode: VARCHAR
+    durationvalue: DOUBLE
+    effectiveperiodend: VARCHAR
+    effectiveperiodendlocal: TIMESTAMP(6)
+    effectiveperiodstart: VARCHAR
+    effectiveperiodstartlocal: TIMESTAMP(6)
+    facultativereinsuranceagreementkind: VARCHAR
+    finalretentionamount: DOUBLE
+    finalretentionamountcurrency: VARCHAR
+    finalretentionobjectiveamount: DOUBLE
+    finalretentionobjectiveamountcurrency: VARCHAR
+    financialservicesagreementkind: VARCHAR
+    frequencycode: VARCHAR
+    identifier: VARCHAR
+    individualagreementkind: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    insuranceagreementkind: VARCHAR
+    issuedatetime: VARCHAR
+    issuedatetimelocal: TIMESTAMP(6)
+    losscoveragebasiscode: VARCHAR
+    losstypecode: VARCHAR
+    name: VARCHAR
+    nonproportionaltreatyagreementkind: VARCHAR
+    originalinceptiondatetime: VARCHAR
+    originalinceptiondatetimelocal: TIMESTAMP(6)
+    overridingcommissionrate: DOUBLE
+    profitcommissioncalculationmode: VARCHAR
+    profitcommissionrate: DOUBLE
+    proportionalfacultativeagreementkind: VARCHAR
+    proportionaltreatyagreementkind: VARCHAR
+    purposecode: VARCHAR
+    quotashareperclaimpercentage: DOUBLE
+    rangeamount: DOUBLE
+    rangeamountcurrency: VARCHAR
+    reinstatementcount: DOUBLE
+    reinsuranceagreementkind: VARCHAR
+    renewalindicator: BOOLEAN
+    retentionrate: DOUBLE
+    risk: VARCHAR
+    semiautomaticarrangementkind: VARCHAR
+    taxqualificationcode: VARCHAR
+    taxstatuscode: VARCHAR
+    temporaryindicator: BOOLEAN
+    thresholdamount: DOUBLE
+    thresholdamountcurrency: VARCHAR
+    treatyreinsuranceagreementkind: VARCHAR
+    txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
+    txprimarykey: VARCHAR
+    txtypecode: VARCHAR
+    typename: VARCHAR
+    version: VARCHAR
+    xllayerlabel: VARCHAR
+    accountagreement_payingagreementid: VARCHAR
+    assignedidentifier_identifyingassignedidentifierid: VARCHAR
+    commission_providedfinancialprovisionid: VARCHAR
+    consentagreement_referencingagreementbaseid: VARCHAR
+    consentcomponent_referencingagreementbaseid: VARCHAR
+    country_governingplaceid: VARCHAR
+    customgrouping_referencedagreementbaseid: VARCHAR
+    fee_providedfinancialprovisionid: VARCHAR
+    financialprovision_providedfinancialprovisionid: VARCHAR
+    insuranceagreement_includingagreementid: VARCHAR
+    insuranceagreement_referencedagreementbaseid: VARCHAR
+    insuranceagreement_referencingagreementbaseid: VARCHAR
+    insuranceagreement_temporaryinsuranceagreementid: VARCHAR
+    masteragreement_includingagreementid: VARCHAR
+    masteragreement_integratingagreementid: VARCHAR
+    paidloss_providedfinancialprovisionid: VARCHAR
+    partymarketinginformation_utilizingpartymarketinginformatiid: VARCHAR
+    premium_providedfinancialprovisionid: VARCHAR
+    productspecification_isbasedonspecificationid: VARCHAR
+    provideragreement_governingprovideragreementid: VARCHAR
+    provideragreement_referencingagreementbaseid: VARCHAR
+    reserve_providedfinancialprovisionid: VARCHAR
+    tax_providedfinancialprovisionid: VARCHAR
+    txagreementidentifier_identifyingassignedidentifierid: VARCHAR
+    txagreementidentifier_referencedassignedidentifierid: VARCHAR
+    txagreementrequestedcontent_referencingcommunicationcontenid: VARCHAR
+    txbenefitagreementspecification_isbasedonspecificationid: VARCHAR
+    txbenefitagreement_referencedagreementbaseid: VARCHAR
+    txraw_referencingcommunicationcontentid: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
 - name: '"oracle"."tv_dm_bus"."sdp_cov_munin_brc_tv_lob"'
   columns:
     cov_bk: VARCHAR(100)
@@ -110,26 +229,6 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"raw"."dbo"."raw_forseti_pms_sf_ts_pif_43gx_avtale"'
-  columns:
-    data: VARCHAR
-    beforedata: VARCHAR
-    headers: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-- name: '"raw"."dbo"."raw_forseti_pms_sf_ts_pif_43xx_dekning"'
-  columns:
-    data: VARCHAR
-    beforedata: VARCHAR
-    headers: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
 - name: '"raw"."dbo"."raw_forseti_pms_sf_ts_pif_02_avtale"'
   columns:
     data: VARCHAR
@@ -140,7 +239,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"raw"."dbo"."raw_forseti_pms_sf_ts_pif_43rx_produkt"'
+- name: '"raw"."dbo"."raw_forseti_pms_sf_ts_pif_43gx_avtale"'
   columns:
     data: VARCHAR
     beforedata: VARCHAR
@@ -150,7 +249,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"raw"."dbo"."raw_forseti_pms_sf_ts_pif_43ux_objekt_transpor"'
+- name: '"raw"."dbo"."raw_forseti_pms_sf_ts_pif_43rx_produkt"'
   columns:
     data: VARCHAR
     beforedata: VARCHAR
@@ -171,6 +270,26 @@
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
 - name: '"raw"."dbo"."raw_forseti_pms_sf_ts_pif_43ux_objekt_baat"'
+  columns:
+    data: VARCHAR
+    beforedata: VARCHAR
+    headers: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"raw"."dbo"."raw_forseti_pms_sf_ts_pif_43ux_objekt_transpor"'
+  columns:
+    data: VARCHAR
+    beforedata: VARCHAR
+    headers: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+- name: '"raw"."dbo"."raw_forseti_pms_sf_ts_pif_43xx_dekning"'
   columns:
     data: VARCHAR
     beforedata: VARCHAR
