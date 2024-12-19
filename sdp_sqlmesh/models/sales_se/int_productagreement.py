@@ -2,11 +2,61 @@ from typing import Union
 from sqlglot import exp
 from sqlmesh.core.model import model
 from sqlmesh.core.macros import MacroEvaluator
-from metadatautils.modelmetadata import (
+from metadatautils.modelmetadata2 import (
     get_select_columns,
     get_select_column_no_dts,
     generate_greatest_meta_load_dts,
     get_cte_query,
+)
+
+select_columns_enr_insuranceagreement = get_select_columns(
+    "enr_insuranceagreement", "sales_se", reduced=True
+)
+select_columns_enr_insuranceagreement_no_dts = get_select_column_no_dts(
+    "enr_insuranceagreement", "sales_se", reduced=True
+)
+select_columns_enr_insuranceagreementstatus = get_select_columns(
+    "enr_insuranceagreementstatus", "sales_se", reduced=True
+)
+
+select_columns_enr_insuranceagreementstatus_no_dts = get_select_column_no_dts(
+    "enr_insuranceagreementstatus", "sales_se", reduced=True
+)
+
+select_columns_enr_structuralcomponent = get_select_columns(
+    "enr_structuralcomponent", "sales_se", reduced=True
+)
+
+select_columns_enr_structuralcomponent_no_dts = get_select_column_no_dts(
+    "enr_structuralcomponent", "sales_se", reduced=True
+)
+
+select_columns_enr_coverage = get_select_columns(
+    "enr_coverage", "sales_se", reduced=True
+)
+select_columns_enr_coverage_no_dts = get_select_column_no_dts(
+    "enr_coverage", "sales_se", reduced=True
+)
+select_columns_enr_premium = get_select_columns("enr_premium", "sales_se", reduced=True)
+select_columns_enr_premium_no_dts = get_select_column_no_dts(
+    "enr_premium", "sales_se", reduced=True
+)
+select_columns_enr_premiumprovisionspecification = get_select_columns(
+    "enr_premiumprovisionspecification", "sales_se", reduced=True
+)
+select_columns_enr_premiumprovisionspecification_no_dts = get_select_column_no_dts(
+    "enr_premiumprovisionspecification", "sales_se", reduced=True
+)
+select_columns_meta_load_dts = generate_greatest_meta_load_dts(
+    [
+        "enr_insuranceagreement",
+        "enr_insuranceagreementstatus",
+        "enr_structuralcomponent",
+        "enr_coverage",
+        "enr_premium",
+        "enr_premiumprovisionspecification",
+    ],
+    "sales_se",
 )
 
 
@@ -15,49 +65,6 @@ from metadatautils.modelmetadata import (
 # Not supported in 3.9
 # def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
 def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
-    select_columns_enr_insuranceagreement = get_select_columns(
-        "enr_insuranceagreement", "sales_se"
-    )
-    select_columns_enr_insuranceagreement_no_dts = get_select_column_no_dts(
-        "enr_insuranceagreement", "sales_se"
-    )
-    select_columns_enr_insuranceagreementstatus = get_select_columns(
-        "enr_insuranceagreementstatus", "sales_se"
-    )
-    select_columns_enr_insuranceagreementstatus_no_dts = get_select_column_no_dts(
-        "enr_insuranceagreementstatus", "sales_se"
-    )
-    select_columns_enr_structuralcomponent = get_select_columns(
-        "enr_structuralcomponent", "sales_se"
-    )
-    select_columns_enr_structuralcomponent_no_dts = get_select_column_no_dts(
-        "enr_structuralcomponent", "sales_se"
-    )
-    select_columns_enr_coverage = get_select_columns("enr_coverage", "sales_se")
-    select_columns_enr_coverage_no_dts = get_select_column_no_dts(
-        "enr_coverage", "sales_se"
-    )
-    select_columns_enr_premium = get_select_columns("enr_premium", "sales_se")
-    select_columns_enr_premium_no_dts = get_select_column_no_dts(
-        "enr_premium", "sales_se"
-    )
-    select_columns_enr_premiumprovisionspecification = get_select_columns(
-        "enr_premiumprovisionspecification", "sales_se"
-    )
-    select_columns_enr_premiumprovisionspecification_no_dts = get_select_column_no_dts(
-        "enr_premiumprovisionspecification", "sales_se"
-    )
-    select_columns_meta_load_dts = generate_greatest_meta_load_dts(
-        [
-            "enr_insuranceagreement",
-            "enr_insuranceagreementstatus",
-            "enr_structuralcomponent",
-            "enr_coverage",
-            "enr_premium",
-            "enr_premiumprovisionspecification",
-        ],
-        "sales_se",
-    )
     cte_enr_insuranceagreement_query = get_cte_query(
         "enr_insuranceagreement", select_columns_enr_insuranceagreement
     )
