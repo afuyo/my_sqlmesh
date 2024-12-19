@@ -1,2 +1,1 @@
 model_name,yaml_path,integrated_model_directory,domain,start
-productagreement_obt,productagreement_obt.yml,models/sales_se/,sales_se,
