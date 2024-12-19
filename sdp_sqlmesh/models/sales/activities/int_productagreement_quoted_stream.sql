@@ -1,74 +1,73 @@
 MODEL (
-  name sales.int_productagreement_quoted_stream5,
+  name sales.int_productagreement_quoted_stream,
   kind FULL
 );
 
-WITH productagreement_quoted AS (
+WITH productagreement_activity /* and */ /*  productagreement_activity.insuranceagreement_identifier = '6055003903894' */ AS (
   SELECT
-    productagreement_quoted.insuranceagreement_version,
-    productagreement_quoted.insuranceagreement_productspecification_isbasedonspecificationid,
-    productagreement_quoted.insuranceagreementstatus_txmetasourceeventtime,
-    productagreement_quoted.insuranceagreement_effectiveperiodstart,
-    productagreement_quoted.insuranceagreement_effectiveperiodend,
-    productagreement_quoted.insuranceagreement_id,
-    productagreement_quoted.insuranceagreement_identifier,
-    productagreement_quoted.insuranceagreement_txtypecode,
-    productagreement_quoted.insuranceagreement_typename,
-    productagreement_quoted._premium_typename,
-    productagreement_quoted._premium_txtypecode,
-    productagreement_quoted._premium_amount,
-    productagreement_quoted._premium_id,
+    productagreement_activity.insuranceagreement_version,
+    productagreement_activity.insuranceagreement_productspecification_isbasedonspecificationid,
+    productagreement_activity.insuranceagreementstatus_txmetasourceeventtime,
+    productagreement_activity.insuranceagreement_effectiveperiodstart,
+    productagreement_activity.insuranceagreement_effectiveperiodend,
+    productagreement_activity.insuranceagreement_id,
+    productagreement_activity.insuranceagreement_identifier,
+    productagreement_activity.insuranceagreement_txtypecode,
+    productagreement_activity.insuranceagreement_typename,
+    productagreement_activity._premium_typename,
+    productagreement_activity._premium_txtypecode,
+    productagreement_activity._premium_amount,
+    productagreement_activity._premium_id,
     COALESCE(
-      productagreement_quoted._premium_txtypecode,
-      productagreement_quoted._premium_typename
+      productagreement_activity._premium_txtypecode,
+      productagreement_activity._premium_typename
     ) AS premium_txtypecode,
-    productagreement_quoted.insuranceagreementstatus_name,
-    productagreement_quoted.insuranceagreementstatus_code,
-    productagreement_quoted.insuranceagreement_description,
-    productagreement_quoted.txagreementadministrativeactivity_description,
-    productagreement_quoted.txagreementadministrativeactivity_txtypecode,
-    productagreement_quoted.txagreementadministrativeactivity_typename,
-    productagreement_quoted.txagreementadministrativeactivity_id,
-    productagreement_quoted.customer_partyname_fullname,
-    productagreement_quoted.customer_party_id,
-    productagreement_quoted.seller_partyname_fullname,
-    productagreement_quoted.seller_group_id,
-    productagreement_quoted.meta_load_dts /* as product_ts needs to be calculated see jinja calcluate_data_add_by_version */
-  FROM w41.sales.int_product_obt AS productagreement_quoted
+    productagreement_activity.insuranceagreementstatus_name,
+    productagreement_activity.insuranceagreementstatus_code,
+    productagreement_activity.insuranceagreement_description,
+    productagreement_activity.txagreementadministrativeactivity_description,
+    productagreement_activity.txagreementadministrativeactivity_txtypecode,
+    productagreement_activity.txagreementadministrativeactivity_typename,
+    productagreement_activity.txagreementadministrativeactivity_id,
+    productagreement_activity.customer_partyname_fullname,
+    productagreement_activity.customer_party_id,
+    productagreement_activity.seller_partyname_fullname,
+    productagreement_activity.seller_group_id,
+    productagreement_activity.meta_load_dts /* as product_ts needs to be calculated see jinja calcluate_data_add_by_version */
+  FROM w41.sales.int_product_obt AS productagreement_activity
   WHERE
-    productagreement_quoted._premium_typename IN ('Policy_Level_Coverage_Net_Premium', 'HELÅRLIG-IALT-PRM')
-    AND productagreement_quoted.txagreementadministrativeactivity_typename = 'BEDA'
-    AND productagreement_quoted.insuranceagreement_identifier = '6055003903894'
+    productagreement_activity._premium_typename IN ('Policy_Level_Coverage_Net_Premium', 'HELÅRLIG-IALT-PRM')
+    AND productagreement_activity.txagreementadministrativeactivity_typename = 'BEDA'
 ), premium_type AS (
   SELECT
-    productagreement_quoted.insuranceagreement_version,
-    productagreement_quoted.insuranceagreement_productspecification_isbasedonspecificationid,
-    productagreement_quoted.insuranceagreementstatus_txmetasourceeventtime,
-    productagreement_quoted.insuranceagreement_effectiveperiodstart,
-    productagreement_quoted.insuranceagreement_effectiveperiodend,
-    productagreement_quoted.insuranceagreement_id,
-    productagreement_quoted.insuranceagreement_identifier,
-    productagreement_quoted.insuranceagreement_txtypecode,
-    productagreement_quoted.insuranceagreement_typename,
-    productagreement_quoted._premium_typename,
-    productagreement_quoted.insuranceagreementstatus_name, /* productagreement_quoted._premium_txtypecode , */ /* productagreement_quoted._premium_amount, */ /* productagreement_quoted._premium_id , */
-    productagreement_quoted.insuranceagreementstatus_code,
-    productagreement_quoted.insuranceagreement_description,
-    productagreement_quoted.txagreementadministrativeactivity_description,
-    productagreement_quoted.txagreementadministrativeactivity_txtypecode,
-    productagreement_quoted.txagreementadministrativeactivity_typename,
-    productagreement_quoted.txagreementadministrativeactivity_id,
-    productagreement_quoted.customer_partyname_fullname,
-    productagreement_quoted.customer_party_id,
-    productagreement_quoted.seller_partyname_fullname,
-    productagreement_quoted.seller_group_id,
-    productagreement_quoted.meta_load_dts,
+    productagreement_activity.insuranceagreement_version,
+    productagreement_activity.insuranceagreement_productspecification_isbasedonspecificationid,
+    productagreement_activity.insuranceagreementstatus_txmetasourceeventtime,
+    productagreement_activity.insuranceagreement_effectiveperiodstart,
+    productagreement_activity.insuranceagreement_effectiveperiodend,
+    productagreement_activity.insuranceagreement_id,
+    productagreement_activity.insuranceagreement_identifier,
+    productagreement_activity.insuranceagreement_txtypecode,
+    productagreement_activity.insuranceagreement_typename,
+    productagreement_activity._premium_typename,
+    productagreement_activity.insuranceagreementstatus_name, /* productagreement_activity._premium_txtypecode , */ /* productagreement_activity._premium_amount, */ /* productagreement_activity._premium_id , */
+    productagreement_activity.insuranceagreementstatus_code,
+    productagreement_activity.insuranceagreement_description,
+    productagreement_activity.txagreementadministrativeactivity_description,
+    productagreement_activity.txagreementadministrativeactivity_txtypecode,
+    productagreement_activity.txagreementadministrativeactivity_typename,
+    productagreement_activity.txagreementadministrativeactivity_id,
+    productagreement_activity.customer_partyname_fullname,
+    productagreement_activity.customer_party_id,
+    productagreement_activity.seller_partyname_fullname,
+    productagreement_activity.seller_group_id,
+    productagreement_activity.meta_load_dts,
     LISTAGG(
       '{"premium_id":"' || _premium_id || '","premium_txtypecode":"' || premium_txtypecode || '","amount":"' || FORMAT('%.1f', _premium_amount) || '"}',
       ','
     ) WITHIN GROUP (ORDER BY
       insuranceagreement_typename) AS feature_json
-  FROM productagreement_quoted
+  FROM productagreement_activity
   GROUP BY
     1,
     2,
@@ -199,7 +198,24 @@ WITH productagreement_quoted AS (
       'premium': feature_json
     ) AS feature_json
   FROM premium_by_typename AS premium_by_typename
+), final AS (
+  SELECT
+    activity_id,
+    ts,
+    product,
+    activity,
+    anonymous_product_id,
+    feature_json,
+    productagreement_activity._premium_amount AS revenue_impact,
+    link,
+    ROW_NUMBER() OVER (PARTITION BY activity, product ORDER BY ts ASC) AS activity_occurrence,
+    LEAD(ts) OVER (PARTITION BY product ORDER BY ts) AS activity_repeated_at
+  FROM activity_feature_json
+  LEFT JOIN productagreement_activity
+    ON activity_feature_json.activity_id = productagreement_activity.txagreementadministrativeactivity_id
+  WHERE
+    productagreement_activity.premium_txtypecode = 'HELÅRLIG-IALT-PRM'
 )
 SELECT
   *
-FROM activity_feature_json
+FROM final

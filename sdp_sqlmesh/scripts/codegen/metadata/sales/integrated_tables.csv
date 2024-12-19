@@ -1,3 +1,2 @@
 model_name,yaml_path,integrated_model_directory,domain,start
-customer1,int_customer.yml,models/sales/,sales,2024-10-01
 product_obt,int_product_obt.yml,models/sales/,sales,2024-10-01

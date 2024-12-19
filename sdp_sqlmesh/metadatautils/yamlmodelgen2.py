@@ -386,5 +386,5 @@ def generate_sql(parsed_yaml: Dict[str, Any], domain: str) -> Tuple[str, str]:
         + sql_where_clause
         + get_closing_bracket()
     )
-    print(models)
+
     return before_decorator, after_decorator
