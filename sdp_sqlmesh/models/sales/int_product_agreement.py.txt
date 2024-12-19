@@ -5,7 +5,6 @@ from metadatautils.modelmetadata import (
     get_select_columns,
 )
 
-
 @model(name="sales.int_product_agreement", is_sql=True, kind="VIEW")
 
 # Not supported in 3.9
