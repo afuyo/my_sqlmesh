@@ -23,7 +23,7 @@ from typing import Union
 from sqlglot import exp
 from sqlmesh.core.model import model
 from sqlmesh.core.macros import MacroEvaluator
-from metadatautils.modelmetadata import (
+from metadatautils.modelmetadata2 import (
     get_select_columns,
     get_select_column_no_dts,
     generate_greatest_meta_load_dts,

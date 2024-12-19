@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: int_productagreement
+    meta:
+      hidden: false
+      joins:
+        - to: int_object
+          type: left #inner
+          join_on:
+            - from_field: int_productagreement.coverage_coveragespecification_isbasedonspecificationid
+              exp: '='
+              to_field: int_object.coveragespecification_id
+      predicate:

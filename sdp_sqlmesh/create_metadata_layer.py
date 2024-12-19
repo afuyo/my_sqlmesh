@@ -65,7 +65,7 @@ SELECT table_catalog, table_schema, table_name, column_name, data_type
  union all
  SELECT table_catalog, table_schema, table_name, column_name, data_type
  FROM w41.information_schema.columns
- WHERE  table_schema in ('sales','sales_affinity')
+ WHERE  table_schema in ('sales','sales_affinity','sales_se')
 """
 
 

@@ -34,6 +34,7 @@ select_columns_enr_structuralcomponent_no_dts = get_select_column_no_dts(
 select_columns_enr_coverage = get_select_columns(
     "enr_coverage", "sales_se", reduced=True
 )
+print(select_columns_enr_coverage)
 select_columns_enr_coverage_no_dts = get_select_column_no_dts(
     "enr_coverage", "sales_se", reduced=True
 )
