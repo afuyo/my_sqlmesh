@@ -65,13 +65,11 @@ def get_predicate_dict(parsed_yaml: Dict[str, Any]) -> List[str]:
 
 # Root element and base query
 def get_root_element(models: Dict[str, Any], domain: str) -> str:
-    return f"""
+    return """
 #Not supported in 3.9
 #def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
 def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
 
-    select_columns_{models['name']} = get_select_columns('{models['name']}','{domain}')
-    select_columns_{models['name']}_no_dts = get_select_column_no_dts('{models['name']}','{domain}')
 """
 
 

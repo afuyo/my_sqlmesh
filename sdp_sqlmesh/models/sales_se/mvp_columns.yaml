@@ -1,6 +1,10 @@
 global_list:
 - coverage_id::VARCHAR as coverage_id
 - coverage_structuralcomponent_includingagreementbaseid::VARCHAR as coverage_structuralcomponent_includingagreementbaseid
+- coverage_coveragespecification_isbasedonspecificationid::VARCHAR as coverage_coveragespecification_isbasedonspecificationid
+- coveragespecification_id::VARCHAR as coveragespecification_id
+- coveragespecification_name::VARCHAR as coveragespecification_name
+- coveragespecification_productcode::VARCHAR as coveragespecification_productcode
 - insuranceagreement_id::VARCHAR as insuranceagreement_id
 - insuranceagreement_version::VARCHAR as insuranceagreement_version
 - insuranceagreement_productspecification_isbasedonspecificationid::VARCHAR as insuranceagreement_productspecification_isbasedonspecificationid
