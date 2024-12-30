@@ -1,5 +1,5 @@
 MODEL (
-  name sales.int_productagreement_inforce_stream,
+  name sales_affinity.int_productagreement_inforce_stream,
   kind FULL
 );
 
@@ -42,7 +42,6 @@ WITH productagreement_inforce AS (
     productagreement_inforce.productspecification_kindofelementname,
     productagreement_inforce.confproduct_productspecification_name,
     productagreement_inforce.confproduct_productspecification_kindofelementname,
-    productagreement_inforce.confproduct_productspecification_productcode,
     productagreement_inforce.confproduct_productspecification_productcode,
     productagreement_inforce.confproduct_productspecification_txtypecode,
     productagreement_inforce.confproduct_productspecification_marketableperiodstart,
@@ -130,7 +129,6 @@ WITH productagreement_inforce AS (
     productagreement_inforce.confproduct_productspecification_name,
     productagreement_inforce.confproduct_productspecification_kindofelementname,
     productagreement_inforce.confproduct_productspecification_productcode,
-    productagreement_inforce.confproduct_productspecification_productcode,
     productagreement_inforce.confproduct_productspecification_txtypecode,
     productagreement_inforce.confproduct_productspecification_marketableperiodstart,
     productagreement_inforce.confproduct_productspecification_version,
@@ -203,9 +201,7 @@ WITH productagreement_inforce AS (
     47,
     48,
     49,
-    50,
-    51,
-    52
+    50
 ), premium_detail AS (
   SELECT
     premium_type.insuranceagreement_version,
