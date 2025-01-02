@@ -26,7 +26,7 @@ select_columns_enr_insuranceagreementstatus_no_dts = get_select_column_no_dts(
 select_columns_enr_structuralcomponent = get_select_columns(
     "enr_structuralcomponent", "sales_se", reduced=True
 )
-
+print(select_columns_enr_structuralcomponent)
 select_columns_enr_structuralcomponent_no_dts = get_select_column_no_dts(
     "enr_structuralcomponent", "sales_se", reduced=True
 )
