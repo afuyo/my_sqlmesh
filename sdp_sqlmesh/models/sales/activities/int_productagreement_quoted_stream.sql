@@ -3,7 +3,8 @@ MODEL (
   kind FULL
 );
 
-WITH productagreement_activity /* and */ /*  productagreement_activity.insuranceagreement_identifier = '6055003903894' */ AS (
+/* QUOTED STREAM */
+WITH productagreement_activity AS (
   SELECT
     productagreement_activity.insuranceagreement_version,
     productagreement_activity.insuranceagreement_productspecification_isbasedonspecificationid,
@@ -38,6 +39,7 @@ WITH productagreement_activity /* and */ /*  productagreement_activity.insurance
   WHERE
     productagreement_activity._premium_typename IN ('Policy_Level_Coverage_Net_Premium', 'HELÅRLIG-IALT-PRM')
     AND productagreement_activity.txagreementadministrativeactivity_typename = 'BEDA'
+    AND productagreement_activity.insuranceagreement_typename = 'PREPOLICY' /* BEDA is normally associated with PREPOLICY only */
 ), premium_type AS (
   SELECT
     productagreement_activity.insuranceagreement_version,
