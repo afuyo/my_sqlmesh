@@ -104,3 +104,6 @@ kafkaui:
 	-e 's/{{truststore_pass}}/$(truststore_pass)/g' \
 	kafkaui/config.template.yml > kafkaui/config.yml
 	docker compose -f kafkaui/kafka_ui_sasl.yaml up --force-recreate
+
+export:
+	poetry run python extractor/main.py
