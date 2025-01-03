@@ -1,0 +1,168 @@
+MODEL (
+  name sales_se.int_productagreement_quoted_stream,
+  kind FULL
+);
+
+WITH productagreement_quoted AS (
+  SELECT
+    productagreement_quoted.insuranceagreement_effectiveperiodstart,
+    productagreement_quoted.insuranceagreement_effectiveperiodend,
+    productagreement_quoted.insuranceagreement_id,
+    productagreement_quoted.insuranceagreement_identifier,
+    productagreement_quoted.insuranceagreement_txtypecode,
+    productagreement_quoted.insuranceagreement_description,
+    productagreement_quoted.structuralcomponent_id,
+    productagreement_quoted.structuralcomponent_typename,
+    productagreement_quoted.structuralcomponent_version,
+    productagreement_quoted.coverage_name,
+    productagreement_quoted.coverage_id,
+    productagreement_quoted.coverage_version,
+    productagreement_quoted.coveragespecification_productcode,
+    productagreement_quoted.coveragespecification_txtypecode,
+    productagreement_quoted.coveragespecification_name,
+    productagreement_quoted.coveragespecification_id,
+    productagreement_quoted.productspecification_id,
+    productagreement_quoted.productspecification_name,
+    productagreement_quoted.productspecification_description,
+    productagreement_quoted.productspecification_productcode,
+    productagreement_quoted.productspecification_txtypecode,
+    productagreement_quoted.productassociation_id,
+    productagreement_quoted.premium_id,
+    productagreement_quoted.premium_amount,
+    productagreement_quoted.premium_amountCurrency,
+    productagreement_quoted.insuranceagreementstatus_code,
+    productagreement_quoted.premiumprovisionspecification_id,
+    productagreement_quoted.premiumprovisionspecification_description,
+    productagreement_quoted.premiumprovisionspecification_txTypeCode,
+    productagreement_quoted.premiumprovisionspecification_name,
+    productagreement_quoted.premiumprovisionspecification_productCode,
+    productagreement_activity.meta_load_dts
+  FROM w41.sales_se.int_productagreement_obt AS productagreement_quoted
+  WHERE
+    premiumprovisionspecification_id IN ('HAC.PremiumProvisionSpecification:ARSNETPREMIE')
+    AND insuranceagreementstatus_code = 'Quoted'
+    AND productagreement_quoted.insuranceagreement_identifier = '8050111778'
+), premium_type AS (
+  SELECT
+    productagreement_quoted.insuranceagreement_effectiveperiodstart,
+    productagreement_quoted.insuranceagreement_effectiveperiodend,
+    productagreement_quoted.insuranceagreement_id,
+    productagreement_quoted.insuranceagreement_identifier,
+    productagreement_quoted.insuranceagreement_txtypecode,
+    productagreement_quoted.insuranceagreement_description,
+    productagreement_quoted.structuralcomponent_id,
+    productagreement_quoted.structuralcomponent_typename,
+    productagreement_quoted.structuralcomponent_version,
+    productagreement_quoted.coverage_name,
+    productagreement_quoted.coverage_id,
+    productagreement_quoted.coverage_version,
+    productagreement_quoted.coveragespecification_productcode,
+    productagreement_quoted.coveragespecification_txtypecode,
+    productagreement_quoted.coveragespecification_name,
+    productagreement_quoted.coveragespecification_id,
+    productagreement_quoted.productspecification_id,
+    productagreement_quoted.productspecification_name,
+    productagreement_quoted.productspecification_description,
+    productagreement_quoted.productspecification_productcode,
+    productagreement_quoted.productspecification_txtypecode,
+    productagreement_quoted.productassociation_id,
+    productagreement_quoted.premium_id,
+    productagreement_quoted.premium_amount,
+    productagreement_quoted.premium_amountCurrency,
+    productagreement_quoted.insuranceagreementstatus_code,
+    productagreement_quoted.premiumprovisionspecification_id,
+    productagreement_quoted.premiumprovisionspecification_description,
+    productagreement_quoted.premiumprovisionspecification_txTypeCode,
+    productagreement_quoted.premiumprovisionspecification_name,
+    productagreement_quoted.premiumprovisionspecification_productCode,
+    productagreement_activity.meta_load_dts,
+    LISTAGG(
+      '{"premium type":"' || premiumprovisionspecification_name || '","amount":"' || FORMAT('%.1f', premium_amount) || '",
+      ,"premium_amountcurrency":"' || premium_amountcurrency || '","premiumprovisionspecification_description":"' || premiumprovisionspecification_description || '"}',
+      ','
+    ) WITHIN GROUP (ORDER BY
+      premiumprovisionspecification_name) AS feature_json
+  FROM productagreement_quoted
+  GROUP BY
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+), premium_detail AS (
+  SELECT
+    premium_detail.insuranceagreement_effectiveperiodstart,
+    premium_detail.insuranceagreement_effectiveperiodend,
+    premium_detail.insuranceagreement_id,
+    premium_detail.insuranceagreement_identifier,
+    premium_detail.insuranceagreement_txtypecode,
+    premium_detail.insuranceagreementstatus_name, /* premium_detail._premium_typename, */ /* premium_detail._premium_txtypecode , */ /* premium_detail._premium_amount, */ /* premium_detail._premium_id , */
+    premium_detail.insuranceagreementstatus_code,
+    premium_detail.insuranceagreement_description,
+    premium_detail.premiumprovisionspecification_name,
+    premium_detail.premiumprovisionspecification_txtypecode,
+    premium_type.meta_load_dts,
+    '"premium_detail":[' || feature_json || ']' AS feature_json
+  FROM premium_type AS premium_type
+), premium_by_typename AS (
+  SELECT
+    premium_detail.insuranceagreement_effectiveperiodstart,
+    premium_detail.insuranceagreement_effectiveperiodend,
+    premium_detail.insuranceagreement_id,
+    premium_detail.insuranceagreement_identifier,
+    premium_detail.insuranceagreement_txtypecode,
+    premium_detail.insuranceagreementstatus_name, /* premium_detail._premium_typename, */ /* premium_detail._premium_txtypecode , */ /* premium_detail._premium_amount, */ /* premium_detail._premium_id , */
+    premium_detail.insuranceagreementstatus_code,
+    premium_detail.insuranceagreement_description,
+    premium_detail.premiumprovisionspecification_name,
+    premium_detail.premiumprovisionspecification_id,
+    premium_detail.premiumprovisionspecification_description,
+    premium_detail.meta_load_dts,
+    '[' || LISTAGG(
+      '{' || feature_json || ',"typeid":"' || premiumprovisionspecification_name || '"}',
+      ','
+    ) WITHIN GROUP (ORDER BY
+      premiumprovisionspecification_name) || ']' AS feature_json
+  FROM premium_detail
+  GROUP BY
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+)
+SELECT
+  *
+FROM premium_by_typename
