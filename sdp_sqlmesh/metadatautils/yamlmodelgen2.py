@@ -3,6 +3,8 @@ from typing import Dict, Any, List, Tuple
 from sqlglot import expressions as exp
 import re
 
+# logger = logging.getLogger("metadatautils")
+
 OPERATOR_MAP = {
     "=": exp.EQ,
     "<>": exp.NEQ,

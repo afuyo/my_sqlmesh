@@ -1,11 +1,40 @@
 from sqlglot import exp
 import yaml
-import logging
 from pathlib import Path
+import logging
 
 PROJECT_PATH = Path(__file__).parent.parent.resolve()
 # CODEGEN_PATH = PROJECT_PATH / "scripts" / "codegen"
 assert (PROJECT_PATH / "config.yaml").exists()
+
+
+def get_cte_query(table_name, select_columns, filter_condition="1=1"):
+    logger = logging.getLogger("metadatautils")
+    # logger = logging.getLogger(__name__)
+
+    schema = get_table_schema(table_name)
+
+    logger.info(
+        f"This is an info message from get_cte_query() for {schema}.{table_name}"
+    )
+
+    expression = (
+        exp.select(*select_columns)
+        .from_(f"w41.{schema}.{table_name}")
+        .where(filter_condition)
+    )
+
+    logger.info(f"CTE expression for {schema}.{table_name} : {expression}")
+
+    return expression
+
+
+def get_cte_int_query(table_name, select_columns, schema, filter_condition="1=1"):
+    return (
+        exp.select(*select_columns)
+        .from_(f"w41.{schema}.{table_name}")
+        .where(filter_condition)
+    )
 
 
 def get_dts_columns(table_names: list[str], schema):
@@ -33,12 +62,18 @@ def get_dts_columns(table_names: list[str], schema):
 
 
 def get_select_columns(table_name, schema, reduced=False):
+    logger = logging.getLogger("metadatautils")
+
     mvp_columns = load_select_columns_from_yaml(schema)
     select_all_columns = _get_all_select_columns(table_name, schema)
+    logger.info(
+        f"get_select_columns()-select_all_columns for {schema}.{table_name} : {select_all_columns}"
+    )
 
     if reduced:
         # select only columns defined in mvp_columns.yaml
         reduced_columns = [item for item in select_all_columns if item in mvp_columns]
+        logger.info(f"reduce_columns for {schema}.{table_name}: {reduced_columns}")
         return reduced_columns
     else:
         # return all columns
@@ -124,23 +159,6 @@ def get_table_schema(table_name):
     # If the table is not found, raise an exception
     raise Exception(
         f"Table '{table_name}' not found in the sdp_sqlmesh/metadata-layer.yaml file."
-    )
-
-
-def get_cte_query(table_name, select_columns, filter_condition="1=1"):
-    schema = get_table_schema(table_name)
-    return (
-        exp.select(*select_columns)
-        .from_(f"w41.{schema}.{table_name}")
-        .where(filter_condition)
-    )
-
-
-def get_cte_int_query(table_name, select_columns, schema, filter_condition="1=1"):
-    return (
-        exp.select(*select_columns)
-        .from_(f"w41.{schema}.{table_name}")
-        .where(filter_condition)
     )
 
 
