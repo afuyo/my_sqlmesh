@@ -171,7 +171,7 @@ WITH productagreement_activity AS (
     premium_by_typename.txagreementadministrativeactivity_id AS activity_id,
     premium_by_typename.meta_load_dts AS ts, /* try_cast(replace(premium_by_typename.agreement_activity_creationdatetime,'T',' ') as timestamp(6)) as ts, */
     premium_by_typename.insuranceagreement_identifier AS product,
-    'quoted' AS activity,
+    'policy cancelled' AS activity,
     premium_by_typename.insuranceagreement_id AS anonymous_product_id,
     'null' AS link,
     0 AS activity_occurence, /* premium_by_typename.feature_json as amount2, */
