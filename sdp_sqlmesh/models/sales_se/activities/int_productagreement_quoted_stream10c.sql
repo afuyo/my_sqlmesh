@@ -5,6 +5,8 @@ MODEL (
 
 WITH productagreement_quoted AS (
   SELECT
+    productagreement_quoted.insuranceagreement_issuedatetime,
+    productagreement_quoted.insuranceagreement_originalinceptiondatetime,
     productagreement_quoted.insuranceagreement_effectiveperiodstart,
     productagreement_quoted.insuranceagreement_effectiveperiodend,
     productagreement_quoted.insuranceagreement_id,
@@ -34,11 +36,10 @@ WITH productagreement_quoted AS (
     productagreement_quoted.premiumprovisionspecification_name,
     productagreement_quoted.meta_load_dts
   FROM w41.sales_se.int_productagreement_obt AS productagreement_quoted
-  WHERE
-    productagreement_quoted.premiumprovisionspecification_id IN ('HAC.PremiumProvisionSpecification:ARSNETPREMIE')
-    AND productagreement_quoted.insuranceagreementstatus_code = 'Quoted'
 ), premium_type AS (
   SELECT
+    productagreement_quoted.insuranceagreement_issuedatetime,
+    productagreement_quoted.insuranceagreement_originalinceptiondatetime,
     productagreement_quoted.insuranceagreement_effectiveperiodstart,
     productagreement_quoted.insuranceagreement_effectiveperiodend,
     productagreement_quoted.insuranceagreement_id,
@@ -74,6 +75,8 @@ WITH productagreement_quoted AS (
       premiumprovisionspecification_name) AS feature_json
   FROM productagreement_quoted
   GROUP BY
+    productagreement_quoted.insuranceagreement_issuedatetime,
+    productagreement_quoted.insuranceagreement_originalinceptiondatetime,
     productagreement_quoted.insuranceagreement_effectiveperiodstart,
     productagreement_quoted.insuranceagreement_effectiveperiodend,
     productagreement_quoted.insuranceagreement_id,
@@ -104,6 +107,8 @@ WITH productagreement_quoted AS (
     productagreement_quoted.meta_load_dts
 ), premium_detail AS (
   SELECT
+    premium_type.insuranceagreement_issuedatetime,
+    premium_type.insuranceagreement_originalinceptiondatetime,
     premium_type.insuranceagreement_effectiveperiodstart,
     premium_type.insuranceagreement_effectiveperiodend,
     premium_type.insuranceagreement_id,

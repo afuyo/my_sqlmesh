@@ -5,6 +5,8 @@ MODEL (
 
 WITH productagreement_quoted AS (
   SELECT
+    productagreement_quoted.insuranceagreement_issuedatetime,
+    productagreement_quoted.insuranceagreement_originalinceptiondatetime,
     productagreement_quoted.insuranceagreement_effectiveperiodstart,
     productagreement_quoted.insuranceagreement_effectiveperiodend,
     productagreement_quoted.insuranceagreement_id,
