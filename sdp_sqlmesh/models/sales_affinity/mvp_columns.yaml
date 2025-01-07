@@ -29,6 +29,7 @@ global_list:
 - coveragespecification_id::VARCHAR as coveragespecification_id
 - coveragespecification_name::VARCHAR as coveragespecification_name
 - coveragespecification_productcode::VARCHAR as coveragespecification_productcode
+- coveragespecification_txtypecode::VARCHAR as coveragespecification_txtypecode
 - coveragespecification_txmetachange::VARCHAR as coveragespecification_txmetachange
 - covprem_premium_id::VARCHAR as covprem_premium_id
 - covprem_premium_amount::DOUBLE as covprem_premium_amount

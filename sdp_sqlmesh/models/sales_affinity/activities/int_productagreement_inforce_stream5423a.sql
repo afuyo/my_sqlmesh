@@ -44,6 +44,7 @@ WITH productagreement_inforce /* and ( */ /*      productagreement_inforce.insur
     productagreement_inforce.covprem_premium_txmetasourceeventtime,
     productagreement_inforce.coveragespecification_name,
     productagreement_inforce.coveragespecification_productcode,
+    productagreement_inforce.coveragespecification_txtypecode,
     productagreement_inforce.productspecification_kindofelementname,
     productagreement_inforce.confproduct_productspecification_name,
     productagreement_inforce.confproduct_productspecification_kindofelementname,
