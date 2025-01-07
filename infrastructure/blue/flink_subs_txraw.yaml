@@ -1,0 +1,54 @@
+apiVersion: bi-factory.tryg.com/v2
+kind: Flink
+metadata:
+  name: sdp-mal-blue-subs-txraw
+  namespace: ws-sdp-nordic-group
+spec:
+  config:
+    jobMemory: 5Gi
+    maxReplicas: 5
+    minReplicas: 1
+    parallelism: 2
+    stateFolderPath: flink-subs-txraw
+    taskMemory: 25Gi
+  fromS3:
+    credentials:
+      name: bf-database.sdp
+    metaStoreURL: thrift://bc-hive-meta-sdp-mal-blue:9083
+    s3URL: http://bc-minio-sdp-mal-blue:9000
+  kafkaCredentials:
+    name: subscription-strimzi
+  tablesNamedByTopics: false
+  topics:
+    avro:
+    - name: t360.TxRaw.CONTEMI-4.edhcontemicsclaim.2449
+    - name: t360.TxRaw.TOSCA-4.edhtoscapreobjectapptotxraw.2449
+    - name: t360.TxRaw.CTZOOM-4.edhctzoomfarmingfield.2449
+    - name: t360.TxRaw.TOSCA-4.edhtoscadektoraw.2449
+    - name: t360.TxRaw.CONTEMI-4.edhcontemiclccscustomeruserhistory.2449
+    - name: t360.TxRaw.CONTEMI-4.edhcontemicstxclaim.2449
+    - name: t360.TxRaw.EARNIX-4.edhearnixonlinequotes.2449
+    - name: t360.TxRaw.BILSTATISTIK-4.edhbilstatistikapp.2449
+    - name: t360.TxRaw.TIETOEVRY-4.edhtietoevryboattoraw.2449
+    - name: t360.TxRaw.CONTEMI-4.edhcontemicsreporter.2449
+    - name: t360.TxRaw.TIACODAN-4.edhtiacodanclacasetoraw.2449
+    - name: t360.TxRaw.CONTEMI-4.edhcontemicscaseestimatespayments.2449
+    - name: t360.TxRaw.CONTEMI-4.edhcontemicstxcaseestimates.2449
+    - name: t360.TxRaw.GEOMATIC-4.edhgeomaticcompanytoraw.2449
+    - name: t360.TxRaw.TEALIUMSE-4.edhtealiumseapptoraw.2449
+    - name: t360.TxRaw.TOSCA-4.edhtoscaprepoliceapptotxraw.2449
+    - name: t360.TxRaw.TOSCA-4.edhtoscapolicehistoryapptotxraw.2449
+    - name: t360.TxRaw.TOSCA-4.edhtoscapoliceapptotxraw.2449
+    - name: t360.TxRaw.TOSCA-4.edhtoscacoveragehistoryapptotxraw.2449
+    - name: t360.TxRaw.CTZOOM-4.edhctzoomcvr.2449
+    - name: t360.TxRaw.GEOMATIC-4.edhgeomaticbuildingtoraw.2449
+    - name: t360.TxRaw.TEALIUM-4.edhtealiumapptoraw.2449
+    - name: t360.TxRaw.GEOMATIC-4.edhgeomaticpricingtoraw.2449
+    - name: t360.TxRaw.GWDK-4.edhgwdkcloudclaimtotxraw.2449
+    - name: t360.TxRaw.TEALIUMNO-4.edhtealiumnoapptoraw.2449
+    - name: t360.TxRaw.TOSCA-4.edhtoscaprecoverageapptotxraw.2449
+    - name: t360.TxRaw.CTZOOM-4.edhctzoomanimalstock.2449
+    - name: t360.TxRaw.TOSCA-4.edhtoscaobjecthistoryapptotxraw.2449
+    - name: t360.TxRaw.AUTOTAKS-4.edhautotakscompanytoraw.2449
+    - name: t360.TxRaw.TOSCA-4.edhtoscaobjtoraw.2449
+    - name: t360.TxRaw.GEOMATIC-4.edhgeomaticunitaddresstoraw.2449
