@@ -106,4 +106,4 @@ kafkaui:
 	docker compose -f kafkaui/kafka_ui_sasl.yaml up --force-recreate
 
 export:
-	poetry run python extractor/main.py
+	poetry run python extractor/commission/main.py
