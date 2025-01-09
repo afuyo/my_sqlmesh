@@ -1,5 +1,5 @@
 MODEL (
-  name sales_se.int_productagreement_quoted_stream10d,
+  name sales_se.int_productagreement_quoted_stream10f,
   kind FULL
 );
 
@@ -109,8 +109,6 @@ WITH productagreement_quoted AS (
   SELECT
     premium_type.insuranceagreement_issuedatetime,
     premium_type.insuranceagreement_originalinceptiondatetime,
-    premium_type.insuranceagreement_issuedatetime,
-    premium_type.insuranceagreement_originalinceptiondatetime,
     premium_type.insuranceagreement_effectiveperiodstart,
     premium_type.insuranceagreement_effectiveperiodend,
     premium_type.insuranceagreement_id,
@@ -173,10 +171,13 @@ WITH productagreement_quoted AS (
     premium_detail.premiumprovisionspecification_description,
     premium_detail.premiumprovisionspecification_name,
     premium_detail.meta_load_dts,
-    '[' || LISTAGG('{' || feature_json || ',"typeid":"' || premiumprovisionspecification_name || '"}', ',') WITHIN GROUP (ORDER BY
+    '[' || LISTAGG(
+      '{' || feature_json || ',"typeid":"' || premiumprovisionspecification_name || '"}',
+      ','
+    ) WITHIN GROUP (ORDER BY
       premiumprovisionspecification_name) || ']' AS feature_json
   FROM premium_detail
-    GROUP BY
+  GROUP BY
     premium_detail.insuranceagreement_issuedatetime,
     premium_detail.insuranceagreement_originalinceptiondatetime,
     premium_detail.insuranceagreement_effectiveperiodstart,
@@ -206,8 +207,65 @@ WITH productagreement_quoted AS (
     premium_detail.premiumprovisionspecification_id,
     premium_detail.premiumprovisionspecification_description,
     premium_detail.premiumprovisionspecification_name,
-    premium_detail.meta_load_dts,
+    premium_detail.meta_load_dts
+), activity_feature_json AS (
+  SELECT
+    premium_by_typename.premium_id AS activity_id,
+    premium_by_typename.meta_load_dts AS ts, /* try_cast(replace(premium_by_typename.agreement_activity_creationdatetime,'T',' ') as timestamp(6)) as ts, */
+    premium_by_typename.insuranceagreement_identifier AS product,
+    'quoted' AS activity,
+    premium_by_typename.insuranceagreement_id AS anonymous_product_id,
+    'null' AS link,
+    0 AS activity_occurence, /* premium_by_typename.feature_json as amount2, */
+    CURRENT_TIMESTAMP AS activity_repeated_at,
+    JSON_OBJECT(
+      'issuedatetime': insuranceagreement_issuedatetime,
+      'originalinceptiondatetime': insuranceagreement_originalinceptiondatetime,
+      'effectiveperiodstart': insuranceagreement_effectiveperiodstart,
+      'effectiveperiodend': insuranceagreement_effectiveperiodend,
+      'insuranceagreement_id': insuranceagreement_id,
+      'product_nr': insuranceagreement_identifier,
+      'insuranceagreement_txtypecode': insuranceagreement_txtypecode,
+      'insuranceagreementstatus_code': insuranceagreementstatus_code,
+      'agreement_activity_id': structuralcomponent_id,
+      'insuranceagreement_description': structuralcomponent_identifier,
+      'agreement_activity': structuralcomponent_version,
+      'customer_fullname': coverage_id,
+      'customer_party_id': coverage_name,
+      'coveragespecification_productcode': coveragespecification_productcode,
+      'coveragespecification_txtypecode': coveragespecification_txtypecode,
+      'coveragespecification_name': coveragespecification_name,
+      'coveragespecification_id': coveragespecification_id,
+      'productspecification_id': productspecification_id,
+      'productspecification_name': productspecification_name,
+      'productspecification_description': productspecification_description,
+      'productspecification_productcode': productspecification_productcode,
+      'productassociation_id': productassociation_id,
+      'premium_id': premium_id,
+      'premium_amount': premium_amount,
+      'premium_amountcurrency': premium_amountcurrency,
+      'premiumprovisionspecification_id': premiumprovisionspecification_id,
+      'premiumprovisionspecification_description': premiumprovisionspecification_description,
+      'premiumprovisionspecification_name': premiumprovisionspecification_name,
+      'premium': feature_json
+    ) AS feature_json
+  FROM premium_by_typename AS premium_by_typename
+), final AS (
+  SELECT
+    activity_id,
+    ts,
+    product,
+    activity,
+    anonymous_product_id,
+    feature_json,
+    productagreement_quoted.premium_amount AS revenue_impact,
+    link,
+    ROW_NUMBER() OVER (PARTITION BY activity, product ORDER BY ts ASC) AS activity_occurrence,
+    LEAD(ts) OVER (PARTITION BY product ORDER BY ts) AS activity_repeated_at
+  FROM activity_feature_json
+  LEFT JOIN productagreement_quoted
+    ON activity_feature_json.activity_id = productagreement_quoted.premium_id
 )
 SELECT
   *
-FROM premium_by_typename
+FROM final
