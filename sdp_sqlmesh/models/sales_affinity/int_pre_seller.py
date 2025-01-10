@@ -114,6 +114,6 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
             join_type="LEFT",
         )
         .where(
-            "enr_partyroleinagreement.partyroleinagreement_txmetasource = 'GWAFF' AND enr_partyroleinagreement.partyroleinagreement_partyRoleInAgreementKind = 'Seller'"
+            "enr_partyroleinagreement.partyroleinagreement_txmetasource = 'GWAFF' AND enr_partyroleinagreement.partyroleinagreement_partyRoleInAgreementKind = 'Seller' AND enr_partyroleinagreement.partyroleinagreement_txmetachange = 'UpsertReplace' AND enr_party.party_txmetachange = 'UpsertReplace' AND enr_partyname.partyname_txmetachange = 'UpsertReplace' AND enr_contactmethod.contactmethod_txmetachange = 'UpsertReplace' AND enr_postaladdress.postaladdress_txmetachange = 'UpsertReplace' AND enr_country.country_txmetachange = 'UpsertReplace'"
         )
     )

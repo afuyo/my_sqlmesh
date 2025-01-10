@@ -5,6 +5,11 @@ models:
       hidden: false
       joins: []
       predicate:
-        - field: enr_insuranceagreement.insuranceagreement_txmetasource
-          exp: '=' #optional; default '='; '=','<>','>','>'
-          value: 'GWAFF'
+        - operator: 'AND'
+          conditions:
+            - field: enr_insuranceagreement.insuranceagreement_txmetasource
+              exp: '=' #optional; default '='; '=','<>','>','>'
+              value: 'GWAFF'
+            - field: enr_insuranceagreement.insuranceagreement_txmetchange
+              exp: '='
+              value: 'UpsertReplace'

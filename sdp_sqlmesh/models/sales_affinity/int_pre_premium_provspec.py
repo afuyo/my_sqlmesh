@@ -50,5 +50,7 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
             on="enr_premium.premium_premiumprovisionspecification_isbasedonspecificationid = enr_premiumprovisionspecification.premiumprovisionspecification_id",
             join_type="INNER",
         )
-        .where("enr_premium.premium_txmetasource = 'GWAFF'")
+        .where(
+            "enr_premium.premium_txmetasource = 'GWAFF' AND enr_premium.premium_txmetachange = 'UpsertReplace' AND enr_premiumprovisionspecification.premiumprovisionspecification_txmetachange = 'UpsertReplace'"
+        )
     )

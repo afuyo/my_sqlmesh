@@ -29,6 +29,11 @@ models:
               exp: '='
               to_field: enr_insuranceagreementstatus.insuranceagreementstatus_insuranceagreement_owningagreementbaseid
       predicate:
-        - field: int_insuranceagreement.insuranceagreement_typename
-          exp: '='
-          value: "'Non-versioned Agreement'"
+        - operator: 'AND'
+          conditions:
+            - field: enr_insuranceagreementstatus.insuranceagreementstatus_txmetachange
+              exp: '='
+              value: "'UpsertReplace'"
+            - field: int_insuranceagreement.insuranceagreement_typename
+              exp: '='
+              value: "'Non-versioned Agreement'"

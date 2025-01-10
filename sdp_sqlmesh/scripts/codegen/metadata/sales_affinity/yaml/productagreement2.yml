@@ -25,3 +25,9 @@ models:
             - field: enr_coverage.coverage_txmetasource
               exp: '='
               value: "'GWAFF'"
+            - field: enr_structuralcomponent.structuralcomponent_txmetachange
+              exp: '='
+              value: "'UpsertReplace'"
+            - field: enr_coverage.coverage_txmetachange
+              exp: '='
+              value: "'UpsertReplace'"
