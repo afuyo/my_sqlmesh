@@ -43,3 +43,21 @@ models:
             - field: enr_partyroleinagreement.partyroleinagreement_partyRoleInAgreementKind
               exp: '='
               value: 'Seller'
+            - field: enr_partyroleinagreement.partyroleinagreement_txmetachange
+              exp: '='
+              value: 'UpsertReplace'
+            - field: enr_party.party_txmetachange
+              exp: '='
+              value: 'UpsertReplace'
+            - field: enr_partyname.partyname_txmetachange
+              exp: '='
+              value: 'UpsertReplace'
+            - field: enr_contactmethod.contactmethod_txmetachange
+              exp: '='
+              value: 'UpsertReplace'
+            - field: enr_postaladdress.postaladdress_txmetachange
+              exp: '='
+              value: 'UpsertReplace'
+            - field: enr_country.country_txmetachange
+              exp: '='
+              value: 'UpsertReplace'

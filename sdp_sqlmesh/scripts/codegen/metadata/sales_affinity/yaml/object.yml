@@ -22,6 +22,12 @@ models:
             - from_field: enr_productspecification.productspecification_id
               exp: '='
               to_field: int_configuredproduct.confproduct_productassociation_productspecification_associatedproductspecificationbaseid
+        - to: int_productgroup
+          type: left
+          join_on:
+            - from_field: int_configuredproduct.confproduct_productspecification_id
+              exp: '='
+              to_field: int_productgroup.productgroup_productassociation_productspecification_associatedproductspecificationbaseid
         - to: enr_categorymembership
           type: inner
           join_on:

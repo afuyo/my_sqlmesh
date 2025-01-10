@@ -10,3 +10,5 @@ SELECT
   @prefix_columns(w41.sales_affinity.int_pre_configuredproduct, @prefix),
   meta_load_dts
 FROM w41.sales_affinity.int_pre_configuredproduct
+WHERE
+  productspecification_kindofelementname = 'Product'

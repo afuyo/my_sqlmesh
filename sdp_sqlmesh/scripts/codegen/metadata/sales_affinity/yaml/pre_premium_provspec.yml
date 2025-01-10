@@ -12,6 +12,14 @@ models:
               exp: '='
               to_field: enr_premiumprovisionspecification.premiumprovisionspecification_id
       predicate:
-        - field: enr_premium.premium_txmetasource
-          exp: '='
-          value: "'GWAFF'"
+        - operator: 'AND'
+          conditions:
+            - field: enr_premium.premium_txmetasource
+              exp: '='
+              value: "'GWAFF'"
+            - field: enr_premium.premium_txmetachange
+              exp: '='
+              value: "'UpsertReplace'"
+            - field: enr_premiumprovisionspecification.premiumprovisionspecification_txmetachange
+              exp: '='
+              value: "'UpsertReplace'"

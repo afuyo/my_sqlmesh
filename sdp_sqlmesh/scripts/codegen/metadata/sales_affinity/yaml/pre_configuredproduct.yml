@@ -20,3 +20,18 @@ models:
           - field: enr_productspecification.productspecification_txmetasource
             exp: '='
             value: "'GWAFF'"
+      predicate:
+        - operator: 'AND'
+          conditions:
+            - field: enr_productassociation.productassociation_txmetasource
+              exp: '='
+              value: "'GWAFF'"
+            - field: enr_productspecification.productspecification_txmetasource
+              exp: '='
+              value: "'GWAFF'"
+            - field: enr_productassociation.productassociation_txmetachange
+              exp: '='
+              value: "'UpsertReplace'"
+            - field: enr_productspecification.productspecification_txmetachange
+              exp: '='
+              value: "'UpsertReplace'"

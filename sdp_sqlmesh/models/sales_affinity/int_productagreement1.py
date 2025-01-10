@@ -123,6 +123,6 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
             join_type="LEFT",
         )
         .where(
-            "int_insuranceagreement.insuranceagreement_typename = 'Non-versioned Agreement'"
+            "enr_insuranceagreementstatus.insuranceagreementstatus_txmetachange = 'UpsertReplace' AND int_insuranceagreement.insuranceagreement_typename = 'Non-versioned Agreement'"
         )
     )

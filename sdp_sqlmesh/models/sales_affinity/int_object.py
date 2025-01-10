@@ -39,6 +39,12 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
     select_columns_int_configuredproduct_no_dts = get_select_column_no_dts(
         "int_configuredproduct", "sales_affinity"
     )
+    select_columns_int_productgroup = get_select_columns(
+        "int_productgroup", "sales_affinity"
+    )
+    select_columns_int_productgroup_no_dts = get_select_column_no_dts(
+        "int_productgroup", "sales_affinity"
+    )
     select_columns_enr_categorymembership = get_select_columns(
         "enr_categorymembership", "sales_affinity"
     )
@@ -55,6 +61,7 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
             "enr_productassociation",
             "enr_productspecification",
             "int_configuredproduct",
+            "int_productgroup",
             "enr_categorymembership",
             "enr_category",
         ],
@@ -72,6 +79,9 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
     cte_int_configuredproduct_query = get_cte_query(
         "int_configuredproduct", select_columns_int_configuredproduct, "1=1"
     )
+    cte_int_productgroup_query = get_cte_query(
+        "int_productgroup", select_columns_int_productgroup, "1=1"
+    )
     cte_enr_categorymembership_query = get_cte_query(
         "enr_categorymembership", select_columns_enr_categorymembership, "1=1"
     )
@@ -84,12 +94,14 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
         .with_("enr_productassociation", cte_enr_productassociation_query)
         .with_("enr_productspecification", cte_enr_productspecification_query)
         .with_("int_configuredproduct", cte_int_configuredproduct_query)
+        .with_("int_productgroup", cte_int_productgroup_query)
         .with_("enr_categorymembership", cte_enr_categorymembership_query)
         .with_("enr_category", cte_enr_category_query)
         .select(*select_columns_enr_coveragespecification_no_dts)
         .select(*select_columns_enr_productassociation_no_dts)
         .select(*select_columns_enr_productspecification_no_dts)
         .select(*select_columns_int_configuredproduct_no_dts)
+        .select(*select_columns_int_productgroup_no_dts)
         .select(*select_columns_enr_categorymembership_no_dts)
         .select(*select_columns_enr_category_no_dts)
         .select(*select_columns_meta_load_dts)
@@ -107,6 +119,11 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
         .join(
             "int_configuredproduct",
             on="enr_productspecification.productspecification_id = int_configuredproduct.confproduct_productassociation_productspecification_associatedproductspecificationbaseid",
+            join_type="LEFT",
+        )
+        .join(
+            "int_productgroup",
+            on="int_configuredproduct.confproduct_productspecification_id = int_productgroup.productgroup_productassociation_productspecification_associatedproductspecificationbaseid",
             join_type="LEFT",
         )
         .join(

@@ -6,7 +6,6 @@ from metadatautils.modelmetadata2 import (
     get_select_columns,
     get_select_column_no_dts,
     generate_greatest_meta_load_dts,
-    get_cte_query,
     get_cte_int_query,
 )
 
@@ -73,21 +72,36 @@ select_columns_meta_load_dts = generate_greatest_meta_load_dts(
 # Not supported in 3.9
 # def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
 def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
-    cte_int_productagreement1_query = get_cte_query(
-        "int_productagreement1", select_columns_int_productagreement1
+    cte_int_productagreement1_query = get_cte_int_query(
+        "int_productagreement1",
+        select_columns_int_productagreement1,
+        "sales_affinity",
+        "1=1",
     )
-    cte_int_productagreement2_query = get_cte_query(
-        "int_productagreement2", select_columns_int_productagreement2, "1=1"
+    cte_int_productagreement2_query = get_cte_int_query(
+        "int_productagreement2",
+        select_columns_int_productagreement2,
+        "sales_affinity",
+        "1=1",
     )
     cte_int_object_query = get_cte_int_query(
         "int_object", select_columns_int_object, "sales_affinity", "1=1"
     )
-    cte_int_seller_query = get_cte_query("int_seller", select_columns_int_seller, "1=1")
-    cte_int_agreement_producer_query = get_cte_query(
-        "int_agreement_producer", select_columns_int_agreement_producer, "1=1"
+    cte_int_seller_query = get_cte_int_query(
+        "int_seller", select_columns_int_seller, "sales_affinity", "1=1"
     )
-    cte_int_agreement_servicer_query = get_cte_query(
-        "int_agreement_servicer", select_columns_int_agreement_servicer, "1=1"
+
+    cte_int_agreement_producer_query = get_cte_int_query(
+        "int_agreement_producer",
+        select_columns_int_agreement_producer,
+        "sales_affinity",
+        "1=1",
+    )
+    cte_int_agreement_servicer_query = get_cte_int_query(
+        "int_agreement_servicer",
+        select_columns_int_agreement_servicer,
+        "sales_affinity",
+        "1=1",
     )
     return (
         exp.select()

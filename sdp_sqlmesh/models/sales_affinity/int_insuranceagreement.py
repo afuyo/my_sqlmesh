@@ -33,5 +33,7 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
         .select(*select_columns_enr_insuranceagreement_no_dts)
         .select(*select_columns_meta_load_dts)
         .from_("enr_insuranceagreement")
-        .where("enr_insuranceagreement.insuranceagreement_txmetasource = 'GWAFF'")
+        .where(
+            "enr_insuranceagreement.insuranceagreement_txmetasource = 'GWAFF' AND enr_insuranceagreement.insuranceagreement_txmetachange = 'UpsertReplace'"
+        )
     )

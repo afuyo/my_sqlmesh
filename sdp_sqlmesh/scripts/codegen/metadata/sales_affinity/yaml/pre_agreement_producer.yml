@@ -26,3 +26,12 @@ models:
             - field: enr_partyroleinagreement.partyroleinagreement_partyRoleInAgreementKind
               exp: '='
               value: 'Agreement Producer'
+            - field: enr_partyroleinagreement.partyroleinagreement_txmetachange
+              exp: '='
+              value: 'UpsertReplace'
+            - field: enr_party.party_txmetachange
+              exp: '='
+              value: 'UpsertReplace'
+            - field: enr_partyname.partyname_txmetachange
+              exp: '='
+              value: 'UpsertReplace'
