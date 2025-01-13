@@ -24,6 +24,7 @@ global_list:
 - insuranceagreementstatus_insuranceagreement_owningagreementbaseid::VARCHAR as insuranceagreementstatus_insuranceagreement_owningagreementbaseid
 - insuranceagreement_description::VARCHAR as insuranceagreement_description
 - insuranceagreement_txmetasource::VARCHAR as insuranceagreement_txmetasource
+- insuranceagreement_txmetachange::VARCHAR as insuranceagreement_txmetachange
 - premium_typename::VARCHAR as premium_typename
 - premium_txtypecode::VARCHAR as premium_txtypecode
 - premium_amount::DOUBLE as premium_amount
