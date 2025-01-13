@@ -5,6 +5,7 @@ MODEL (
 
 WITH productagreement_activity AS (
   SELECT
+    productagreement_activity.insuranceagreement_version,
     productagreement_activity.insuranceagreement_issuedatetime,
     productagreement_activity.insuranceagreement_originalinceptiondatetime,
     productagreement_activity.insuranceagreement_effectiveperiodstart,
@@ -40,6 +41,7 @@ WITH productagreement_activity AS (
     insuranceagreementstatus_code = 'Initial'
 ), premium_type AS (
   SELECT
+    productagreement_activity.insuranceagreement_version,
     productagreement_activity.insuranceagreement_issuedatetime,
     productagreement_activity.insuranceagreement_originalinceptiondatetime,
     productagreement_activity.insuranceagreement_effectiveperiodstart,
@@ -77,6 +79,7 @@ WITH productagreement_activity AS (
       premiumprovisionspecification_name) AS feature_json
   FROM productagreement_activity
   GROUP BY
+    productagreement_activity.insuranceagreement_version,
     productagreement_activity.insuranceagreement_issuedatetime,
     productagreement_activity.insuranceagreement_originalinceptiondatetime,
     productagreement_activity.insuranceagreement_effectiveperiodstart,
@@ -109,6 +112,7 @@ WITH productagreement_activity AS (
     productagreement_activity.meta_load_dts
 ), premium_detail AS (
   SELECT
+    premium_type.insuranceagreement_version,
     premium_type.insuranceagreement_issuedatetime,
     premium_type.insuranceagreement_originalinceptiondatetime,
     premium_type.insuranceagreement_effectiveperiodstart,
@@ -143,6 +147,7 @@ WITH productagreement_activity AS (
   FROM premium_type AS premium_type
 ), premium_by_typename AS (
   SELECT
+    premium_detail.insuranceagreement_version,
     premium_detail.insuranceagreement_issuedatetime,
     premium_detail.insuranceagreement_originalinceptiondatetime,
     premium_detail.insuranceagreement_effectiveperiodstart,
@@ -180,6 +185,7 @@ WITH productagreement_activity AS (
       premiumprovisionspecification_name) || ']' AS feature_json
   FROM premium_detail
   GROUP BY
+    premium_detail.insuranceagreement_version,
     premium_detail.insuranceagreement_issuedatetime,
     premium_detail.insuranceagreement_originalinceptiondatetime,
     premium_detail.insuranceagreement_effectiveperiodstart,
@@ -221,19 +227,20 @@ WITH productagreement_activity AS (
     0 AS activity_occurence, /* premium_by_typename.feature_json as amount2, */
     CURRENT_TIMESTAMP AS activity_repeated_at,
     JSON_OBJECT(
-      'issuedatetime': insuranceagreement_issuedatetime,
-      'originalinceptiondatetime': insuranceagreement_originalinceptiondatetime,
-      'effectiveperiodstart': insuranceagreement_effectiveperiodstart,
-      'effectiveperiodend': insuranceagreement_effectiveperiodend,
+      'insuranceagreement_version': insuranceagreement_version,
+      'insuranceagreement_issuedatetime': insuranceagreement_issuedatetime,
+      'insuranceagreement_originalinceptiondatetime': insuranceagreement_originalinceptiondatetime,
+      'insuranceagreement_effectiveperiodstart': insuranceagreement_effectiveperiodstart,
+      'insuranceagreement_effectiveperiodend': insuranceagreement_effectiveperiodend,
       'insuranceagreement_id': insuranceagreement_id,
-      'product_nr': insuranceagreement_identifier,
+      'insuranceagreement_identifier': insuranceagreement_identifier,
       'insuranceagreement_txtypecode': insuranceagreement_txtypecode,
       'insuranceagreementstatus_code': insuranceagreementstatus_code,
-      'agreement_activity_id': structuralcomponent_id,
       'insuranceagreement_description': structuralcomponent_identifier,
-      'agreement_activity': structuralcomponent_version,
-      'customer_fullname': coverage_id,
-      'customer_party_id': coverage_name,
+      'structuralcomponenet_id': structuralcomponent_id,
+      'structuralcomponenet_verion': structuralcomponent_version,
+      'coverage_id': coverage_id,
+      'coverage_name': coverage_name,
       'coveragespecification_productcode': coveragespecification_productcode,
       'coveragespecification_txtypecode': coveragespecification_txtypecode,
       'coveragespecification_name': coveragespecification_name,
