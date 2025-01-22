@@ -5,9 +5,9 @@ resources:
 - ../../base
 
 configMapGenerator:
-- envs:
-  - ../../../../../config/prod.env
-  name: env-config
+- name: env-config
+  files:
+    - prod.env
   options:
     disableNameSuffixHash: true
 

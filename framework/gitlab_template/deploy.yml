@@ -24,7 +24,8 @@ deploy_$[[ inputs.environment ]]_sqlmesh_image:
    - *init_kubeconfig
    - export NAMESPACE=$(kubectl --kubeconfig $k8sconf config view --output 'jsonpath={..namespace}') && echo $NAMESPACE
    - cd sdp_sqlmesh/deployments/cronjob/overlays/$[[ inputs.environment ]]
-   - sed -i "s|TEST|$image|g" kustomization.yaml
+   - sed -i "s|TEST|$SQLMESH_IMAGE|g" kustomization.yaml
+   - cp $(git rev-parse --show-toplevel)/config/$[[ inputs.environment ]].env $[[ inputs.environment ]].env
    - kubectl --kubeconfig $k8sconf apply -k .
   when: manual
 

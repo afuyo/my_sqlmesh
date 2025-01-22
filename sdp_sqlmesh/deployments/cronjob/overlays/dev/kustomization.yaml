@@ -5,9 +5,9 @@ resources:
 - ../../base
 
 configMapGenerator:
-- envs:
-  - ../../../../../config/dev.env
-  name: env-config
+- name: env-config
+  files:
+    - dev.env
   options:
     disableNameSuffixHash: true
 
@@ -17,6 +17,3 @@ patches:
 images:
 - name: IMAGENAME
   newName: TEST
-
-generatorOptions:
-  disableNameSuffixHash: true

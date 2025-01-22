@@ -18,3 +18,4 @@ dist
 *.egg-info
 kafkaui/truststore.jks
 kafkaui/config.yml
+sdp_sqlmesh/deployments/cronjob/**/**/*.env
