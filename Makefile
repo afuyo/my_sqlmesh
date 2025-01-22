@@ -87,11 +87,6 @@ exec:
 migrate:
 	poetry run sqlmesh -p $(PROJ_PATH) migrate
 
-cronjob:
-	@cd $(PROJ_PATH)/deployments/cronjob/overlays/$(ENV)/ && \
-	kustomize edit set image IMAGENAME=$(IMAGE) && \
-	kustomize build --load-restrictor='LoadRestrictionsNone'
-
 
 -include kafkaui/secret.env
 

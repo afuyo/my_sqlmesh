@@ -22,8 +22,10 @@ deploy_$[[ inputs.environment ]]_sqlmesh_image:
     name: $[[ inputs.environment ]]
   script:
    - *init_kubeconfig
-   - curl -s "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh" | bash && mv kustomize /usr/local/bin/
-   - make cronjob IMAGE=$SQLMESH_IMAGE ENV=$[[ inputs.environment ]] | kubectl --kubeconfig $k8sconf apply -f -
+   - export NAMESPACE=$(kubectl --kubeconfig $k8sconf config view --output 'jsonpath={..namespace}') && echo $NAMESPACE
+   - cd sdp_sqlmesh/deployments/cronjob/overlays/$[[ inputs.environment ]]
+   - sed -i "s|TEST|$image|g" kustomization.yaml
+   - kubectl --kubeconfig $k8sconf apply -k .
   when: manual
 
 

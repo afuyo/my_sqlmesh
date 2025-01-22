@@ -16,4 +16,4 @@ patches:
 
 images:
 - name: IMAGENAME
-  newTag: "v1"
+  newName: TEST
