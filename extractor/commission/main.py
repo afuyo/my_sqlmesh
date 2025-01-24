@@ -10,9 +10,9 @@ def get_env_var(var_name, default=None):
 def prepare_query(cols):
   query = """
   SELECT
-  concat(policy_nr, '|', policy_version_modul_sqn, '|', stednr, '|', product_code, '|', product_sequence, '|', object_nr, '|', coverage_nr) AS ORDERID,
+  concat(policy_nr, ';', policy_version_modul_sqn, ';', stednr, ';', product_code, ';', product_sequence, ';', object_nr, ';', coverage_nr) AS ORDERID,
   premium_txtypecode AS LINENUMBER,
-  premium_txmetasourceeventtime AS SUBLINENUMBER,
+  replace(substr(premium_txmetasourceeventtime, 1, 10), '-', '') AS SUBLINENUMBER,
   'SC-NO-001-001' AS EVENTTYPEID,
   """ + cols + """
   FROM commission.int_sales_commission_obt
@@ -21,7 +21,7 @@ def prepare_query(cols):
   AND product_code <> '599'
   AND coverage_nr <> '020002'
   AND product_tilgangskode IN ('2', '6')
-  AND (product_agentnr1 in (""" + caval.CAVAL_AGENTS + """)
+  AND (product_agentnr1 in (""" + caval.CAVAL_AGENTS + """))
   """
   return query
 
@@ -31,7 +31,7 @@ def fetch_and_save(conn, query, output_filename):
   rows = cur.fetchall()
 
   df = pd.DataFrame(rows, columns=[desc[0] for desc in cur.description])
-  df.to_csv(output_filename, index=False, sep=';')
+  df.to_csv(output_filename, index=False, sep='|')
 
   print("Data has been successfully saved to " + output_filename)
 

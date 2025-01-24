@@ -61,12 +61,12 @@ CAVAL_AGENTS = """
 """
 
 TXSTA_COLS = """
-premium_txmetasourceeventtime AS ACCOUNTINGDATE,
+date_format(from_iso8601_timestamp(premium_txmetasourceeventtime), '%m/%d/%Y') AS ACCOUNTINGDATE,
 product_code AS PRODUCTID,
 productspecification_name AS PRODUCTNAME,
 premium_amount AS VALUE,
 premium_amountcurrency AS UNITTYPEFORVALUE,
-premium_txmetasourceeventtime AS COMPENSATIONDATE,
+date_format(from_iso8601_timestamp(premium_txmetasourceeventtime), '%m/%d/%Y') AS COMPENSATIONDATE,
 policy_nr AS ALTERNATEORDERNUMBER,
 'PMS' AS DATASOURCE,
 'NO' AS BUSINESSUNITNAME,
@@ -74,8 +74,8 @@ premium_txreasonforchange AS GENERICATTRIBUTE1,
 premium_txtypecode AS GENERICATTRIBUTE4,
 customer_type AS GENERICATTRIBUTE7,
 customer_name AS GENERICATTRIBUTE15,
-policy_startdate AS GENERICDATE1,
-policy_enddate AS GENERICDATE2
+date_format(from_iso8601_timestamp(policy_startdate), '%m/%d/%Y') AS GENERICDATE1,
+date_format(from_iso8601_timestamp(policy_enddate), '%m/%d/%Y') AS GENERICDATE2
 """
 
 TXTA_COLS = """
