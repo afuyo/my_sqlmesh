@@ -32,7 +32,9 @@ WITH structural_component_object AS (
     coverage_effectiveperiodend
   FROM agreement.enr_coverage
   WHERE
-    coverage_txmetachange <> 'Delete' AND coverage_txmetasource = 'PMS'
+    coverage_coveragekind = 'Coverage'
+    AND coverage_txmetachange <> 'Delete'
+    AND coverage_txmetasource = 'PMS'
 ), coverage_specification_pms AS (
   SELECT
     coveragespecification_id,

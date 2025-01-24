@@ -19,10 +19,9 @@ def prepare_query(cols):
   WHERE
   policy_startdate >= '2024-07-01'
   AND product_code <> '599'
-  AND NOT coverage_nr IN ('020002', '518560', 'BILSAVN', 'AVBRUDD')
-  AND NOT policy_nr IN ('3023044', '3518094', '3134218', '3101623', '3135769', '3137909')
+  AND coverage_nr <> '020002'
   AND product_tilgangskode IN ('2', '6')
-  AND (product_agentnr1 in (""" + caval.CAVAL_AGENTS + """) or product_agentnr2 in (""" + caval.CAVAL_AGENTS + """))
+  AND (product_agentnr1 in (""" + caval.CAVAL_AGENTS + """)
   """
   return query
 
