@@ -65,8 +65,6 @@ WITH productagreement_activity AS (
     productagreement_activity.productspecification_productcode,
     productagreement_activity.productassociation_id,
     productagreement_activity.premium_id,
-    productagreement_activity.premium_amount,
-    productagreement_activity.premium_amountcurrency,
     productagreement_activity.insuranceagreementstatus_code,
     productagreement_activity.premiumprovisionspecification_id,
     productagreement_activity.premiumprovisionspecification_description,
@@ -103,8 +101,6 @@ WITH productagreement_activity AS (
     productagreement_activity.productspecification_productcode,
     productagreement_activity.productassociation_id,
     productagreement_activity.premium_id,
-    productagreement_activity.premium_amount,
-    productagreement_activity.premium_amountcurrency,
     productagreement_activity.insuranceagreementstatus_code,
     productagreement_activity.premiumprovisionspecification_id,
     productagreement_activity.premiumprovisionspecification_description,
@@ -136,8 +132,6 @@ WITH productagreement_activity AS (
     premium_type.productspecification_productcode,
     premium_type.productassociation_id,
     premium_type.premium_id,
-    premium_type.premium_amount,
-    premium_type.premium_amountcurrency,
     premium_type.insuranceagreementstatus_code,
     premium_type.premiumprovisionspecification_id,
     premium_type.premiumprovisionspecification_description,
@@ -171,8 +165,6 @@ WITH productagreement_activity AS (
     premium_detail.productspecification_productcode,
     premium_detail.productassociation_id,
     premium_detail.premium_id,
-    premium_detail.premium_amount,
-    premium_detail.premium_amountcurrency,
     premium_detail.insuranceagreementstatus_code,
     premium_detail.premiumprovisionspecification_id,
     premium_detail.premiumprovisionspecification_description,
@@ -209,8 +201,6 @@ WITH productagreement_activity AS (
     premium_detail.productspecification_productcode,
     premium_detail.productassociation_id,
     premium_detail.premium_id,
-    premium_detail.premium_amount,
-    premium_detail.premium_amountcurrency,
     premium_detail.insuranceagreementstatus_code,
     premium_detail.premiumprovisionspecification_id,
     premium_detail.premiumprovisionspecification_description,
@@ -251,8 +241,6 @@ WITH productagreement_activity AS (
       'productspecification_productcode': productspecification_productcode,
       'productassociation_id': productassociation_id,
       'premium_id': premium_id,
-      'premium_amount': premium_amount,
-      'premium_amountcurrency': premium_amountcurrency,
       'premiumprovisionspecification_id': premiumprovisionspecification_id,
       'premiumprovisionspecification_description': premiumprovisionspecification_description,
       'premiumprovisionspecification_name': premiumprovisionspecification_name,
@@ -274,6 +262,8 @@ WITH productagreement_activity AS (
   FROM activity_feature_json
   LEFT JOIN productagreement_activity
     ON activity_feature_json.activity_id = productagreement_activity.premium_id
+  WHERE
+    productagreement_activity.premiumprovisionspecification_name = 'Annual Premium'
 )
 SELECT
   *
