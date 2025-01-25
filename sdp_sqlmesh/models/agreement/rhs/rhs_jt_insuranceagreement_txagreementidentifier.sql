@@ -5,7 +5,7 @@ MODEL (
     unique_key ARRAY[insuranceagreement, txagreementidentifier],
     batch_size 360
   ),
-  start '2022-07-01',
+  start '2021-01-01',
   cron '@daily',
   grain (insuranceagreement, txagreementidentifier),
   depends_on ARRAY[agreement.rhs_jt_insuranceagreement_txagreementidentifier],
@@ -20,14 +20,14 @@ WITH base AS (
   SELECT
     *,
     FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) AS meta_load_dts
-  FROM w41.dbo.jt_insuranceagreement_txagreementidentifier AS dedup_sub
+  FROM green.dbo.jt_insuranceagreement_txagreementidentifier AS dedup_sub
   WHERE
     FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
     AND @filter_
     AND dedup_sub.kafka_offset = (
       SELECT
         MAX(kafka_offset) AS kafka_offset
-      FROM w41.dbo.jt_insuranceagreement_txagreementidentifier AS dedup_at
+      FROM green.dbo.jt_insuranceagreement_txagreementidentifier AS dedup_at
       WHERE
         FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
         AND @generate_dedup_where_clause(@column_)
