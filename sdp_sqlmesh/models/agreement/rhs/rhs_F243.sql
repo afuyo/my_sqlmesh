@@ -5,7 +5,7 @@ MODEL (
     time_column meta_kafka_dts,
     batch_size 10
   ),
-  start '2022-07-01',
+  start '2021-01-01',
   cron '@daily',
   partitioned_by DAY(meta_kafka_dts)
 );
