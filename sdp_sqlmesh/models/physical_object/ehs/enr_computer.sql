@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'computer_');
 
 SELECT
-  @prefix_columns(w41.physical_object.rhs_computer, @prefix),
+  @prefix_columns(physical_object.rhs_computer, @prefix),
   meta_load_dts
-FROM w41.physical_object.rhs_computer
+FROM physical_object.rhs_computer

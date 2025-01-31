@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'insuranceagreement_');
 
 SELECT
-  @prefix_columns(w41.agreement.rhs_insuranceagreement, @prefix),
+  @prefix_columns(agreement.rhs_insuranceagreement, @prefix),
   meta_load_dts
-FROM w41.agreement.rhs_insuranceagreement
+FROM agreement.rhs_insuranceagreement

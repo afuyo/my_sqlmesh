@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'distributionchannel_');
 
 SELECT
-  @prefix_columns(w41.marketing.rhs_distributionchannel, @prefix),
+  @prefix_columns(marketing.rhs_distributionchannel, @prefix),
   meta_load_dts
-FROM w41.marketing.rhs_distributionchannel
+FROM marketing.rhs_distributionchannel

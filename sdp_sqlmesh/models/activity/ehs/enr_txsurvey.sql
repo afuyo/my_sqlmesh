@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'txsurvey_');
 
 SELECT
-  @prefix_columns(w41.activity.rhs_txsurvey, @prefix),
+  @prefix_columns(activity.rhs_txsurvey, @prefix),
   meta_load_dts
-FROM w41.activity.rhs_txsurvey
+FROM activity.rhs_txsurvey

@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'txdocumentstatus_');
 
 SELECT
-  @prefix_columns(w41.claim.rhs_txdocumentstatus, @prefix),
+  @prefix_columns(claim.rhs_txdocumentstatus, @prefix),
   meta_load_dts
-FROM w41.claim.rhs_txdocumentstatus
+FROM claim.rhs_txdocumentstatus

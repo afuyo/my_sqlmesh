@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'goal_');
 
 SELECT
-  @prefix_columns(w41.claim.rhs_goal, @prefix),
+  @prefix_columns(claim.rhs_goal, @prefix),
   meta_load_dts
-FROM w41.claim.rhs_goal
+FROM claim.rhs_goal

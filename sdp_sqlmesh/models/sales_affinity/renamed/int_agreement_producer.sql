@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'organization_');
 
 SELECT
-  @prefix_columns(w41.sales_affinity.int_pre_agreement_producer, @prefix),
+  @prefix_columns(sales_affinity.int_pre_agreement_producer, @prefix),
   meta_load_dts
-FROM w41.sales_affinity.int_pre_agreement_producer
+FROM sales_affinity.int_pre_agreement_producer

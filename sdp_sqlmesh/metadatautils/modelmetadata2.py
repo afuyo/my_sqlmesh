@@ -20,7 +20,7 @@ def get_cte_query(table_name, select_columns, filter_condition="1=1"):
 
     expression = (
         exp.select(*select_columns)
-        .from_(f"w41.{schema}.{table_name}")
+        .from_(f"{schema}.{table_name}")
         .where(filter_condition)
     )
 
@@ -32,7 +32,7 @@ def get_cte_query(table_name, select_columns, filter_condition="1=1"):
 def get_cte_int_query(table_name, select_columns, schema, filter_condition="1=1"):
     return (
         exp.select(*select_columns)
-        .from_(f"w41.{schema}.{table_name}")
+        .from_(f"{schema}.{table_name}")
         .where(filter_condition)
     )
 

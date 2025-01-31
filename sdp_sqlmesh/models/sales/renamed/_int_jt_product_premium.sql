@@ -6,6 +6,6 @@ MODEL (
 @DEF(prefix, '_');
 
 SELECT
-  @prefix_columns(w41.sales.int_jt_product_premium, @prefix),
+  @prefix_columns(sales.int_jt_product_premium, @prefix),
   meta_load_dts
-FROM w41.sales.int_jt_product_premium
+FROM sales.int_jt_product_premium

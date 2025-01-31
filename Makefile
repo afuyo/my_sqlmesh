@@ -5,7 +5,7 @@ DOMAIN?=
 LAYER_ALLOWED:=rhs enr int
 
 include config/$(ENV).env
--include config/secret.env
+-include config/secret_$(ENV).env
 
 .EXPORT_ALL_VARIABLES:
 
@@ -54,6 +54,10 @@ run:
 
 docs:
 	poetry run sqlmesh -p $(PROJ_PATH) ui --mode docs
+
+create-external-models:
+	rm $(PROJ_PATH)/external_models.yaml
+	poetry run sqlmesh -p $(PROJ_PATH) create_external_models
 
 create-metadata-layer:
 	poetry run python $(PROJ_PATH)/create_metadata_layer.py

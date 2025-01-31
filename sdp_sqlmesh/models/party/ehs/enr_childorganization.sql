@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'childorganization_');
 
 SELECT
-  @prefix_columns(w41.party.rhs_childorganization, @prefix),
+  @prefix_columns(party.rhs_childorganization, @prefix),
   meta_load_dts
-FROM w41.party.rhs_childorganization
+FROM party.rhs_childorganization

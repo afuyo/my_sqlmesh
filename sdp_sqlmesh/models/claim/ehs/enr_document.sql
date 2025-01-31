@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'document_');
 
 SELECT
-  @prefix_columns(w41.claim.rhs_document, @prefix),
+  @prefix_columns(claim.rhs_document, @prefix),
   meta_load_dts
-FROM w41.claim.rhs_document
+FROM claim.rhs_document

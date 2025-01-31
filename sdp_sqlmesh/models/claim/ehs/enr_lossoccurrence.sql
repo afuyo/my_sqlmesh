@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'lossoccurrence_');
 
 SELECT
-  @prefix_columns(w41.claim.rhs_lossoccurrence, @prefix),
+  @prefix_columns(claim.rhs_lossoccurrence, @prefix),
   meta_load_dts
-FROM w41.claim.rhs_lossoccurrence
+FROM claim.rhs_lossoccurrence

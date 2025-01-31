@@ -37,7 +37,7 @@ WITH productagreement_activity AS (
     productagreement_activity.premiumprovisionspecification_description,
     productagreement_activity.premiumprovisionspecification_name,
     productagreement_activity.meta_load_dts
-  FROM w41.sales_se.int_productagreement_obt AS productagreement_activity
+  FROM sales_se.int_productagreement_obt AS productagreement_activity
   WHERE
     insuranceagreementstatus_code = 'Quoted'
 ), premium_type AS (

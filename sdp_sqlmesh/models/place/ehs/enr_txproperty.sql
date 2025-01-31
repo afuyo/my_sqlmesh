@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'txproperty_');
 
 SELECT
-  @prefix_columns(w41.place.rhs_txproperty, @prefix),
+  @prefix_columns(place.rhs_txproperty, @prefix),
   meta_load_dts
-FROM w41.place.rhs_txproperty
+FROM place.rhs_txproperty

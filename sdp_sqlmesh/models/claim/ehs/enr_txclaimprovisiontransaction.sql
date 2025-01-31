@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'txclaimprovisiontransaction_');
 
 SELECT
-  @prefix_columns(w41.claim.rhs_txclaimprovisiontransaction, @prefix),
+  @prefix_columns(claim.rhs_txclaimprovisiontransaction, @prefix),
   meta_load_dts
-FROM w41.claim.rhs_txclaimprovisiontransaction
+FROM claim.rhs_txclaimprovisiontransaction

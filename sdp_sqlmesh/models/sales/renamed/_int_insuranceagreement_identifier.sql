@@ -6,6 +6,6 @@ MODEL (
 @DEF(prefix, '_');
 
 SELECT
-  @prefix_columns(w41.sales.int_insuranceagreement_identifier, @prefix),
+  @prefix_columns(sales.int_insuranceagreement_identifier, @prefix),
   meta_load_dts
-FROM w41.sales.int_insuranceagreement_identifier
+FROM sales.int_insuranceagreement_identifier

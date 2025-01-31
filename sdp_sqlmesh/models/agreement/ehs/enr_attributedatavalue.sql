@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'attributedatavalue_');
 
 SELECT
-  @prefix_columns(w41.agreement.rhs_attributedatavalue, @prefix),
+  @prefix_columns(agreement.rhs_attributedatavalue, @prefix),
   meta_load_dts
-FROM w41.agreement.rhs_attributedatavalue
+FROM agreement.rhs_attributedatavalue

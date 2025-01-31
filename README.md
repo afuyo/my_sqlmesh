@@ -97,9 +97,9 @@ git config --global user.email "your_email"
 ```
 
 2. clone this repository, run `cd shared-data-product` and all further commands/paths are based on this working directory(repo root).
-3. create file `config/secret.env` it is needed with below variables in order to connect to trino and postgres state database. secrets are in vault.
-    - [scoped_db_pass](https://vault-dev-oke-khors.k8s.tryg.net/ui/vault/secrets/ws-sdp-nordic-group/show/bf-database.sdp)
-    - [state_db_pass](https://vault-dev-oke-khors.k8s.tryg.net/ui/vault/secrets/ws-sdp-nordic-group/show/state-database)
+3. create file `config/secret_ENV.env` it is needed with below variables in order to connect to trino and postgres state database. secrets are in vault. ENV should be dev/prod and find secrets from respective vault.
+    - scoped_db_pass
+    - state_db_pass
 
 ```sh
 scoped_db_pass=
@@ -143,6 +143,13 @@ We use prod for development as well via virtual data environment. Check [here](h
     applying the plan to prod will normally be a virtual update, poiniting virtual layer(views) to the correct version of physical table.
 
     by applying the plan through the merge request we strive towards secure collaboration, risk reduction but maximal autonomy. This was a subject of architectural decision record[ for details see ADR0001](https://gitlab.devops.prdroot.net/service/dwh/edh/factories/bi-factory-projects/shared-data-product/-/blob/master/shared_data_product/docs/adrs/0002-centralized-plan-execution-in-sqlmesh.md?ref_type=heads)
+
+
+### run sqlmesh on dev infra
+
+need to set ENV, `ENV=dev` and all make commands will work on dev infra then.
+example: `make plan-vdenv ENV=dev`
+
 
 ### sqlmesh upgrade / start from clean slate
 

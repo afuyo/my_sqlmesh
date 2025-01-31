@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'txfreetext_');
 
 SELECT
-  @prefix_columns(w41.claim.rhs_txfreetext, @prefix),
+  @prefix_columns(claim.rhs_txfreetext, @prefix),
   meta_load_dts
-FROM w41.claim.rhs_txfreetext
+FROM claim.rhs_txfreetext

@@ -6,4 +6,4 @@ MODEL (
 
 SELECT
   *
-FROM w41.agreement.rhs_PMS_SF_TS_PIF_43XX_DEKNING
+FROM agreement.rhs_PMS_SF_TS_PIF_43XX_DEKNING

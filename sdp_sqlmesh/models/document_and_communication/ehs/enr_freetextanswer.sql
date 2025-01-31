@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'freetextanswer_');
 
 SELECT
-  @prefix_columns(w41.document_and_communication.rhs_freetextanswer, @prefix),
+  @prefix_columns(document_and_communication.rhs_freetextanswer, @prefix),
   meta_load_dts
-FROM w41.document_and_communication.rhs_freetextanswer
+FROM document_and_communication.rhs_freetextanswer

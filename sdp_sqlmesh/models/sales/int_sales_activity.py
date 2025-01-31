@@ -17,25 +17,25 @@ select_sales_activity_stream = get_select_columns(
 # def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
 def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
     select_abandoned_stream = exp.select(*select_sales_activity_stream).from_(
-        "w41.sales.int_productagreement_abandoned_stream"
+        "sales.int_productagreement_abandoned_stream"
     )
     select_inforce_stream = exp.select(*select_sales_activity_stream).from_(
-        "w41.sales.int_productagreement_inforce_stream"
+        "sales.int_productagreement_inforce_stream"
     )
     select_offer_cancelled_stream = exp.select(*select_sales_activity_stream).from_(
-        "w41.sales.int_productagreement_offer_cancelled_stream"
+        "sales.int_productagreement_offer_cancelled_stream"
     )
     select_offered_stream = exp.select(*select_sales_activity_stream).from_(
-        "w41.sales.int_productagreement_offered_stream"
+        "sales.int_productagreement_offered_stream"
     )
     select_policy_cancelled_stream = exp.select(*select_sales_activity_stream).from_(
-        "w41.sales.int_productagreement_policy_cancelled_stream"
+        "sales.int_productagreement_policy_cancelled_stream"
     )
     select_policy_quoted_stream = exp.select(*select_sales_activity_stream).from_(
-        "w41.sales.int_productagreement_quoted_stream"
+        "sales.int_productagreement_quoted_stream"
     )
     select_policy_rejected_stream = exp.select(*select_sales_activity_stream).from_(
-        "w41.sales.int_productagreement_rejected_stream"
+        "sales.int_productagreement_rejected_stream"
     )
 
     ##Create a union all statement

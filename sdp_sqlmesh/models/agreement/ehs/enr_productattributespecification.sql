@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'productattributespecification_');
 
 SELECT
-  @prefix_columns(w41.agreement.rhs_productattributespecification, @prefix),
+  @prefix_columns(agreement.rhs_productattributespecification, @prefix),
   meta_load_dts
-FROM w41.agreement.rhs_productattributespecification
+FROM agreement.rhs_productattributespecification
