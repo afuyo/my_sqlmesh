@@ -141,6 +141,76 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+- name: '"green"."dbo"."premium"'
+  columns:
+    id: VARCHAR
+    amount: DOUBLE
+    amountcurrency: VARCHAR
+    basicdatacompletecode: VARCHAR
+    calculationbasisamount: DOUBLE
+    calculationbasisamountcurrency: VARCHAR
+    calculationmethodcode: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    description: VARCHAR
+    effectiveperiodend: VARCHAR
+    effectiveperiodendlocal: TIMESTAMP(6)
+    effectiveperiodstart: VARCHAR
+    effectiveperiodstartlocal: TIMESTAMP(6)
+    estimateindicator: BOOLEAN
+    financialprovisionkey: VARCHAR
+    financialprovisionkind: VARCHAR
+    grandfatheredindicator: BOOLEAN
+    informationmodelobjectkind: VARCHAR
+    rate: DOUBLE
+    txaccess: VARCHAR
+    txaccountingmonth: VARCHAR
+    txchangedatetime: VARCHAR
+    txchangedatetimelocal: TIMESTAMP(6)
+    txglobaltypename: VARCHAR
+    txidentifier: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
+    txprimarykey: VARCHAR
+    txreasonforchange: VARCHAR
+    txtypecode: VARCHAR
+    txunderwritingyear: VARCHAR
+    typename: VARCHAR
+    claimcoverage_involvingclaimbaseid: VARCHAR
+    commission_isbasedonid: VARCHAR
+    coverage_providingagreementbaseid: VARCHAR
+    financialactivity_utilizingfinancialactivityid: VARCHAR
+    financialprovisionsummary_includingfinancialprovisionid: VARCHAR
+    financialprovision_comprisedfinancialprovisionid: VARCHAR
+    financialscheduler_schedulingfinancialschedulerid: VARCHAR
+    financialtransaction_utilizingfinancialtransactionid: VARCHAR
+    frontingagreement_providingagreementbaseid: VARCHAR
+    insuranceagreement_providingagreementbaseid: VARCHAR
+    paymentdue_utilizingfinancialtransactionid: VARCHAR
+    payment_utilizingfinancialtransactionid: VARCHAR
+    premiumfactor_providingagreementbaseid: VARCHAR
+    premiumprovisionspecification_isbasedonspecificationid: VARCHAR
+    premium_comprisedfinancialprovisionid: VARCHAR
+    premium_isbaseforid: VARCHAR
+    premium_isbasedonid: VARCHAR
+    structuralcomponent_providingagreementbaseid: VARCHAR
+    txagreementidentifier_referencedassignedidentifierid: VARCHAR
+    txfreetext_referencingcommunicationcontentid: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
 - name: '"green"."dbo"."txagreementadministrativeactivity"'
   columns:
     id: VARCHAR

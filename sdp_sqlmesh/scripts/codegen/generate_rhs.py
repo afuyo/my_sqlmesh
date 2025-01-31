@@ -48,7 +48,7 @@ for _, row in tab_names.iterrows():
     domain = args.domain
     fileName = "rhs_" + tab_name + ".sql"
     modelName = "rhs_" + tab_name
-    catalog = "w41"
+    catalog = "green"
     schema = "dbo"
 
     if dedup == "Y":
