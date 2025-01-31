@@ -1,2 +1,2 @@
 tab_name,predicate,dedup,column,unique_key,batch_size,start
-premium,,Y,"[id,kafka_partition]",,30,2022-07-01
+premium,,Y,"[id,kafka_partition]",,30,2021-01-01
