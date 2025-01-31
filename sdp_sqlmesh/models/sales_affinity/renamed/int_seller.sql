@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'seller_');
 
 SELECT
-  @prefix_columns(w41.sales_affinity.int_pre_seller, @prefix),
+  @prefix_columns(sales_affinity.int_pre_seller, @prefix),
   meta_load_dts
-FROM w41.sales_affinity.int_pre_seller
+FROM sales_affinity.int_pre_seller

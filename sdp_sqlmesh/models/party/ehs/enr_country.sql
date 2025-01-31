@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'country_');
 
 SELECT
-  @prefix_columns(w41.party.rhs_country, @prefix),
+  @prefix_columns(party.rhs_country, @prefix),
   meta_load_dts
-FROM w41.party.rhs_country
+FROM party.rhs_country

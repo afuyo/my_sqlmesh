@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'productassociation_');
 
 SELECT
-  @prefix_columns(w41.agreement.rhs_productassociation, @prefix),
+  @prefix_columns(agreement.rhs_productassociation, @prefix),
   meta_load_dts
-FROM w41.agreement.rhs_productassociation
+FROM agreement.rhs_productassociation

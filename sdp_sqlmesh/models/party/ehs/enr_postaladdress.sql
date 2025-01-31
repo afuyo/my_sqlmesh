@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'postaladdress_');
 
 SELECT
-  @prefix_columns(w41.party.rhs_postaladdress, @prefix),
+  @prefix_columns(party.rhs_postaladdress, @prefix),
   meta_load_dts
-FROM w41.party.rhs_postaladdress
+FROM party.rhs_postaladdress

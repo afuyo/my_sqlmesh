@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'predefinedanswer_');
 
 SELECT
-  @prefix_columns(w41.document_and_communication.rhs_predefinedanswer, @prefix),
+  @prefix_columns(document_and_communication.rhs_predefinedanswer, @prefix),
   meta_load_dts
-FROM w41.document_and_communication.rhs_predefinedanswer
+FROM document_and_communication.rhs_predefinedanswer

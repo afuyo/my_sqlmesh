@@ -15,7 +15,7 @@ CAST(activity_id AS varchar(255)) AS activity_id
 ,cast(activity_occurrence as varchar(255)) as activity_occurrence
 ,cast(activity_repeated_at as timestamp(3)) as activity_repeated_at
 
---from w41.sales_affinity.rpt_Testgwaff
+--from sales_affinity.rpt_Testgwaff
 
-from w41.sales_affinity.int_productagreement_inforce_stream
+from sales_affinity.int_productagreement_inforce_stream
 where product  = 'W100000000159'

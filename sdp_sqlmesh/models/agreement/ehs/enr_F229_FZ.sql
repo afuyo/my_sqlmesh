@@ -29,7 +29,7 @@ WITH base AS (
     kafka_partition,
     kafka_timestamp,
     kafka_topic
-  FROM w41.agreement.rhs_F229
+  FROM agreement.rhs_F229
 ), unnested_map AS (
   SELECT
     @EACH(@bk, x -> x AS x),

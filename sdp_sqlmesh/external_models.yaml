@@ -117,6 +117,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"green"."dbo"."jt_insuranceagreement_premium"'
   columns:
     insuranceagreement: VARCHAR
@@ -129,6 +130,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"green"."dbo"."jt_insuranceagreement_txagreementidentifier"'
   columns:
     insuranceagreement: VARCHAR
@@ -141,76 +143,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"green"."dbo"."premium"'
-  columns:
-    id: VARCHAR
-    amount: DOUBLE
-    amountcurrency: VARCHAR
-    basicdatacompletecode: VARCHAR
-    calculationbasisamount: DOUBLE
-    calculationbasisamountcurrency: VARCHAR
-    calculationmethodcode: VARCHAR
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    description: VARCHAR
-    effectiveperiodend: VARCHAR
-    effectiveperiodendlocal: TIMESTAMP(6)
-    effectiveperiodstart: VARCHAR
-    effectiveperiodstartlocal: TIMESTAMP(6)
-    estimateindicator: BOOLEAN
-    financialprovisionkey: VARCHAR
-    financialprovisionkind: VARCHAR
-    grandfatheredindicator: BOOLEAN
-    informationmodelobjectkind: VARCHAR
-    rate: DOUBLE
-    txaccess: VARCHAR
-    txaccountingmonth: VARCHAR
-    txchangedatetime: VARCHAR
-    txchangedatetimelocal: TIMESTAMP(6)
-    txglobaltypename: VARCHAR
-    txidentifier: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txreasonforchange: VARCHAR
-    txtypecode: VARCHAR
-    txunderwritingyear: VARCHAR
-    typename: VARCHAR
-    claimcoverage_involvingclaimbaseid: VARCHAR
-    commission_isbasedonid: VARCHAR
-    coverage_providingagreementbaseid: VARCHAR
-    financialactivity_utilizingfinancialactivityid: VARCHAR
-    financialprovisionsummary_includingfinancialprovisionid: VARCHAR
-    financialprovision_comprisedfinancialprovisionid: VARCHAR
-    financialscheduler_schedulingfinancialschedulerid: VARCHAR
-    financialtransaction_utilizingfinancialtransactionid: VARCHAR
-    frontingagreement_providingagreementbaseid: VARCHAR
-    insuranceagreement_providingagreementbaseid: VARCHAR
-    paymentdue_utilizingfinancialtransactionid: VARCHAR
-    payment_utilizingfinancialtransactionid: VARCHAR
-    premiumfactor_providingagreementbaseid: VARCHAR
-    premiumprovisionspecification_isbasedonspecificationid: VARCHAR
-    premium_comprisedfinancialprovisionid: VARCHAR
-    premium_isbaseforid: VARCHAR
-    premium_isbasedonid: VARCHAR
-    structuralcomponent_providingagreementbaseid: VARCHAR
-    txagreementidentifier_referencedassignedidentifierid: VARCHAR
-    txfreetext_referencingcommunicationcontentid: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"green"."dbo"."txagreementadministrativeactivity"'
   columns:
     id: VARCHAR
@@ -273,6 +206,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"green"."dbo"."txagreementidentifier"'
   columns:
     id: VARCHAR
@@ -328,6 +262,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"oracle"."tv_dm_bus"."sdp_cov_munin_brc_tv_lob"'
   columns:
     cov_bk: VARCHAR(100)
@@ -344,6 +279,7 @@
     tv_lob_bk: VARCHAR(100)
     tv_lob_name: VARCHAR(100)
     dwh_startdate: TIMESTAMP(0)
+  gateway: trino_gateway
 - name: '"oracle"."tv_dm_bus"."sdp_prod_agr_bu"'
   columns:
     hub_prod_agr_id: DECIMAL(38, 0)
@@ -360,6 +296,7 @@
     dwh_enddate: TIMESTAMP(0)
     written_prem_amount: DECIMAL(38, 2)
     curr_type: VARCHAR(100)
+  gateway: trino_gateway
 - name: '"raw"."dbo"."raw_eir_tosca_v15_f028"'
   columns:
     data: VARCHAR
@@ -370,6 +307,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"raw"."dbo"."raw_eir_tosca_v15_f036"'
   columns:
     data: VARCHAR
@@ -380,6 +318,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"raw"."dbo"."raw_eir_tosca_v15_f037"'
   columns:
     data: VARCHAR
@@ -390,6 +329,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"raw"."dbo"."raw_eir_tosca_v15_f038"'
   columns:
     data: VARCHAR
@@ -400,6 +340,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"raw"."dbo"."raw_eir_tosca_v15_f229"'
   columns:
     data: VARCHAR
@@ -410,6 +351,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"raw"."dbo"."raw_eir_tosca_v15_f230"'
   columns:
     data: VARCHAR
@@ -420,6 +362,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"raw"."dbo"."raw_eir_tosca_v15_f231"'
   columns:
     data: VARCHAR
@@ -430,6 +373,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"raw"."dbo"."raw_eir_tosca_v15_f243"'
   columns:
     data: VARCHAR
@@ -440,6 +384,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"raw"."dbo"."raw_forseti_pms_sf_ts_pif_02_avtale"'
   columns:
     data: VARCHAR
@@ -450,6 +395,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"raw"."dbo"."raw_forseti_pms_sf_ts_pif_43gx_avtale"'
   columns:
     data: VARCHAR
@@ -460,6 +406,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"raw"."dbo"."raw_forseti_pms_sf_ts_pif_43rx_produkt"'
   columns:
     data: VARCHAR
@@ -470,6 +417,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"raw"."dbo"."raw_forseti_pms_sf_ts_pif_43ux_objekt_auto"'
   columns:
     data: VARCHAR
@@ -480,6 +428,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"raw"."dbo"."raw_forseti_pms_sf_ts_pif_43ux_objekt_baat"'
   columns:
     data: VARCHAR
@@ -490,6 +439,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"raw"."dbo"."raw_forseti_pms_sf_ts_pif_43ux_objekt_transpor"'
   columns:
     data: VARCHAR
@@ -500,6 +450,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"raw"."dbo"."raw_forseti_pms_sf_ts_pif_43xx_dekning"'
   columns:
     data: VARCHAR
@@ -510,6 +461,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"raw"."dbo"."raw_sun_db2n_tnku016"'
   columns:
     data: VARCHAR
@@ -520,6 +472,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"raw"."dbo"."raw_sun_db2n_tnku017"'
   columns:
     data: VARCHAR
@@ -530,6 +483,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"raw"."dbo"."raw_sun_db2n_tnku021"'
   columns:
     data: VARCHAR
@@ -540,6 +494,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"raw"."dbo"."raw_sun_db2n_tnku085"'
   columns:
     data: VARCHAR
@@ -550,103 +505,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"w35"."dbo"."insuranceagreementstatus"'
-  columns:
-    id: VARCHAR
-    agreementbasestatuskind: VARCHAR
-    basicdatacompletecode: VARCHAR
-    code: VARCHAR
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    effectivedatetime: VARCHAR
-    effectivedatetimelocal: TIMESTAMP(6)
-    informationmodelobjectkind: VARCHAR
-    name: VARCHAR
-    reason: VARCHAR
-    reasoncode: VARCHAR
-    statuskey: VARCHAR
-    statuskind: VARCHAR
-    txaccess: VARCHAR
-    txglobaltypename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txtypecode: VARCHAR
-    typename: VARCHAR
-    coverage_owningagreementbaseid: VARCHAR
-    frontingagreement_owningagreementbaseid: VARCHAR
-    insuranceagreement_owningagreementbaseid: VARCHAR
-    structuralcomponent_owningagreementbaseid: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-- name: '"w35"."dbo"."premiumprovisionspecification"'
-  columns:
-    id: VARCHAR
-    basicdatacompletecode: VARCHAR
-    broadlineofbusinesscode: VARCHAR
-    claimbasiscode: VARCHAR
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    currencycode: VARCHAR
-    description: VARCHAR
-    exposurebase: VARCHAR
-    filedformnumber: VARCHAR
-    financialprovisionspecificationkind: VARCHAR
-    informationmodelobjectkind: VARCHAR
-    internalname: VARCHAR
-    kindofelementname: VARCHAR
-    lineofbusinesscode: VARCHAR
-    marketableindicator: BOOLEAN
-    marketableperiodend: VARCHAR
-    marketableperiodendlocal: TIMESTAMP(6)
-    marketableperiodstart: VARCHAR
-    marketableperiodstartlocal: TIMESTAMP(6)
-    marketingname: VARCHAR
-    name: VARCHAR
-    productcode: VARCHAR
-    productcomponentspecificationkind: VARCHAR
-    productspecificationbasekind: VARCHAR
-    productspecificationkind: VARCHAR
-    shortname: VARCHAR
-    specificationkey: VARCHAR
-    specificationkind: VARCHAR
-    txaccess: VARCHAR
-    txglobaltypename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txtypecode: VARCHAR
-    typecode: VARCHAR
-    typename: VARCHAR
-    version: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."activitydependency"'
   columns:
     id: VARCHAR
@@ -776,6 +635,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."activitystatus"'
   columns:
     id: VARCHAR
@@ -858,6 +718,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."attributedatavalue"'
   columns:
     id: VARCHAR
@@ -893,6 +754,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."category"'
   columns:
     id: VARCHAR
@@ -944,6 +806,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."categorymembership"'
   columns:
     id: VARCHAR
@@ -1025,6 +888,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."childorganization"'
   columns:
     id: VARCHAR
@@ -1066,6 +930,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."claim"'
   columns:
     id: VARCHAR
@@ -1155,6 +1020,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."claimactivity"'
   columns:
     id: VARCHAR
@@ -1224,6 +1090,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."claimcoverage"'
   columns:
     id: VARCHAR
@@ -1282,6 +1149,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."claimstatus"'
   columns:
     id: VARCHAR
@@ -1319,6 +1187,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."communicationcontentspecificationcomposition"'
   columns:
     id: VARCHAR
@@ -1352,6 +1221,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."computer"'
   columns:
     id: VARCHAR
@@ -1412,6 +1282,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."contactmethod"'
   columns:
     id: VARCHAR
@@ -1494,6 +1365,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."country"'
   columns:
     id: VARCHAR
@@ -1547,6 +1419,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."coverage"'
   columns:
     id: VARCHAR
@@ -1652,6 +1525,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."coveragespecification"'
   columns:
     id: VARCHAR
@@ -1712,6 +1586,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."distributionchannel"'
   columns:
     id: VARCHAR
@@ -1745,6 +1620,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."document"'
   columns:
     id: VARCHAR
@@ -1821,6 +1697,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."freetextanswer"'
   columns:
     id: VARCHAR
@@ -1861,6 +1738,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."globalpositionaddress"'
   columns:
     id: VARCHAR
@@ -1914,6 +1792,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."goal"'
   columns:
     id: VARCHAR
@@ -1962,6 +1841,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."group"'
   columns:
     id: VARCHAR
@@ -2001,6 +1881,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."groupmember"'
   columns:
     id: VARCHAR
@@ -2046,125 +1927,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"w41"."dbo"."insuranceagreement"'
-  columns:
-    id: VARCHAR
-    accountfrequencycode: VARCHAR
-    agreementbasekey: VARCHAR
-    agreementbasekind: VARCHAR
-    agreementkind: VARCHAR
-    atrisklimitamount: DOUBLE
-    atrisklimitamountcurrency: VARCHAR
-    attachmentpointamount: DOUBLE
-    attachmentpointamountcurrency: VARCHAR
-    basicdatacompletecode: VARCHAR
-    categorycode: VARCHAR
-    cessionrate: DOUBLE
-    commissioncalculationmode: VARCHAR
-    commissionrate: DOUBLE
-    cosubscriptionindicator: BOOLEAN
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    description: VARCHAR
-    durationunitcode: VARCHAR
-    durationvalue: DOUBLE
-    effectiveperiodend: VARCHAR
-    effectiveperiodendlocal: TIMESTAMP(6)
-    effectiveperiodstart: VARCHAR
-    effectiveperiodstartlocal: TIMESTAMP(6)
-    facultativereinsuranceagreementkind: VARCHAR
-    finalretentionamount: DOUBLE
-    finalretentionamountcurrency: VARCHAR
-    finalretentionobjectiveamount: DOUBLE
-    finalretentionobjectiveamountcurrency: VARCHAR
-    financialservicesagreementkind: VARCHAR
-    frequencycode: VARCHAR
-    identifier: VARCHAR
-    individualagreementkind: VARCHAR
-    informationmodelobjectkind: VARCHAR
-    insuranceagreementkind: VARCHAR
-    issuedatetime: VARCHAR
-    issuedatetimelocal: TIMESTAMP(6)
-    losscoveragebasiscode: VARCHAR
-    losstypecode: VARCHAR
-    name: VARCHAR
-    nonproportionaltreatyagreementkind: VARCHAR
-    originalinceptiondatetime: VARCHAR
-    originalinceptiondatetimelocal: TIMESTAMP(6)
-    overridingcommissionrate: DOUBLE
-    profitcommissioncalculationmode: VARCHAR
-    profitcommissionrate: DOUBLE
-    proportionalfacultativeagreementkind: VARCHAR
-    proportionaltreatyagreementkind: VARCHAR
-    purposecode: VARCHAR
-    quotashareperclaimpercentage: DOUBLE
-    rangeamount: DOUBLE
-    rangeamountcurrency: VARCHAR
-    reinstatementcount: DOUBLE
-    reinsuranceagreementkind: VARCHAR
-    renewalindicator: BOOLEAN
-    retentionrate: DOUBLE
-    risk: VARCHAR
-    semiautomaticarrangementkind: VARCHAR
-    taxqualificationcode: VARCHAR
-    taxstatuscode: VARCHAR
-    temporaryindicator: BOOLEAN
-    thresholdamount: DOUBLE
-    thresholdamountcurrency: VARCHAR
-    treatyreinsuranceagreementkind: VARCHAR
-    txaccess: VARCHAR
-    txglobaltypename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txtypecode: VARCHAR
-    typename: VARCHAR
-    version: VARCHAR
-    xllayerlabel: VARCHAR
-    accountagreement_payingagreementid: VARCHAR
-    assignedidentifier_identifyingassignedidentifierid: VARCHAR
-    commission_providedfinancialprovisionid: VARCHAR
-    consentagreement_referencingagreementbaseid: VARCHAR
-    consentcomponent_referencingagreementbaseid: VARCHAR
-    country_governingplaceid: VARCHAR
-    customgrouping_referencedagreementbaseid: VARCHAR
-    fee_providedfinancialprovisionid: VARCHAR
-    financialprovision_providedfinancialprovisionid: VARCHAR
-    insuranceagreement_includingagreementid: VARCHAR
-    insuranceagreement_referencedagreementbaseid: VARCHAR
-    insuranceagreement_referencingagreementbaseid: VARCHAR
-    insuranceagreement_temporaryinsuranceagreementid: VARCHAR
-    masteragreement_includingagreementid: VARCHAR
-    masteragreement_integratingagreementid: VARCHAR
-    paidloss_providedfinancialprovisionid: VARCHAR
-    partymarketinginformation_utilizingpartymarketinginformatiid: VARCHAR
-    premium_providedfinancialprovisionid: VARCHAR
-    productspecification_isbasedonspecificationid: VARCHAR
-    provideragreement_governingprovideragreementid: VARCHAR
-    provideragreement_referencingagreementbaseid: VARCHAR
-    reserve_providedfinancialprovisionid: VARCHAR
-    tax_providedfinancialprovisionid: VARCHAR
-    txagreementidentifier_identifyingassignedidentifierid: VARCHAR
-    txagreementidentifier_referencedassignedidentifierid: VARCHAR
-    txagreementrequestedcontent_referencingcommunicationcontenid: VARCHAR
-    txbenefitagreementspecification_isbasedonspecificationid: VARCHAR
-    txbenefitagreement_referencedagreementbaseid: VARCHAR
-    txraw_referencingcommunicationcontentid: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."insuranceagreementstatus"'
   columns:
     id: VARCHAR
@@ -2207,6 +1970,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."jt_assignedidentifier_party"'
   columns:
     assignedidentifier: VARCHAR
@@ -2219,30 +1983,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"w41"."dbo"."jt_insuranceagreement_premium"'
-  columns:
-    insuranceagreement: VARCHAR
-    premium: VARCHAR
-    a: VARCHAR
-    b: VARCHAR
-    txmetachange: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-- name: '"w41"."dbo"."jt_insuranceagreement_txagreementidentifier"'
-  columns:
-    insuranceagreement: VARCHAR
-    txagreementidentifier: VARCHAR
-    a: VARCHAR
-    b: VARCHAR
-    txmetachange: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."lossadjustmentcaseassessment"'
   columns:
     id: VARCHAR
@@ -2311,6 +2052,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."lossnotification"'
   columns:
     id: VARCHAR
@@ -2382,6 +2124,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."lossoccurrence"'
   columns:
     id: VARCHAR
@@ -2428,6 +2171,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."organizationrelationship"'
   columns:
     id: VARCHAR
@@ -2466,6 +2210,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."parentorganization"'
   columns:
     id: VARCHAR
@@ -2507,6 +2252,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."party"'
   columns:
     id: VARCHAR
@@ -2551,6 +2297,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."partyname"'
   columns:
     id: VARCHAR
@@ -2604,6 +2351,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."partyroleinactivity"'
   columns:
     id: VARCHAR
@@ -2705,6 +2453,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."partyroleinagreement"'
   columns:
     id: VARCHAR
@@ -2842,6 +2591,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."partyroleinclaim"'
   columns:
     id: VARCHAR
@@ -2911,6 +2661,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."physicalobjectroleonplace"'
   columns:
     id: VARCHAR
@@ -2977,6 +2728,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."postaladdress"'
   columns:
     id: VARCHAR
@@ -3035,6 +2787,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."predefinedanswer"'
   columns:
     id: VARCHAR
@@ -3077,6 +2830,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."premium"'
   columns:
     id: VARCHAR
@@ -3147,6 +2901,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."premiumprovisionspecification"'
   columns:
     id: VARCHAR
@@ -3202,6 +2957,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."productassociation"'
   columns:
     id: VARCHAR
@@ -3265,6 +3021,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."productattributespecification"'
   columns:
     id: VARCHAR
@@ -3318,6 +3075,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."productspecification"'
   columns:
     id: VARCHAR
@@ -3370,6 +3128,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."questionnaire"'
   columns:
     id: VARCHAR
@@ -3412,6 +3171,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."questiontemplate"'
   columns:
     id: VARCHAR
@@ -3455,6 +3215,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."structuralcomponent"'
   columns:
     id: VARCHAR
@@ -3523,123 +3284,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
-- name: '"w41"."dbo"."txagreementadministrativeactivity"'
-  columns:
-    id: VARCHAR
-    activitykey: VARCHAR
-    activitykind: VARCHAR
-    activityperiodend: VARCHAR
-    activityperiodendlocal: TIMESTAMP(6)
-    activityperiodstart: VARCHAR
-    activityperiodstartlocal: TIMESTAMP(6)
-    actualcostamount: DOUBLE
-    actualcostamountcurrency: VARCHAR
-    agreementactivitykind: VARCHAR
-    basicdatacompletecode: VARCHAR
-    completeddatetime: VARCHAR
-    completeddatetimelocal: TIMESTAMP(6)
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    description: VARCHAR
-    effectivedatetime: VARCHAR
-    effectivedatetimelocal: TIMESTAMP(6)
-    estimationamount: DOUBLE
-    estimationamountcurrency: VARCHAR
-    followupdatetime: VARCHAR
-    followupdatetimelocal: TIMESTAMP(6)
-    frequencycode: VARCHAR
-    identifier: VARCHAR
-    informationmodelobjectkind: VARCHAR
-    issuemode: VARCHAR
-    name: VARCHAR
-    plannedperiodend: VARCHAR
-    plannedperiodendlocal: TIMESTAMP(6)
-    plannedperiodstart: VARCHAR
-    plannedperiodstartlocal: TIMESTAMP(6)
-    priority: VARCHAR
-    reasoncode: VARCHAR
-    reasonforendingcode: VARCHAR
-    requestdatetime: VARCHAR
-    requestdatetimelocal: TIMESTAMP(6)
-    txaccess: VARCHAR
-    txglobaltypename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txtypecode: VARCHAR
-    typename: VARCHAR
-    validcode: VARCHAR
-    insuranceagreement_subjectid: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-- name: '"w41"."dbo"."txagreementidentifier"'
-  columns:
-    id: VARCHAR
-    assignedidentifierkey: VARCHAR
-    assignedidentifierkind: VARCHAR
-    assignorcode: VARCHAR
-    basicdatacompletecode: VARCHAR
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    identifier: VARCHAR
-    informationmodelobjectkind: VARCHAR
-    txaccess: VARCHAR
-    txglobaltypename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txtypecode: VARCHAR
-    typename: VARCHAR
-    agreementregistration_identifiedobjectid: VARCHAR
-    claimcoverage_referencingobjectid: VARCHAR
-    claim_referencingobjectid: VARCHAR
-    clause_referencingobjectid: VARCHAR
-    commission_referencingobjectid: VARCHAR
-    coverage_identifiedobjectid: VARCHAR
-    coverage_referencingobjectid: VARCHAR
-    document_referencingobjectid: VARCHAR
-    fee_referencingobjectid: VARCHAR
-    financialprovision_referencingobjectid: VARCHAR
-    insuranceagreement_identifiedobjectid: VARCHAR
-    insuranceagreement_referencingobjectid: VARCHAR
-    masteragreement_identifiedobjectid: VARCHAR
-    masteragreement_referencingobjectid: VARCHAR
-    paidloss_referencingobjectid: VARCHAR
-    premium_referencingobjectid: VARCHAR
-    reserve_referencingobjectid: VARCHAR
-    structuralcomponent_identifiedobjectid: VARCHAR
-    structuralcomponent_referencingobjectid: VARCHAR
-    tax_referencingobjectid: VARCHAR
-    txsubjectofrisk_identifiedobjectid: VARCHAR
-    txsubjectofrisk_referencingobjectid: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."txclaimcoveragespecification"'
   columns:
     id: VARCHAR
@@ -3676,6 +3321,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."txclaimprovisionspecification"'
   columns:
     id: VARCHAR
@@ -3712,6 +3358,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."txclaimprovisionsummary"'
   columns:
     id: VARCHAR
@@ -3765,6 +3412,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."txclaimprovisiontransaction"'
   columns:
     id: VARCHAR
@@ -3831,6 +3479,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."txdocumentstatus"'
   columns:
     id: VARCHAR
@@ -3867,6 +3516,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."txfreetext"'
   columns:
     id: VARCHAR
@@ -3913,6 +3563,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."txproperty"'
   columns:
     id: VARCHAR
@@ -3955,6 +3606,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."txsurvey"'
   columns:
     id: VARCHAR
@@ -4025,6 +3677,7 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"w41"."dbo"."txsurveyquestion"'
   columns:
     id: VARCHAR
@@ -4072,3 +3725,4 @@
     kafka_partition: INTEGER
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
+  gateway: trino_gateway

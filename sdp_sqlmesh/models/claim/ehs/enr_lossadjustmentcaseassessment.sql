@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'lossadjustmentcaseassessment_');
 
 SELECT
-  @prefix_columns(w41.claim.rhs_lossadjustmentcaseassessment, @prefix),
+  @prefix_columns(claim.rhs_lossadjustmentcaseassessment, @prefix),
   meta_load_dts
-FROM w41.claim.rhs_lossadjustmentcaseassessment
+FROM claim.rhs_lossadjustmentcaseassessment

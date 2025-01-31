@@ -6,6 +6,6 @@ MODEL (
 @DEF(prefix, 'customer_');
 
 SELECT
-  @prefix_columns(w41.sales.int_customer, @prefix),
+  @prefix_columns(sales.int_customer, @prefix),
   meta_load_dts
-FROM w41.sales.int_customer
+FROM sales.int_customer

@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'claimstatus_');
 
 SELECT
-  @prefix_columns(w41.claim.rhs_claimstatus, @prefix),
+  @prefix_columns(claim.rhs_claimstatus, @prefix),
   meta_load_dts
-FROM w41.claim.rhs_claimstatus
+FROM claim.rhs_claimstatus

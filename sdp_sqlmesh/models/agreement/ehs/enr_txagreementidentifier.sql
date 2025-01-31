@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'txagreementidentifier_');
 
 SELECT
-  @prefix_columns(w41.agreement.rhs_txagreementidentifier, @prefix),
+  @prefix_columns(agreement.rhs_txagreementidentifier, @prefix),
   meta_load_dts
-FROM w41.agreement.rhs_txagreementidentifier
+FROM agreement.rhs_txagreementidentifier

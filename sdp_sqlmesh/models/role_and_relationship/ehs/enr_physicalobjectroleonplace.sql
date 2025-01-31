@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'physicalobjectroleonplace_');
 
 SELECT
-  @prefix_columns(w41.role_and_relationship.rhs_physicalobjectroleonplace, @prefix),
+  @prefix_columns(role_and_relationship.rhs_physicalobjectroleonplace, @prefix),
   meta_load_dts
-FROM w41.role_and_relationship.rhs_physicalobjectroleonplace
+FROM role_and_relationship.rhs_physicalobjectroleonplace

@@ -56,15 +56,15 @@ conn = trino.dbapi.connect(
 )
 
 
-query = """
+query = f"""
 SELECT table_catalog, table_schema, table_name, column_name, data_type
- FROM w41.information_schema.columns
+ FROM {get_env_var("catalog")}.information_schema.columns
  WHERE table_name like ('enr_%')
  and table_schema in ('activity','agreement','claim','finance','marketing','party','physical_object','place','role_and_relationship')
 
  union all
  SELECT table_catalog, table_schema, table_name, column_name, data_type
- FROM w41.information_schema.columns
+ FROM {get_env_var("catalog")}.information_schema.columns
  WHERE  table_schema in ('sales','sales_affinity','sales_se')
 """
 

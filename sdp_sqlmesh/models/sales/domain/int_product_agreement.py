@@ -15,10 +15,10 @@ select_columns_int_pol_product = get_select_columns("int_pol_product", "sales")
 # def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
 def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
     select_pol_product = exp.select(*select_columns_int_pol_product).from_(
-        "w41.sales.int_pol_product"
+        "sales.int_pol_product"
     )
     select_prepol_product = exp.select(*select_columns_int_pol_product).from_(
-        "w41.sales.int_prepol_product"
+        "sales.int_prepol_product"
     )
     ##Create a union all statement
     union_all_statement = exp.union(

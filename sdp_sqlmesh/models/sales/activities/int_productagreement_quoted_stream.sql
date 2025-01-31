@@ -35,7 +35,7 @@ WITH productagreement_activity AS (
     productagreement_activity.seller_partyname_fullname,
     productagreement_activity.seller_group_id,
     productagreement_activity.meta_load_dts /* as product_ts needs to be calculated see jinja calcluate_data_add_by_version */
-  FROM w41.sales.int_product_obt AS productagreement_activity
+  FROM sales.int_product_obt AS productagreement_activity
   WHERE
     productagreement_activity._premium_typename IN ('Policy_Level_Coverage_Net_Premium', 'HELÅRLIG-IALT-PRM')
     AND productagreement_activity.txagreementadministrativeactivity_typename = 'BEDA'

@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'covprem_');
 
 SELECT
-  @prefix_columns(w41.sales_affinity.int_pre_premium_provspec, @prefix),
+  @prefix_columns(sales_affinity.int_pre_premium_provspec, @prefix),
   meta_load_dts
-FROM w41.sales_affinity.int_pre_premium_provspec
+FROM sales_affinity.int_pre_premium_provspec

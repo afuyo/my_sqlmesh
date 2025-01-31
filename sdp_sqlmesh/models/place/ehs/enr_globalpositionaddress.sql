@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'globalpositionaddress_');
 
 SELECT
-  @prefix_columns(w41.place.rhs_globalpositionaddress, @prefix),
+  @prefix_columns(place.rhs_globalpositionaddress, @prefix),
   meta_load_dts
-FROM w41.place.rhs_globalpositionaddress
+FROM place.rhs_globalpositionaddress

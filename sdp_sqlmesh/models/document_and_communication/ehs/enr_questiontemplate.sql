@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'questiontemplate_');
 
 SELECT
-  @prefix_columns(w41.document_and_communication.rhs_questiontemplate, @prefix),
+  @prefix_columns(document_and_communication.rhs_questiontemplate, @prefix),
   meta_load_dts
-FROM w41.document_and_communication.rhs_questiontemplate
+FROM document_and_communication.rhs_questiontemplate

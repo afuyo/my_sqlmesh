@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'partyroleinagreement_');
 
 SELECT
-  @prefix_columns(w41.party.rhs_partyroleinagreement, @prefix),
+  @prefix_columns(party.rhs_partyroleinagreement, @prefix),
   meta_load_dts
-FROM w41.party.rhs_partyroleinagreement
+FROM party.rhs_partyroleinagreement

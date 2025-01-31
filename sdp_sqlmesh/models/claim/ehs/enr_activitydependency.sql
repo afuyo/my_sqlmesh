@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'activitydependency_');
 
 SELECT
-  @prefix_columns(w41.claim.rhs_activitydependency, @prefix),
+  @prefix_columns(claim.rhs_activitydependency, @prefix),
   meta_load_dts
-FROM w41.claim.rhs_activitydependency
+FROM claim.rhs_activitydependency

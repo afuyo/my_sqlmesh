@@ -7,8 +7,8 @@ MODEL (
 @DEF(prefix, 'policyterm_');
 
 SELECT
-  @prefix_columns(w41.sales_affinity.int_insuranceagreement, @prefix),
+  @prefix_columns(sales_affinity.int_insuranceagreement, @prefix),
   meta_load_dts
-FROM w41.sales_affinity.int_insuranceagreement
+FROM sales_affinity.int_insuranceagreement
 WHERE
   int_insuranceagreement.insuranceagreement_typename = 'Policy Term Agreement'

@@ -9,7 +9,7 @@ target/
 logs/
 .cache
 workspace
-secret.env
+secret*.env
 .env_sqlmesh
 .ruff_cache
 .venv

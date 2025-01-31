@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'partyname_');
 
 SELECT
-  @prefix_columns(w41.party.rhs_partyname, @prefix),
+  @prefix_columns(party.rhs_partyname, @prefix),
   meta_load_dts
-FROM w41.party.rhs_partyname
+FROM party.rhs_partyname

@@ -67,7 +67,7 @@ WITH productagreement_activity AS (
     productagreement_activity.uwcompany_party_partykind,
     productagreement_activity.uwcompany_partyname_fullname,
     productagreement_activity.meta_load_dts /* as product_ts needs to be calculated see jinja calcluate_data_add_by_version */
-  FROM w41.sales_affinity.int_productagreement_obt AS productagreement_activity
+  FROM sales_affinity.int_productagreement_obt AS productagreement_activity
   WHERE
     productagreement_activity.insuranceagreementstatus_code = 'In Force'
     AND productagreement_activity.insuranceagreement_identifier IN ('W100000004708', 'W100000005423', 'W100000005623')

@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'uwcompany_');
 
 SELECT
-  @prefix_columns(w41.sales_affinity.int_pre_agreement_servicer, @prefix),
+  @prefix_columns(sales_affinity.int_pre_agreement_servicer, @prefix),
   meta_load_dts
-FROM w41.sales_affinity.int_pre_agreement_servicer
+FROM sales_affinity.int_pre_agreement_servicer

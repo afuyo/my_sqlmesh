@@ -199,7 +199,7 @@ def generate_ehs_topics(domain):
         if pd.isna(unpack_column) or unpack_column == "":
             continue
 
-        source_table = f"w41.{domain}.rhs_{file_id}"
+        source_table = f"{domain}.rhs_{file_id}"
         model_name = f"enr_{file_id}_{unpack_column}"
         print(model_name)
         ehs_model_file = Path(

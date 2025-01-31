@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'premiumprovisionspecification_');
 
 SELECT
-  @prefix_columns(w41.finance.rhs_premiumprovisionspecification, @prefix),
+  @prefix_columns(finance.rhs_premiumprovisionspecification, @prefix),
   meta_load_dts
-FROM w41.finance.rhs_premiumprovisionspecification
+FROM finance.rhs_premiumprovisionspecification

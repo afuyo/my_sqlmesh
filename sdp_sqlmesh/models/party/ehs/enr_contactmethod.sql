@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'contactmethod_');
 
 SELECT
-  @prefix_columns(w41.party.rhs_contactmethod, @prefix),
+  @prefix_columns(party.rhs_contactmethod, @prefix),
   meta_load_dts
-FROM w41.party.rhs_contactmethod
+FROM party.rhs_contactmethod
