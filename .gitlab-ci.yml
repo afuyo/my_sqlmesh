@@ -63,7 +63,7 @@ functional_test:
       changes:
         - sdp_sqlmesh/**/*
   environment:
-    name: dev
+    name: prod
   script:
     - make test
 
@@ -76,7 +76,7 @@ apply_to_virtual_data_environment:
       changes:
         - sdp_sqlmesh/**/*
   environment:
-    name: dev
+    name: prod
   script:
     - make apply-vdenv
 
@@ -92,6 +92,20 @@ diff_with_prod:
     name: prod
   script:
     - make diff
+
+apply_to_dev:
+  extends: .tags
+  image: $SQLMESH_IMAGE
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH  =~ /^dev.*/
+      changes:
+        - sdp_sqlmesh/**/*
+  environment:
+    name: dev
+  script:
+    - make apply ENV=dev
+  resource_group: deploy_group
 
 apply_to_prod:
   extends: .tags
