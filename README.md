@@ -145,10 +145,22 @@ We use prod for development as well via virtual data environment. Check [here](h
     by applying the plan through the merge request we strive towards secure collaboration, risk reduction but maximal autonomy. This was a subject of architectural decision record[ for details see ADR0001](https://gitlab.devops.prdroot.net/service/dwh/edh/factories/bi-factory-projects/shared-data-product/-/blob/master/shared_data_product/docs/adrs/0002-centralized-plan-execution-in-sqlmesh.md?ref_type=heads)
 
 
-### run sqlmesh on dev infra
+### run sqlmesh on dev infra (from local/VM terminal)
 
-need to set ENV, `ENV=dev` and all make commands will work on dev infra then.
+need to set `ENV` while running the commands, then all `make` commands will work on dev infra.
 example: `make plan-vdenv ENV=dev`
+
+
+### change catalog for kadl
+
+for kadl we get new subscription version very often and in SDP we plan to follow green/blue catalog for storing kadl data. Hence one of it will be active and other in test until we switch.
+
+So for changing, need to follow below steps, which will point to the new catalog `green` / `blue` since all the kadl data (`dbo` tables) are used in rhs only.
+
+1. use feature branch
+2. change catalog name `catalog_kadl` in respective `config/ENV.env` file
+3. generate rhs again by running: `make generate-rhs-all`
+4. commit and push changes, create MR
 
 
 ### sqlmesh upgrade / start from clean slate

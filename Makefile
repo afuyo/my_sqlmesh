@@ -65,10 +65,21 @@ create-metadata-layer:
 create-schema-registry:
 	poetry run python $(PROJ_PATH)/create_schema_registry.py
 
-generate-%:
+gen-%:
 	$(if $(filter $*, $(LAYER_ALLOWED)),,@echo "$* layer does not exist, use either: $(LAYER_ALLOWED)" && exit 1)
 	@if [ -z "$(DOMAIN)" ]; then echo "missing required parameter DOMAIN"; exit 1; fi && \
 	poetry run python $(PROJ_PATH)/scripts/codegen/generate_$*.py --domain $(DOMAIN)
+
+generate-%: gen-%
+	@$(MAKE) format
+	@poetry run ruff format $(PROJ_PATH)/models
+
+generate-rhs-all:
+	@for dir in $(shell find ./sdp_sqlmesh/models -type d -name rhs); do \
+        folder=$$(basename $$(dirname $$dir)); \
+		$(MAKE) gen-rhs DOMAIN=$$folder; \
+    done
+	$(MAKE) create-external-models
 	@$(MAKE) format
 	@poetry run ruff format $(PROJ_PATH)/models
 
