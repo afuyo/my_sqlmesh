@@ -30,7 +30,7 @@ build_and_push_sqlmesh_image:
   image: $DOCKER_SERVICE
   stage: build
   rules:
-    - if: $CI_COMMIT_BRANCH == "master" || $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "master" || $CI_PIPELINE_SOURCE == "merge_request_event" || $CI_COMMIT_BRANCH  =~ /^dev.*/
   environment:
     name: dev
   script:
