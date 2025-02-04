@@ -147,15 +147,28 @@ We use prod for development as well via virtual data environment. Check [here](h
 
 ### run sqlmesh on dev infra (from local/VM terminal)
 
+It is an isolated setup which can be deployed via gitlab using feature branch with prefix `dev`, mainlt to test out infra related changes. Not to be used for normal data products developement.
+
 need to set `ENV` while running the commands, then all `make` commands will work on dev infra.
 example: `make plan-vdenv ENV=dev`
 
+for automated deployment:
 
-### change catalog for kadl
+1. make feature branch with prefix `dev`
+2. push the changes to gitlab and it will deploy to main env(prod) of dev
 
-for kadl we get new subscription version very often and in SDP we plan to follow green/blue catalog for storing kadl data. Hence one of it will be active and other in test until we switch.
 
-So for changing, need to follow below steps, which will point to the new catalog `green` / `blue` since all the kadl data (`dbo` tables) are used in rhs only.
+### catalog management
+
+we use below catalogs:
+
+1. green/blue: kadl subscription data, used as green/blue deployment, one of it will be connected to prod sqlmesh, and other used to test in feature branch before switching
+2. raw: raw topics data
+3. sdp: default, where all sqlmesh models will write to
+
+for changing kadl catalog:
+
+need to follow below steps, which will point to the new catalog `green` / `blue` since all the kadl data (`dbo` tables) are used in rhs only.
 
 1. use feature branch
 2. change catalog name `catalog_kadl` in respective `config/ENV.env` file
