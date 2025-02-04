@@ -1,10 +1,10 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
+  name: sqlmesh-cron
   labels:
     app: bicomponent
     bicomponent_cr: sdp
-  name: sqlmesh-cron
   namespace: ws-sdp-nordic-group
 spec:
   concurrencyPolicy: Forbid
