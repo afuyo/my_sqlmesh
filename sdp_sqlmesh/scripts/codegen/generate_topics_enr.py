@@ -190,11 +190,12 @@ def generate_ehs_topics(domain):
     for _, row in topic_names.iterrows():
         kafka_topic = row["kafka_topic"]
         file_id = row["file_id"]
+        source_name = row["source_name"]
         unpack_column = row["unpack_column"]
         business_key = row["business_key"]
         select_columns = row["select_columns"]
         start = row["start"]
-
+        print(source_name)
         # Skip rows where unpack_column is empty or NaN
         if pd.isna(unpack_column) or unpack_column == "":
             continue
@@ -203,7 +204,11 @@ def generate_ehs_topics(domain):
         model_name = f"enr_{file_id}_{unpack_column}"
         print(model_name)
         ehs_model_file = Path(
-            os.path.join(ehs_model_path, f"enr_{file_id}_{unpack_column}.sql")
+            os.path.join(
+                ehs_model_path,
+                f"enr_{source_name if source_name else file_id}_{unpack_column}.sql",
+            )
+            #  os.path.join(ehs_model_path, f"enr_{file_id}_{unpack_column}.sql")
         )
 
         incremental_model_decorator = f"""
