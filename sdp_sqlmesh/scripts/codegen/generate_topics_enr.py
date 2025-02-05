@@ -195,13 +195,13 @@ def generate_ehs_topics(domain):
         business_key = row["business_key"]
         select_columns = row["select_columns"]
         start = row["start"]
-        print(source_name)
+
         # Skip rows where unpack_column is empty or NaN
         if pd.isna(unpack_column) or unpack_column == "":
             continue
 
         source_table = f"{domain}.rhs_{file_id}"
-        model_name = f"enr_{file_id}_{unpack_column}"
+        model_name = f"enr_{source_name if source_name else file_id}_{unpack_column}"
         print(model_name)
         ehs_model_file = Path(
             os.path.join(
