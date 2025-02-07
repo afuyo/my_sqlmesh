@@ -1,8 +1,9 @@
 tab_name,predicate,dedup,column,unique_key,batch_size,start
 attributedatavalue,,Y,"[id,kafka_partition]",,
 insuranceagreement," typename not in ('MASTER') ",Y,"[id,kafka_partition]",,30,2021-01-01
-coverage,,Y,"[id,kafka_partition]",,30,2022-07-01
-coveragespecification,,Y,"[id,kafka_partition]",,,2022-07-01
+coverage,,Y,"[id,kafka_partition]",,30,2022-01-01
+coveragespecification,,Y,"[id,kafka_partition]",,,2022-01-01
+insuredobject," txmetasource is not null",Y,"[id,kafka_partition]",,,2022-01-01
 jt_insuranceagreement_premium,,Y,"[premium,insuranceagreement,kafka_partition]","premium,insuranceagreement",60,2021-01-01
 jt_insuranceagreement_txagreementidentifier," txagreementidentifier <> 'TOSCA.AC:'",Y,"[insuranceagreement,txagreementidentifier]","insuranceagreement,txagreementidentifier",,2021-01-01
 productassociation," txmetasource is not null",Y,"[id,kafka_partition]",,,

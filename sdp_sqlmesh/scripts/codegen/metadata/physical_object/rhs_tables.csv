@@ -1,2 +1,4 @@
 tab_name,predicate,dedup,column,unique_key,batch_size,start
 computer,"txMetaSource = 'QUALTRICS'",Y,"[id,kafka_partition]",,
+manufactureditem," txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2022-01-01
+manufactureditemspecification," txmetasource is not null",Y,"[id,kafka_partition]",,,2022-01-01
