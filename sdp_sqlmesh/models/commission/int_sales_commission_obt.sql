@@ -104,7 +104,8 @@ SELECT
   ehs_PMS_SF_TS_PIF_43RX_PRODUKT_type1.agentnr1 AS product_agentnr1,
   ehs_PMS_SF_TS_PIF_43RX_PRODUKT_type1.agentnr2 AS product_agentnr2,
   ehs_PMS_SF_TS_PIF_43RX_PRODUKT_type1.tilgangskode AS product_tilgangskode,
-  ehs_PMS_SF_TS_PIF_43RX_PRODUKT_type1.avgangsaarsak AS product_avgangsaarsak
+  ehs_PMS_SF_TS_PIF_43RX_PRODUKT_type1.avgangsaarsak AS product_avgangsaarsak,
+  ehs_PMS_SF_TS_PIF_43RX_PRODUKT_type1.justeringsprosent::DOUBLE AS product_justeringsprosent
 FROM commission.int_insuranceagreement_versioned_pms AS insurance_agreement_versioned_pms
 LEFT JOIN product_specification_pms
   ON insurance_agreement_versioned_pms.productagreement_insuranceagreement_identifier = product_specification_pms.productspecification_productcode
