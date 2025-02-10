@@ -1,0 +1,27 @@
+version: 2
+models:
+  - name: enr_insuredobject
+    meta:
+      hidden: false
+      joins:
+        - to: enr_manufactureditem
+          type: left
+          join_on:
+            - from_field: enr_insuredobject.insuredobject_manufactureditem_playingphysicalobjectid
+              exp: '='
+              to_field: enr_manufactureditem.manufactureditem_id
+      predicate:
+        - operator: 'AND'
+          conditions:
+            - field: enr_insuredobject.insuredobject_txmetasource
+              exp: '='
+              value: "'GWAFF'"
+            - field: enr_insuredobject.insuredobject_txmetachange
+              exp: '='
+              value: "'UpsertReplace'"
+            - field: enr_manufactureditem.manufactureditem_txmetasource
+              exp: '='
+              value: "'GWAFF'"
+            - field: enr_manufactureditem.manufactureditem_txmetachange
+              exp: '='
+              value: "'UpsertReplace'"
