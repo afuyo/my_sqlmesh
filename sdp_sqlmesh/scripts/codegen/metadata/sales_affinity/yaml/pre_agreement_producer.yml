@@ -10,6 +10,12 @@ models:
             - from_field: enr_partyroleinagreement.partyroleinagreement_party_playingpartyid
               exp: '='
               to_field: int_pre_party.party_id
+        - to: int_parentorg
+          type: left
+          join_on:
+            - from_field: int_pre_party.party_id
+              exp: '='
+              to_field: int_parentorg.childorganization_party_playingpartyid
       predicate:
         - operator: 'AND'
           conditions:
