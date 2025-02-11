@@ -4,19 +4,12 @@ models:
     meta:
       hidden: false
       joins:
-        - to: enr_party
+        - to: int_pre_party
           type: inner
           join_on:
             - from_field: enr_partyroleinagreement.partyroleinagreement_party_playingpartyid
               exp: '='
-              to_field: enr_party.party_id
-        - to: enr_partyname
-          type: inner
-          join_on:
-            - from_field: enr_party.party_id
-              exp: '='
-              to_field: enr_partyname.partyname_id
-
+              to_field: int_pre_party.party_id
       predicate:
         - operator: 'AND'
           conditions:
@@ -27,11 +20,5 @@ models:
               exp: '='
               value: 'Agreement Producer'
             - field: enr_partyroleinagreement.partyroleinagreement_txmetachange
-              exp: '='
-              value: 'UpsertReplace'
-            - field: enr_party.party_txmetachange
-              exp: '='
-              value: 'UpsertReplace'
-            - field: enr_partyname.partyname_txmetachange
               exp: '='
               value: 'UpsertReplace'

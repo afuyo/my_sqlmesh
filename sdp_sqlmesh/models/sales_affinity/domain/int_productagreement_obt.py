@@ -10,55 +10,54 @@ from metadatautils.modelmetadata2 import (
 )
 
 
-# Driving table select columns
 select_columns_int_productagreement1 = get_select_columns(
     "int_productagreement1", "sales_affinity", reduced=True
 )
 select_columns_int_productagreement1_no_dts = get_select_column_no_dts(
     "int_productagreement1", "sales_affinity", reduced=True
 )
-
-
 select_columns_int_productagreement2 = get_select_columns(
     "int_productagreement2", "sales_affinity", reduced=True
 )
 select_columns_int_productagreement2_no_dts = get_select_column_no_dts(
     "int_productagreement2", "sales_affinity", reduced=True
 )
-
 select_columns_int_object = get_select_columns(
     "int_object", "sales_affinity", reduced=True
 )
 select_columns_int_object_no_dts = get_select_column_no_dts(
     "int_object", "sales_affinity", reduced=True
 )
-
+select_columns_int_insuredobject = get_select_columns(
+    "int_insuredobject", "sales_affinity", reduced=True
+)
+select_columns_int_insuredobject_no_dts = get_select_column_no_dts(
+    "int_insuredobject", "sales_affinity", reduced=True
+)
 select_columns_int_seller = get_select_columns(
     "int_seller", "sales_affinity", reduced=True
 )
 select_columns_int_seller_no_dts = get_select_column_no_dts(
     "int_seller", "sales_affinity", reduced=True
 )
-
 select_columns_int_agreement_producer = get_select_columns(
     "int_agreement_producer", "sales_affinity", reduced=True
 )
 select_columns_int_agreement_producer_no_dts = get_select_column_no_dts(
     "int_agreement_producer", "sales_affinity", reduced=True
 )
-
 select_columns_int_agreement_servicer = get_select_columns(
     "int_agreement_servicer", "sales_affinity", reduced=True
 )
 select_columns_int_agreement_servicer_no_dts = get_select_column_no_dts(
     "int_agreement_servicer", "sales_affinity", reduced=True
 )
-
 select_columns_meta_load_dts = generate_greatest_meta_load_dts(
     [
         "int_productagreement1",
         "int_productagreement2",
         "int_object",
+        "int_insuredobject",
         "int_seller",
         "int_agreement_producer",
         "int_agreement_servicer",
@@ -68,9 +67,6 @@ select_columns_meta_load_dts = generate_greatest_meta_load_dts(
 
 
 @model(name="sales_affinity.int_productagreement_obt", is_sql=True, kind="FULL")
-
-# Not supported in 3.9
-# def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
 def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
     cte_int_productagreement1_query = get_cte_int_query(
         "int_productagreement1",
@@ -87,10 +83,12 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
     cte_int_object_query = get_cte_int_query(
         "int_object", select_columns_int_object, "sales_affinity", "1=1"
     )
+    cte_int_insuredobject_query = get_cte_int_query(
+        "int_insuredobject", select_columns_int_insuredobject, "sales_affinity", "1=1"
+    )
     cte_int_seller_query = get_cte_int_query(
         "int_seller", select_columns_int_seller, "sales_affinity", "1=1"
     )
-
     cte_int_agreement_producer_query = get_cte_int_query(
         "int_agreement_producer",
         select_columns_int_agreement_producer,
@@ -108,12 +106,14 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
         .with_("int_productagreement1", cte_int_productagreement1_query)
         .with_("int_productagreement2", cte_int_productagreement2_query)
         .with_("int_object", cte_int_object_query)
+        .with_("int_insuredobject", cte_int_insuredobject_query)
         .with_("int_seller", cte_int_seller_query)
         .with_("int_agreement_producer", cte_int_agreement_producer_query)
         .with_("int_agreement_servicer", cte_int_agreement_servicer_query)
         .select(*select_columns_int_productagreement1_no_dts)
         .select(*select_columns_int_productagreement2_no_dts)
         .select(*select_columns_int_object_no_dts)
+        .select(*select_columns_int_insuredobject_no_dts)
         .select(*select_columns_int_seller_no_dts)
         .select(*select_columns_int_agreement_producer_no_dts)
         .select(*select_columns_int_agreement_servicer_no_dts)
@@ -127,6 +127,11 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
         .join(
             "int_object",
             on="int_productagreement2.coverage_coveragespecification_isbasedonspecificationid = int_object.coveragespecification_id",
+            join_type="LEFT",
+        )
+        .join(
+            "int_insuredobject",
+            on="int_productagreement2.structuralcomponent_id = int_insuredobject.insuredobject_structuralcomponent_includingagreementbaseid",
             join_type="LEFT",
         )
         .join(

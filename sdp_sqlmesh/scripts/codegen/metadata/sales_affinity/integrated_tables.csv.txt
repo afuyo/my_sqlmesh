@@ -1,6 +1,8 @@
 model_name,yaml_path,integrated_model_directory,domain,start
 productagreement_obt,productagreement_obt.yml,models/sales_affinity/domain/,sales_affinity,2023-01-01
 insuranceagreement,int_insuranceagreement.yml,models/sales_affinity/domain/,sales_affinity,2024-01-01
+insuredobject,insuredobject.yml,models/sales_affinity/domain/,sales_affinity,2024-01-01
+parentorg,parentorg.yml,models/sales_affinity/domain/,sales_affinity,2024-01-01
 pre_configuredproduct,pre_configuredproduct.yml,models/sales_affinity/domain/,sales_affinity,2024-01-01
 pre_agreement_producer,pre_agreement_producer.yml,models/sales_affinity/domain/,sales_affinity,2024-01-01
 pre_agreement_servicer,pre_agreement_servicer.yml,models/sales_affinity/domain/,sales_affinity,2024-01-01
