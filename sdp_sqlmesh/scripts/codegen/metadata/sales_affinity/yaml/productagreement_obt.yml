@@ -16,6 +16,12 @@ models:
             - from_field: int_productagreement2.coverage_coveragespecification_isbasedonspecificationid
               exp: '='
               to_field: int_object.coveragespecification_id
+        - to: int_insuredobject
+          type: left
+          join_on:
+            - from_field: int_productagreement2.structuralcomponent_id
+              exp: '='
+              to_field: int_insuredobject.insuredobject_structuralcomponent_includingagreementbaseid
         - to: int_seller
           type: left
           join_on:

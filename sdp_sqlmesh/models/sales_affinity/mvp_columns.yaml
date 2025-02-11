@@ -60,7 +60,13 @@ global_list:
 - insuranceagreementstatus_reason::VARCHAR as insuranceagreementstatus_reason
 - insuranceagreementstatus_txmetachange::VARCHAR as insuranceagreementstatus_txmetachange
 - insuranceagreementstatus_txmetasourceeventtime::VARCHAR as insuranceagreementstatus_txmetasourceeventtime
+- insuredobject_id::VARCHAR as insuredobject_id
+- insuredobject_structuralcomponent_includingagreementbaseid::VARCHAR as insuredobject_structuralcomponent_includingagreementbaseid
+- insuredobject_manufactureditem_playingphysicalobjectid::VARCHAR as insuredobject_manufactureditem_playingphysicalobjectid
 - meta_load_dts::TIMESTAMP(6) as meta_load_dts
+- manufactureditem_id::VARCHAR as manufactureditem_id
+- manufactureditem_brandname::VARCHAR as manufactureditem_brandname
+- manufactureditem_name::VARCHAR as manufactureditem_name
 - organization_party_id::VARCHAR as organization_party_id
 - organization_party_partykind::VARCHAR as organization_party_partykind
 - organization_party_txmetachange::VARCHAR as organization_party_txmetachange

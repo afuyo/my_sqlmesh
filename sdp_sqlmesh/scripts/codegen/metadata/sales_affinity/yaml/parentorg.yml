@@ -1,0 +1,45 @@
+version: 2
+models:
+  - name: enr_childorganization
+    meta:
+      hidden: false
+      joins:
+        - to: enr_organizationrelationship
+          type: left
+          join_on:
+            - from_field: enr_childorganization.childorganization_id
+              exp: '='
+              to_field: enr_organizationrelationship.organizationrelationship_ChildOrganization_ChildId
+        - to: enr_parentorganization
+          type: left
+          join_on:
+            - from_field: enr_organizationrelationship.organizationrelationship_parentorganization_parentid
+              exp: '='
+              to_field: enr_parentorganization.parentorganization_id
+        - to: int_party_parentorg
+          type: left
+          join_on:
+            - from_field: enr_parentorganization.parentorganization_party_playingpartyid
+              exp: '='
+              to_field: int_party_parentorg.parentorg_party_id
+      predicate:
+        - operator: 'AND'
+          conditions:
+            - field: enr_childorganization.childorganization_txmetasource
+              exp: '='
+              value: "'GWAFF'"
+            - field: enr_childorganization.childorganization_txmetachange
+              exp: '='
+              value: "'UpsertReplace'"
+            - field: enr_organizationrelationship.organizationrelationship_txmetasource
+              exp: '='
+              value: "'GWAFF'"
+            - field: enr_organizationrelationship.organizationrelationship_txmetachange
+              exp: '='
+              value: "'UpsertReplace'"
+            - field: enr_parentorganization.parentorganization_txmetasource
+              exp: '='
+              value: "'GWAFF'"
+            - field: enr_parentorganization.parentorganization_txmetachange
+              exp: '='
+              value: "'UpsertReplace'"

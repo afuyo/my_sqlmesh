@@ -21,45 +21,33 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
     select_columns_enr_partyroleinagreement_no_dts = get_select_column_no_dts(
         "enr_partyroleinagreement", "sales_affinity"
     )
-    select_columns_enr_party = get_select_columns("enr_party", "sales_affinity")
-    select_columns_enr_party_no_dts = get_select_column_no_dts(
-        "enr_party", "sales_affinity"
-    )
-    select_columns_enr_partyname = get_select_columns("enr_partyname", "sales_affinity")
-    select_columns_enr_partyname_no_dts = get_select_column_no_dts(
-        "enr_partyname", "sales_affinity"
+    select_columns_int_pre_party = get_select_columns("int_pre_party", "sales_affinity")
+    select_columns_int_pre_party_no_dts = get_select_column_no_dts(
+        "int_pre_party", "sales_affinity"
     )
     select_columns_meta_load_dts = generate_greatest_meta_load_dts(
-        ["enr_partyroleinagreement", "enr_party", "enr_partyname"], "sales_affinity"
+        ["enr_partyroleinagreement", "int_pre_party"], "sales_affinity"
     )
     cte_enr_partyroleinagreement_query = get_cte_query(
         "enr_partyroleinagreement", select_columns_enr_partyroleinagreement
     )
-    cte_enr_party_query = get_cte_query("enr_party", select_columns_enr_party, "1=1")
-    cte_enr_partyname_query = get_cte_query(
-        "enr_partyname", select_columns_enr_partyname, "1=1"
+    cte_int_pre_party_query = get_cte_query(
+        "int_pre_party", select_columns_int_pre_party, "1=1"
     )
     return (
         exp.select()
         .with_("enr_partyroleinagreement", cte_enr_partyroleinagreement_query)
-        .with_("enr_party", cte_enr_party_query)
-        .with_("enr_partyname", cte_enr_partyname_query)
+        .with_("int_pre_party", cte_int_pre_party_query)
         .select(*select_columns_enr_partyroleinagreement_no_dts)
-        .select(*select_columns_enr_party_no_dts)
-        .select(*select_columns_enr_partyname_no_dts)
+        .select(*select_columns_int_pre_party_no_dts)
         .select(*select_columns_meta_load_dts)
         .from_("enr_partyroleinagreement")
         .join(
-            "enr_party",
-            on="enr_partyroleinagreement.partyroleinagreement_party_playingpartyid = enr_party.party_id",
-            join_type="INNER",
-        )
-        .join(
-            "enr_partyname",
-            on="enr_party.party_id = enr_partyname.partyname_id",
+            "int_pre_party",
+            on="enr_partyroleinagreement.partyroleinagreement_party_playingpartyid = int_pre_party.party_id",
             join_type="INNER",
         )
         .where(
-            "enr_partyroleinagreement.partyroleinagreement_txmetasource = 'GWAFF' AND enr_partyroleinagreement.partyroleinagreement_partyRoleInAgreementKind = 'Agreement Servicer' AND enr_partyroleinagreement.partyroleinagreement_txmetachange = 'UpsertReplace' AND enr_party.party_txmetachange = 'UpsertReplace' AND enr_partyname.partyname_txmetachange = 'UpsertReplace'"
+            "enr_partyroleinagreement.partyroleinagreement_txmetasource = 'GWAFF' AND enr_partyroleinagreement.partyroleinagreement_partyRoleInAgreementKind = 'Agreement Servicer' AND enr_partyroleinagreement.partyroleinagreement_txmetachange = 'UpsertReplace'"
         )
     )
