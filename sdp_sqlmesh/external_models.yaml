@@ -541,6 +541,17 @@
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
   gateway: trino_gateway
+- name: '"raw"."dbo"."raw_eir_tosca_v15_f241"'
+  columns:
+    data: VARCHAR
+    beforedata: VARCHAR
+    headers: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"raw"."dbo"."raw_eir_tosca_v15_f243"'
   columns:
     data: VARCHAR

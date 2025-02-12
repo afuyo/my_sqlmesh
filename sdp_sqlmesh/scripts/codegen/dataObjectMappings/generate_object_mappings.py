@@ -55,7 +55,7 @@ for file_identifier, trans_file_name in mapping_keys:
 metadata = {"dataObjectMappings": dataObjectMappings}
 
 # Output to YAML file
-output_yaml = Path(PROJECT_PATH / "tosca_metadata.yaml")
+output_yaml = Path(PROJECT_PATH / "tosca_metadata2.yaml")
 with open(output_yaml, "w") as yamlfile:
     yaml.dump(metadata, yamlfile, sort_keys=False, allow_unicode=True)
 
