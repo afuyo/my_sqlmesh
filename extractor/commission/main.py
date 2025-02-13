@@ -1,11 +1,14 @@
 import os
+from datetime import datetime
 import trino
 import pandas as pd
+import paramiko
 import caval
 
 
 def get_env_var(var_name, default=None):
     return os.environ.get(var_name, default)
+
 
 def prepare_query(cols):
   query = """
@@ -25,15 +28,27 @@ def prepare_query(cols):
   """
   return query
 
-def fetch_and_save(conn, query, output_filename):
+
+def fetch_and_save(conn, query, csv_filename):
   cur = conn.cursor()
   cur.execute(query)
   rows = cur.fetchall()
 
   df = pd.DataFrame(rows, columns=[desc[0] for desc in cur.description])
-  df.to_csv(output_filename, index=False, sep='|')
+  df.to_csv(csv_filename, index=False, sep='|')
 
-  print("Data has been successfully saved to " + output_filename)
+  print("Data has been successfully saved to " + csv_filename)
+
+
+def upload_to_sftp(csv_filename, sftp_remote_file, sftp_host, sftp_port, sftp_user, sftp_password):
+    transport = paramiko.Transport((sftp_host, sftp_port))
+    transport.connect(username=sftp_user, password=sftp_password)
+    sftp = paramiko.SFTPClient.from_transport(transport)
+    sftp.put(csv_filename, sftp_remote_file)
+    sftp.close()
+    transport.close()
+    print("Data has been successfully uploaded to " + sftp_remote_file)
+
 
 def main():
 
@@ -49,11 +64,26 @@ def main():
     ),
   )
 
+  sftp_host = get_env_var("sftp_internal_server")
+  sftp_port = 22
+  sftp_user = get_env_var("sftp_user_provision_nordic")
+  sftp_password = get_env_var("sftp_password_provision_nordic")
+  sftp_path = get_env_var("sftp_path_provision_nordic")
+
+  timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+
   query = prepare_query(caval.TXSTA_COLS)
-  fetch_and_save(conn, query, output_filename="transactions_txsta.csv")
+  csv_filename=f"transactions_txsta_{timestamp}.csv"
+  sftp_remote_file = os.path.join(sftp_path, csv_filename)
+  fetch_and_save(conn, query, csv_filename)
+  upload_to_sftp(csv_filename, sftp_remote_file, sftp_host, sftp_port, sftp_user, sftp_password)
 
   query = prepare_query(caval.TXTA_COLS)
-  fetch_and_save(conn, query, output_filename="transactions_txta.csv")
+  csv_filename=f"transactions_txta_{timestamp}.csv"
+  sftp_remote_file = os.path.join(sftp_path, csv_filename)
+  fetch_and_save(conn, query, csv_filename)
+  upload_to_sftp(csv_filename, sftp_remote_file, sftp_host, sftp_port, sftp_user, sftp_password)
+
 
 if __name__ == "__main__":
   main()

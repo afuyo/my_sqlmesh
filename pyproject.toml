@@ -13,6 +13,7 @@ python = "~3.10"
 sqlmesh = {version = "0.151.2", extras = ["trino"]}
 pyyaml = "6.0.1"
 psycopg2-binary = "~2.9.9"
+paramiko = "~3.5.1"
 
 
 [tool.poetry.group.dev.dependencies]
