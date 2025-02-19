@@ -1,6 +1,5 @@
 tab_name,predicate,dedup,column,unique_key,batch_size,start
 communicationcontentspecificationcomposition,"txMetaSource = 'QUALTRICS'",Y,"[id,kafka_partition]",,
-freetextanswer,"txMetaSource = 'QUALTRICS'",Y,"[id,kafka_partition]",,
 predefinedanswer,"txMetaSource = 'QUALTRICS'",Y,"[id,kafka_partition]",,
 questionnaire,"txMetaSource = 'QUALTRICS'",Y,"[id,kafka_partition]",,
 questiontemplate,"txMetaSource = 'QUALTRICS'",Y,"[id,kafka_partition]",,
