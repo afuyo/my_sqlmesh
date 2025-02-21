@@ -3,7 +3,7 @@ kind: Kustomization
 
 resources:
 - sqlmesh-cron.yaml
-- pn-upload-to-sftp-cron
+- pn-upload-to-sftp-cron.yaml
 
 generatorOptions:
   disableNameSuffixHash: true
