@@ -52,6 +52,9 @@ spec:
             - secretRef:
                 name: state-database
                 optional: false
+            - secretRef:
+                name: sftp
+                optional: false
             - configMapRef:
                 name: env-config
             image: IMAGENAME
