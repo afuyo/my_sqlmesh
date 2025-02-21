@@ -1,5 +1,7 @@
 import os
 from datetime import datetime
+import requests
+import json
 import trino
 import pandas as pd
 import paramiko
@@ -50,7 +52,26 @@ def upload_to_sftp(csv_filename, sftp_remote_file, sftp_host, sftp_port, sftp_us
     print("Data has been successfully uploaded to " + sftp_remote_file)
 
 
+def notify(webhook_url, message):
+    headers = {
+        "Content-Type": "application/json"
+    }
+    payload = {
+        "text": message
+    }
+    try:
+        response = requests.post(webhook_url, headers=headers, data=json.dumps(payload))
+        if response.status_code == 200:
+            print("Message sent successfully")
+        else:
+            print(f"Failed to send message: {response.status_code}, {response.text}")
+    except Exception as e:
+        print(f"An error occurred: {e}")
+
+
 def main():
+
+  webhook_url = "https://tryg.webhook.office.com/webhookb2/0cab6f99-29d2-4d21-887e-d240cd7432d3@0fadfa8b-6e6e-44b1-a381-6203bfe1a199/IncomingWebhook/671ff129ea254d2ca40aeff481cbebc5/40740875-c40f-44c2-b65e-78838f579dff/V2I57qGMuh2wiOCa_vUpmKZvpgjswhiomTcO6KMwC8Yr01"
 
   conn = trino.dbapi.connect(
     host=get_env_var("TRINO_URL"),
@@ -72,18 +93,27 @@ def main():
 
   timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
 
-  query = prepare_query(caval.TXSTA_COLS)
-  csv_filename=f"transactions_txsta_{timestamp}.csv"
-  sftp_remote_file = os.path.join(sftp_path, csv_filename)
-  fetch_and_save(conn, query, csv_filename)
-  upload_to_sftp(csv_filename, sftp_remote_file, sftp_host, sftp_port, sftp_user, sftp_password)
+  try:
+    query = prepare_query(caval.TXSTA_COLS)
+    csv_filename=f"transactions_txsta_{timestamp}.csv"
+    sftp_remote_file = os.path.join(sftp_path, csv_filename)
+    fetch_and_save(conn, query, csv_filename)
+    upload_to_sftp(csv_filename, sftp_remote_file, sftp_host, sftp_port, sftp_user, sftp_password)
+  except Exception as e:
+    message = f"An error occurred exporting data to internal sftp: {e}"
+    print(message)
+    notify(webhook_url, message)
 
-  query = prepare_query(caval.TXTA_COLS)
-  csv_filename=f"transactions_txta_{timestamp}.csv"
-  sftp_remote_file = os.path.join(sftp_path, csv_filename)
-  fetch_and_save(conn, query, csv_filename)
-  upload_to_sftp(csv_filename, sftp_remote_file, sftp_host, sftp_port, sftp_user, sftp_password)
-
+  try:
+    query = prepare_query(caval.TXTA_COLS)
+    csv_filename=f"transactions_txta_{timestamp}.csv"
+    sftp_remote_file = os.path.join(sftp_path, csv_filename)
+    fetch_and_save(conn, query, csv_filename)
+    upload_to_sftp(csv_filename, sftp_remote_file, sftp_host, sftp_port, sftp_user, sftp_password)
+  except Exception as e:
+    message = f"An error occurred exporting data to internal sftp: {e}"
+    print(message)
+    notify(webhook_url, message)
 
 if __name__ == "__main__":
   main()
