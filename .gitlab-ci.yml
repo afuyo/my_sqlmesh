@@ -103,7 +103,7 @@ apply_to_dev:
     name: dev
   script:
     - make apply ENV=dev
-  resource_group: deploy_group
+  resource_group: deploy_group_dev
 
 apply_to_prod:
   extends: .tags
@@ -120,9 +120,6 @@ apply_to_prod:
   resource_group: deploy_group
 
 include:
-  - local: framework/gitlab_template/deploy.yml
-    inputs:
-      environment: dev
   - local: framework/gitlab_template/deploy.yml
     inputs:
       environment: prod

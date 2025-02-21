@@ -13,7 +13,7 @@ spec:
     - cap
     - oci
 
-deploy_$[[ inputs.environment ]]_sqlmesh_image:
+deploy_$[[ inputs.environment ]]_cron_jobs:
   <<: *job_definition
   stage: deploy
   rules:
@@ -28,8 +28,6 @@ deploy_$[[ inputs.environment ]]_sqlmesh_image:
    - sed -i "s|ENV|$[[ inputs.environment ]]|g" kustomization.yaml
    - cp $(git rev-parse --show-toplevel)/config/$[[ inputs.environment ]].env overlays/$[[ inputs.environment ]]/$[[ inputs.environment ]].env
    - kubectl --kubeconfig $k8sconf apply -k .
-  when: manual
-
 
 deploy_$[[ inputs.environment ]]_infrastructure:
   <<: *job_definition
