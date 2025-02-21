@@ -1,7 +1,7 @@
 from sqlmesh import macro
 from metadatautils.schemaregistry import parse_yaml_file, extract_columns
 
-YAML_FILE = "schema_registry.yaml"
+SCHEMA_REGISTRY_YAML = "schema_registry.yaml"
 DATAOBJECTMAPPINGS = parse_yaml_file("sdp_sqlmesh/tosca_metadata.yaml")
 
 
@@ -32,6 +32,7 @@ def rename_complex_types(evaluator, column_name, kafka_topic) -> str:
 
 def get_simple_type_column_statements(columns_dict, kafka_topic):
     # Extract the single key-value pair from the dictionary
+
     col_name, col_types = next(iter(columns_dict.items()))
 
     if col_types[0] == "MAP":
@@ -130,7 +131,7 @@ def process_data_object_mappings(yaml_data, source_name):
 
 def getSchemaRegistryColumns(column_name, kafka_topic):
     record = "data"  # sqlglot.expressions.Literal to str
-    schema_yaml_data = parse_yaml_file(YAML_FILE)
+    schema_yaml_data = parse_yaml_file(SCHEMA_REGISTRY_YAML)
     columns = _tuple_to_dict(extract_columns(schema_yaml_data, kafka_topic, record))[
         kafka_topic
     ]
