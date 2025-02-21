@@ -74,6 +74,7 @@ premium_txreasonforchange AS GENERICATTRIBUTE1,
 premium_txtypecode AS GENERICATTRIBUTE4,
 customer_type AS GENERICATTRIBUTE7,
 customer_name AS GENERICATTRIBUTE15,
+cast(policy_version_modul_sqn as int) AS GENERICNUMBER6, 
 date_format(from_iso8601_timestamp(policy_startdate), '%m/%d/%Y') AS GENERICDATE1,
 date_format(from_iso8601_timestamp(policy_enddate), '%m/%d/%Y') AS GENERICDATE2
 """
