@@ -1,0 +1,125 @@
+dataObjectMappings:
+- name: ehs_tosca_sagstyrakt2a-to-int_agreementstatuschangingactivity
+  sourceDataObjects:
+  - dataObjectType: dataObject
+    name: ehs_tosca_sagstyrakt2a
+  targetDataObject:
+    name: int_agreementstatuschangingactivity
+  dataItemMappings:
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: fors
+    targetDataItem:
+      name: activity_identifier
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: aktivitet_nr
+    targetDataItem:
+      name: activity_id
+- name: ehs_tosca_policy-to-int_productagreement_dk
+  sourceDataObjects:
+  - dataObjectType: dataObject
+    name: ehs_tosca_policy
+  targetDataObject:
+    name: int_productagreement_dk
+  dataItemMappings:
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: policevariantident
+    targetDataItem:
+      name: insuranceagreement_id
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ikraftdato
+    targetDataItem:
+      name: insuranceagreement_effictivepreriodstart
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: afgangdato
+    targetDataItem:
+      name: insuranceagreement_effictivepreriodend
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: forsident
+    targetDataItem:
+      name: insuranceagreement_identifier
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: komplementerlobenr
+    targetDataItem:
+      name: insuranceagreement_version
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: tilgangtype
+    targetDataItem:
+      name: insuranceagreement_txtypecode
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ikraftdato
+    targetDataItem:
+      name: insuranceagreement_originalinceptiondatetime
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: t1_1
+    targetDataItem:
+      name: insuranceagreement_txmetasourceventimelocal
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: t2
+    targetDataItem:
+      name: insuranceagreement_txmetasourcecreateddatetime
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: t1_1
+    targetDataItem:
+      name: meta_load_dts
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: policedekningtype
+    targetDataItem:
+      name: structuralcomponentspecification_productcode
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: policedekningtype
+    targetDataItem:
+      name: coverage_txtypecode
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: policedekningtype
+    targetDataItem:
+      name: coveragespecification_productcode
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: produktbetegnelsetype
+    targetDataItem:
+      name: productspecification_productcode
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: helarligialtprm
+    targetDataItem:
+      name: premium_amount
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: policenettobelob
+    targetDataItem:
+      name: premium_amount_net
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: policebruttobelob
+    targetDataItem:
+      name: premium_amount_gross
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: policedekningtype
+    targetDataItem:
+      name: premium_txtypecode
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: policebelobtype
+    targetDataItem:
+      name: premiumprovisionspecification_internalname
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: policekategoritype
+    targetDataItem:
+      name: premiumprovisionspecification_txtypecode
