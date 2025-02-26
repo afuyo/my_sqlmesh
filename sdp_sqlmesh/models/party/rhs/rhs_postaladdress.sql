@@ -22,14 +22,14 @@ WITH base AS (
   SELECT
     *,
     FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) AS meta_load_dts
-  FROM w41.dbo.postaladdress AS dedup_sub
+  FROM blue.dbo.postaladdress AS dedup_sub
   WHERE
     FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
     AND @filter_
     AND dedup_sub.kafka_offset = (
       SELECT
         MAX(kafka_offset) AS kafka_offset
-      FROM w41.dbo.postaladdress AS dedup_at
+      FROM blue.dbo.postaladdress AS dedup_at
       WHERE
         FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
         AND @generate_dedup_where_clause(@column_)

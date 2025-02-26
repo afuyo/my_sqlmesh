@@ -2,10 +2,9 @@
 MODEL (
   name agreement.ehs_PMS_SF_TS_PIF_02_AVTALE_type1,
   kind INCREMENTAL_BY_UNIQUE_KEY (
-    unique_key ARRAY[avtalenr, modulnr],
-    batch_size 10
+    unique_key ARRAY[avtalenr, modulnr]
   ),
-  start '2022-07-01',
+  start '2024-03-01',
   cron '@daily',
   grain (avtalenr, modulnr),
   partitioned_by DAY(meta_load_dts)
