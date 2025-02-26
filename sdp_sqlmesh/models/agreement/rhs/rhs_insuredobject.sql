@@ -5,7 +5,7 @@ MODEL (
     unique_key ARRAY[id],
     batch_size 360
   ),
-  start '2022-07-01',
+  start '2022-01-01',
   cron '@daily',
   grain (
     id
@@ -14,7 +14,7 @@ MODEL (
   partitioned_by DAY(meta_load_dts)
 );
 
-@DEF(filter_, txmetasource = 'GWAFF');
+@DEF(filter_, NOT txmetasource IS NULL);
 
 @DEF(column_, ARRAY[id, kafka_partition]);
 
@@ -22,14 +22,14 @@ WITH base AS (
   SELECT
     *,
     FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) AS meta_load_dts
-  FROM green.dbo.insuredobject AS dedup_sub
+  FROM blue.dbo.insuredobject AS dedup_sub
   WHERE
     FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
     AND @filter_
     AND dedup_sub.kafka_offset = (
       SELECT
         MAX(kafka_offset) AS kafka_offset
-      FROM green.dbo.insuredobject AS dedup_at
+      FROM blue.dbo.insuredobject AS dedup_at
       WHERE
         FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
         AND @generate_dedup_where_clause(@column_)

@@ -1,6 +1,7 @@
 tab_name,predicate,dedup,column,unique_key,batch_size,start
 attributedatavalue,,Y,"[id,kafka_partition]",,
 insuranceagreement," typename not in ('MASTER') ",Y,"[id,kafka_partition]",,30,2021-01-01
+insuranceagreementstatus," typename not in ('MASTER') ",Y,"[id,kafka_partition]",,30,2021-01-01
 coverage,,Y,"[id,kafka_partition]",,30,2022-01-01
 coveragespecification,,Y,"[id,kafka_partition]",,,2022-01-01
 insuredobject," txmetasource is not null",Y,"[id,kafka_partition]",,,2022-01-01
