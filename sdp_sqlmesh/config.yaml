@@ -23,6 +23,8 @@ gateways:
 
 default_gateway: trino_gateway
 disable_anonymized_analytics: true # Suppress log entries for tobiko telemetrics
+snapshot_ttl: in 4 weeks
+environment_ttl: in 4 weeks
 
 model_defaults:
   dialect: trino
