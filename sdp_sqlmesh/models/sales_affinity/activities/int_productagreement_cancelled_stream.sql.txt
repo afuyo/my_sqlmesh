@@ -1,5 +1,5 @@
 MODEL (
-  name sales_affinity.int_productagreement_inforce_stream,
+  name sales_affinity.int_productagreement_cancelled_stream,
   kind FULL
 );
 
@@ -50,12 +50,12 @@ WITH productagreement_activity AS (
     productagreement_activity.coveragespecification_productcode,
     productagreement_activity.coveragespecification_txtypecode,
     productagreement_activity.productspecification_kindofelementname,
-    productagreement_activity.confproduct_productspecification_name,
-    productagreement_activity.confproduct_productspecification_kindofelementname,
-    productagreement_activity.confproduct_productspecification_productcode,
-    productagreement_activity.confproduct_productspecification_txtypecode,
-    productagreement_activity.confproduct_productspecification_marketableperiodstart,
-    productagreement_activity.confproduct_productspecification_version,
+    productagreement_activity.product_productspecification_name,
+    productagreement_activity.product_productspecification_kindofelementname,
+    productagreement_activity.product_productspecification_productcode,
+    productagreement_activity.product_productspecification_txtypecode,
+    productagreement_activity.product_productspecification_marketableperiodstart,
+    productagreement_activity.product_productspecification_version,
     productagreement_activity.categorymembership_creationdatetime,
     productagreement_activity.category_name,
     productagreement_activity.seller_partyroleinagreement_partyroleinagreementkind,
@@ -69,8 +69,7 @@ WITH productagreement_activity AS (
     productagreement_activity.meta_load_dts /* as product_ts needs to be calculated see jinja calcluate_data_add_by_version */
   FROM sales_affinity.int_productagreement_obt AS productagreement_activity
   WHERE
-    productagreement_activity.insuranceagreementstatus_code = 'In Force'
-    AND productagreement_activity.policyperiod_insuranceagreement_effectiveperiodstart < productagreement_activity.policyperiod_insuranceagreement_effectiveperiodend
+    productagreement_activity.insuranceagreementstatus_code = 'Cancelled'
 ), premium_type AS (
   SELECT
     productagreement_activity.insuranceagreement_id,
@@ -108,12 +107,12 @@ WITH productagreement_activity AS (
     productagreement_activity.coveragespecification_productcode,
     productagreement_activity.coveragespecification_txtypecode,
     productagreement_activity.productspecification_kindofelementname,
-    productagreement_activity.confproduct_productspecification_name,
-    productagreement_activity.confproduct_productspecification_kindofelementname,
-    productagreement_activity.confproduct_productspecification_productcode,
-    productagreement_activity.confproduct_productspecification_txtypecode,
-    productagreement_activity.confproduct_productspecification_marketableperiodstart,
-    productagreement_activity.confproduct_productspecification_version,
+    productagreement_activity.product_productspecification_name,
+    productagreement_activity.product_productspecification_kindofelementname,
+    productagreement_activity.product_productspecification_productcode,
+    productagreement_activity.product_productspecification_txtypecode,
+    productagreement_activity.product_productspecification_marketableperiodstart,
+    productagreement_activity.product_productspecification_version,
     productagreement_activity.categorymembership_creationdatetime,
     productagreement_activity.category_name,
     productagreement_activity.seller_partyroleinagreement_partyroleinagreementkind,
@@ -167,12 +166,12 @@ WITH productagreement_activity AS (
     productagreement_activity.coveragespecification_productcode,
     productagreement_activity.coveragespecification_txtypecode,
     productagreement_activity.productspecification_kindofelementname,
-    productagreement_activity.confproduct_productspecification_name,
-    productagreement_activity.confproduct_productspecification_kindofelementname,
-    productagreement_activity.confproduct_productspecification_productcode,
-    productagreement_activity.confproduct_productspecification_txtypecode,
-    productagreement_activity.confproduct_productspecification_marketableperiodstart,
-    productagreement_activity.confproduct_productspecification_version,
+    productagreement_activity.product_productspecification_name,
+    productagreement_activity.product_productspecification_kindofelementname,
+    productagreement_activity.product_productspecification_productcode,
+    productagreement_activity.product_productspecification_txtypecode,
+    productagreement_activity.product_productspecification_marketableperiodstart,
+    productagreement_activity.product_productspecification_version,
     productagreement_activity.categorymembership_creationdatetime,
     productagreement_activity.category_name,
     productagreement_activity.seller_partyroleinagreement_partyroleinagreementkind,
@@ -221,12 +220,12 @@ WITH productagreement_activity AS (
     premium_type.coveragespecification_productcode,
     premium_type.coveragespecification_txtypecode,
     premium_type.productspecification_kindofelementname,
-    premium_type.confproduct_productspecification_name,
-    premium_type.confproduct_productspecification_kindofelementname,
-    premium_type.confproduct_productspecification_productcode,
-    premium_type.confproduct_productspecification_txtypecode,
-    premium_type.confproduct_productspecification_marketableperiodstart,
-    premium_type.confproduct_productspecification_version,
+    premium_type.product_productspecification_name,
+    premium_type.product_productspecification_kindofelementname,
+    premium_type.product_productspecification_productcode,
+    premium_type.product_productspecification_txtypecode,
+    premium_type.product_productspecification_marketableperiodstart,
+    premium_type.product_productspecification_version,
     premium_type.categorymembership_creationdatetime,
     premium_type.category_name,
     premium_type.seller_partyroleinagreement_partyroleinagreementkind,
@@ -245,7 +244,7 @@ WITH productagreement_activity AS (
     COALESCE(premium_detail.policyperiod_insuranceagreement_id, 'BUG i DATAT') AS activity_id,
     premium_detail.covprem_premium_txmetasourceeventtime AS ts, /* premium_type.meta_load_dts-->  DENNA ANVÄNDS I sales?? */
     premium_detail.insuranceagreement_identifier AS product,
-    'In Force' AS activity,
+    'Cancelled' AS activity,
     premium_detail.insuranceagreement_id AS anonymous_product_id,
     'null' AS link,
     0 AS activity_occurence, /* premium_type.feature_json as amount2, */
