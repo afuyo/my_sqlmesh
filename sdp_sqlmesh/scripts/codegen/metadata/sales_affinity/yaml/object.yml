@@ -16,16 +16,16 @@ models:
             - from_field: enr_productassociation.productassociation_productspecification_includingproductspecificationbaseid
               exp: '='
               to_field: enr_productspecification.productspecification_id
-        - to: int_configuredproduct
+        - to: int_product
           type: left
           join_on:
             - from_field: enr_productspecification.productspecification_id
               exp: '='
-              to_field: int_configuredproduct.confproduct_productassociation_productspecification_associatedproductspecificationbaseid
+              to_field: int_product.product_productassociation_productspecification_associatedproductspecificationbaseid
         - to: int_productgroup
           type: left
           join_on:
-            - from_field: int_configuredproduct.confproduct_productspecification_id
+            - from_field: int_product.product_productspecification_id
               exp: '='
               to_field: int_productgroup.productgroup_productassociation_productspecification_associatedproductspecificationbaseid
         - to: enr_categorymembership
@@ -52,3 +52,12 @@ models:
             - field: enr_productspecification.productspecification_txmetasource
               exp: '='
               value: "'GWAFF'"
+            - field: enr_coveragespecification.coveragespecification_txmetchange
+              exp: '='
+              value: 'UpsertReplace'
+            - field: enr_productassociation.productassociation_txmetchange
+              exp: '='
+              value: 'UpsertReplace'
+            - field: enr_productspecification.productspecification_txmetchange
+              exp: '='
+              value: 'UpsertReplace'
