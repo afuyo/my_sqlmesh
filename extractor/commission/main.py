@@ -77,7 +77,7 @@ def main():
     host=get_env_var("TRINO_URL"),
     port="443",
     user=get_env_var("scoped_db_user"),
-    catalog="w41",
+    catalog=get_env_var("catalog"),
     schema="information_schema",
     http_scheme="https",
     auth=trino.auth.BasicAuthentication(

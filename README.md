@@ -173,7 +173,8 @@ need to follow below steps, which will point to the new catalog `green` / `blue`
 1. use feature branch
 2. change catalog name `catalog_kadl` in respective `config/ENV.env` file
 3. generate rhs again by running: `make generate-rhs-all`
-4. commit and push changes, create MR
+4. search for old catalog name if its still refrenced in the models (it can be the case if metadatadriven approach is not used and models are generated manually). it needs to be changed manually or add to the respective csv file and execute step 3 again.
+5. commit and push changes, create MR
 
 
 ### sqlmesh upgrade / start from clean slate
