@@ -13,10 +13,6 @@ spec:
       key: iceberg.properties
     name: raw
   - fromConfig:
-      name: trino-catalog-sdp-mal-w35
-      key: iceberg.properties
-    name: w35
-  - fromConfig:
       name: trino-catalog-sdp-mal
       key: iceberg.properties
     name: sdp
@@ -35,7 +31,7 @@ spec:
         name: bf-database.sdp
       s3URL: http://bc-minio-sdp-mal-blue:9000
       metaStoreURL: thrift://bc-hive-meta-sdp-mal-blue:9083
-    name: blue   
+    name: blue
   - fromConfig:
       name: oracle-cm
       key: oracle.properties
