@@ -5,7 +5,7 @@ MODEL (
     unique_key ARRAY[id],
     batch_size 30
   ),
-  start '2021-01-01',
+  start '2021-01-02',
   cron '@daily',
   grain (
     id
@@ -14,7 +14,7 @@ MODEL (
   partitioned_by DAY(meta_load_dts)
 );
 
-@DEF(filter_, NOT typename IN ('MASTER'));
+@DEF(filter_, 1 = 1);
 
 @DEF(column_, ARRAY[id, kafka_partition]);
 
