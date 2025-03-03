@@ -43,13 +43,18 @@ def fetch_and_save(conn, query, csv_filename):
 
 
 def upload_to_sftp(csv_filename, sftp_remote_file, sftp_host, sftp_port, sftp_user, sftp_password):
-    transport = paramiko.Transport((sftp_host, sftp_port))
-    transport.connect(username=sftp_user, password=sftp_password)
-    sftp = paramiko.SFTPClient.from_transport(transport)
-    sftp.put(csv_filename, sftp_remote_file)
-    sftp.close()
-    transport.close()
-    print("Data has been successfully uploaded to " + sftp_remote_file)
+    try:
+      transport = paramiko.Transport((sftp_host, sftp_port))
+      transport.connect(username=sftp_user, password=sftp_password)
+      sftp = paramiko.SFTPClient.from_transport(transport)
+      sftp.put(csv_filename, sftp_remote_file)
+      print("Data has been successfully uploaded to " + sftp_remote_file)
+    except Exception as e:
+      print(f"Failed to upload file: {e}")
+      raise
+    finally:
+      sftp.close()
+      transport.close()
 
 
 def notify(webhook_url, message):
@@ -67,6 +72,7 @@ def notify(webhook_url, message):
             print(f"Failed to send message: {response.status_code}, {response.text}")
     except Exception as e:
         print(f"An error occurred: {e}")
+        raise
 
 
 def main():
@@ -103,6 +109,7 @@ def main():
     message = f"An error occurred exporting data to internal sftp: {e}"
     print(message)
     notify(webhook_url, message)
+    raise
 
   try:
     query = prepare_query(caval.TXTA_COLS)
@@ -114,6 +121,7 @@ def main():
     message = f"An error occurred exporting data to internal sftp: {e}"
     print(message)
     notify(webhook_url, message)
+    raise
 
 if __name__ == "__main__":
   main()
