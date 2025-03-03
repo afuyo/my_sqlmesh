@@ -1,5 +1,5 @@
 dataObjectMappings:
-- name: ehs_tosca_sagstyrakt2a-to-int_agreementstatuschangingactivity
+- name: ehs_tosca_sagstyrakt2a_to_int_agreementstatuschangingactivity
   sourceDataObjects:
   - dataObjectType: dataObject
     name: ehs_tosca_sagstyrakt2a
@@ -8,15 +8,80 @@ dataObjectMappings:
   dataItemMappings:
   - sourceDataItems:
     - dataItemType: dataItem
-      name: fors
+      name: aktivitetnr
     targetDataItem:
-      name: activity_identifier
+      name: agreementstatuschangeactivity_activitykey
   - sourceDataItems:
     - dataItemType: dataItem
-      name: aktivitet_nr
+      name: '''Agreement Status Change Activity'''
     targetDataItem:
-      name: activity_id
-- name: ehs_tosca_policy-to-int_productagreement_dk
+      name: agreementstatuschangeactivity_activitykind
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: '''Agreement Activity'''
+    targetDataItem:
+      name: agreementstatuschangeactivity_agreementactivitykind
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: oprettid
+    targetDataItem:
+      name: agreementstatuschangeactivity_creationdatetime
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: aktivitetbeskrivelse
+    targetDataItem:
+      name: agreementstatuschangeactivity_description
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: aktivitetnr
+    targetDataItem:
+      name: agreementstatuschangeactivity_id
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: fors
+    targetDataItem:
+      name: agreementstatuschangeactivity_identifier
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: vaid
+    targetDataItem:
+      name: agreementstatuschangeactivity_insuranceagreement_subjectid
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: fors
+    targetDataItem:
+      name: agreementstatuschangeactivity_masteragreement_subjectid
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: aktivitettype
+    targetDataItem:
+      name: agreementstatuschangeactivity_name
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: aktivitettype
+    targetDataItem:
+      name: agreementstatuschangeactivity_typecode
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: aktivitettype
+    targetDataItem:
+      name: agreementstatuschangeactivity_typename
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: t1_1
+    targetDataItem:
+      name: agreementstatuschangeactivity_txmetasourceupdatedddatetime
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: t2
+    targetDataItem:
+      name: agreementstatuschangeactivity_txmetasourcecreateddatetime
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: t1_1
+    targetDataItem:
+      name: meta_load_dts
+- name: ehs_tosca_policy_to_int_productagreement_dk
   sourceDataObjects:
   - dataObjectType: dataObject
     name: ehs_tosca_policy
