@@ -1,6 +1,6 @@
 MODEL (
   name sales.int_productagreement_dk,
-  kind VIEW,
+  kind FULL,
   start '2021-01-01',
   cron '@daily'
 );

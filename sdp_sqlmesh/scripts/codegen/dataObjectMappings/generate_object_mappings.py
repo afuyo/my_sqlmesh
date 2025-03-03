@@ -28,7 +28,7 @@ mapping_keys = set(
 
 for file_identifier, trans_file_name in mapping_keys:
     mapping = {
-        "name": f"{file_identifier}-to-{trans_file_name}",
+        "name": f"{file_identifier}_to_{trans_file_name}",
         "sourceDataObjects": [
             {"dataObjectType": "dataObject", "name": file_identifier}
         ],

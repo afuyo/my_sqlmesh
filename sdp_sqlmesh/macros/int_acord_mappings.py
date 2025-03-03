@@ -7,10 +7,12 @@ DATAOBJECTMAPPINGS = parse_yaml_file("sdp_sqlmesh/tosca_sales_productagreement.y
 @macro()
 def hex_to_decimal(evaluator, hex_value: str, alias: str = "decimal_string"):
     return f"""
-CAST(
+TRY(
+    CAST(
   CAST(from_base(substr({hex_value}, 1, 8), 16) AS DECIMAL(38,0)) * 4294967296 +
   CAST(from_base(substr({hex_value}, 9, 8), 16) AS DECIMAL(38,0))
-AS VARCHAR) AS {alias}
+AS VARCHAR)
+    ) AS {alias}
 """
 
 
@@ -21,6 +23,18 @@ def rename_ehs_to_acord(evaluator, source_name) -> list:
     It hadles EHS Toscas
     """
     mappings = process_data_object_mappings(DATAOBJECTMAPPINGS, str(source_name))
+    sql_statements = generate_acord_mappings(mappings)
+
+    return sql_statements
+
+
+@macro()
+def rename_ehs_to_acord2(evaluator, mapping_name) -> list:
+    """
+    This macro is used to rename the raw columns based on the metadata file DATAOBJECTMAPPINGS
+    It hadles EHS Toscas
+    """
+    mappings = process_data_object_mappings2(DATAOBJECTMAPPINGS, str(mapping_name))
     sql_statements = generate_acord_mappings(mappings)
 
     return sql_statements
@@ -50,9 +64,7 @@ def process_data_object_mappings(yaml_data, source_name):
 
     # Iterate through the dataObjectMappings to find the specified sourceDataObjects name
     for item in yaml_data["dataObjectMappings"]:
-        print(item["name"])
         for source in item["sourceDataObjects"]:
-            print(source)
             if source["name"] == source_name:
                 target_name = item["targetDataObject"]["name"]
                 mappings = {}
@@ -98,18 +110,3 @@ def process_data_object_mappings2(yaml_data, mapping_name):
                 result[target_name] = mappings
 
     return result
-
-
-"""
-# test
-
-# result = process_data_object_mappings(DATAOBJECTMAPPINGS, "ehs_tosca_policy")
-# result2 = process_data_object_mappings2(DATAOBJECTMAPPINGS, "ehs_tosca_policy-to-int_productagreement_dk")
-result2 = process_data_object_mappings2(
-    DATAOBJECTMAPPINGS, "ehs_tosca_sagstyrakt2a-to-int_agreementstatuschangingactivity"
-)
-
-# print(result)
-print(result2)
-print(generate_acord_mappings(result2))
-"""
