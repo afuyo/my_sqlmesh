@@ -15,8 +15,8 @@ def get_env_var(var_name, default=None):
 def prepare_query(cols):
   query = """
   SELECT
-  concat(policy_nr, ';', policy_version_modul_sqn, ';', stednr, ';', product_code, ';', product_sequence, ';', object_nr, ';', coverage_nr) AS ORDERID,
-  premium_txtypecode AS LINENUMBER,
+  concat(policy_nr, policy_version_modul_sqn) AS ORDERID,
+  concat(premium_txtypecode, cast(cast(stednr as int) as varchar), product_code, cast(cast(product_sequence as int) as varchar), cast(cast(object_nr as int) as varchar), coverage_nr) AS LINENUMBER,
   replace(substr(premium_txmetasourceeventtime, 1, 10), '-', '') AS SUBLINENUMBER,
   'SC-NO-001-001' AS EVENTTYPEID,
   """ + cols + """
@@ -95,7 +95,7 @@ def main():
 
   try:
     query = prepare_query(caval.TXSTA_COLS)
-    csv_filename=f"transactions_txsta_{timestamp}.csv"
+    csv_filename=f"1952_TXSTA_TST_{timestamp}.txt"
     sftp_remote_file = os.path.join(sftp_path, csv_filename)
     fetch_and_save(conn, query, csv_filename)
     upload_to_sftp(csv_filename, sftp_remote_file, sftp_host, sftp_port, sftp_user, sftp_password)
@@ -106,7 +106,7 @@ def main():
 
   try:
     query = prepare_query(caval.TXTA_COLS)
-    csv_filename=f"transactions_txta_{timestamp}.csv"
+    csv_filename=f"1952_TXTA_TST_{timestamp}.txt"
     sftp_remote_file = os.path.join(sftp_path, csv_filename)
     fetch_and_save(conn, query, csv_filename)
     upload_to_sftp(csv_filename, sftp_remote_file, sftp_host, sftp_port, sftp_user, sftp_password)
