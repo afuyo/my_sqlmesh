@@ -64,7 +64,7 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
         .join(
             "int_premium_provspec_coverage",
             on="enr_coverage.coverage_id = int_premium_provspec_coverage.covprem_premium_coverage_providingagreementbaseid",
-            join_type="INNER",
+            join_type="LEFT",
         )
         .where(
             "enr_structuralcomponent.structuralcomponent_txmetasource = 'GWAFF' AND enr_coverage.coverage_txmetasource = 'GWAFF' AND enr_structuralcomponent.structuralcomponent_txmetachange = 'UpsertReplace' AND enr_coverage.coverage_txmetachange = 'UpsertReplace'"
