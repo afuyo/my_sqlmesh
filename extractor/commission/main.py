@@ -26,6 +26,7 @@ def prepare_query(cols):
   AND product_code <> '599'
   AND coverage_nr <> '020002'
   AND product_tilgangskode IN ('2', '6')
+  AND NOT (product_code = '542' and premium_amount IS NULL)
   AND (product_agentnr1 in (""" + caval.CAVAL_AGENTS + """))
   """
   return query
