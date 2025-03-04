@@ -32,4 +32,7 @@ spec:
     - name: raw.forseti.SN.DO_COVERAGE_A
     - name: raw.forseti.SN.DO_INSUREDOBJECT_A
     - name: raw.forseti.SN.DO_LOCATION_A
-    - name: raw.forseti.SN.DO_PRODUCT_A    
+    - name: raw.forseti.SN.DO_PRODUCT_A   
+    - name: raw.forseti.SN.PROPERTY_OBJECT
+    - name: raw.forseti.SN.PROPERTY_TYPE
+    - name: raw.forseti.SN.PROPERTY_TYPE_REF  
