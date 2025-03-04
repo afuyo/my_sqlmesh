@@ -11,7 +11,7 @@ models:
               exp: '='
               to_field: enr_coverage.coverage_structuralcomponent_includingagreementbaseid
         - to: int_premium_provspec_coverage
-          type: inner
+          type: left
           join_on:
             - from_field: enr_coverage.coverage_id
               exp: '='
