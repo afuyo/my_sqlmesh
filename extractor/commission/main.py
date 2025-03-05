@@ -9,10 +9,10 @@ import caval
 
 
 def get_env_var(var_name, default=None):
-    return os.environ.get(var_name, default)
+  return os.environ.get(var_name, default)
 
 
-def prepare_query(cols):
+def prepare_transaction_query(cols):
   query = """
   SELECT
   concat(policy_nr, policy_version_modul_sqn) AS ORDERID,
@@ -33,6 +33,14 @@ def prepare_query(cols):
   return query
 
 
+def prepare_agent_query(cols):
+  query = """
+  SELECT
+  """ + cols + """
+  """
+  return query
+
+
 def fetch_and_save(conn, query, csv_filename):
   cur = conn.cursor()
   cur.execute(query)
@@ -45,36 +53,51 @@ def fetch_and_save(conn, query, csv_filename):
 
 
 def upload_to_sftp(csv_filename, sftp_remote_file, sftp_host, sftp_port, sftp_user, sftp_password):
-    try:
-      transport = paramiko.Transport((sftp_host, sftp_port))
-      transport.connect(username=sftp_user, password=sftp_password)
-      sftp = paramiko.SFTPClient.from_transport(transport)
-      sftp.put(csv_filename, sftp_remote_file)
-      print("Data has been successfully uploaded to " + sftp_remote_file)
-    except Exception as e:
-      print(f"Failed to upload file: {e}")
-      raise
-    finally:
-      sftp.close()
-      transport.close()
+  try:
+    transport = paramiko.Transport((sftp_host, sftp_port))
+    transport.connect(username=sftp_user, password=sftp_password)
+    sftp = paramiko.SFTPClient.from_transport(transport)
+    sftp.put(csv_filename, sftp_remote_file)
+    message = "Data has been successfully uploaded to " + sftp_remote_file
+    print(message)
+  except Exception as e:
+    print(f"Failed to upload file: {e}")
+    raise
+  finally:
+    sftp.close()
+    transport.close()
+  return message
 
 
 def notify(webhook_url, message):
-    headers = {
-        "Content-Type": "application/json"
-    }
-    payload = {
-        "text": message
-    }
-    try:
-        response = requests.post(webhook_url, headers=headers, data=json.dumps(payload))
-        if response.status_code == 200:
-            print("Message sent successfully")
-        else:
-            print(f"Failed to send message: {response.status_code}, {response.text}")
-    except Exception as e:
-        print(f"An error occurred: {e}")
-        raise
+  headers = {
+    "Content-Type": "application/json"
+  }
+  payload = {
+    "text": message
+  }
+  try:
+    response = requests.post(webhook_url, headers=headers, data=json.dumps(payload))
+    if response.status_code == 200:
+      print("Message sent successfully")
+    else:
+      print(f"Failed to send message: {response.status_code}, {response.text}")
+  except Exception as e:
+    print(f"An error occurred: {e}")
+    raise
+
+
+def export_data_to_sftp(query_func, cols, conn, csv_filename, sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url):
+  try:
+    query = query_func(cols)
+    sftp_remote_file = os.path.join(sftp_path, csv_filename)
+    fetch_and_save(conn, query, csv_filename)
+    message = upload_to_sftp(csv_filename, sftp_remote_file, sftp_host, sftp_port, sftp_user, sftp_password)
+    notify(webhook_url, message)
+  except Exception as e:
+    message = f"An error occurred exporting data to internal sftp: {e}"
+    print(message)
+    notify(webhook_url, message)
 
 
 def main():
@@ -101,29 +124,11 @@ def main():
 
   timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
 
-  try:
-    query = prepare_query(caval.TXSTA_COLS)
-    csv_filename=f"1952_TXSTA_TST_{timestamp}.txt"
-    sftp_remote_file = os.path.join(sftp_path, csv_filename)
-    fetch_and_save(conn, query, csv_filename)
-    upload_to_sftp(csv_filename, sftp_remote_file, sftp_host, sftp_port, sftp_user, sftp_password)
-  except Exception as e:
-    message = f"An error occurred exporting data to internal sftp: {e}"
-    print(message)
-    notify(webhook_url, message)
-    raise
+  export_data_to_sftp(prepare_transaction_query, caval.TXSTA_COLS, conn, f"1952_TXSTA_TST_{timestamp}.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
+  export_data_to_sftp(prepare_transaction_query, caval.TXTA_COLS, conn, f"1952_TXTA_TST_{timestamp}.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
+  export_data_to_sftp(prepare_agent_query, caval.OGPO_COLS, conn, f"1952_OGPO_TST_{timestamp}.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
+  export_data_to_sftp(prepare_agent_query, caval.OGPT_COLS, conn, f"1952_OGPT_TST_{timestamp}.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
 
-  try:
-    query = prepare_query(caval.TXTA_COLS)
-    csv_filename=f"1952_TXTA_TST_{timestamp}.txt"
-    sftp_remote_file = os.path.join(sftp_path, csv_filename)
-    fetch_and_save(conn, query, csv_filename)
-    upload_to_sftp(csv_filename, sftp_remote_file, sftp_host, sftp_port, sftp_user, sftp_password)
-  except Exception as e:
-    message = f"An error occurred exporting data to internal sftp: {e}"
-    print(message)
-    notify(webhook_url, message)
-    raise
 
 if __name__ == "__main__":
   main()
