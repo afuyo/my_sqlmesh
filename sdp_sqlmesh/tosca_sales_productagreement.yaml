@@ -1,86 +1,4 @@
 dataObjectMappings:
-- name: ehs_tosca_sagstyrakt2a_to_int_agreementstatuschangingactivity
-  sourceDataObjects:
-  - dataObjectType: dataObject
-    name: ehs_tosca_sagstyrakt2a
-  targetDataObject:
-    name: int_agreementstatuschangingactivity
-  dataItemMappings:
-  - sourceDataItems:
-    - dataItemType: dataItem
-      name: aktivitetnr
-    targetDataItem:
-      name: agreementstatuschangeactivity_activitykey
-  - sourceDataItems:
-    - dataItemType: dataItem
-      name: '''Agreement Status Change Activity'''
-    targetDataItem:
-      name: agreementstatuschangeactivity_activitykind
-  - sourceDataItems:
-    - dataItemType: dataItem
-      name: '''Agreement Activity'''
-    targetDataItem:
-      name: agreementstatuschangeactivity_agreementactivitykind
-  - sourceDataItems:
-    - dataItemType: dataItem
-      name: oprettid
-    targetDataItem:
-      name: agreementstatuschangeactivity_creationdatetime
-  - sourceDataItems:
-    - dataItemType: dataItem
-      name: aktivitetbeskrivelse
-    targetDataItem:
-      name: agreementstatuschangeactivity_description
-  - sourceDataItems:
-    - dataItemType: dataItem
-      name: aktivitetnr
-    targetDataItem:
-      name: agreementstatuschangeactivity_id
-  - sourceDataItems:
-    - dataItemType: dataItem
-      name: fors
-    targetDataItem:
-      name: agreementstatuschangeactivity_identifier
-  - sourceDataItems:
-    - dataItemType: dataItem
-      name: vaid
-    targetDataItem:
-      name: agreementstatuschangeactivity_insuranceagreement_subjectid
-  - sourceDataItems:
-    - dataItemType: dataItem
-      name: fors
-    targetDataItem:
-      name: agreementstatuschangeactivity_masteragreement_subjectid
-  - sourceDataItems:
-    - dataItemType: dataItem
-      name: aktivitettype
-    targetDataItem:
-      name: agreementstatuschangeactivity_name
-  - sourceDataItems:
-    - dataItemType: dataItem
-      name: aktivitettype
-    targetDataItem:
-      name: agreementstatuschangeactivity_typecode
-  - sourceDataItems:
-    - dataItemType: dataItem
-      name: aktivitettype
-    targetDataItem:
-      name: agreementstatuschangeactivity_typename
-  - sourceDataItems:
-    - dataItemType: dataItem
-      name: t1_1
-    targetDataItem:
-      name: agreementstatuschangeactivity_txmetasourceupdatedddatetime
-  - sourceDataItems:
-    - dataItemType: dataItem
-      name: t2
-    targetDataItem:
-      name: agreementstatuschangeactivity_txmetasourcecreateddatetime
-  - sourceDataItems:
-    - dataItemType: dataItem
-      name: t1_1
-    targetDataItem:
-      name: meta_load_dts
 - name: ehs_tosca_policy_to_int_productagreement_dk
   sourceDataObjects:
   - dataObjectType: dataObject
@@ -188,3 +106,85 @@ dataObjectMappings:
       name: policekategoritype
     targetDataItem:
       name: premiumprovisionspecification_txtypecode
+- name: ehs_tosca_sagstyrakt1_to_int_agreementstatuschangingactivity
+  sourceDataObjects:
+  - dataObjectType: dataObject
+    name: ehs_tosca_sagstyrakt1
+  targetDataObject:
+    name: int_agreementstatuschangingactivity
+  dataItemMappings:
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: aktivitetnr
+    targetDataItem:
+      name: agreementstatuschangeactivity_activitykey
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: '''Agreement Status Change Activity'''
+    targetDataItem:
+      name: agreementstatuschangeactivity_activitykind
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: '''Agreement Activity'''
+    targetDataItem:
+      name: agreementstatuschangeactivity_agreementactivitykind
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: oprettid
+    targetDataItem:
+      name: agreementstatuschangeactivity_creationdatetime
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: aktivitetbeskrivelse
+    targetDataItem:
+      name: agreementstatuschangeactivity_description
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: aktivitetnr
+    targetDataItem:
+      name: agreementstatuschangeactivity_id
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: fors
+    targetDataItem:
+      name: agreementstatuschangeactivity_identifier
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: vaid
+    targetDataItem:
+      name: agreementstatuschangeactivity_insuranceagreement_subjectid
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: fors
+    targetDataItem:
+      name: agreementstatuschangeactivity_masteragreement_subjectid
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: aktivitettype
+    targetDataItem:
+      name: agreementstatuschangeactivity_name
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: aktivitettype
+    targetDataItem:
+      name: agreementstatuschangeactivity_typecode
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: aktivitettype
+    targetDataItem:
+      name: agreementstatuschangeactivity_typename
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: t1_1
+    targetDataItem:
+      name: agreementstatuschangeactivity_txmetasourceupdatedddatetime
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: t2
+    targetDataItem:
+      name: agreementstatuschangeactivity_txmetasourcecreateddatetime
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: t1_1
+    targetDataItem:
+      name: meta_load_dts
