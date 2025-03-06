@@ -53,6 +53,11 @@ dataObjectMappings:
       name: insuranceagreement_txmetasourcecreateddatetime
   - sourceDataItems:
     - dataItemType: dataItem
+      name: insuranceagreement_typename
+    targetDataItem:
+      name: insuranceagreement_typename
+  - sourceDataItems:
+    - dataItemType: dataItem
       name: t1_1
     targetDataItem:
       name: meta_load_dts
