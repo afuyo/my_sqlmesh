@@ -62,6 +62,7 @@ WITH structural_component_object AS (
   SELECT
     premium_amount,
     premium_amountcurrency,
+    premium_calculationbasisamount,
     premium_effectiveperiodstart,
     premium_effectiveperiodend,
     premium_txmetasourceeventtime,
@@ -94,6 +95,7 @@ SELECT
   coverage_pms.coverage_effectiveperiodend AS coverage_endtdate,
   premium_txn.premium_amount,
   premium_txn.premium_amountcurrency,
+  premium_txn.premium_calculationbasisamount,
   premium_txn.premium_effectiveperiodstart,
   premium_txn.premium_effectiveperiodend,
   premium_txn.premium_txmetasourceeventtime,
