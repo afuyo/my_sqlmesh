@@ -10,6 +10,7 @@ WITH productagreement_activity AS (
     insuranceagreement_identifier,
     insuranceagreement_version,
     insuranceagreement_txtypecode,
+    insuranceagreement_typename,
     structuralcomponentspecification_productcode,
     coveragespecification_productcode,
     productspecification_productcode,
@@ -31,6 +32,7 @@ WITH productagreement_activity AS (
     insuranceagreement_identifier,
     insuranceagreement_version,
     insuranceagreement_txtypecode,
+    insuranceagreement_typename,
     structuralcomponentspecification_productcode,
     coveragespecification_productcode,
     productspecification_productcode,
@@ -40,6 +42,7 @@ WITH productagreement_activity AS (
     agreementstatuschangeactivity_activitykey,
     agreementstatuschangeactivity_masteragreement_subjectid,
     agreementstatuschangeactivity_typename,
+    CONCAT(insuranceagreement_id, ':', coveragespecification_productcode) AS premium_id,
     meta_load_dts
   FROM productagreement_activity
 )

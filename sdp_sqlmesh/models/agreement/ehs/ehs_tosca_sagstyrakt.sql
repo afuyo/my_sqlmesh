@@ -18,8 +18,7 @@ WITH activities AS (
     aktivitetnr,
     t1_1,
     t2,
-    soegenoegleprioritet,
-    operation,
+    operation, /* soegenoegleprioritet, */
     kafka_key,
     kafka_offset,
     kafka_partition,
@@ -29,7 +28,7 @@ WITH activities AS (
     MAX(CASE WHEN soegenoegleid = 'EDI' THEN soegenoeglevaerdi END) AS edi,
     MAX(CASE WHEN soegenoegleid = 'FORS' THEN soegenoeglevaerdi END) AS fors,
     MAX(CASE WHEN soegenoegleid = 'VAID' THEN soegenoeglevaerdi END) AS vaid,
-    MAX(CASE WHEN soegenoegleid = 'FORS' THEN soegenoeglevaerdi END) AS uska,
+    MAX(CASE WHEN soegenoegleid = 'USKA' THEN soegenoeglevaerdi END) AS uska,
     MAX(CASE WHEN soegenoegleid = 'MFEN' THEN soegenoeglevaerdi END) AS mfen,
     MAX(CASE WHEN soegenoegleid = 'FFNR' THEN soegenoeglevaerdi END) AS ffnr
   FROM agreement.enr_sagstyrakt_bu
@@ -53,8 +52,7 @@ WITH activities AS (
     13,
     14,
     15,
-    16,
-    17
+    16
 ), final AS (
   SELECT
     *
