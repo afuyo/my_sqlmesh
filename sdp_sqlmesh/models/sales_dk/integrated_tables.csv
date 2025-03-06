@@ -1,0 +1,2 @@
+model_name,yaml_path,integrated_model_directory,domain,start,incremental
+productagreement_obt,int_productagreement_obt.yml,models/sales_dk/,sales_dk,2024-10-01,TRUE

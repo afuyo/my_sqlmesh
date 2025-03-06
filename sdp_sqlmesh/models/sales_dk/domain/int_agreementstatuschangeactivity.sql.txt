@@ -1,0 +1,41 @@
+MODEL (
+  name sales_dk.int_agreementstatuschangeactivity,
+  kind INCREMENTAL_BY_TIME_RANGE(
+    time_column meta_load_dts,
+    batch_size 30
+  ),
+  tags sales_dk_int,
+  start '2021-01-01',
+  cron '@daily',
+  partitioned_by DAY(meta_load_dts)
+);
+
+
+@DEF(mapping_name, ehs_tosca_sagstyrakt1_to_int_agreementstatuschangingactivity);
+
+WITH vaid /* regexp_like(edi, '^[0-9A-Fa-f]+$') */ AS (
+  SELECT
+    @rename_ehs_to_acord(@mapping_name),
+    @hex_to_decimal(vaid, polvarident)
+  FROM agreement.ehs_tosca_sagstyrakt1
+  WHERE
+    REGEXP_LIKE(vaid, '^[0-9A-Fa-f]+$')
+), edi AS (
+  SELECT
+    @rename_ehs_to_acord(@mapping_name),
+    @hex_to_decimal(edi, polvarident)
+  FROM agreement.ehs_tosca_sagstyrakt1
+  WHERE
+    REGEXP_LIKE(edi, '^[0-9A-Fa-f]+$')
+), final AS (
+  SELECT
+    *
+  FROM vaid
+  UNION ALL
+  SELECT
+    *
+  FROM edi
+)
+SELECT
+  *
+FROM final
