@@ -13,14 +13,16 @@ WITH dedup AS (
   FROM agreement.ehs_tosca_sagstyrakt AS dedup_sub
   WHERE
     1 = 1
-    AND t1_1 = (
+    AND NOT aktivitettype IN ('VARS', 'BPAF', 'TOBE', 'WIKR', 'PRJU', 'SABR', 'NAPL', 'BCPR', 'VELK', 'BPLU', 'BODZ', 'INCY', 'REGU', 'OVBR', 'PBDZ', 'NBEV', 'BLHM', 'ASF2', 'HUSB', 'MOTR', 'BY22')
+    AND kafka_offset = (
       SELECT
-        MAX(t1_1)
+        MAX(kafka_offset)
       FROM agreement.ehs_tosca_sagstyrakt AS dedup_at
       WHERE
         1 = 1
         AND dedup_sub.aktivitetnr = dedup_at.aktivitetnr
         AND dedup_sub.aktivitettype = dedup_at.aktivitettype
+        AND NOT aktivitettype IN ('VARS', 'BPAF', 'TOBE', 'WIKR', 'PRJU', 'SABR', 'NAPL', 'BCPR', 'VELK', 'BPLU', 'BODZ', 'INCY', 'REGU', 'OVBR', 'PBDZ', 'NBEV', 'BLHM', 'ASF2', 'HUSB', 'MOTR', 'BY22')
       GROUP BY
         aktivitetnr,
         aktivitettype
