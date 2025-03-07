@@ -128,89 +128,6 @@
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
   gateway: trino_gateway
-- name: '"blue"."dbo"."activitystatus"'
-  columns:
-    id: VARCHAR
-    activitystatuskind: VARCHAR
-    basicdatacompletecode: VARCHAR
-    code: VARCHAR
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    effectivedatetime: VARCHAR
-    effectivedatetimelocal: TIMESTAMP(6)
-    forcedindicator: BOOLEAN
-    informationmodelobjectkind: VARCHAR
-    name: VARCHAR
-    reason: VARCHAR
-    reasoncode: VARCHAR
-    statuskey: VARCHAR
-    statuskind: VARCHAR
-    txaccess: VARCHAR
-    txglobaltypename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txtypecode: VARCHAR
-    typename: VARCHAR
-    actuarialanalysis_owningactivityid: VARCHAR
-    administrativeactivity_owningactivityid: VARCHAR
-    agreementactivity_owningactivityid: VARCHAR
-    agreementstatuschangeactivity_owningactivityid: VARCHAR
-    assessmentactivity_owningactivityid: VARCHAR
-    audit_owningactivityid: VARCHAR
-    cargotransportation_owningactivityid: VARCHAR
-    claimactivity_owningactivityid: VARCHAR
-    constructionactivity_owningactivityid: VARCHAR
-    customeractivity_owningactivityid: VARCHAR
-    damageassessment_owningactivityid: VARCHAR
-    dispute_owningactivityid: VARCHAR
-    documentactivity_owningdocumentactivityid: VARCHAR
-    dunningactivity_owningactivityid: VARCHAR
-    employmentactivity_owningactivityid: VARCHAR
-    financialactivity_owningactivityid: VARCHAR
-    financialservicesagreementactivity_owningactivityid: VARCHAR
-    fraudinvestigation_owningactivityid: VARCHAR
-    hazardousmaterialhandling_owningactivityid: VARCHAR
-    inspection_owningactivityid: VARCHAR
-    languagetranslation_owningactivityid: VARCHAR
-    legalactivity_owningactivityid: VARCHAR
-    lossadjustmentcaseassessment_owningactivityid: VARCHAR
-    marketingcampaign_owningactivityid: VARCHAR
-    medicalassessment_owningactivityid: VARCHAR
-    persontreatmentactivity_owningactivityid: VARCHAR
-    physicalobjectstorage_owningactivityid: VARCHAR
-    productactivity_owningactivityid: VARCHAR
-    repair_owningactivityid: VARCHAR
-    riskassessment_owningactivityid: VARCHAR
-    salesactivity_owningactivityid: VARCHAR
-    salvageactivity_owningactivityid: VARCHAR
-    securityactivity_owningactivityid: VARCHAR
-    testimony_owningactivityid: VARCHAR
-    training_owningactivityid: VARCHAR
-    txagreementadministrativeactivity_owningactivityid: VARCHAR
-    txclaimstpassessment_owningactivityid: VARCHAR
-    txfraudassessment_owningactivityid: VARCHAR
-    txpoliceinvestigation_owningactivityid: VARCHAR
-    txsalesopportunity_owningactivityid: VARCHAR
-    txsurvey_owningactivityid: VARCHAR
-    txtravel_owningactivityid: VARCHAR
-    vehicletowing_owningactivityid: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-  gateway: trino_gateway
 - name: '"blue"."dbo"."attributedatavalue"'
   columns:
     id: VARCHAR
@@ -425,268 +342,6 @@
     partyname_nameid: VARCHAR
     partyroleinrelationshipspecification_basingpartyroleinrelaid: VARCHAR
     party_playingpartyid: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-  gateway: trino_gateway
-- name: '"blue"."dbo"."claim"'
-  columns:
-    id: VARCHAR
-    basicdatacompletecode: VARCHAR
-    claimbasekey: VARCHAR
-    claimbasekind: VARCHAR
-    claimkind: VARCHAR
-    coveragepercentage: DOUBLE
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    decisionreasondescription: VARCHAR
-    effectiveperiodend: VARCHAR
-    effectiveperiodendlocal: TIMESTAMP(6)
-    effectiveperiodstart: VARCHAR
-    effectiveperiodstartlocal: TIMESTAMP(6)
-    identifier: VARCHAR
-    informationmodelobjectkind: VARCHAR
-    txaccess: VARCHAR
-    txbonuslossindicator: BOOLEAN
-    txglobaltypename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txstplevel: VARCHAR
-    txtypecode: VARCHAR
-    typename: VARCHAR
-    administrativeactivity_utilizedactivityid: VARCHAR
-    assignedidentifier_identifyingassignedidentifierid: VARCHAR
-    audit_utilizedactivityid: VARCHAR
-    capabilityrestriction_causingconditionid: VARCHAR
-    characterreputation_causingconditionid: VARCHAR
-    claimactivity_utilizedactivityid: VARCHAR
-    claimgrouping_includingclaimgroupingid: VARCHAR
-    claim_relatedclaimid: VARCHAR
-    claim_relatingclaimid: VARCHAR
-    claim_replacingclaimbaseid: VARCHAR
-    claim_resultingclaimid: VARCHAR
-    condition_causingconditionid: VARCHAR
-    customeractivity_utilizedactivityid: VARCHAR
-    damageassessment_utilizedactivityid: VARCHAR
-    dispute_involveddisputeid: VARCHAR
-    documentactivity_utilizedactivityid: VARCHAR
-    financialactivity_utilizedactivityid: VARCHAR
-    financialprovision_involvedfinancialprovisionid: VARCHAR
-    financialscheduler_utilizedfinancialschedulerid: VARCHAR
-    financialvaluation_involvedassessmentresultid: VARCHAR
-    fraudinvestigationresult_involvedassessmentresultid: VARCHAR
-    fraudinvestigation_utilizedactivityid: VARCHAR
-    inspection_utilizedactivityid: VARCHAR
-    insuranceagreement_claimedfinancialservicesagreementid: VARCHAR
-    legalactivity_utilizedactivityid: VARCHAR
-    lossadjustmentcaseassessment_utilizedactivityid: VARCHAR
-    lossestimation_involvedassessmentresultid: VARCHAR
-    lossoccurrence_initiatinglossoccurrenceid: VARCHAR
-    medicalassessment_utilizedactivityid: VARCHAR
-    medicalcondition_causingconditionid: VARCHAR
-    operatingcondition_causingconditionid: VARCHAR
-    paidloss_involvedfinancialprovisionid: VARCHAR
-    persontreatmentactivity_utilizedactivityid: VARCHAR
-    repair_utilizedactivityid: VARCHAR
-    reserve_involvedfinancialprovisionid: VARCHAR
-    salesactivity_utilizedactivityid: VARCHAR
-    salvageactivity_utilizedactivityid: VARCHAR
-    supervision_involvedassessmentresultid: VARCHAR
-    testimony_utilizedactivityid: VARCHAR
-    txagreementidentifier_referencedassignedidentifierid: VARCHAR
-    txclaimidentifier_identifyingassignedidentifierid: VARCHAR
-    txclaimidentifier_referencedassignedidentifierid: VARCHAR
-    txclaimprovision_involvedfinancialprovisionid: VARCHAR
-    txclaimstpassessment_utilizedactivityid: VARCHAR
-    txclaimstpresult_involvedassessmentresultid: VARCHAR
-    txexpenseprovision_involvedfinancialprovisionid: VARCHAR
-    txfraudassessmentresult_involvedassessmentresultid: VARCHAR
-    txfraudassessment_utilizedactivityid: VARCHAR
-    txlossspecifiedcontent_referencingcommunicationcontentid: VARCHAR
-    txraw_referencingcommunicationcontentid: VARCHAR
-    txsubrogationprovision_involvedfinancialprovisionid: VARCHAR
-    txsurvey_utilizedactivityid: VARCHAR
-    txtravel_utilizedactivityid: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-  gateway: trino_gateway
-- name: '"blue"."dbo"."claimactivity"'
-  columns:
-    id: VARCHAR
-    activitykey: VARCHAR
-    activitykind: VARCHAR
-    activityperiodend: VARCHAR
-    activityperiodendlocal: TIMESTAMP(6)
-    activityperiodstart: VARCHAR
-    activityperiodstartlocal: TIMESTAMP(6)
-    actualcostamount: DOUBLE
-    actualcostamountcurrency: VARCHAR
-    basicdatacompletecode: VARCHAR
-    claimactivitykind: VARCHAR
-    completeddatetime: VARCHAR
-    completeddatetimelocal: TIMESTAMP(6)
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    description: VARCHAR
-    effectivedatetime: VARCHAR
-    effectivedatetimelocal: TIMESTAMP(6)
-    estimationamount: DOUBLE
-    estimationamountcurrency: VARCHAR
-    followupdatetime: VARCHAR
-    followupdatetimelocal: TIMESTAMP(6)
-    frequencycode: VARCHAR
-    identifier: VARCHAR
-    informationmodelobjectkind: VARCHAR
-    issuemode: VARCHAR
-    name: VARCHAR
-    plannedperiodend: VARCHAR
-    plannedperiodendlocal: TIMESTAMP(6)
-    plannedperiodstart: VARCHAR
-    plannedperiodstartlocal: TIMESTAMP(6)
-    priority: VARCHAR
-    reasonforendingcode: VARCHAR
-    requestdatetime: VARCHAR
-    requestdatetimelocal: TIMESTAMP(6)
-    txaccess: VARCHAR
-    txglobaltypename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txtypecode: VARCHAR
-    typename: VARCHAR
-    claimcomponent_utilizingclaimbaseid: VARCHAR
-    claimcoverage_utilizingclaimbaseid: VARCHAR
-    claim_utilizingclaimbaseid: VARCHAR
-    computer_usedphysicalobjectid: VARCHAR
-    condition_causedconditionid: VARCHAR
-    condition_producingassessmentresultid: VARCHAR
-    document_utilizeddocumentid: VARCHAR
-    goal_supportedgoalid: VARCHAR
-    householditem_usedphysicalobjectid: VARCHAR
-    txclaimprovisiontransaction_utilizingclaimbaseid: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-  gateway: trino_gateway
-- name: '"blue"."dbo"."claimcoverage"'
-  columns:
-    id: VARCHAR
-    basicdatacompletecode: VARCHAR
-    claimbasekey: VARCHAR
-    claimbasekind: VARCHAR
-    claimcomponentkind: VARCHAR
-    coinsuranceapplicableindicator: BOOLEAN
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    decisionreasondescription: VARCHAR
-    decisiontypecode: VARCHAR
-    effectiveperiodend: VARCHAR
-    effectiveperiodendlocal: TIMESTAMP(6)
-    effectiveperiodstart: VARCHAR
-    effectiveperiodstartlocal: TIMESTAMP(6)
-    identifier: VARCHAR
-    informationmodelobjectkind: VARCHAR
-    reinsuranceapplicableindicator: BOOLEAN
-    txaccess: VARCHAR
-    txglobaltypename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txtypecode: VARCHAR
-    typename: VARCHAR
-    claimactivity_utilizedactivityid: VARCHAR
-    claimoffer_utilizingclaimofferid: VARCHAR
-    claim_includingclaimid: VARCHAR
-    commission_involvedfinancialprovisionid: VARCHAR
-    coverage_authorizingagreementcomponentid: VARCHAR
-    financialprovision_involvedfinancialprovisionid: VARCHAR
-    lossadjustmentcaseassessment_utilizedactivityid: VARCHAR
-    lossestimation_involvedassessmentresultid: VARCHAR
-    medicalcondition_involvedconditionid: VARCHAR
-    paidloss_involvedfinancialprovisionid: VARCHAR
-    premium_involvedfinancialprovisionid: VARCHAR
-    reserve_involvedfinancialprovisionid: VARCHAR
-    tax_involvedfinancialprovisionid: VARCHAR
-    txagreementidentifier_referencedassignedidentifierid: VARCHAR
-    txclaimcoveragespecification_basedonid: VARCHAR
-    txclaimidentifier_identifyingassignedidentifierid: VARCHAR
-    txclaimidentifier_referencedassignedidentifierid: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-  gateway: trino_gateway
-- name: '"blue"."dbo"."claimstatus"'
-  columns:
-    id: VARCHAR
-    basicdatacompletecode: VARCHAR
-    code: VARCHAR
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    effectivedatetime: VARCHAR
-    effectivedatetimelocal: TIMESTAMP(6)
-    informationmodelobjectkind: VARCHAR
-    name: VARCHAR
-    reason: VARCHAR
-    statuskey: VARCHAR
-    statuskind: VARCHAR
-    txaccess: VARCHAR
-    txglobaltypename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txtypecode: VARCHAR
-    typename: VARCHAR
-    claim_owningclaimid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -1126,83 +781,6 @@
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
   gateway: trino_gateway
-- name: '"blue"."dbo"."document"'
-  columns:
-    id: VARCHAR
-    basicdatacompletecode: VARCHAR
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    documentkey: VARCHAR
-    documentkind: VARCHAR
-    effectiveperiodend: VARCHAR
-    effectiveperiodendlocal: TIMESTAMP(6)
-    effectiveperiodstart: VARCHAR
-    effectiveperiodstartlocal: TIMESTAMP(6)
-    emissiondatetime: VARCHAR
-    emissiondatetimelocal: TIMESTAMP(6)
-    freecontentindicator: BOOLEAN
-    identifier: VARCHAR
-    informationmodelobjectkind: VARCHAR
-    modifiableindicator: BOOLEAN
-    name: VARCHAR
-    receptiondatetime: VARCHAR
-    receptiondatetimelocal: TIMESTAMP(6)
-    signaturerequiredindicator: BOOLEAN
-    signedindicator: BOOLEAN
-    storagelocation: VARCHAR
-    txaccess: VARCHAR
-    txauthor: VARCHAR
-    txdescription: VARCHAR
-    txdocumentsecurity: VARCHAR
-    txglobaltypename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txmimetype: VARCHAR
-    txprimarykey: VARCHAR
-    txtemplateid: VARCHAR
-    txtypecode: VARCHAR
-    typecode: VARCHAR
-    typename: VARCHAR
-    version: VARCHAR
-    claimactivity_utilizingactivityid: VARCHAR
-    claimcomponent_utilizingclaimbaseid: VARCHAR
-    claimcoverage_utilizingclaimbaseid: VARCHAR
-    claim_utilizingclaimbaseid: VARCHAR
-    consentcomponent_utilizingagreementbaseid: VARCHAR
-    customeractivity_utilizingactivityid: VARCHAR
-    damageassessment_utilizingactivityid: VARCHAR
-    documentactivity_targetingactivityid: VARCHAR
-    financialactivity_utilizingactivityid: VARCHAR
-    financialservicesagreementactivity_utilizingactivityid: VARCHAR
-    financialtransaction_utilizingactivityid: VARCHAR
-    fraudinvestigation_utilizingactivityid: VARCHAR
-    inspection_utilizingactivityid: VARCHAR
-    insuranceagreement_utilizingagreementbaseid: VARCHAR
-    language_utilizedlanguageid: VARCHAR
-    lossadjustmentcaseassessment_utilizingactivityid: VARCHAR
-    medicalassessment_utilizingactivityid: VARCHAR
-    paymentdue_utilizingactivityid: VARCHAR
-    payment_utilizingactivityid: VARCHAR
-    txagreementidentifier_referencedassignedidentifierid: VARCHAR
-    txconsentquestion_includedcommunicationcontentid: VARCHAR
-    txfraudassessment_utilizingactivityid: VARCHAR
-    txfreetext_includedcommunicationcontentid: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-  gateway: trino_gateway
 - name: '"blue"."dbo"."globalpositionaddress"'
   columns:
     id: VARCHAR
@@ -1251,55 +829,6 @@
     txpropertyaccess_identifiedplaceid: VARCHAR
     txpropertyunit_identifiedplaceid: VARCHAR
     txproperty_identifiedplaceid: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-  gateway: trino_gateway
-- name: '"blue"."dbo"."goal"'
-  columns:
-    id: VARCHAR
-    basicdatacompletecode: VARCHAR
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    description: VARCHAR
-    fulfillmentpercentage: DOUBLE
-    goalkey: VARCHAR
-    informationmodelobjectkind: VARCHAR
-    name: VARCHAR
-    quantity: DOUBLE
-    targetqualification: VARCHAR
-    targettimeperiodend: VARCHAR
-    targettimeperiodendlocal: TIMESTAMP(6)
-    targettimeperiodstart: VARCHAR
-    targettimeperiodstartlocal: TIMESTAMP(6)
-    txaccess: VARCHAR
-    txglobaltypename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txtypecode: VARCHAR
-    typename: VARCHAR
-    claimactivity_owningactivityid: VARCHAR
-    claimactivity_supportingactivityid: VARCHAR
-    customeractivity_owningactivityid: VARCHAR
-    customeractivity_supportingactivityid: VARCHAR
-    employmentactivity_owningactivityid: VARCHAR
-    employmentactivity_supportingactivityid: VARCHAR
-    goal_parentgoalid: VARCHAR
-    marketingcampaign_owningactivityid: VARCHAR
-    marketingcampaign_supportingactivityid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -1663,194 +1192,6 @@
     a: VARCHAR
     b: VARCHAR
     txmetachange: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-  gateway: trino_gateway
-- name: '"blue"."dbo"."lossadjustmentcaseassessment"'
-  columns:
-    id: VARCHAR
-    activitykey: VARCHAR
-    activitykind: VARCHAR
-    activityperiodend: VARCHAR
-    activityperiodendlocal: TIMESTAMP(6)
-    activityperiodstart: VARCHAR
-    activityperiodstartlocal: TIMESTAMP(6)
-    actualcostamount: DOUBLE
-    actualcostamountcurrency: VARCHAR
-    assessmentactivitykind: VARCHAR
-    basicdatacompletecode: VARCHAR
-    completeddatetime: VARCHAR
-    completeddatetimelocal: TIMESTAMP(6)
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    description: VARCHAR
-    effectivedatetime: VARCHAR
-    effectivedatetimelocal: TIMESTAMP(6)
-    estimationacceptedbybeneficiaryindicator: BOOLEAN
-    estimationamount: DOUBLE
-    estimationamountcurrency: VARCHAR
-    followupdatetime: VARCHAR
-    followupdatetimelocal: TIMESTAMP(6)
-    frequencycode: VARCHAR
-    identifier: VARCHAR
-    informationmodelobjectkind: VARCHAR
-    issuemode: VARCHAR
-    methodcode: VARCHAR
-    name: VARCHAR
-    plannedperiodend: VARCHAR
-    plannedperiodendlocal: TIMESTAMP(6)
-    plannedperiodstart: VARCHAR
-    plannedperiodstartlocal: TIMESTAMP(6)
-    priority: VARCHAR
-    reasonforendingcode: VARCHAR
-    requestdatetime: VARCHAR
-    requestdatetimelocal: TIMESTAMP(6)
-    txaccess: VARCHAR
-    txcustomtypename: VARCHAR
-    txglobaltypename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txsubrogationtype: VARCHAR
-    txtypecode: VARCHAR
-    typename: VARCHAR
-    claimcomponent_utilizingclaimbaseid: VARCHAR
-    claimcoverage_utilizingclaimbaseid: VARCHAR
-    claim_utilizingclaimbaseid: VARCHAR
-    document_utilizeddocumentid: VARCHAR
-    txclaimprovisiontransaction_utilizingclaimbaseid: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-  gateway: trino_gateway
-- name: '"blue"."dbo"."lossnotification"'
-  columns:
-    id: VARCHAR
-    activitykey: VARCHAR
-    activitykind: VARCHAR
-    activityperiodend: VARCHAR
-    activityperiodendlocal: TIMESTAMP(6)
-    activityperiodstart: VARCHAR
-    activityperiodstartlocal: TIMESTAMP(6)
-    actualcostamount: DOUBLE
-    actualcostamountcurrency: VARCHAR
-    actualtimeperiodend: VARCHAR
-    actualtimeperiodendlocal: TIMESTAMP(6)
-    actualtimeperiodstart: VARCHAR
-    actualtimeperiodstartlocal: TIMESTAMP(6)
-    basicdatacompletecode: VARCHAR
-    claimactivitykind: VARCHAR
-    completeddatetime: VARCHAR
-    completeddatetimelocal: TIMESTAMP(6)
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    declarationdatetime: VARCHAR
-    declarationdatetimelocal: TIMESTAMP(6)
-    description: VARCHAR
-    effectivedatetime: VARCHAR
-    effectivedatetimelocal: TIMESTAMP(6)
-    estimationamount: DOUBLE
-    estimationamountcurrency: VARCHAR
-    followupdatetime: VARCHAR
-    followupdatetimelocal: TIMESTAMP(6)
-    frequencycode: VARCHAR
-    identifier: VARCHAR
-    informationmodelobjectkind: VARCHAR
-    issuemode: VARCHAR
-    method: VARCHAR
-    name: VARCHAR
-    plannedperiodend: VARCHAR
-    plannedperiodendlocal: TIMESTAMP(6)
-    plannedperiodstart: VARCHAR
-    plannedperiodstartlocal: TIMESTAMP(6)
-    priority: VARCHAR
-    reasonforendingcode: VARCHAR
-    receptiondatetime: VARCHAR
-    receptiondatetimelocal: TIMESTAMP(6)
-    requestdatetime: VARCHAR
-    requestdatetimelocal: TIMESTAMP(6)
-    txaccess: VARCHAR
-    txglobaltypename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txtypecode: VARCHAR
-    typename: VARCHAR
-    lossoccurrence_describedlossoccurrenceid: VARCHAR
-    txlossspecifiedcontent_referencingcommunicationcontentid: VARCHAR
-    txwebpagetracking_referencingcommunicationcontentid: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-  gateway: trino_gateway
-- name: '"blue"."dbo"."lossoccurrence"'
-  columns:
-    id: VARCHAR
-    accidentindicator: BOOLEAN
-    basicdatacompletecode: VARCHAR
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    datetime: VARCHAR
-    datetimelocal: TIMESTAMP(6)
-    description: VARCHAR
-    informationmodelobjectkind: VARCHAR
-    lossoccurrencekey: VARCHAR
-    policereportindicator: BOOLEAN
-    thirdpartyinvolvedindicator: BOOLEAN
-    trafficaccidentindicator: BOOLEAN
-    txaccess: VARCHAR
-    txglobaltypename: VARCHAR
-    txidentifier: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txoriginaldatetime: VARCHAR
-    txoriginaldatetimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txtypecode: VARCHAR
-    typename: VARCHAR
-    workaccidentindicator: BOOLEAN
-    country_occurringplaceid: VARCHAR
-    lossevent_originatinglosseventid: VARCHAR
-    peril_involvedperilid: VARCHAR
-    txlocationofloss_occurringplaceid: VARCHAR
-    txlossspecifiedcontent_referencingcommunicationcontentid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -3186,285 +2527,6 @@
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
   gateway: trino_gateway
-- name: '"blue"."dbo"."txclaimcoveragespecification"'
-  columns:
-    id: VARCHAR
-    basicdatacompletecode: VARCHAR
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    description: VARCHAR
-    informationmodelobjectkind: VARCHAR
-    kindofelementname: VARCHAR
-    name: VARCHAR
-    shortname: VARCHAR
-    specificationkey: VARCHAR
-    specificationkind: VARCHAR
-    txaccess: VARCHAR
-    txglobaltypename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txtypecode: VARCHAR
-    typename: VARCHAR
-    version: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-  gateway: trino_gateway
-- name: '"blue"."dbo"."txclaimprovisionspecification"'
-  columns:
-    id: VARCHAR
-    basicdatacompletecode: VARCHAR
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    description: VARCHAR
-    informationmodelobjectkind: VARCHAR
-    kindofelementname: VARCHAR
-    name: VARCHAR
-    shortname: VARCHAR
-    specificationkey: VARCHAR
-    specificationkind: VARCHAR
-    txaccess: VARCHAR
-    txglobaltypename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txtypecode: VARCHAR
-    typename: VARCHAR
-    version: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-  gateway: trino_gateway
-- name: '"blue"."dbo"."txclaimprovisionsummary"'
-  columns:
-    id: VARCHAR
-    basicdatacompletecode: VARCHAR
-    claimbasekey: VARCHAR
-    claimbasekind: VARCHAR
-    claimcomponentkind: VARCHAR
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    effectiveperiodend: VARCHAR
-    effectiveperiodendlocal: TIMESTAMP(6)
-    effectiveperiodstart: VARCHAR
-    effectiveperiodstartlocal: TIMESTAMP(6)
-    identifier: VARCHAR
-    informationmodelobjectkind: VARCHAR
-    txaccess: VARCHAR
-    txamount: DOUBLE
-    txamountcurrency: VARCHAR
-    txamountexcltax: DOUBLE
-    txamountexcltaxcurrency: VARCHAR
-    txapprovaldatetime: VARCHAR
-    txapprovaldatetimelocal: TIMESTAMP(6)
-    txglobaltypename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txtaxamount: DOUBLE
-    txtaxamountcurrency: VARCHAR
-    txtypecode: VARCHAR
-    typename: VARCHAR
-    claimcomponent_comprisedclaimcomponentid: VARCHAR
-    claimcoverage_comprisedclaimcomponentid: VARCHAR
-    claim_includingclaimid: VARCHAR
-    damageassessment_utilizedactivityid: VARCHAR
-    inspection_utilizedactivityid: VARCHAR
-    repair_utilizedactivityid: VARCHAR
-    salvageactivity_utilizedactivityid: VARCHAR
-    txclaimprovisionspecification_basedonid: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-  gateway: trino_gateway
-- name: '"blue"."dbo"."txclaimprovisiontransaction"'
-  columns:
-    id: VARCHAR
-    basicdatacompletecode: VARCHAR
-    claimbasekey: VARCHAR
-    claimbasekind: VARCHAR
-    claimcomponentkind: VARCHAR
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    effectiveperiodend: VARCHAR
-    effectiveperiodendlocal: TIMESTAMP(6)
-    effectiveperiodstart: VARCHAR
-    effectiveperiodstartlocal: TIMESTAMP(6)
-    identifier: VARCHAR
-    informationmodelobjectkind: VARCHAR
-    txaccess: VARCHAR
-    txamount: DOUBLE
-    txamountcurrency: VARCHAR
-    txcalculationbaseamount: DOUBLE
-    txcalculationbaseamountcurrency: VARCHAR
-    txcosttypecode: VARCHAR
-    txcosttypename: VARCHAR
-    txdoesnoterodereservesindicator: BOOLEAN
-    txglobaltypename: VARCHAR
-    txlifecyclestatecode: VARCHAR
-    txlifecyclestatename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txpaymenttypecode: VARCHAR
-    txpaymenttypename: VARCHAR
-    txprimarykey: VARCHAR
-    txquantityunitcode: VARCHAR
-    txquantityvalue: DOUBLE
-    txremark: VARCHAR
-    txreservetypecode: VARCHAR
-    txreservetypename: VARCHAR
-    txtransactionstatus: VARCHAR
-    txtypecode: VARCHAR
-    typename: VARCHAR
-    claimactivity_utilizedactivityid: VARCHAR
-    claimcomponent_comprisedclaimcomponentid: VARCHAR
-    claimcoverage_comprisedclaimcomponentid: VARCHAR
-    claim_includingclaimid: VARCHAR
-    financialprovision_involvedfinancialprovisionid: VARCHAR
-    lossadjustmentcaseassessment_utilizedactivityid: VARCHAR
-    lossestimation_involvedassessmentresultid: VARCHAR
-    paidloss_involvedfinancialprovisionid: VARCHAR
-    reserve_involvedfinancialprovisionid: VARCHAR
-    txclaimprovisionspecification_basedonid: VARCHAR
-    txclaimprovisionsummary_comprisedclaimcomponentid: VARCHAR
-    txclaimprovisiontransaction_comprisedclaimcomponentid: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-  gateway: trino_gateway
-- name: '"blue"."dbo"."txdocumentstatus"'
-  columns:
-    id: VARCHAR
-    basicdatacompletecode: VARCHAR
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    effectivedatetime: VARCHAR
-    effectivedatetimelocal: TIMESTAMP(6)
-    informationmodelobjectkind: VARCHAR
-    name: VARCHAR
-    reason: VARCHAR
-    statuskey: VARCHAR
-    statuskind: VARCHAR
-    txaccess: VARCHAR
-    txglobaltypename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txtypecode: VARCHAR
-    typename: VARCHAR
-    document_owningdocumentid: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-  gateway: trino_gateway
-- name: '"blue"."dbo"."txfreetext"'
-  columns:
-    id: VARCHAR
-    basicdatacompletecode: VARCHAR
-    communicationcontentkey: VARCHAR
-    communicationcontentkind: VARCHAR
-    content: VARCHAR
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    description: VARCHAR
-    informationmodelobjectkind: VARCHAR
-    name: VARCHAR
-    txaccess: VARCHAR
-    txglobaltypename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txtext: VARCHAR
-    txtypecode: VARCHAR
-    typename: VARCHAR
-    unspecifiedcontentkind: VARCHAR
-    customer_owningpartyroleid: VARCHAR
-    document_includingdocumentid: VARCHAR
-    fee_subjectid: VARCHAR
-    insurancebrokerage_owningpartyroleid: VARCHAR
-    partyroleinagreement_declaringpartyroleid: VARCHAR
-    paymentdue_subjectid: VARCHAR
-    payment_subjectid: VARCHAR
-    premium_subjectid: VARCHAR
-    txservicerequest_includingcommunicationid: VARCHAR
-    txsurveyanswer_includingcommunicationcontentid: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-  gateway: trino_gateway
 - name: '"blue"."dbo"."txproperty"'
   columns:
     id: VARCHAR
@@ -3590,7 +2652,7 @@
     written_prem_amount: DECIMAL(38, 2)
     curr_type: VARCHAR(100)
   gateway: trino_gateway
-- name: '"raw"."dbo"."raw_eir_tosca_v15_f028"'
+- name: '"raw"."dbo"."raw_eir_tosca_v16_f028"'
   columns:
     data: VARCHAR
     beforedata: VARCHAR
@@ -3601,7 +2663,7 @@
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
   gateway: trino_gateway
-- name: '"raw"."dbo"."raw_eir_tosca_v15_f036"'
+- name: '"raw"."dbo"."raw_eir_tosca_v16_f036"'
   columns:
     data: VARCHAR
     beforedata: VARCHAR
@@ -3612,7 +2674,7 @@
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
   gateway: trino_gateway
-- name: '"raw"."dbo"."raw_eir_tosca_v15_f037"'
+- name: '"raw"."dbo"."raw_eir_tosca_v16_f037"'
   columns:
     data: VARCHAR
     beforedata: VARCHAR
@@ -3623,7 +2685,7 @@
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
   gateway: trino_gateway
-- name: '"raw"."dbo"."raw_eir_tosca_v15_f038"'
+- name: '"raw"."dbo"."raw_eir_tosca_v16_f038"'
   columns:
     data: VARCHAR
     beforedata: VARCHAR
@@ -3634,7 +2696,7 @@
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
   gateway: trino_gateway
-- name: '"raw"."dbo"."raw_eir_tosca_v15_f229"'
+- name: '"raw"."dbo"."raw_eir_tosca_v16_f229"'
   columns:
     data: VARCHAR
     beforedata: VARCHAR
@@ -3645,7 +2707,7 @@
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
   gateway: trino_gateway
-- name: '"raw"."dbo"."raw_eir_tosca_v15_f230"'
+- name: '"raw"."dbo"."raw_eir_tosca_v16_f230"'
   columns:
     data: VARCHAR
     beforedata: VARCHAR
@@ -3656,7 +2718,7 @@
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
   gateway: trino_gateway
-- name: '"raw"."dbo"."raw_eir_tosca_v15_f231"'
+- name: '"raw"."dbo"."raw_eir_tosca_v16_f231"'
   columns:
     data: VARCHAR
     beforedata: VARCHAR
@@ -3667,7 +2729,7 @@
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
   gateway: trino_gateway
-- name: '"raw"."dbo"."raw_eir_tosca_v15_f241"'
+- name: '"raw"."dbo"."raw_eir_tosca_v16_f241"'
   columns:
     data: VARCHAR
     beforedata: VARCHAR
@@ -3678,7 +2740,7 @@
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
   gateway: trino_gateway
-- name: '"raw"."dbo"."raw_eir_tosca_v15_f243"'
+- name: '"raw"."dbo"."raw_eir_tosca_v16_f243"'
   columns:
     data: VARCHAR
     beforedata: VARCHAR

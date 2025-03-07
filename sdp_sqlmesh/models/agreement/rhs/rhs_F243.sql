@@ -10,7 +10,7 @@ MODEL (
   partitioned_by DAY(meta_kafka_dts)
 );
 
-@DEF(kafka_topic, 'raw.eir.tosca.v15.F243');
+@DEF(kafka_topic, 'raw.eir.tosca.v16.F243');
 
 @DEF(payload, 'data');
 
@@ -25,13 +25,13 @@ WITH base AS (
     kafka_partition,
     kafka_timestamp,
     kafka_topic
-  FROM raw.dbo.raw_eir_tosca_v15_F243
+  FROM raw.dbo.raw_eir_tosca_v16_F243
   WHERE
     kafka_topic = @kafka_topic
 ), final AS (
   SELECT
     *,
-    @generate_invocation_id(raw.eir.tosca.v15.F243) AS invocation_id,
+    @generate_invocation_id(raw.eir.tosca.v16.F243) AS invocation_id,
     @generate_invocation_ts()::TIMESTAMP(6) AS invocation_ts,
     FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) AS meta_kafka_dts
   FROM base
