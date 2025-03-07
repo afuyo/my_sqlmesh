@@ -1,5 +1,5 @@
 MODEL (
-  name sales_dk.int_productagreement_quoted_stream2,
+  name sales_dk.int_productagreement_quoted_stream3,
   kind FULL
 );
 
@@ -34,8 +34,8 @@ WITH productagreement_activity AS (
     productagreement_activity.insuranceagreement_version,
     productagreement_activity.insuranceagreement_txtypecode,
     productagreement_activity.insuranceagreement_typename,
-    productagreement_activity.structuralcomponentspecification_productcode,
-    productagreement_activity.coveragespecification_productcode,
+   -- productagreement_activity.structuralcomponentspecification_productcode,
+    --productagreement_activity.coveragespecification_productcode,
     productagreement_activity.productspecification_productcode,
     productagreement_activity.premium_amount,
     productagreement_activity.premium_amount_net,
@@ -43,7 +43,7 @@ WITH productagreement_activity AS (
     productagreement_activity.agreementstatuschangeactivity_activitykey,
     productagreement_activity.agreementstatuschangeactivity_masteragreement_subjectid,
     productagreement_activity.agreementstatuschangeactivity_typename,
-    productagreement_activity.premium_id,
+   -- productagreement_activity.premium_id,
     meta_load_dts,
     LISTAGG(
       '{"premium_id":"' || premium_id || '","coveragespecification_productcode":"' || coveragespecification_productcode || '","premium_amount_net":"' || FORMAT('%.1f', premium_amount_net::DOUBLE) || '","premium_amount_gross":"' || FORMAT('%.1f', premium_amount_gross::DOUBLE) || '"}',
@@ -52,32 +52,50 @@ WITH productagreement_activity AS (
       insuranceagreement_typename) AS feature_json
   FROM productagreement_activity
   GROUP BY
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16
-), final AS (
+    productagreement_activity.insuranceagreement_id,
+    productagreement_activity.insuranceagreement_identifier,
+    productagreement_activity.insuranceagreement_version,
+    productagreement_activity.insuranceagreement_txtypecode,
+    productagreement_activity.insuranceagreement_typename,
+    productagreement_activity.productspecification_productcode,
+    productagreement_activity.premium_amount,
+    productagreement_activity.premium_amount_net,
+    productagreement_activity.premium_amount_gross,
+    productagreement_activity.agreementstatuschangeactivity_activitykey,
+    productagreement_activity.agreementstatuschangeactivity_masteragreement_subjectid,
+    productagreement_activity.agreementstatuschangeactivity_typename,
+    meta_load_dts
+), premium_detail as
+(
+  SELECT
+    premium_type.insuranceagreement_id,
+    premium_type.insuranceagreement_identifier,
+    premium_type.insuranceagreement_version,
+    premium_type.insuranceagreement_txtypecode,
+    premium_type.insuranceagreement_typename,
+   -- premium_type.structuralcomponentspecification_productcode,
+    --premium_type.coveragespecification_productcode,
+    premium_type.productspecification_productcode,
+    premium_type.premium_amount,
+    premium_type.premium_amount_net,
+    premium_type.premium_amount_gross,
+    premium_type.agreementstatuschangeactivity_activitykey,
+    premium_type.agreementstatuschangeactivity_masteragreement_subjectid,
+    premium_type.agreementstatuschangeactivity_typename,
+   -- productagreement_activity.premium_id,
+    '"premium_detail":[' || feature_json || ']' AS feature_json,
+    meta_load_dts,
+  FROM premium_type
+),final AS (
   SELECT
     insuranceagreement_id,
     insuranceagreement_identifier,
     insuranceagreement_version,
     insuranceagreement_txtypecode,
     insuranceagreement_typename,
-    productspecification_productcode, /* structuralcomponentspecification_productcode, */ /* coveragespecification_productcode, */
+    productspecification_productcode,
     premium_amount,
-    agreementstatuschangeactivity_activitykey, /*  premium_amount_net, */ /*  premium_amount_gross, */
+    agreementstatuschangeactivity_activitykey,
     agreementstatuschangeactivity_masteragreement_subjectid,
     agreementstatuschangeactivity_typename,
     feature_json,

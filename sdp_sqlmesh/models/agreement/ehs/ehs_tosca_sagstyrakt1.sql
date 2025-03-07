@@ -21,7 +21,6 @@ WITH dedup AS (
         1 = 1
         AND dedup_sub.aktivitetnr = dedup_at.aktivitetnr
         AND dedup_sub.aktivitettype = dedup_at.aktivitettype
-        AND NOT aktivitettype IN ('VARS', 'BPAF', 'TOBE', 'WIKR', 'PRJU', 'SABR', 'NAPL', 'BCPR', 'VELK', 'BPLU', 'BODZ', 'INCY', 'REGU', 'OVBR', 'PBDZ', 'NBEV', 'BLHM', 'ASF2', 'HUSB', 'MOTR', 'BY22')
       GROUP BY
         aktivitetnr,
         aktivitettype
