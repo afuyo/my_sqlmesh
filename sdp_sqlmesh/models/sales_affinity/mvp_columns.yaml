@@ -11,6 +11,7 @@ global_list:
 - product_productassociation_productspecification_associatedproductspecificationbaseid::VARCHAR
   as product_productassociation_productspecification_associatedproductspecificationbaseid
 - product_productassociation_txmetachange::VARCHAR as product_productassociation_txmetachange
+- product_productspecification_id::VARCHAR as product_productspecification_id
 - product_productspecification_kindofelementname::VARCHAR as product_productspecification_kindofelementname
 - product_productspecification_marketableperiodstart::VARCHAR as product_productspecification_marketableperiodstart
 - product_productspecification_marketableperiodstartlocal::TIMESTAMP(6) as product_productspecification_marketableperiodstartlocal
@@ -37,6 +38,7 @@ global_list:
 - coveragespecification_productcode::VARCHAR as coveragespecification_productcode
 - coveragespecification_txtypecode::VARCHAR as coveragespecification_txtypecode
 - coveragespecification_txmetachange::VARCHAR as coveragespecification_txmetachange
+- coveragespecification_txmetasource::VARCHAR as coveragespecification_txmetasource
 - covprem_premium_id::VARCHAR as covprem_premium_id
 - covprem_premium_amount::DOUBLE as covprem_premium_amount
 - covprem_premium_amountcurrency::VARCHAR as covprem_premium_amountcurrency
@@ -124,10 +126,12 @@ global_list:
 - productassociation_productspecification_includingproductspecificationbaseid::VARCHAR
   as productassociation_productspecification_includingproductspecificationbaseid
 - productassociation_txmetachange::VARCHAR as productassociation_txmetachange
+- productassociation_txmetasource::VARCHAR as productassociation_txmetasource
 - productspecification_id::VARCHAR as productspecification_id
 - productspecification_kindofelementname::VARCHAR as productspecification_kindofelementname
 - productspecification_productcode::VARCHAR as productspecification_productcode
 - productspecification_txmetachange::VARCHAR as productspecification_txmetachange
+- productspecification_txmetasource::VARCHAR as productspecification_txmetasource
 - seller_country_id::VARCHAR as seller_country_id
 - seller_country_name::VARCHAR as seller_country_name
 - seller_country_txmetachange::VARCHAR as seller_country_txmetachange

@@ -6,26 +6,27 @@ from metadatautils.modelmetadata2 import (
     get_select_columns,
     get_select_column_no_dts,
     generate_greatest_meta_load_dts,
+    get_cte_query,
     get_cte_int_query,
 )
 
 select_columns_enr_coveragespecification = get_select_columns(
-    "enr_coveragespecification", "agreement", reduced=True
+    "enr_coveragespecification", "sales_affinity", reduced=True
 )
 select_columns_enr_coveragespecification_no_dts = get_select_column_no_dts(
-    "enr_coveragespecification", "agreement", reduced=True
+    "enr_coveragespecification", "sales_affinity", reduced=True
 )
 select_columns_enr_productassociation = get_select_columns(
-    "enr_productassociation", "agreement", reduced=True
+    "enr_productassociation", "sales_affinity", reduced=True
 )
 select_columns_enr_productassociation_no_dts = get_select_column_no_dts(
-    "enr_productassociation", "agreement", reduced=True
+    "enr_productassociation", "sales_affinity", reduced=True
 )
 select_columns_enr_productspecification = get_select_columns(
-    "enr_productspecification", "agreement", reduced=True
+    "enr_productspecification", "sales_affinity", reduced=True
 )
 select_columns_enr_productspecification_no_dts = get_select_column_no_dts(
-    "enr_productspecification", "agreement", reduced=True
+    "enr_productspecification", "sales_affinity", reduced=True
 )
 select_columns_int_product = get_select_columns(
     "int_product", "sales_affinity", reduced=True
@@ -40,14 +41,14 @@ select_columns_int_productgroup_no_dts = get_select_column_no_dts(
     "int_productgroup", "sales_affinity", reduced=True
 )
 select_columns_enr_categorymembership = get_select_columns(
-    "enr_categorymembership", "claim", reduced=True
+    "enr_categorymembership", "sales_affinity", reduced=True
 )
 select_columns_enr_categorymembership_no_dts = get_select_column_no_dts(
-    "enr_categorymembership", "claim", reduced=True
+    "enr_categorymembership", "sales_affinity", reduced=True
 )
-select_columns_enr_category = get_select_columns("enr_category", "claim")
+select_columns_enr_category = get_select_columns("enr_category", "sales_affinity")
 select_columns_enr_category_no_dts = get_select_column_no_dts(
-    "enr_category", "claim", reduced=True
+    "enr_category", "sales_affinity", reduced=True
 )
 select_columns_meta_load_dts = generate_greatest_meta_load_dts(
     [
@@ -63,17 +64,16 @@ select_columns_meta_load_dts = generate_greatest_meta_load_dts(
 )
 
 
-
-@model(name="sales_affinity.int_object", is_sql=True, kind="FULL")
+@model(name="sales_affinity.int_object_mvp", is_sql=True, kind="FULL")
 def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
-    cte_enr_coveragespecification_query = get_cte_int_query(
-        "enr_coveragespecification", select_columns_enr_coveragespecification, "sales_affinity", "1=1"
+    cte_enr_coveragespecification_query = get_cte_query(
+        "enr_coveragespecification", select_columns_enr_coveragespecification, "1=1"
     )
-    cte_enr_productassociation_query = get_cte_int_query(
-        "enr_productassociation", select_columns_enr_productassociation, "sales_affinity", "1=1"
+    cte_enr_productassociation_query = get_cte_query(
+        "enr_productassociation", select_columns_enr_productassociation, "1=1"
     )
-    cte_enr_productspecification_query = get_cte_int_query(
-        "enr_productspecification", select_columns_enr_productspecification, "sales_affinity", "1=1"
+    cte_enr_productspecification_query = get_cte_query(
+        "enr_productspecification", select_columns_enr_productspecification, "1=1"
     )
     cte_int_product_query = get_cte_int_query(
         "int_product", select_columns_int_product, "sales_affinity", "1=1"
@@ -81,11 +81,11 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
     cte_int_productgroup_query = get_cte_int_query(
         "int_productgroup", select_columns_int_productgroup, "sales_affinity", "1=1"
     )
-    cte_enr_categorymembership_query = get_cte_int_query(
-        "enr_categorymembership", select_columns_enr_categorymembership, "sales_affinity", "1=1"
+    cte_enr_categorymembership_query = get_cte_query(
+        "enr_categorymembership", select_columns_enr_categorymembership, "1=1"
     )
-    cte_enr_category_query = get_cte_int_query(
-        "enr_category", select_columns_enr_category, "sales_affinity", "1=1"
+    cte_enr_category_query = get_cte_query(
+        "enr_category", select_columns_enr_category, "1=1"
     )
     return (
         exp.select()
