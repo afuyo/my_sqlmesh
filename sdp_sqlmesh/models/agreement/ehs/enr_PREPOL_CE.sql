@@ -15,7 +15,7 @@ MODEL (
 
 @DEF(unpack_json, CE);
 
-@DEF(kafka_topic, raw.eir.tosca.v15.F036);
+@DEF(kafka_topic, raw.eir.tosca.v16.F036);
 
 @DEF(column_as_map, CE_map);
 

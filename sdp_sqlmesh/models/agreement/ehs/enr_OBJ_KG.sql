@@ -15,7 +15,7 @@ MODEL (
 
 @DEF(unpack_json, KG);
 
-@DEF(kafka_topic, raw.eir.tosca.v15.F230);
+@DEF(kafka_topic, raw.eir.tosca.v16.F230);
 
 @DEF(column_as_map, KG_map);
 
