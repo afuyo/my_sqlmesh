@@ -1,0 +1,1121 @@
+{
+    "type": "record",
+    "name": "ui_guidewire_cda_topics_affinity_pc_pc_policyperiod",
+    "fields": [
+        {
+            "name": "id",
+            "type": "long"
+        },
+        {
+            "name": "gwcbi___seqval_hex",
+            "type": [
+                "null",
+                "string"
+            ],
+            "default": null
+        },
+        {
+            "name": "gwcbi___operation",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "pendingreindex",
+            "type": [
+                "null",
+                "boolean"
+            ],
+            "default": null
+        },
+        {
+            "name": "locked",
+            "type": "boolean"
+        },
+        {
+            "name": "invoicingmethod",
+            "type": "int"
+        },
+        {
+            "name": "editeffectivedate",
+            "type": "long"
+        },
+        {
+            "name": "archivestate",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "archiveschemainfo",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "locationautonumberseq",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "updatetime",
+            "type": "long"
+        },
+        {
+            "name": "singlecheckingpatterncode",
+            "type": [
+                "null",
+                "string"
+            ],
+            "default": null
+        },
+        {
+            "name": "billingmethod",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "createuserid",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "quoteidentifier",
+            "type": [
+                "null",
+                "string"
+            ],
+            "default": null
+        },
+        {
+            "name": "allowgapsbefore",
+            "type": "boolean"
+        },
+        {
+            "name": "quotehidden",
+            "type": "boolean"
+        },
+        {
+            "name": "orphaned",
+            "type": "boolean"
+        },
+        {
+            "name": "beanversion",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "branchname",
+            "type": [
+                "null",
+                "string"
+            ],
+            "default": null
+        },
+        {
+            "name": "updateuserid",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "cancellationdate",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "segment",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "primaryinsuredname",
+            "type": [
+                "null",
+                "string"
+            ],
+            "default": null
+        },
+        {
+            "name": "temporarybranch",
+            "type": "boolean"
+        },
+        {
+            "name": "archivedentitypurgedate",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "depositoverridepct",
+            "type": [
+                "null",
+                {
+                    "type": "bytes",
+                    "scale": 3,
+                    "precision": 38,
+                    "connect.version": 1,
+                    "connect.parameters": {
+                        "scale": "3",
+                        "connect.decimal.precision": "38"
+                    },
+                    "connect.name": "org.apache.kafka.connect.data.Decimal",
+                    "logicalType": "decimal"
+                }
+            ],
+            "default": null
+        },
+        {
+            "name": "policytermid",
+            "type": "long"
+        },
+        {
+            "name": "selectedtermtype",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "periodstart",
+            "type": "long"
+        },
+        {
+            "name": "publicid",
+            "type": "string"
+        },
+        {
+            "name": "altbillingaccountnumber",
+            "type": [
+                "null",
+                "string"
+            ],
+            "default": null
+        },
+        {
+            "name": "writtendate",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "totalcostrpt",
+            "type": [
+                "null",
+                {
+                    "type": "bytes",
+                    "scale": 2,
+                    "precision": 38,
+                    "connect.version": 1,
+                    "connect.parameters": {
+                        "scale": "2",
+                        "connect.decimal.precision": "38"
+                    },
+                    "connect.name": "org.apache.kafka.connect.data.Decimal",
+                    "logicalType": "decimal"
+                }
+            ],
+            "default": null
+        },
+        {
+            "name": "totalcostrpt_cur",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "mostrecentmodel",
+            "type": "boolean"
+        },
+        {
+            "name": "allocationofremainder",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "overridebillingallocation",
+            "type": [
+                "null",
+                "boolean"
+            ],
+            "default": null
+        },
+        {
+            "name": "archivefailuredetailsid",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "modeldate",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "invoicestreamcode",
+            "type": [
+                "null",
+                "string"
+            ],
+            "default": null
+        },
+        {
+            "name": "taxsurchargesrpt_cur",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "frozensetid",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "tvlob_ext",
+            "type": [
+                "null",
+                "string"
+            ],
+            "default": null
+        },
+        {
+            "name": "basestate",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "modelnumberindex",
+            "type": "string"
+        },
+        {
+            "name": "mostrecentmodelindex",
+            "type": "string"
+        },
+        {
+            "name": "archivepartition",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "brand_ext",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "failedooseevaluation",
+            "type": [
+                "null",
+                "boolean"
+            ],
+            "default": null
+        },
+        {
+            "name": "branchnumber",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "transactioncostrpt",
+            "type": [
+                "null",
+                {
+                    "type": "bytes",
+                    "scale": 2,
+                    "precision": 38,
+                    "connect.version": 1,
+                    "connect.parameters": {
+                        "scale": "2",
+                        "connect.decimal.precision": "38"
+                    },
+                    "connect.name": "org.apache.kafka.connect.data.Decimal",
+                    "logicalType": "decimal"
+                }
+            ],
+            "default": null
+        },
+        {
+            "name": "depositcollected",
+            "type": [
+                "null",
+                {
+                    "type": "bytes",
+                    "scale": 2,
+                    "precision": 38,
+                    "connect.version": 1,
+                    "connect.parameters": {
+                        "scale": "2",
+                        "connect.decimal.precision": "38"
+                    },
+                    "connect.name": "org.apache.kafka.connect.data.Decimal",
+                    "logicalType": "decimal"
+                }
+            ],
+            "default": null
+        },
+        {
+            "name": "transactioncostrpt_cur",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "depositcollected_cur",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "basedonid",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "archivedate",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "billimmediatelypercentage",
+            "type": [
+                "null",
+                {
+                    "type": "bytes",
+                    "scale": 1,
+                    "precision": 38,
+                    "connect.version": 1,
+                    "connect.parameters": {
+                        "scale": "1",
+                        "connect.decimal.precision": "38"
+                    },
+                    "connect.name": "org.apache.kafka.connect.data.Decimal",
+                    "logicalType": "decimal"
+                }
+            ],
+            "default": null
+        },
+        {
+            "name": "quotecloneoriginalperiod",
+            "type": [
+                "null",
+                "string"
+            ],
+            "default": null
+        },
+        {
+            "name": "depositamount",
+            "type": [
+                "null",
+                {
+                    "type": "bytes",
+                    "scale": 2,
+                    "precision": 38,
+                    "connect.version": 1,
+                    "connect.parameters": {
+                        "scale": "2",
+                        "connect.decimal.precision": "38"
+                    },
+                    "connect.name": "org.apache.kafka.connect.data.Decimal",
+                    "logicalType": "decimal"
+                }
+            ],
+            "default": null
+        },
+        {
+            "name": "preferredcoveragecurrency",
+            "type": "int"
+        },
+        {
+            "name": "periodend",
+            "type": "long"
+        },
+        {
+            "name": "preferredsettlementcurrency",
+            "type": "int"
+        },
+        {
+            "name": "basedondate",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "totalpremiumrpt",
+            "type": [
+                "null",
+                {
+                    "type": "bytes",
+                    "scale": 2,
+                    "precision": 38,
+                    "connect.version": 1,
+                    "connect.parameters": {
+                        "scale": "2",
+                        "connect.decimal.precision": "38"
+                    },
+                    "connect.name": "org.apache.kafka.connect.data.Decimal",
+                    "logicalType": "decimal"
+                }
+            ],
+            "default": null
+        },
+        {
+            "name": "totalpremiumrpt_cur",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "validreinsurance",
+            "type": [
+                "null",
+                "boolean"
+            ],
+            "default": null
+        },
+        {
+            "name": "seriescheckingpatterncode",
+            "type": [
+                "null",
+                "string"
+            ],
+            "default": null
+        },
+        {
+            "name": "pnicontactdenorm",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "donotdestroy",
+            "type": "boolean"
+        },
+        {
+            "name": "editlocked",
+            "type": "boolean"
+        },
+        {
+            "name": "quotematuritylevel",
+            "type": "int"
+        },
+        {
+            "name": "rateasofdate",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "jobid",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "uwcompany",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "estimatedpremium",
+            "type": [
+                "null",
+                {
+                    "type": "bytes",
+                    "scale": 2,
+                    "precision": 38,
+                    "connect.version": 1,
+                    "connect.parameters": {
+                        "scale": "2",
+                        "connect.decimal.precision": "38"
+                    },
+                    "connect.name": "org.apache.kafka.connect.data.Decimal",
+                    "logicalType": "decimal"
+                }
+            ],
+            "default": null
+        },
+        {
+            "name": "periodid",
+            "type": "long"
+        },
+        {
+            "name": "estimatedpremium_cur",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "assignedrisk",
+            "type": [
+                "null",
+                "boolean"
+            ],
+            "default": null
+        },
+        {
+            "name": "transactionpremiumrpt",
+            "type": [
+                "null",
+                {
+                    "type": "bytes",
+                    "scale": 2,
+                    "precision": 38,
+                    "connect.version": 1,
+                    "connect.parameters": {
+                        "scale": "2",
+                        "connect.decimal.precision": "38"
+                    },
+                    "connect.name": "org.apache.kafka.connect.data.Decimal",
+                    "logicalType": "decimal"
+                }
+            ],
+            "default": null
+        },
+        {
+            "name": "specialhandling",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "temporaryclonestatus",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "transactionpremiumrpt_cur",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "excludereason",
+            "type": [
+                "null",
+                "string"
+            ],
+            "default": null
+        },
+        {
+            "name": "archivefailureid",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "failedoosevalidation",
+            "type": [
+                "null",
+                "boolean"
+            ],
+            "default": null
+        },
+        {
+            "name": "retired",
+            "type": "long"
+        },
+        {
+            "name": "preempted",
+            "type": "boolean"
+        },
+        {
+            "name": "futureperiods",
+            "type": "boolean"
+        },
+        {
+            "name": "primaryinsurednamedenorm",
+            "type": [
+                "null",
+                "string"
+            ],
+            "default": null
+        },
+        {
+            "name": "modelnumber",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "termnumber",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "waivedepositchange",
+            "type": [
+                "null",
+                "boolean"
+            ],
+            "default": null
+        },
+        {
+            "name": "producercodeofrecordid",
+            "type": "long"
+        },
+        {
+            "name": "createtime",
+            "type": "long"
+        },
+        {
+            "name": "policyid",
+            "type": "long"
+        },
+        {
+            "name": "excludedfromarchive",
+            "type": [
+                "null",
+                "boolean"
+            ],
+            "default": null
+        },
+        {
+            "name": "withdrawpolicynumber_sp",
+            "type": [
+                "null",
+                "string"
+            ],
+            "default": null
+        },
+        {
+            "name": "taxsurchargesrpt",
+            "type": [
+                "null",
+                {
+                    "type": "bytes",
+                    "scale": 2,
+                    "precision": 38,
+                    "connect.version": 1,
+                    "connect.parameters": {
+                        "scale": "2",
+                        "connect.decimal.precision": "38"
+                    },
+                    "connect.name": "org.apache.kafka.connect.data.Decimal",
+                    "logicalType": "decimal"
+                }
+            ],
+            "default": null
+        },
+        {
+            "name": "quoteclonesequencenumber",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "lockingcolumn",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "refundcalcmethod",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "status",
+            "type": "int"
+        },
+        {
+            "name": "depositamount_cur",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "policynumber",
+            "type": [
+                "null",
+                "string"
+            ],
+            "default": null
+        },
+        {
+            "name": "worksetuid",
+            "type": [
+                "null",
+                "string"
+            ],
+            "default": null
+        },
+        {
+            "name": "appeventsyncstatus",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "overridepricmsnrate",
+            "type": [
+                "null",
+                {
+                    "type": "bytes",
+                    "scale": 2,
+                    "precision": 38,
+                    "connect.version": 1,
+                    "connect.parameters": {
+                        "scale": "2",
+                        "connect.decimal.precision": "38"
+                    },
+                    "connect.name": "org.apache.kafka.connect.data.Decimal",
+                    "logicalType": "decimal"
+                }
+            ],
+            "default": null
+        },
+        {
+            "name": "tranpremiumincovcrncyrpt",
+            "type": [
+                "null",
+                {
+                    "type": "bytes",
+                    "scale": 2,
+                    "precision": 38,
+                    "connect.version": 1,
+                    "connect.parameters": {
+                        "scale": "2",
+                        "connect.decimal.precision": "38"
+                    },
+                    "connect.name": "org.apache.kafka.connect.data.Decimal",
+                    "logicalType": "decimal"
+                }
+            ],
+            "default": null
+        },
+        {
+            "name": "totpremiumincovcurrencyrpt_cur",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "trancostincovcurrencyrpt",
+            "type": [
+                "null",
+                {
+                    "type": "bytes",
+                    "scale": 2,
+                    "precision": 38,
+                    "connect.version": 1,
+                    "connect.parameters": {
+                        "scale": "2",
+                        "connect.decimal.precision": "38"
+                    },
+                    "connect.name": "org.apache.kafka.connect.data.Decimal",
+                    "logicalType": "decimal"
+                }
+            ],
+            "default": null
+        },
+        {
+            "name": "defaultpricmsnrate",
+            "type": [
+                "null",
+                {
+                    "type": "bytes",
+                    "scale": 2,
+                    "precision": 38,
+                    "connect.version": 1,
+                    "connect.parameters": {
+                        "scale": "2",
+                        "connect.decimal.precision": "38"
+                    },
+                    "connect.name": "org.apache.kafka.connect.data.Decimal",
+                    "logicalType": "decimal"
+                }
+            ],
+            "default": null
+        },
+        {
+            "name": "taxsurchargesincovcrncyrpt_cur",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "tranpremiumincovcrncyrpt_cur",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "totpremiumincovcurrencyrpt",
+            "type": [
+                "null",
+                {
+                    "type": "bytes",
+                    "scale": 2,
+                    "precision": 38,
+                    "connect.version": 1,
+                    "connect.parameters": {
+                        "scale": "2",
+                        "connect.decimal.precision": "38"
+                    },
+                    "connect.name": "org.apache.kafka.connect.data.Decimal",
+                    "logicalType": "decimal"
+                }
+            ],
+            "default": null
+        },
+        {
+            "name": "trancostincovcurrencyrpt_cur",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "taxsurchargesincovcrncyrpt",
+            "type": [
+                "null",
+                {
+                    "type": "bytes",
+                    "scale": 2,
+                    "precision": 38,
+                    "connect.version": 1,
+                    "connect.parameters": {
+                        "scale": "2",
+                        "connect.decimal.precision": "38"
+                    },
+                    "connect.name": "org.apache.kafka.connect.data.Decimal",
+                    "logicalType": "decimal"
+                }
+            ],
+            "default": null
+        },
+        {
+            "name": "totalcostincovcurrencyrpt",
+            "type": [
+                "null",
+                {
+                    "type": "bytes",
+                    "scale": 2,
+                    "precision": 38,
+                    "connect.version": 1,
+                    "connect.parameters": {
+                        "scale": "2",
+                        "connect.decimal.precision": "38"
+                    },
+                    "connect.name": "org.apache.kafka.connect.data.Decimal",
+                    "logicalType": "decimal"
+                }
+            ],
+            "default": null
+        },
+        {
+            "name": "totalcostincovcurrencyrpt_cur",
+            "type": [
+                "null",
+                "int"
+            ],
+            "default": null
+        },
+        {
+            "name": "issuancedate_ext",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "taxselectiondate_ext",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "productselectiondate_ext",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "ratingselectiondate_ext",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "deductibleproducercode_ext",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "gwcbi___lsn",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "gwcbi___tx_id",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "gwcbi___payload_ts_ms",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "gwcbi___connector_ts_ms",
+            "type": [
+                "null",
+                "long"
+            ],
+            "default": null
+        },
+        {
+            "name": "gwcbi___seqval",
+            "type": [
+                "null",
+                {
+                    "type": "bytes",
+                    "scale": 0,
+                    "precision": 38,
+                    "connect.version": 1,
+                    "connect.parameters": {
+                        "scale": "0",
+                        "connect.decimal.precision": "38"
+                    },
+                    "connect.name": "org.apache.kafka.connect.data.Decimal",
+                    "logicalType": "decimal"
+                }
+            ],
+            "default": null
+        }
+    ],
+    "connect.name": "ui_guidewire_cda_topics_affinity_pc_pc_policyperiod"
+}

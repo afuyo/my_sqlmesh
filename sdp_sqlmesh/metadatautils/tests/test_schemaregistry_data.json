@@ -1,0 +1,6 @@
+{
+    "tosca_topic1":"raw.eir.tosca.v16.F028",
+    "tosca_json_data1":"test_v16_F028_schemaregistry_data.json",
+    "gwaff_topic1":"raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_policyperiod",
+    "gwaff_json_data1":"test_guidewire-cda-deduplicated-topics-affinity-pc-pc_policyperiod.json"
+}

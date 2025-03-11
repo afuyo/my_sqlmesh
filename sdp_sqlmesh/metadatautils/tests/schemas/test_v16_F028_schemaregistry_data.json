@@ -1,0 +1,1105 @@
+{
+    "type": "record",
+    "name": "DataRecord",
+    "fields": [
+        {
+            "name": "data",
+            "type": {
+                "type": "record",
+                "name": "Data",
+                "fields": [
+                    {
+                        "name": "AB",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "1",
+                        "fmt": "decimal",
+                        "key": "ky",
+                        "len": "20",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "AC",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "2",
+                        "fmt": "decimal",
+                        "key": "ky",
+                        "len": "20",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "AE",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "3",
+                        "fmt": "string",
+                        "len": "4",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "AF",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "4",
+                        "fmt": "string",
+                        "len": "4",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "AG",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "5",
+                        "fmt": "date",
+                        "key": "ky",
+                        "len": "10",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "AI",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "6",
+                        "fmt": "string",
+                        "len": "8",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "AK",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "7",
+                        "fmt": "decimal",
+                        "len": "2",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "AL",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "8",
+                        "fmt": "decimal",
+                        "len": "1",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "AM",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "9",
+                        "fmt": "date",
+                        "len": "10",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "AN",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "10",
+                        "fmt": "time",
+                        "len": "23",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "AO",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "11",
+                        "fmt": "string",
+                        "len": "1",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "AP",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "12",
+                        "fmt": "string",
+                        "len": "8",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "AQ",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "13",
+                        "fmt": "string",
+                        "len": "8",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "AR",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "14",
+                        "fmt": "string",
+                        "len": "4",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "AS",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "15",
+                        "fmt": "date",
+                        "len": "10",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "AT",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "16",
+                        "fmt": "time",
+                        "len": "23",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "AU",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "17",
+                        "fmt": "string",
+                        "len": "1",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "AV",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "18",
+                        "fmt": "string",
+                        "len": "8",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "AW",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "19",
+                        "fmt": "string",
+                        "len": "8",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "AX",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "20",
+                        "fmt": "string",
+                        "len": "1",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "AY",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "21",
+                        "fmt": "string",
+                        "len": "60",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "AZ",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "22",
+                        "fmt": "string",
+                        "len": "1",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "BA",
+                        "type": [
+                            "null",
+                            {
+                                "type": "map",
+                                "values": [
+                                    "null",
+                                    "string"
+                                ]
+                            }
+                        ],
+                        "default": null,
+                        "att": "mu",
+                        "ei": "24",
+                        "fmt": "string",
+                        "len": "8",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "BC",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "25",
+                        "fmt": "date",
+                        "len": "10",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "BD",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "26",
+                        "fmt": "time",
+                        "len": "23",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "BE",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "27",
+                        "fmt": "string",
+                        "len": "1",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "BF",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "28",
+                        "fmt": "string",
+                        "len": "8",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "BG",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "29",
+                        "fmt": "string",
+                        "len": "8",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "BH",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "30",
+                        "fmt": "string",
+                        "len": "1",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "BI",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "31",
+                        "fmt": "string",
+                        "len": "8",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "BJ",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "32",
+                        "fmt": "date",
+                        "len": "10",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "BK",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "33",
+                        "fmt": "time",
+                        "len": "23",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "BL",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "34",
+                        "fmt": "string",
+                        "len": "1",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "BM",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "35",
+                        "fmt": "string",
+                        "len": "8",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "BN",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "36",
+                        "fmt": "string",
+                        "len": "8",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "BO",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "37",
+                        "fmt": "date",
+                        "len": "10",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "BP",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "38",
+                        "fmt": "decimal",
+                        "len": "2",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "BQ",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "39",
+                        "fmt": "decimal",
+                        "len": "20",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "T1_1",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "53",
+                        "fmt": "decimal",
+                        "len": "20",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "T2",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null,
+                        "ei": "54",
+                        "fmt": "decimal",
+                        "len": "20",
+                        "prc": "0"
+                    },
+                    {
+                        "name": "BR",
+                        "type": [
+                            "null",
+                            {
+                                "type": "map",
+                                "values": {
+                                    "type": "record",
+                                    "name": "BR",
+                                    "fields": [
+                                        {
+                                            "name": "BS",
+                                            "type": [
+                                                "null",
+                                                "string"
+                                            ],
+                                            "default": null,
+                                            "att": "pe",
+                                            "ei": "42",
+                                            "fmt": "string",
+                                            "gname": "BR",
+                                            "len": "1",
+                                            "prc": "0"
+                                        },
+                                        {
+                                            "name": "BT",
+                                            "type": [
+                                                "null",
+                                                "string"
+                                            ],
+                                            "default": null,
+                                            "att": "pe",
+                                            "ei": "43",
+                                            "fmt": "string",
+                                            "gname": "BR",
+                                            "len": "79",
+                                            "prc": "0"
+                                        }
+                                    ]
+                                }
+                            }
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "BU",
+                        "type": [
+                            "null",
+                            {
+                                "type": "map",
+                                "values": {
+                                    "type": "record",
+                                    "name": "BU",
+                                    "fields": [
+                                        {
+                                            "name": "BV",
+                                            "type": [
+                                                "null",
+                                                "string"
+                                            ],
+                                            "default": null,
+                                            "att": "pe",
+                                            "ei": "46",
+                                            "fmt": "string",
+                                            "gname": "BU",
+                                            "len": "4",
+                                            "prc": "0"
+                                        },
+                                        {
+                                            "name": "BW",
+                                            "type": [
+                                                "null",
+                                                "string"
+                                            ],
+                                            "default": null,
+                                            "att": "pe",
+                                            "ei": "47",
+                                            "fmt": "string",
+                                            "gname": "BU",
+                                            "len": "24",
+                                            "prc": "0"
+                                        },
+                                        {
+                                            "name": "BX",
+                                            "type": [
+                                                "null",
+                                                "string"
+                                            ],
+                                            "default": null,
+                                            "att": "pe",
+                                            "ei": "48",
+                                            "fmt": "string",
+                                            "gname": "BU",
+                                            "len": "1",
+                                            "prc": "0"
+                                        }
+                                    ]
+                                }
+                            }
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "BY",
+                        "type": [
+                            "null",
+                            {
+                                "type": "map",
+                                "values": {
+                                    "type": "record",
+                                    "name": "BY",
+                                    "fields": [
+                                        {
+                                            "name": "BZ",
+                                            "type": [
+                                                "null",
+                                                "string"
+                                            ],
+                                            "default": null,
+                                            "att": "pe",
+                                            "ei": "51",
+                                            "fmt": "string",
+                                            "gname": "BY",
+                                            "len": "4",
+                                            "prc": "0"
+                                        },
+                                        {
+                                            "name": "CA",
+                                            "type": [
+                                                "null",
+                                                "string"
+                                            ],
+                                            "default": null,
+                                            "att": "pe",
+                                            "ei": "52",
+                                            "fmt": "string",
+                                            "gname": "BY",
+                                            "len": "20",
+                                            "prc": "0"
+                                        }
+                                    ]
+                                }
+                            }
+                        ],
+                        "default": null
+                    }
+                ]
+            }
+        },
+        {
+            "name": "beforeData",
+            "type": {
+                "type": "record",
+                "name": "BeforeData",
+                "fields": [
+                    {
+                        "name": "AB",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "AC",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "AE",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "AF",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "AG",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "AI",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "AK",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "AL",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "AM",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "AN",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "AO",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "AP",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "AQ",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "AR",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "AS",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "AT",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "AU",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "AV",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "AW",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "AX",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "AY",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "AZ",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "BA",
+                        "type": [
+                            "null",
+                            {
+                                "type": "map",
+                                "values": [
+                                    "null",
+                                    "string"
+                                ]
+                            }
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "BC",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "BD",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "BE",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "BF",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "BG",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "BH",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "BI",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "BJ",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "BK",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "BL",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "BM",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "BN",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "BO",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "BP",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "BQ",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "T1_1",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "T2",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "BR",
+                        "type": [
+                            "null",
+                            {
+                                "type": "map",
+                                "values": "BR"
+                            }
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "BU",
+                        "type": [
+                            "null",
+                            {
+                                "type": "map",
+                                "values": "BU"
+                            }
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "BY",
+                        "type": [
+                            "null",
+                            {
+                                "type": "map",
+                                "values": "BY"
+                            }
+                        ],
+                        "default": null
+                    }
+                ]
+            }
+        },
+        {
+            "name": "headers",
+            "type": {
+                "type": "record",
+                "name": "Headers",
+                "fields": [
+                    {
+                        "name": "operation",
+                        "type": {
+                            "type": "enum",
+                            "name": "operation",
+                            "symbols": [
+                                "INSERT",
+                                "UPDATE",
+                                "DELETE",
+                                "REFRESH"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "FNR",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "ISN",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "File",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "TransactionId",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "TransactionKey",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "TransactionSeq",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "Committed",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    },
+                    {
+                        "name": "Sent",
+                        "type": [
+                            "null",
+                            "string"
+                        ],
+                        "default": null
+                    }
+                ]
+            }
+        }
+    ]
+}

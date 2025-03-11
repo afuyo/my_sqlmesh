@@ -74,7 +74,15 @@ apply_to_virtual_data_environment:
   rules:
     - if: $CI_COMMIT_BRANCH  != "master" && $CI_PIPELINE_SOURCE == "merge_request_event"
       changes:
-        - sdp_sqlmesh/**/*
+        - sdp_sqlmesh/audits/**/*
+        - sdp_sqlmesh/macros/**/*
+        - sdp_sqlmesh/models/**/*
+        - sdp_sqlmesh/seeds/**/*
+        - config.yaml
+        - external_models.yaml
+        - metadata-layer.yaml
+        - tosca_metadata.yaml
+        - tosca_sales_productagreement.yaml
   environment:
     name: prod
   script:
