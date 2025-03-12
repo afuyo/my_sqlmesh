@@ -80,3 +80,36 @@ def unpack_raw_record(evaluator, kafka_topic, record) -> str:
                 )
 
     return select_statements
+
+
+@macro()
+def unpack_raw_record_plain(evaluator, kafka_topic, record) -> str:
+    """
+    Unpack raw record from a Kafka topic and generate plain SQL select statements.
+
+    Args:
+        evaluator: The SQLMesh evaluator.
+        kafka_topic: The Kafka topic name.
+        record: The record to unpack.
+
+    Returns:
+        str: A list of plain SQL select statements.
+    """
+
+    yaml_file = "schema_registry.yaml"
+    record = record.this  # sqlglot.expressions.Literal to str
+    kafka_topic = kafka_topic.this  # sqlglot.expressions.Literal to str
+    schema_yaml_data = parse_yaml_file(yaml_file)
+    columns = _tuple_to_dict(extract_columns(schema_yaml_data, kafka_topic, record))[
+        kafka_topic
+    ]
+
+    select_statements = []
+
+    for column in columns:
+        for col_name, col_types in column.items():
+            select_statements.append(
+                f"CAST({col_name} AS {col_types[0]}) AS {col_name}"
+            )
+
+    return select_statements
