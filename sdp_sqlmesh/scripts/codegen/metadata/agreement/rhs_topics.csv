@@ -24,3 +24,4 @@ raw.forseti.PMS.SF_TS_PIF_43RX_PRODUKT,PMS_SF_TS_PIF_43RX_PRODUKT,,,"[avtalenr,m
 raw.forseti.PMS.SF_TS_PIF_43UX_OBJEKT_TRANSPOR,PMS_SF_TS_PIF_43UX_OBJEKT_TRANSPOR,,,"[avtalenr,modulnr,stednr,produktnr,produktsekvens,objektnr]","[kjennemerke,avgangsaarsak]",2022-07-01,ehs
 raw.forseti.PMS.SF_TS_PIF_43UX_OBJEKT_AUTO,PMS_SF_TS_PIF_43UX_OBJEKT_AUTO,,,"[avtalenr,modulnr,stednr,produktnr,produktsekvens,objektnr]","[registrerings_nr,avgangsaarsak]",2022-07-01,ehs
 raw.forseti.PMS.SF_TS_PIF_43UX_OBJEKT_BAAT,PMS_SF_TS_PIF_43UX_OBJEKT_BAAT,,,"[avtalenr,modulnr,stednr,produktnr,produktsekvens,objektnr]","[reg_nr,avgangsaarsak]",2022-07-01,ehs
+raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_policyperiod,pc_policyperiod,pc_policyperiod,,"[id]",,2022-01-01,enr

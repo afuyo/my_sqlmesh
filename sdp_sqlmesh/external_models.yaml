@@ -2872,3 +2872,140 @@
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
   gateway: trino_gateway
+- name: '"raw"."dbo"."ui_guidewire_cda_topics_affinity_pc_pc_policyperiod"'
+  columns:
+    id: BIGINT
+    gwcbi___seqval_hex: VARCHAR
+    gwcbi___operation: INTEGER
+    pendingreindex: BOOLEAN
+    locked: BOOLEAN
+    invoicingmethod: INTEGER
+    editeffectivedate: BIGINT
+    archivestate: INTEGER
+    archiveschemainfo: BIGINT
+    locationautonumberseq: BIGINT
+    updatetime: BIGINT
+    singlecheckingpatterncode: VARCHAR
+    billingmethod: INTEGER
+    createuserid: BIGINT
+    quoteidentifier: VARCHAR
+    allowgapsbefore: BOOLEAN
+    quotehidden: BOOLEAN
+    orphaned: BOOLEAN
+    beanversion: INTEGER
+    branchname: VARCHAR
+    updateuserid: BIGINT
+    cancellationdate: BIGINT
+    segment: INTEGER
+    primaryinsuredname: VARCHAR
+    temporarybranch: BOOLEAN
+    archivedentitypurgedate: BIGINT
+    depositoverridepct: DECIMAL(38, 3)
+    policytermid: BIGINT
+    selectedtermtype: INTEGER
+    periodstart: BIGINT
+    publicid: VARCHAR
+    altbillingaccountnumber: VARCHAR
+    writtendate: BIGINT
+    totalcostrpt: DECIMAL(38, 2)
+    totalcostrpt_cur: INTEGER
+    mostrecentmodel: BOOLEAN
+    allocationofremainder: INTEGER
+    overridebillingallocation: BOOLEAN
+    archivefailuredetailsid: BIGINT
+    modeldate: BIGINT
+    invoicestreamcode: VARCHAR
+    taxsurchargesrpt_cur: INTEGER
+    frozensetid: BIGINT
+    tvlob_ext: VARCHAR
+    basestate: INTEGER
+    modelnumberindex: VARCHAR
+    mostrecentmodelindex: VARCHAR
+    archivepartition: BIGINT
+    brand_ext: INTEGER
+    failedooseevaluation: BOOLEAN
+    branchnumber: INTEGER
+    transactioncostrpt: DECIMAL(38, 2)
+    depositcollected: DECIMAL(38, 2)
+    transactioncostrpt_cur: INTEGER
+    depositcollected_cur: INTEGER
+    basedonid: BIGINT
+    archivedate: BIGINT
+    billimmediatelypercentage: DECIMAL(38, 1)
+    quotecloneoriginalperiod: VARCHAR
+    depositamount: DECIMAL(38, 2)
+    preferredcoveragecurrency: INTEGER
+    periodend: BIGINT
+    preferredsettlementcurrency: INTEGER
+    basedondate: BIGINT
+    totalpremiumrpt: DECIMAL(38, 2)
+    totalpremiumrpt_cur: INTEGER
+    validreinsurance: BOOLEAN
+    seriescheckingpatterncode: VARCHAR
+    pnicontactdenorm: BIGINT
+    donotdestroy: BOOLEAN
+    editlocked: BOOLEAN
+    quotematuritylevel: INTEGER
+    rateasofdate: BIGINT
+    jobid: BIGINT
+    uwcompany: BIGINT
+    estimatedpremium: DECIMAL(38, 2)
+    periodid: BIGINT
+    estimatedpremium_cur: INTEGER
+    assignedrisk: BOOLEAN
+    transactionpremiumrpt: DECIMAL(38, 2)
+    specialhandling: INTEGER
+    temporaryclonestatus: INTEGER
+    transactionpremiumrpt_cur: INTEGER
+    excludereason: VARCHAR
+    archivefailureid: BIGINT
+    failedoosevalidation: BOOLEAN
+    retired: BIGINT
+    preempted: BOOLEAN
+    futureperiods: BOOLEAN
+    primaryinsurednamedenorm: VARCHAR
+    modelnumber: INTEGER
+    termnumber: INTEGER
+    waivedepositchange: BOOLEAN
+    producercodeofrecordid: BIGINT
+    createtime: BIGINT
+    policyid: BIGINT
+    excludedfromarchive: BOOLEAN
+    withdrawpolicynumber_sp: VARCHAR
+    taxsurchargesrpt: DECIMAL(38, 2)
+    quoteclonesequencenumber: BIGINT
+    lockingcolumn: INTEGER
+    refundcalcmethod: INTEGER
+    status: INTEGER
+    depositamount_cur: INTEGER
+    policynumber: VARCHAR
+    worksetuid: VARCHAR
+    appeventsyncstatus: INTEGER
+    overridepricmsnrate: DECIMAL(38, 2)
+    tranpremiumincovcrncyrpt: DECIMAL(38, 2)
+    totpremiumincovcurrencyrpt_cur: INTEGER
+    trancostincovcurrencyrpt: DECIMAL(38, 2)
+    defaultpricmsnrate: DECIMAL(38, 2)
+    taxsurchargesincovcrncyrpt_cur: INTEGER
+    tranpremiumincovcrncyrpt_cur: INTEGER
+    totpremiumincovcurrencyrpt: DECIMAL(38, 2)
+    trancostincovcurrencyrpt_cur: INTEGER
+    taxsurchargesincovcrncyrpt: DECIMAL(38, 2)
+    totalcostincovcurrencyrpt: DECIMAL(38, 2)
+    totalcostincovcurrencyrpt_cur: INTEGER
+    issuancedate_ext: BIGINT
+    gwcbi___lsn: BIGINT
+    gwcbi___tx_id: BIGINT
+    gwcbi___payload_ts_ms: BIGINT
+    gwcbi___connector_ts_ms: BIGINT
+    gwcbi___seqval: DECIMAL(38, 0)
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+    taxselectiondate_ext: BIGINT
+    productselectiondate_ext: BIGINT
+    ratingselectiondate_ext: BIGINT
+    deductibleproducercode_ext: BIGINT
+  gateway: trino_gateway
