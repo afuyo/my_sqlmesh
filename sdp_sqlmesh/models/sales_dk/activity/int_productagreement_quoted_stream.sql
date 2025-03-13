@@ -31,6 +31,7 @@ WITH productagreement_activity /* AND productagreement_activity.insuranceagreeme
   WHERE
     1 = 1
     AND productagreement_activity.agreementstatuschangeactivity_typename = 'BEDA'
+    AND productagreement_activity.insuranceagreement_typename <> 'POLICY_H'
 ), premium_type AS (
   SELECT
     productagreement_activity.insuranceagreement_id,
