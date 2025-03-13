@@ -21,9 +21,9 @@ WITH base /* WHERE */ /* a.insuranceagreement_identifier = '6055003903894' */ AS
     b.agreementstatuschangeactivity_activitykey,
     b.agreementstatuschangeactivity_masteragreement_subjectid,
     b.agreementstatuschangeactivity_typename,
-    GREATEST(a.meta_load_dts, b.meta_load_dts) AS meta_load_dts
+    GREATEST(COALESCE(a.meta_load_dts, b.meta_load_dts)) AS meta_load_dts
   FROM sdp.sales_dk.int_productagreement_dk AS a
-  JOIN sdp.sales_dk.int_agreementstatuschangeactivity_dk AS b
+  LEFT JOIN sdp.sales_dk.int_agreementstatuschangeactivity_dk AS b
     ON a.insuranceagreement_id = b.polvarident
 ), final AS (
   SELECT
