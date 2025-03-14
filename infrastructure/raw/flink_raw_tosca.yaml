@@ -28,9 +28,10 @@ spec:
     - name: raw.eir.tosca.v16.F036
     - name: raw.eir.tosca.v16.F037
     - name: raw.eir.tosca.v16.F038
-    # - name: raw.eir.tosca.v16.F229
+    - name: raw.eir.tosca.v16.F229
     - name: raw.eir.tosca.v16.F230
     - name: raw.eir.tosca.v16.F231
     - name: raw.eir.tosca.v16.F241
     - name: raw.eir.tosca.v16.F242
     - name: raw.eir.tosca.v16.F243
+    - name: raw.eir.tosca.v16.F252
