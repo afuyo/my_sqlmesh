@@ -3478,6 +3478,21 @@
     covprem_premium_coverage_providingagreementbaseid: VARCHAR
     covprem_premiumprovisionspecification_name: VARCHAR
     covprem_premiumprovisionspecification_txmetachange: VARCHAR
+    product_productspecification_txmetachange: VARCHAR
+    product_productspecification_txtypecode: VARCHAR
+    product_productspecification_version: VARCHAR
+    productgroup_productassociation_productspecification_associatedproductspecificationbaseid: VARCHAR
+    productgroup_productspecification_kindofelementname: VARCHAR
+    productgroup_productspecification_name: VARCHAR
+    productgroup_productspecification_productcode: VARCHAR
+    categorymembership_id: VARCHAR
+    categorymembership_creationdatetime: VARCHAR
+    categorymembership_txmetachange: VARCHAR
+    categorymembership_category_includingcategoryid: VARCHAR
+    categorymembership_productspecification_categorizedsubjectid: VARCHAR
+    category_id: VARCHAR
+    category_name: VARCHAR
+    category_txmetachange: VARCHAR
     coveragespecification_id: VARCHAR
     coveragespecification_name: VARCHAR
     coveragespecification_productcode: VARCHAR
@@ -3503,21 +3518,6 @@
     product_productspecification_marketableperiodstartlocal: TIMESTAMP(6)
     product_productspecification_name: VARCHAR
     product_productspecification_productcode: VARCHAR
-    product_productspecification_txmetachange: VARCHAR
-    product_productspecification_txtypecode: VARCHAR
-    product_productspecification_version: VARCHAR
-    productgroup_productassociation_productspecification_associatedproductspecificationbaseid: VARCHAR
-    productgroup_productspecification_kindofelementname: VARCHAR
-    productgroup_productspecification_name: VARCHAR
-    productgroup_productspecification_productcode: VARCHAR
-    categorymembership_id: VARCHAR
-    categorymembership_creationdatetime: VARCHAR
-    categorymembership_txmetachange: VARCHAR
-    categorymembership_category_includingcategoryid: VARCHAR
-    categorymembership_productspecification_categorizedsubjectid: VARCHAR
-    category_id: VARCHAR
-    category_name: VARCHAR
-    category_txmetachange: VARCHAR
     insuredobject_id: VARCHAR
     insuredobject_manufactureditem_playingphysicalobjectid: VARCHAR
     insuredobject_structuralcomponent_includingagreementbaseid: VARCHAR
@@ -3537,6 +3537,7 @@
     seller_country_id: VARCHAR
     seller_country_name: VARCHAR
     seller_country_txmetachange: VARCHAR
+    organization_partyroleinagreement_id: VARCHAR
     organization_partyroleinagreement_partyroleinagreementkind: VARCHAR
     organization_partyroleinagreement_txmetachange: VARCHAR
     organization_partyroleinagreement_insuranceagreement_includingagreementbaseid: VARCHAR
@@ -3549,7 +3550,6 @@
     organization_partyname_txmetachange: VARCHAR
     organization_parentorganization_partyroleinrelationshipkind: VARCHAR
     organization_parentorg_partyname_fullname: VARCHAR
-    organization_partyroleinagreement_id: VARCHAR
     uwcompany_partyroleinagreement_id: VARCHAR
     uwcompany_partyroleinagreement_partyroleinagreementkind: VARCHAR
     uwcompany_partyroleinagreement_txmetachange: VARCHAR
