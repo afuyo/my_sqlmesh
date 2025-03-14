@@ -2828,6 +2828,16 @@
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
   gateway: trino_gateway
+- name: '"raw"."dbo"."raw_perun_ui_agent_deduplicated_prod"'
+  columns:
+    agent: VARCHAR
+    date: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"raw"."dbo"."raw_sun_db2n_tnku016"'
   columns:
     data: VARCHAR
