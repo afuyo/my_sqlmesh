@@ -13,17 +13,21 @@ select_sales_activity_stream = get_select_columns(
 
 @model(name="sales_affinity.int_sales_activity", is_sql=True, kind="VIEW")
 def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
-    select_abandoned_stream = exp.select(*select_sales_activity_stream).from_(
+    select_inforce_stream = exp.select(*select_sales_activity_stream).from_(
         "sales_affinity.int_productagreement_inforce_stream"
     )
-    select_inforce_stream = exp.select(*select_sales_activity_stream).from_(
+    select_cancelled_stream = exp.select(*select_sales_activity_stream).from_(
         "sales_affinity.int_productagreement_cancelled_stream"
+    )
+    select_migrated_stream = exp.select(*select_sales_activity_stream).from_(
+        "sales_affinity.int_productagreement_migrated_stream"
     )
 
     ##Create a union all statement
     union_all_statement = exp.union(
-        select_abandoned_stream,
         select_inforce_stream,
+        select_cancelled_stream,
+        select_migrated_stream,
         distinct=False,
     )
 
