@@ -9,7 +9,7 @@ MODEL (
   partitioned_by DAY(ts)
 );
 
-WITH productagreement_activity /* AND productagreement_activity.insuranceagreement_identifier = '6055003903894' */ AS (
+WITH productagreement_activity AS (
   SELECT
     insuranceagreement_id,
     insuranceagreement_identifier,
@@ -31,6 +31,7 @@ WITH productagreement_activity /* AND productagreement_activity.insuranceagreeme
   WHERE
     1 = 1
     AND productagreement_activity.agreementstatuschangeactivity_typename LIKE 'BS%'
+    AND productagreement_activity.insuranceagreement_identifier = '6055003903894'
 ), premium_type AS (
   SELECT
     productagreement_activity.insuranceagreement_id,
@@ -38,12 +39,12 @@ WITH productagreement_activity /* AND productagreement_activity.insuranceagreeme
     productagreement_activity.insuranceagreement_version,
     productagreement_activity.insuranceagreement_txtypecode,
     productagreement_activity.insuranceagreement_typename,
-    productagreement_activity.productspecification_productcode, /* productagreement_activity.structuralcomponentspecification_productcode, */ /* productagreement_activity.coveragespecification_productcode, */
+    productagreement_activity.productspecification_productcode,
     productagreement_activity.premium_amount,
-    productagreement_activity.agreementstatuschangeactivity_activitykey, /* productagreement_activity.premium_amount_net, */ /* productagreement_activity.premium_amount_gross, */
+    productagreement_activity.agreementstatuschangeactivity_activitykey,
     productagreement_activity.agreementstatuschangeactivity_masteragreement_subjectid,
     productagreement_activity.agreementstatuschangeactivity_typename,
-    meta_load_dts, /* productagreement_activity.premium_id, */
+    meta_load_dts,
     LISTAGG(
       '{"premium_id":"' || premium_id || '","coveragespecification_productcode":"' || coveragespecification_productcode || '","premium_amount_net":"' || FORMAT('%.1f', premium_amount_net::DOUBLE) || '","premium_amount_gross":"' || FORMAT('%.1f', premium_amount_gross::DOUBLE) || '"}',
       ','
@@ -58,7 +59,7 @@ WITH productagreement_activity /* AND productagreement_activity.insuranceagreeme
     productagreement_activity.insuranceagreement_typename,
     productagreement_activity.productspecification_productcode,
     productagreement_activity.premium_amount,
-    productagreement_activity.agreementstatuschangeactivity_activitykey, /* productagreement_activity.premium_amount_net, */ /* productagreement_activity.premium_amount_gross, */
+    productagreement_activity.agreementstatuschangeactivity_activitykey,
     productagreement_activity.agreementstatuschangeactivity_masteragreement_subjectid,
     productagreement_activity.agreementstatuschangeactivity_typename,
     meta_load_dts
@@ -69,12 +70,12 @@ WITH productagreement_activity /* AND productagreement_activity.insuranceagreeme
     premium_type.insuranceagreement_version,
     premium_type.insuranceagreement_txtypecode,
     premium_type.insuranceagreement_typename,
-    premium_type.productspecification_productcode, /* premium_type.structuralcomponentspecification_productcode, */ /* premium_type.coveragespecification_productcode, */
+    premium_type.productspecification_productcode,
     premium_type.premium_amount,
-    premium_type.agreementstatuschangeactivity_activitykey, /* premium_type.premium_amount_net, */ /* premium_type.premium_amount_gross, */
+    premium_type.agreementstatuschangeactivity_activitykey,
     premium_type.agreementstatuschangeactivity_masteragreement_subjectid,
     premium_type.agreementstatuschangeactivity_typename,
-    '"premium_detail":[' /* productagreement_activity.premium_id, */ || feature_json || ']' AS feature_json,
+    '[' || feature_json || ']' AS feature_json,
     meta_load_dts
   FROM premium_type
 ), activity_feature_json AS (
@@ -93,9 +94,9 @@ WITH productagreement_activity /* AND productagreement_activity.insuranceagreeme
       'insuranceagreement_txtypecode': insuranceagreement_txtypecode,
       'insuranceagreement_typename': insuranceagreement_typename,
       'agreement_activity_id': agreementstatuschangeactivity_activitykey,
-      'agreement_activity' /* 'agreement_activity_txttypename': txagreementadministrativeactivity_txtypecode, */ /* 'agreement_activity_text': txagreementadministrativeactivity_description, */: agreementstatuschangeactivity_typename,
+      'agreement_activity': agreementstatuschangeactivity_typename,
       'product_code': productspecification_productcode,
-      'premium' /* 'customer_fullname': customer_partyname_fullname, */ /* 'customer_party_id': customer_party_id, */ /* 'seller_fullname': seller_partyname_fullname, */ /* 'seller_group_id': seller_group_id, */: feature_json
+      'premium': feature_json
     ) AS feature_json
   FROM premium_detail AS premium_detail
 ), final AS (

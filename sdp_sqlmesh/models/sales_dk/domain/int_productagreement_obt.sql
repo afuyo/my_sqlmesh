@@ -25,6 +25,8 @@ WITH base /* WHERE */ /* a.insuranceagreement_identifier = '6055003903894' */ AS
   FROM sdp.sales_dk.int_productagreement_dk AS a
   LEFT JOIN sdp.sales_dk.int_agreementstatuschangeactivity_dk AS b
     ON a.insuranceagreement_id = b.polvarident
+  WHERE
+    a.insuranceagreement_identifier = '6055003903894'
 ), final AS (
   SELECT
     insuranceagreement_id,

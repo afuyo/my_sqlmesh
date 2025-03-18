@@ -2,37 +2,75 @@
 MODEL (
   name agreement.ehs_tosca_policy1,
   kind INCREMENTAL_BY_UNIQUE_KEY (
-    unique_key (policevariantident, policedekningtype),
-    batch_size 360
+    unique_key (id),
+    batch_size 60
   ),
   tags agreement_raw_ehs,
   start '2021-01-01',
-  cron '@daily'
+  cron '@daily',
+  partitioned_by DAY(meta_source_dts)
 );
 
-WITH dedup AS (
+WITH base AS (
   SELECT
-    *
-  FROM agreement.ehs_tosca_policy AS dedup_sub
+    afgangdato,
+    afgangselskabkode,
+    afgangtype,
+    bruttodaekningialtbeloeb,
+    forsident,
+    gruppenr,
+    helarligialtprm,
+    ikraftdato, /* id, new id */
+    insuranceagreement_typename,
+    kafka_key,
+    kafka_offset,
+    kafka_partition,
+    kafka_timestamp,
+    kafka_topic,
+    komplementerlobenr,
+    meta_kafka_dts,
+    meta_source_dts,
+    minimumprm,
+    operation,
+    policebelobtype,
+    policebruttobelob,
+    policedekningtype,
+    policekategoritype,
+    policenettobelob,
+    policevariantident,
+    produktbetegnelsetype,
+    t1_1,
+    t2,
+    tilgangselskabkode,
+    tilgangtype,
+    MURMUR3(CONCAT_WS('||', policedekningtype, policevariantident)::VARBINARY)::UUID AS id
+  FROM agreement.ehs_tosca_policy
   WHERE
     1 = 1
-    AND forsident = '6055003903894'
-    AND kafka_OFFSET = (
+), dedup AS (
+  SELECT
+    *
+  FROM base AS dedup_sub
+  WHERE
+    1 = 1
+    AND /* AND date_parse(dedup_sub.t1_1, '%Y%m%d%H%i%s%f') BETWEEN @start_dt AND @end_dt */ dedup_sub.meta_source_dts BETWEEN @start_dt AND @end_dt
+    AND kafka_offset = (
       SELECT
-        MAX(kafka_OFFSET)
+        MAX(kafka_offset)
       FROM agreement.ehs_tosca_policy AS dedup_at
       WHERE
         1 = 1
-        AND dedup_sub.policevariantident = dedup_at.policevariantident
-        AND dedup_sub.policedekningtype = dedup_at.policedekningtype
-      GROUP BY
-        policevariantident,
-        policedekningtype
+        AND dedup_at.meta_source_dts BETWEEN @start_dt AND @end_dt
+        AND MURMUR3(
+          CONCAT_WS('||', dedup_at.policedekningtype, dedup_at.policevariantident)::VARBINARY
+        )::UUID = dedup_sub.id::UUID
     )
 ), final AS (
   SELECT
     *
   FROM dedup
+  WHERE
+    1 = 1
 )
 SELECT
   *
