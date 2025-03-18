@@ -3,6 +3,7 @@ MODEL (
   kind FULL
 );
 
+/* the timestamp for this activity stream would be the effective from date -- needs to be checked with affinity business */ /* also the */
 WITH productagreement_activity AS (
   SELECT
     productagreement_activity.insuranceagreement_id,
@@ -86,6 +87,7 @@ WITH productagreement_activity AS (
     AND productagreement_activity.insuranceagreementstatus_name IN ('Renewal', 'Submission')
     AND productagreement_activity.covprem_premiumprovisionspecification_name = 'Risk Premium'
     AND productagreement_activity.covprem_premium_amount >= 0
+    AND productagreement_activity.policyterm_insuranceagreement_effectiveperiodstart <= CURRENT_TIMESTAMP::VARCHAR
 ), premium_type AS (
   SELECT
     productagreement_activity.insuranceagreement_id,
@@ -305,8 +307,8 @@ WITH productagreement_activity AS (
   FROM premium_type AS premium_type
 ), activity_feature_json AS (
   SELECT
-    COALESCE(premium_detail.policyperiod_insuranceagreement_id, 'BUG i DATAT') AS activity_id,
-    premium_detail.insuranceagreementstatus_txmetasourceeventtime AS ts, /* premium_type.meta_load_dts-->  DENNA ANVÄNDS I sales?? */
+    CONCAT('In Force ', premium_detail.policyterm_insuranceagreement_effectiveperiodstart) AS activity_id,
+    premium_detail.policyterm_insuranceagreement_effectiveperiodstart AS ts,
     premium_detail.insuranceagreement_identifier AS product,
     'In Force' AS activity,
     premium_detail.insuranceagreement_id AS anonymous_product_id,

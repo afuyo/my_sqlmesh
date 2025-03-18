@@ -9,6 +9,8 @@ WITH sales_date AS (
     CONCAT('GWAFF.id:', id::VARCHAR) AS id,
     FROM_UNIXTIME(writtendate / 1000000)::TIMESTAMP(6) AS writtendate
   FROM sdp.agreement.ehs_gwaff_pc_policyperiod1
+  WHERE
+    status = 10
 ), joined_period AS (
   SELECT
     int_insuranceagreement.insuranceagreement_id,
