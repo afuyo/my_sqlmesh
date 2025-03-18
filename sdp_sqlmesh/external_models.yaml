@@ -2882,6 +2882,62 @@
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
   gateway: trino_gateway
+- name: '"raw"."dbo"."ui_guidewire_cda_topics_affinity_pc_pc_organization"'
+  columns:
+    id: BIGINT
+    gwcbi___seqval_hex: VARCHAR
+    gwcbi___operation: INTEGER
+    publicid: VARCHAR
+    producerstatus: INTEGER
+    namedenorm: VARCHAR
+    createtime: BIGINT
+    partnertermndate_ext: BIGINT
+    name: VARCHAR
+    orgnumber_ext: VARCHAR
+    isrenewalhandling_ext: BOOLEAN
+    updatetime: BIGINT
+    customersurvey_ext: BOOLEAN
+    partstartdate_ext: BIGINT
+    tier: INTEGER
+    createuserid: BIGINT
+    beanversion: INTEGER
+    retired: BIGINT
+    namekanji: VARCHAR
+    masteradmin: BOOLEAN
+    updateuserid: BIGINT
+    partneridentificationnumb_ext: VARCHAR
+    carrier: BOOLEAN
+    type: INTEGER
+    contactid: BIGINT
+    fscdflag_ext: BOOLEAN
+    uwcompany_ext: BIGINT
+    claimshandling_ext: BOOLEAN
+    cda_varchar_ext: VARCHAR
+    cda_integer_ext: INTEGER
+    cda_longtext_ext: VARCHAR
+    cda_shorttest_ext: VARCHAR
+    cda_decimal_ext: DECIMAL(38, 2)
+    cda_postalcode_ext: VARCHAR
+    cda_policynumber_ext: VARCHAR
+    cda_datetime_ext: BIGINT
+    ignorecustomeraddress_ext: BOOLEAN
+    cda_typekey_ext: INTEGER
+    brand_ext: INTEGER
+    cda_phone_ext: VARCHAR
+    cda_test_ext: BOOLEAN
+    cda_dateonly_ext: BIGINT
+    parentorganization_ext: VARCHAR
+    gwcbi___lsn: BIGINT
+    gwcbi___tx_id: BIGINT
+    gwcbi___payload_ts_ms: BIGINT
+    gwcbi___connector_ts_ms: BIGINT
+    gwcbi___seqval: DECIMAL(38, 0)
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"raw"."dbo"."ui_guidewire_cda_topics_affinity_pc_pc_policyperiod"'
   columns:
     id: BIGINT
