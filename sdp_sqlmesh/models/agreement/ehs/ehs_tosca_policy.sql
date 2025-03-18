@@ -2,85 +2,75 @@
 MODEL (
   name agreement.ehs_tosca_policy,
   kind INCREMENTAL_BY_UNIQUE_KEY (
-    unique_key (
-      kafka_offset,
-      policenettobelob,
-      policebruttobelob,
-      bruttodaekningialtbeloeb,
-      policedekningtype
-    ),
-    batch_size 360
+    unique_key (id),
+    batch_size 30
   ),
   tags agreement_raw_ehs,
   start '2021-01-01',
-  cron '@daily'
+  cron '@daily',
+  partitioned_by DAY(meta_source_dts)
 );
 
-WITH cov_premium AS (
+WITH base AS (
   SELECT
-    *
-  FROM agreement._ehs_tosca_policy AS dedup_sub
+    *,
+    MURMUR3(
+      CONCAT_WS(
+        '||',
+        policenettobelob /* cast(kafka_offset as varchar), */,
+        policebruttobelob,
+        bruttodaekningialtbeloeb,
+        helarligialtprm,
+        policedekningtype,
+        policevariantident
+      )::VARBINARY
+    )::UUID AS id
+  FROM agreement.enr_tosca_policy_all
   WHERE
     1 = 1
-    AND forsident = '6055003903894'
     AND NOT policedekningtype IS NULL
     AND NOT ikraftdato IS NULL
     AND policebelobtype = 'PRMD'
+    AND NOT policevariantident IS NULL
+    AND policekategoritype = 'PRIV'
+), dedup AS (
+  SELECT
+    *
+  FROM base AS dedup_sub
+  WHERE
+    1 = 1
+    AND /* AND date_parse(dedup_sub.t1_1, '%Y%m%d%H%i%s%f') BETWEEN @start_dt AND @end_dt */ dedup_sub.meta_source_dts BETWEEN @start_dt AND @end_dt
+    AND kafka_offset = (
+      SELECT
+        MAX(kafka_offset)
+      FROM agreement.enr_tosca_policy_all AS dedup_at
+      WHERE
+        1 = 1
+        AND /* AND date_parse(dedup_at.t1_1, '%Y%m%d%H%i%s%f') BETWEEN @start_dt AND @end_dt */ dedup_at.meta_source_dts BETWEEN @start_dt AND @end_dt
+        AND NOT dedup_at.policedekningtype IS NULL
+        AND NOT dedup_at.ikraftdato IS NULL
+        AND dedup_at.policebelobtype = 'PRMD'
+        AND NOT dedup_at.policevariantident IS NULL
+        AND dedup_at.policekategoritype = 'PRIV'
+        AND MURMUR3(
+          CONCAT_WS(
+            '||',
+            dedup_at.policenettobelob /* cast(dedup_at.kafka_offset as varchar), */,
+            dedup_at.policebruttobelob,
+            dedup_at.bruttodaekningialtbeloeb,
+            dedup_at.helarligialtprm,
+            dedup_at.policedekningtype,
+            dedup_at.policevariantident
+          )::VARBINARY
+        )::UUID = dedup_sub.id::UUID
+    ) /*  GROUP BY */ /*  policevariantident, */ /*  helarligialtprm */
+), final AS (
+  SELECT
+    *
+  FROM dedup
+  WHERE
+    1 = 1
 )
 SELECT
-  afgangdato,
-  afgangselskabkode,
-  afgangtype,
-  forsident,
-  gruppenr,
-  helarligialtprm,
-  ikraftdato,
-  insuranceagreement_typename,
-  kafka_key,
-  kafka_partition,
-  kafka_timestamp,
-  kafka_topic,
-  komplementerlobenr,
-  meta_kafka_dts,
-  minimumprm,
-  operation,
-  policebelobtype,
-  policedekningtype,
-  policekategoritype,
-  policevariantident,
-  produktbetegnelsetype,
-  t1_1,
-  t2,
-  tilgangselskabkode,
-  tilgangtype,
-  MAX(bruttodaekningialtbeloeb) AS bruttodaekningialtbeloeb,
-  MAX(policebruttobelob) AS policebruttobelob,
-  MAX(policenettobelob) AS policenettobelob,
-  MAX(kafka_offset) AS kafka_offset
-FROM cov_premium
-GROUP BY
-  1,
-  2,
-  3,
-  4,
-  5,
-  6,
-  7,
-  8,
-  9,
-  10,
-  11,
-  12,
-  13,
-  14,
-  15,
-  16,
-  17,
-  18,
-  19,
-  20,
-  21,
-  22,
-  23,
-  24,
-  25
+  *
+FROM final

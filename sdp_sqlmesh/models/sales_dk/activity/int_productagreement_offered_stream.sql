@@ -9,7 +9,7 @@ MODEL (
   partitioned_by DAY(ts)
 );
 
-WITH productagreement_activity /* AND productagreement_activity.insuranceagreement_identifier = '6055003903894' */ AS (
+WITH productagreement_activity AS (
   SELECT
     insuranceagreement_id,
     insuranceagreement_identifier,
@@ -31,6 +31,7 @@ WITH productagreement_activity /* AND productagreement_activity.insuranceagreeme
   WHERE
     1 = 1
     AND productagreement_activity.agreementstatuschangeactivity_typename = 'TIDA'
+    AND productagreement_activity.insuranceagreement_identifier = '6055003903894'
 ), premium_type AS (
   SELECT
     productagreement_activity.insuranceagreement_id,

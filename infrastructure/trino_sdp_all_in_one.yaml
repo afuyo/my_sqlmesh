@@ -37,7 +37,7 @@ spec:
       key: oracle.properties
     name: oracle
   config:
-    minMemory: 1999Gi
+    minMemory: 4999Gi
   scaleDown:
     afterInactivitySeconds: 3600
     enabled: true
