@@ -17,6 +17,8 @@ raw.eir.tosca.v16.F230,F230,OBJ,AE,"[ZB,DA,ZD,AB,AC,A7,ZN,ZT,AD,A8,AF,AH,AW,BR,D
 raw.eir.tosca.v16.F230,F230,OBJ,KG,"[ZB,DA,ZD,AB,AC,A7,ZN,ZT,AD,A8,AF,AH,AW,BR,DH,HI,HP,GU,T1_1,T2]","[ZB,DA,ZD,AB,AC,A7,ZN,ZT,AD,A8,AF,AH,AW,BR,DH,HI,HP,T1_1,T2]",2021-01-01,enr
 raw.eir.tosca.v16.F037,F037,PREOBJ,,,,2021-01-01,enr
 raw.eir.tosca.v16.F038,F038,PREDEK,,,,2021-01-01,enr
+raw.eir.tosca.v16.F252,F252,AKTIVITETSKADE,,,,2021-01-01,enr
+raw.eir.tosca.v16.F252,F252,AKTIVITETSKADE,AX,"[ZB,ZS,ZT,ZC,ZL,ZM,AF,T1,T2]","[ZB,ZS,ZT,ZC,ZL,ZM,AF,T1,T2]",2021-01-01,enr
 raw.forseti.PMS.SF_TS_PIF_43XX_DEKNING,PMS_SF_TS_PIF_43XX_DEKNING,,,"[avtalenr,modulnr,stednr,produktnr,produktsekvens,objektnr,dekningsnr]","[transaksjonsdato,avgangsaarsak]",2022-07-01,ehs
 raw.forseti.PMS.SF_TS_PIF_43GX_AVTALE,PMS_SF_TS_PIF_43GX_AVTALE,,,"[avtalenr,modulnr]","[avgangsaarsak,forening]",2022-07-01,ehs
 raw.forseti.PMS.SF_TS_PIF_02_AVTALE,PMS_SF_TS_PIF_02_AVTALE,,,"[avtalenr,modulnr]","[avgangs_aarsak]",2022-07-01,ehs
@@ -24,4 +26,3 @@ raw.forseti.PMS.SF_TS_PIF_43RX_PRODUKT,PMS_SF_TS_PIF_43RX_PRODUKT,,,"[avtalenr,m
 raw.forseti.PMS.SF_TS_PIF_43UX_OBJEKT_TRANSPOR,PMS_SF_TS_PIF_43UX_OBJEKT_TRANSPOR,,,"[avtalenr,modulnr,stednr,produktnr,produktsekvens,objektnr]","[kjennemerke,avgangsaarsak]",2022-07-01,ehs
 raw.forseti.PMS.SF_TS_PIF_43UX_OBJEKT_AUTO,PMS_SF_TS_PIF_43UX_OBJEKT_AUTO,,,"[avtalenr,modulnr,stednr,produktnr,produktsekvens,objektnr]","[registrerings_nr,avgangsaarsak]",2022-07-01,ehs
 raw.forseti.PMS.SF_TS_PIF_43UX_OBJEKT_BAAT,PMS_SF_TS_PIF_43UX_OBJEKT_BAAT,,,"[avtalenr,modulnr,stednr,produktnr,produktsekvens,objektnr]","[reg_nr,avgangsaarsak]",2022-07-01,ehs
-raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_policyperiod,pc_policyperiod,pc_policyperiod,,"[id]",,2022-01-01,enr
