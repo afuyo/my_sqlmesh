@@ -129,9 +129,9 @@ WITH sales_date AS (
     int_insuranceagreement.insuranceagreement_invocation_id,
     int_insuranceagreement.insuranceagreement_invocation_ts,
     int_insuranceagreement.meta_load_dts
-  FROM sales_date
-  LEFT JOIN sdp.sales_affinity.int_insuranceagreement
-    ON sales_date.id = int_insuranceagreement.insuranceagreement_id
+  FROM sdp.sales_affinity.int_insuranceagreement
+  LEFT JOIN sales_date
+    ON int_insuranceagreement.insuranceagreement_id = sales_date.id
 )
 SELECT
   *

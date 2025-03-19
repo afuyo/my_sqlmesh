@@ -13,13 +13,13 @@ MODEL (
 WITH dedup AS (
   SELECT
     *
-  FROM agreement.ehs_gwaff_pc_organization AS dedup_sub
+  FROM party.ehs_gwaff_pc_organization AS dedup_sub
   WHERE
     1 = 1
     AND kafka_OFFSET = (
       SELECT
         MAX(kafka_OFFSET)
-      FROM agreement.ehs_gwaff_pc_organization AS dedup_at
+      FROM party.ehs_gwaff_pc_organization AS dedup_at
       WHERE
         1 = 1 AND dedup_sub.id = dedup_at.id
       GROUP BY
