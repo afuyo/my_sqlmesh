@@ -7,6 +7,6 @@ MODEL (
 @DEF(prefix, 'parentorg_');
 
 SELECT
-  @prefix_columns(sales_affinity.int_pre_party, @prefix),
+  @prefix_columns(sales_affinity.int_pre_party_parentorg, @prefix),
   meta_load_dts
-FROM sales_affinity.int_pre_party
+FROM sales_affinity.int_pre_party_parentorg
