@@ -11,8 +11,8 @@ print("prodject path", PROJECT_PATH)
 
 assert (PROJECT_PATH / "config.yaml").exists()
 
-# csv_file_path = Path(OBJECT_MAPPINGS_PATH / "tosca_translations.csv")
-csv_file_path = Path(OBJECT_MAPPINGS_PATH / "tosca_acord_mappings.csv")
+csv_file_path = Path(OBJECT_MAPPINGS_PATH / "tosca_translations.csv")
+# csv_file_path = Path(OBJECT_MAPPINGS_PATH / "tosca_acord_mappings.csv")
 # Read the CSV data from the file
 with open(csv_file_path, "r", encoding="utf-8") as csv_file:
     reader = csv.DictReader(csv_file)
@@ -56,8 +56,8 @@ for file_identifier, trans_file_name in mapping_keys:
 metadata = {"dataObjectMappings": dataObjectMappings}
 
 # Output to YAML file
-# output_yaml = Path(PROJECT_PATH / "tosca_metadata2.yaml")
-output_yaml = Path(PROJECT_PATH / "tosca_sales_productagreement.yaml")
+output_yaml = Path(PROJECT_PATH / "tosca_metadata.yaml")
+# output_yaml = Path(PROJECT_PATH / "tosca_sales_productagreement.yaml")
 # output_yaml = Path("tosca_sales_productagreement.yaml")
 with open(output_yaml, "w") as yamlfile:
     yaml.dump(metadata, yamlfile, sort_keys=False, allow_unicode=True)
