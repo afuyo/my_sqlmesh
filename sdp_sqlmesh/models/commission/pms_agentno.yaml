@@ -10,12 +10,17 @@ dataObjectMappings:
     - dataItemType: dataItem
       name: agentnr
     targetDataItem:
-      name: agentnr
+      name: party_id
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: agentnavn
+    targetDataItem:
+      name: party_fullname
   - sourceDataItems:
     - dataItemType: dataItem
       name: status
     targetDataItem:
-      name: status
+      name: partyrolerelationshipstatus_reason
   - sourceDataItems:
     - dataItemType: dataItem
       name: agenttype
@@ -23,14 +28,14 @@ dataObjectMappings:
       name: agenttype
   - sourceDataItems:
     - dataItemType: dataItem
-      name: oppdateringsdato
+      name: agentkategori
     targetDataItem:
-      name: oppdateringsdato
+      name: agentkategori
   - sourceDataItems:
     - dataItemType: dataItem
-      name: agentkategori
+      name: oppdateringsdato
     targetDataItem:
-      name: agentkategori
+      name: party_txmetasourceeventtime
   - sourceDataItems:
     - dataItemType: dataItem
       name: memoid

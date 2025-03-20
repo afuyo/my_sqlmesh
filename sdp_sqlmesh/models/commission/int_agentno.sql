@@ -1,6 +1,6 @@
 MODEL (
   name commission.int_agentno,
-  kind FULL,
+  kind VIEW,
   start '2021-01-01',
   cron '@daily'
 );
