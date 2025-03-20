@@ -10,7 +10,7 @@ dataObjectMappings:
     - dataItemType: dataItem
       name: agentnr
     targetDataItem:
-      name: party_id
+      name: party_identifier
   - sourceDataItems:
     - dataItemType: dataItem
       name: agentnavn
@@ -25,12 +25,12 @@ dataObjectMappings:
     - dataItemType: dataItem
       name: agenttype
     targetDataItem:
-      name: agenttype
+      name: productgroup_lineofbusiness
   - sourceDataItems:
     - dataItemType: dataItem
       name: agentkategori
     targetDataItem:
-      name: agentkategori
+      name: rolecategory_name
   - sourceDataItems:
     - dataItemType: dataItem
       name: oppdateringsdato
@@ -40,4 +40,4 @@ dataObjectMappings:
     - dataItemType: dataItem
       name: memoid
     targetDataItem:
-      name: memoid
+      name: accessregistration_username
