@@ -1,0 +1,38 @@
+dataObjectMappings:
+- name: ehs_agentno_to_int_agentno
+  sourceDataObjects:
+  - dataObjectType: dataObject
+    name: ehs_agentno
+  targetDataObject:
+    name: int_agentno
+  dataItemMappings:
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: agentnr
+    targetDataItem:
+      name: agentnr
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: status
+    targetDataItem:
+      name: status
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: agenttype
+    targetDataItem:
+      name: agenttype
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: oppdateringsdato
+    targetDataItem:
+      name: oppdateringsdato
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: agentkategori
+    targetDataItem:
+      name: agentkategori
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: memoid
+    targetDataItem:
+      name: memoid

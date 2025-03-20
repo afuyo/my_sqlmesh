@@ -1,8 +1,6 @@
 from sqlmesh import macro
 from metadatautils.schemaregistry import parse_yaml_file
 
-DATAOBJECTMAPPINGS = parse_yaml_file("sdp_sqlmesh/tosca_sales_productagreement.yaml")
-
 
 @macro()
 def hex_to_decimal(evaluator, hex_value: str, alias: str = "decimal_string"):
@@ -17,12 +15,14 @@ AS VARCHAR)
 
 
 @macro()
-def rename_ehs_to_acord(evaluator, mapping_name) -> list:
+def rename_ehs_to_acord(evaluator, mapping_name, mapping_file) -> list:
     """
     This macro is used to rename the raw columns based on the metadata file DATAOBJECTMAPPINGS
     It hadles EHS Toscas
     """
-    mappings = process_data_object_mappings(DATAOBJECTMAPPINGS, str(mapping_name))
+    mapping_file = str(mapping_file).replace('"', "")
+    data_object_mapping = parse_yaml_file(mapping_file)
+    mappings = process_data_object_mappings(data_object_mapping, str(mapping_name))
     sql_statements = generate_acord_mappings(mappings)
 
     return sql_statements

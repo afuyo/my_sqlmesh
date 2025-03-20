@@ -7,9 +7,11 @@ MODEL (
 
 @DEF(mapping_name, ehs_tosca_policy_to_int_productagreement_dk);
 
+@DEF(mapping_file, "sdp_sqlmesh/tosca_sales_productagreement.yaml");
+
 WITH base AS (
   SELECT
-    @rename_ehs_to_acord(@mapping_name)
+    @rename_ehs_to_acord(@mapping_name, @mapping_file)
   FROM agreement.ehs_tosca_policy1
   WHERE
     forsident = '6055003903894'
