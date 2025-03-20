@@ -30,6 +30,7 @@ spec:
     - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_job
     - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_organization
     - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_orggroup
+    - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_paymentplansummary
     - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_policyperiod
     - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_producercode
     - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_user
@@ -43,3 +44,4 @@ spec:
     - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pcx_saleschannel_ext
     - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pcx_tafcost
     - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pcx_taftransaction
+    - name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-bc-bctl_periodicity

@@ -5,6 +5,6 @@ MODEL (
 
 SELECT
   *
-FROM sales_affinity.int_productagreement_inforce_stream
+FROM sales_affinity.int_sales_activity
 WHERE
   product = 'W100000000159'
