@@ -1,0 +1,14 @@
+MODEL (
+  name commission.int_agentno,
+  kind FULL,
+  start '2021-01-01',
+  cron '@daily'
+);
+
+@DEF(mapping_name, ehs_agentno_to_int_agentno);
+
+@DEF(mapping_file, "sdp_sqlmesh/models/commission/pms_agentno.yaml");
+
+SELECT
+  @rename_ehs_to_acord(@mapping_name, @mapping_file)
+FROM party.ehs_agentno

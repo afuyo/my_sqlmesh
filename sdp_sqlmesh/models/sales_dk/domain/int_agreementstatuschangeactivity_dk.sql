@@ -7,16 +7,18 @@ MODEL (
 
 @DEF(mapping_name, ehs_tosca_sagstyrakt1_to_int_agreementstatuschangingactivity);
 
+@DEF(mapping_file, "sdp_sqlmesh/tosca_sales_productagreement.yaml");
+
 WITH vaid /* regexp_like(edi, '^[0-9A-Fa-f]+$') */ AS (
   SELECT
-    @rename_ehs_to_acord(@mapping_name),
+    @rename_ehs_to_acord(@mapping_name, @mapping_file),
     @hex_to_decimal(vaid, polvarident)
   FROM agreement.ehs_tosca_sagstyrakt1
   WHERE
     REGEXP_LIKE(vaid, '^[0-9A-Fa-f]+$')
 ), edi AS (
   SELECT
-    @rename_ehs_to_acord(@mapping_name),
+    @rename_ehs_to_acord(@mapping_name, @mapping_file),
     @hex_to_decimal(edi, polvarident)
   FROM agreement.ehs_tosca_sagstyrakt1
   WHERE
