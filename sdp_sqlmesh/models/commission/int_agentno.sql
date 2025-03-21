@@ -5,10 +5,10 @@ MODEL (
   cron '@daily'
 );
 
-@DEF(mapping_name, ehs_agentno_to_int_agentno);
+@DEF(mapping_name, ehs_agentno_type2_to_int_agentno);
 
 @DEF(mapping_file, "sdp_sqlmesh/models/commission/pms_agentno.yaml");
 
 SELECT
   @rename_ehs_to_acord(@mapping_name, @mapping_file)
-FROM party.ehs_agentno
+FROM party.ehs_agentno_type2
