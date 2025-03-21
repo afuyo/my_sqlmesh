@@ -1,5 +1,5 @@
 dataObjectMappings:
-- name: ehs_agentno_to_int_agentno
+- name: ehs_agentno_type2_to_int_agentno
   sourceDataObjects:
   - dataObjectType: dataObject
     name: ehs_agentno
@@ -33,9 +33,14 @@ dataObjectMappings:
       name: rolecategory_name
   - sourceDataItems:
     - dataItemType: dataItem
-      name: oppdateringsdato
+      name: valid_from
     targetDataItem:
-      name: party_txmetasourceeventtime
+      name: groupmember_roleplayerperiodstart
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: valid_to
+    targetDataItem:
+      name: groupmember_roleplayerperiodend
   - sourceDataItems:
     - dataItemType: dataItem
       name: memoid
