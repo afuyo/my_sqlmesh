@@ -36,7 +36,7 @@ WITH base AS (
         COALESCE(memoid::VARCHAR, '')
       )::VARBINARY
     ) AS id
-  FROM sdp.party__add_agent_no.ehs_agentno
+  FROM sdp.party.ehs_agentno
 ), updated_agents AS (
   SELECT
     selskapsnr,
