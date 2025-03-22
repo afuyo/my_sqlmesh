@@ -45,7 +45,7 @@ dataObjectMappings:
     - dataItemType: dataItem
       name: t1_1
     targetDataItem:
-      name: insuranceagreement_txmetasourceventimelocal
+      name: insuranceagreement_txmetasourceupdatedddatetime
   - sourceDataItems:
     - dataItemType: dataItem
       name: t2
@@ -138,6 +138,11 @@ dataObjectMappings:
       name: oprettid
     targetDataItem:
       name: agreementstatuschangeactivity_creationdatetime
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: opretid
+    targetDataItem:
+      name: insuranceagent_agentnumber
   - sourceDataItems:
     - dataItemType: dataItem
       name: aktivitetbeskrivelse

@@ -14,7 +14,7 @@ WITH base AS (
     @rename_ehs_to_acord(@mapping_name, @mapping_file)
   FROM agreement.ehs_tosca_policy1
   WHERE
-    forsident = '6055003903894'
+    1 = 1
 ), final AS (
   SELECT
     *

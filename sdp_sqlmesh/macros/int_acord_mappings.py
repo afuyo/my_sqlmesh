@@ -1,5 +1,8 @@
+from pathlib import Path
 from sqlmesh import macro
 from metadatautils.schemaregistry import parse_yaml_file
+
+PROJECT_PATH = Path(__file__).parent.parent.resolve()
 
 
 @macro()
@@ -23,6 +26,22 @@ def rename_ehs_to_acord(evaluator, mapping_name, mapping_file) -> list:
     mapping_file = str(mapping_file).replace('"', "")
     data_object_mapping = parse_yaml_file(mapping_file)
     mappings = process_data_object_mappings(data_object_mapping, str(mapping_name))
+    sql_statements = generate_acord_mappings(mappings)
+
+    return sql_statements
+
+
+@macro()
+def rename_ehs_to_acord2(evaluator, mapping_name, domain) -> list:
+    """
+    This macro is used to rename the raw columns based on the metadata file DATAOBJECTMAPPINGS
+    It hadles EHS Toscas
+    """
+    dataobjectmappings_path = (
+        PROJECT_PATH / "models" / domain / "dataobjectmappings.yaml"
+    )
+    dataobjectmappings = parse_yaml_file(dataobjectmappings_path)
+    mappings = process_data_object_mappings(dataobjectmappings, str(mapping_name))
     sql_statements = generate_acord_mappings(mappings)
 
     return sql_statements

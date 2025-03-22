@@ -1,15 +1,15 @@
 MODEL (
   name sales_dk.int_productagreement_offered_stream,
   kind INCREMENTAL_BY_TIME_RANGE (
-    time_column ts,
+    time_column meta_load_dts,
     batch_size 360
   ),
   start '2021-01-01',
   cron '@daily',
-  partitioned_by DAY(ts)
+  partitioned_by DAY(meta_load_dts)
 );
 
-WITH productagreement_activity AS (
+WITH productagreement_activity /* AND productagreement_activity.insuranceagreement_identifier = '6055003903894' */ AS (
   SELECT
     insuranceagreement_id,
     insuranceagreement_identifier,
@@ -25,13 +25,14 @@ WITH productagreement_activity AS (
     agreementstatuschangeactivity_activitykey,
     agreementstatuschangeactivity_masteragreement_subjectid,
     agreementstatuschangeactivity_typename,
+    agreementstatuschangeactivity_txmetasourceupdatedddatetime,
+    insuranceagent_agentnumber,
     CONCAT(insuranceagreement_id, ':', coveragespecification_productcode) AS premium_id,
     meta_load_dts
   FROM sales_dk.int_productagreement_obt AS productagreement_activity
   WHERE
     1 = 1
     AND productagreement_activity.agreementstatuschangeactivity_typename = 'TIDA'
-    AND productagreement_activity.insuranceagreement_identifier = '6055003903894'
 ), premium_type AS (
   SELECT
     productagreement_activity.insuranceagreement_id,
@@ -39,12 +40,14 @@ WITH productagreement_activity AS (
     productagreement_activity.insuranceagreement_version,
     productagreement_activity.insuranceagreement_txtypecode,
     productagreement_activity.insuranceagreement_typename,
-    productagreement_activity.productspecification_productcode, /* productagreement_activity.structuralcomponentspecification_productcode, */ /* productagreement_activity.coveragespecification_productcode, */
+    productagreement_activity.productspecification_productcode,
     productagreement_activity.premium_amount,
-    productagreement_activity.agreementstatuschangeactivity_activitykey, /* productagreement_activity.premium_amount_net, */ /* productagreement_activity.premium_amount_gross, */
+    productagreement_activity.agreementstatuschangeactivity_activitykey,
     productagreement_activity.agreementstatuschangeactivity_masteragreement_subjectid,
     productagreement_activity.agreementstatuschangeactivity_typename,
-    meta_load_dts, /* productagreement_activity.premium_id, */
+    productagreement_activity.agreementstatuschangeactivity_txmetasourceupdatedddatetime,
+    productagreement_activity.insuranceagent_agentnumber,
+    meta_load_dts,
     LISTAGG(
       '{"premium_id":"' || premium_id || '","coveragespecification_productcode":"' || coveragespecification_productcode || '","premium_amount_net":"' || FORMAT('%.1f', premium_amount_net::DOUBLE) || '","premium_amount_gross":"' || FORMAT('%.1f', premium_amount_gross::DOUBLE) || '"}',
       ','
@@ -59,9 +62,11 @@ WITH productagreement_activity AS (
     productagreement_activity.insuranceagreement_typename,
     productagreement_activity.productspecification_productcode,
     productagreement_activity.premium_amount,
-    productagreement_activity.agreementstatuschangeactivity_activitykey, /* productagreement_activity.premium_amount_net, */ /* productagreement_activity.premium_amount_gross, */
+    productagreement_activity.agreementstatuschangeactivity_activitykey,
     productagreement_activity.agreementstatuschangeactivity_masteragreement_subjectid,
     productagreement_activity.agreementstatuschangeactivity_typename,
+    productagreement_activity.agreementstatuschangeactivity_txmetasourceupdatedddatetime,
+    productagreement_activity.insuranceagent_agentnumber,
     meta_load_dts
 ), premium_detail AS (
   SELECT
@@ -70,19 +75,23 @@ WITH productagreement_activity AS (
     premium_type.insuranceagreement_version,
     premium_type.insuranceagreement_txtypecode,
     premium_type.insuranceagreement_typename,
-    premium_type.productspecification_productcode, /* premium_type.structuralcomponentspecification_productcode, */ /* premium_type.coveragespecification_productcode, */
+    premium_type.productspecification_productcode,
     premium_type.premium_amount,
-    premium_type.agreementstatuschangeactivity_activitykey, /* premium_type.premium_amount_net, */ /* premium_type.premium_amount_gross, */
+    premium_type.agreementstatuschangeactivity_activitykey,
     premium_type.agreementstatuschangeactivity_masteragreement_subjectid,
     premium_type.agreementstatuschangeactivity_typename,
-    '"premium_detail":[' /* productagreement_activity.premium_id, */ || feature_json || ']' AS feature_json,
+    premium_type.agreementstatuschangeactivity_txmetasourceupdatedddatetime,
+    premium_type.insuranceagent_agentnumber,
+    '[' || feature_json || ']' AS feature_json,
     meta_load_dts
   FROM premium_type
 ), activity_feature_json AS (
   SELECT
     UUID() AS activity_id,
+    @parse_tosca_ts(meta_load_dts, 'meta_load_dts'),
     meta_load_dts AS ts,
-    insuranceagreement_identifier AS product,
+    agreementstatuschangeactivity_txmetasourceupdatedddatetime AS ts2,
+    insuranceagreement_identifier AS product, /* meta_load_dts as ts, */
     'offered' AS activity,
     insuranceagreement_id AS anonymous_product_id,
     'null' AS link,
@@ -94,15 +103,18 @@ WITH productagreement_activity AS (
       'insuranceagreement_txtypecode': insuranceagreement_txtypecode,
       'insuranceagreement_typename': insuranceagreement_typename,
       'agreement_activity_id': agreementstatuschangeactivity_activitykey,
-      'agreement_activity' /* 'agreement_activity_txttypename': txagreementadministrativeactivity_txtypecode, */ /* 'agreement_activity_text': txagreementadministrativeactivity_description, */: agreementstatuschangeactivity_typename,
+      'agreement_activity': agreementstatuschangeactivity_typename,
       'product_code': productspecification_productcode,
-      'premium' /* 'customer_fullname': customer_partyname_fullname, */ /* 'customer_party_id': customer_party_id, */ /* 'seller_fullname': seller_partyname_fullname, */ /* 'seller_group_id': seller_group_id, */: feature_json
+      'insuranceagent_agentnumber': insuranceagent_agentnumber,
+      'premium': feature_json
     ) AS feature_json
   FROM premium_detail AS premium_detail
 ), final AS (
   SELECT
     activity_id,
     ts,
+    ts2,
+    meta_load_dts,
     product,
     activity,
     anonymous_product_id,
@@ -117,4 +129,4 @@ SELECT
   *
 FROM final
 WHERE
-  ts BETWEEN @start_dt AND @end_dt
+  meta_load_dts BETWEEN @start_dt AND @end_dt

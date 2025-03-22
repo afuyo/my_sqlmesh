@@ -16,17 +16,47 @@ def _tuple_to_dict(columns_tuple) -> dict:
     return {topic_name: columns_list}
 
 
-def convert_tosca_ts():
-    return """cast(
-        substr(t2, 1, 4) || '-' ||    -- Year
-        substr(t2, 5, 2) || '-' ||    -- Month
-        substr(t2, 7, 2) || ' ' ||    -- Day
-        substr(t2, 9, 2) || ':' ||    -- Hour
-        substr(t2, 11, 2) || ':' ||   -- Minute
-        substr(t2, 13, 2) || '.' ||   -- Second
-        substr(t2, 15, 6)             -- Microseconds
+"""
+The query extracts the base timestamp (year through second) and then computes a three-digit millisecond component by taking the microsecond portion modulo 1000,
+ensuring each timestamp remains unique. For example, if you cast the strings '20240229210206347829' and '20240229210206347016' directly in Trino,
+both become '2024-02-29 21:02:06.347' due to Trino’s millisecond precision support, but using the modulo approach they convert to '2024-02-29 21:02:06.829' and '2024-02-29 21:02:06.016',
+respectively, preserving uniqueness.
+"""
+
+
+@macro()
+def parse_unique_tosca_ts(evaluator, time_column, as_column_name="meta_load_dts"):
+    return f"""CAST(
+        substr({time_column}, 1, 4) || '-' ||      -- Year
+        substr({time_column}, 5, 2) || '-' ||      -- Month
+        substr({time_column}, 7, 2) || ' ' ||      -- Day
+        substr({time_column}, 9, 2) || ':' ||      -- Hour
+        substr({time_column}, 11, 2) || ':' ||     -- Minute
+        substr({time_column}, 13, 2) || '.' ||     -- Second
+        lpad(CAST(CAST(substr({time_column}, 15, 6) AS bigint) % 1000 AS varchar), 3, '0')
         AS timestamp(6)
-    ) AS meta_load_dts"""
+ ) as {as_column_name}"""
+
+
+@macro()
+def parse_unique_rnd_tosca_ts(evaluator, time_column, as_column_name="meta_load_dts"):
+    return f"""CAST(
+        substr({time_column}, 1, 4) || '-' ||
+        substr({time_column}, 5, 2) || '-' ||
+        substr({time_column}, 7, 2) || ' ' ||
+        substr({time_column}, 9, 2) || ':' ||
+        substr({time_column}, 11, 2) || ':' ||
+        substr({time_column}, 13, 2) || '.' ||
+        lpad(
+        CAST(
+            (
+                (CAST(substr({time_column}, 15, 6) AS bigint) % 1000) + CAST(floor(random() * 1000) AS bigint)
+            ) % 1000 AS varchar
+            ),
+                3, '0'
+            )
+            AS timestamp(6)
+ ) as {as_column_name}"""
 
 
 @macro()

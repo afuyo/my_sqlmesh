@@ -5,7 +5,7 @@ MODEL (
   cron '@daily'
 );
 
-WITH base /* WHERE */ /* a.insuranceagreement_identifier = '6055003903894' */ AS (
+WITH base /*  and a.insuranceagreement_identifier = '6055003903894' */ AS (
   SELECT
     a.insuranceagreement_id,
     a.insuranceagreement_identifier,
@@ -21,12 +21,14 @@ WITH base /* WHERE */ /* a.insuranceagreement_identifier = '6055003903894' */ AS
     b.agreementstatuschangeactivity_activitykey,
     b.agreementstatuschangeactivity_masteragreement_subjectid,
     b.agreementstatuschangeactivity_typename,
-    GREATEST(COALESCE(a.meta_load_dts, b.meta_load_dts)) AS meta_load_dts
+    b.agreementstatuschangeactivity_txmetasourceupdatedddatetime,
+    b.insuranceagent_agentnumber,
+    a.meta_load_dts /* GREATEST(COALESCE(a.meta_load_dts, b.meta_load_dts)) AS meta_load_dts */
   FROM sdp.sales_dk.int_productagreement_dk AS a
   LEFT JOIN sdp.sales_dk.int_agreementstatuschangeactivity_dk AS b
     ON a.insuranceagreement_id = b.polvarident
   WHERE
-    a.insuranceagreement_identifier = '6055003903894'
+    1 = 1
 ), final AS (
   SELECT
     insuranceagreement_id,
@@ -43,7 +45,9 @@ WITH base /* WHERE */ /* a.insuranceagreement_identifier = '6055003903894' */ AS
     agreementstatuschangeactivity_activitykey,
     agreementstatuschangeactivity_masteragreement_subjectid,
     agreementstatuschangeactivity_typename,
-    @parse_tosca_ts(meta_load_dts)
+    agreementstatuschangeactivity_txmetasourceupdatedddatetime,
+    insuranceagent_agentnumber,
+    meta_load_dts /* @parse_tosca_ts(meta_load_dts) */ /* @parse_unique_tosca_ts(meta_load_dts) */ /* @parse_unique_rnd_tosca_ts(meta_load_dts) */
   FROM base
 )
 SELECT
