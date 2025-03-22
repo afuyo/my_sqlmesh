@@ -7,23 +7,48 @@ MODEL (
   cron '@daily'
 );
 
-WITH dedup AS (
+WITH base AS (
   SELECT
-    *
-  FROM agreement.ehs_tosca_sagstyrakt AS dedup_sub
+    aktivitetbeskrivelse,
+    aktivitetdato,
+    aktivitetnr,
+    aktivitettype,
+    edi,
+    ffnr,
+    fors,
+    kafka_key,
+    kafka_offset,
+    kafka_partition,
+    kafka_timestamp,
+    kafka_topic,
+    meta_kafka_dts,
+    mfen,
+    operation,
+    opretdato,
+    opretid,
+    oprettid,
+    t1_1,
+    t2,
+    uska,
+    vaid,
+    DATE_PARSE(t1_1, '%Y%m%d%H%i%s%f') AS meta_source_dts,
+    MURMUR3(CONCAT_WS('||', aktivitettype, fors, vaid)::VARBINARY)::UUID AS id
+  FROM agreement.ehs_tosca_sagstyrakt
   WHERE
     1 = 1
-    AND kafka_offset = (
+), dedup AS (
+  SELECT
+    *
+  FROM base AS dedup_sub
+  WHERE
+    1 = 1
+    AND /* and dedup_sub.meta_source_dts BETWEEN @start_dt AND @end_dt */ kafka_offset = (
       SELECT
         MAX(kafka_offset)
       FROM agreement.ehs_tosca_sagstyrakt AS dedup_at
       WHERE
         1 = 1
-        AND dedup_sub.aktivitetnr = dedup_at.aktivitetnr
-        AND dedup_sub.aktivitettype = dedup_at.aktivitettype
-      GROUP BY
-        aktivitetnr,
-        aktivitettype
+        AND /* and date_parse(dedup_at.t1_1, '%Y%m%d%H%i%s%f') BETWEEN @start_dt AND @end_dt */ MURMUR3(CONCAT_WS('||', dedup_at.aktivitettype, dedup_at.fors, dedup_at.vaid)::VARBINARY)::UUID = dedup_sub.id::UUID
     )
 ), final AS (
   SELECT

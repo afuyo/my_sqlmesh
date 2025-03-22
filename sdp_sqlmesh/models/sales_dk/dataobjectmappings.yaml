@@ -1,0 +1,200 @@
+dataObjectMappings:
+- name: ehs_tosca_policy_to_int_productagreement_dk
+  sourceDataObjects:
+  - dataObjectType: dataObject
+    name: ehs_tosca_policy
+  targetDataObject:
+    name: int_productagreement_dk
+  dataItemMappings:
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: policevariantident
+    targetDataItem:
+      name: insuranceagreement_id
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ikraftdato
+    targetDataItem:
+      name: insuranceagreement_effictivepreriodstart
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: afgangdato
+    targetDataItem:
+      name: insuranceagreement_effictivepreriodend
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: forsident
+    targetDataItem:
+      name: insuranceagreement_identifier
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: komplementerlobenr
+    targetDataItem:
+      name: insuranceagreement_version
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: tilgangtype
+    targetDataItem:
+      name: insuranceagreement_txtypecode
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ikraftdato
+    targetDataItem:
+      name: insuranceagreement_originalinceptiondatetime
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: t1_1
+    targetDataItem:
+      name: insuranceagreement_txmetasourceupdatedddatetime
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: t2
+    targetDataItem:
+      name: insuranceagreement_txmetasourcecreateddatetime
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: insuranceagreement_typename
+    targetDataItem:
+      name: insuranceagreement_typename
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: t1_1
+    targetDataItem:
+      name: meta_load_dts
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: policedekningtype
+    targetDataItem:
+      name: structuralcomponentspecification_productcode
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: policedekningtype
+    targetDataItem:
+      name: coverage_txtypecode
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: policedekningtype
+    targetDataItem:
+      name: coveragespecification_productcode
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: produktbetegnelsetype
+    targetDataItem:
+      name: productspecification_productcode
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: helarligialtprm
+    targetDataItem:
+      name: premium_amount
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: policenettobelob
+    targetDataItem:
+      name: premium_amount_net
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: policebruttobelob
+    targetDataItem:
+      name: premium_amount_gross
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: policedekningtype
+    targetDataItem:
+      name: premium_txtypecode
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: policebelobtype
+    targetDataItem:
+      name: premiumprovisionspecification_internalname
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: policekategoritype
+    targetDataItem:
+      name: premiumprovisionspecification_txtypecode
+- name: ehs_tosca_sagstyrakt1_to_int_agreementstatuschangingactivity
+  sourceDataObjects:
+  - dataObjectType: dataObject
+    name: ehs_tosca_sagstyrakt1
+  targetDataObject:
+    name: int_agreementstatuschangingactivity
+  dataItemMappings:
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: aktivitetnr
+    targetDataItem:
+      name: agreementstatuschangeactivity_activitykey
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: '''Agreement Status Change Activity'''
+    targetDataItem:
+      name: agreementstatuschangeactivity_activitykind
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: '''Agreement Activity'''
+    targetDataItem:
+      name: agreementstatuschangeactivity_agreementactivitykind
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: oprettid
+    targetDataItem:
+      name: agreementstatuschangeactivity_creationdatetime
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: opretid
+    targetDataItem:
+      name: insuranceagent_agentnumber
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: aktivitetbeskrivelse
+    targetDataItem:
+      name: agreementstatuschangeactivity_description
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: aktivitetnr
+    targetDataItem:
+      name: agreementstatuschangeactivity_id
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: fors
+    targetDataItem:
+      name: agreementstatuschangeactivity_identifier
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: vaid
+    targetDataItem:
+      name: agreementstatuschangeactivity_insuranceagreement_subjectid
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: fors
+    targetDataItem:
+      name: agreementstatuschangeactivity_masteragreement_subjectid
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: aktivitettype
+    targetDataItem:
+      name: agreementstatuschangeactivity_name
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: aktivitettype
+    targetDataItem:
+      name: agreementstatuschangeactivity_typecode
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: aktivitettype
+    targetDataItem:
+      name: agreementstatuschangeactivity_typename
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: t1_1
+    targetDataItem:
+      name: agreementstatuschangeactivity_txmetasourceupdatedddatetime
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: t2
+    targetDataItem:
+      name: agreementstatuschangeactivity_txmetasourcecreateddatetime
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: t1_1
+    targetDataItem:
+      name: meta_load_dts
