@@ -115,5 +115,6 @@ kafkaui:
 	kafkaui/config.template.yml > kafkaui/config.yml
 	docker compose -f kafkaui/kafka_ui_sasl.yaml up --force-recreate
 
+SFTP_ENV?=test
 export:
-	poetry run python extractor/commission/main.py
+	poetry run python extractor/commission/main.py --sftp_env $(SFTP_ENV)

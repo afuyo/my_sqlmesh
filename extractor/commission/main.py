@@ -6,6 +6,16 @@ import trino
 import pandas as pd
 import paramiko
 import caval
+import argparse
+
+
+def get_args():
+  parser = argparse.ArgumentParser(description="extract data")
+  parser.add_argument(
+      "--sftp_env", type=str, help="sftp environment"
+  )
+  args = parser.parse_args()
+  return args
 
 
 def get_env_var(var_name, default=None):
@@ -103,6 +113,7 @@ def export_data_to_sftp(query_func, cols, conn, csv_filename, sftp_path, sftp_ho
 def main():
 
   webhook_url = "https://tryg.webhook.office.com/webhookb2/0cab6f99-29d2-4d21-887e-d240cd7432d3@0fadfa8b-6e6e-44b1-a381-6203bfe1a199/IncomingWebhook/671ff129ea254d2ca40aeff481cbebc5/40740875-c40f-44c2-b65e-78838f579dff/V2I57qGMuh2wiOCa_vUpmKZvpgjswhiomTcO6KMwC8Yr01"
+  args = get_args()
 
   conn = trino.dbapi.connect(
     host=get_env_var("TRINO_URL"),
@@ -116,11 +127,11 @@ def main():
     ),
   )
 
-  sftp_host = get_env_var("sftp_internal_server")
+  sftp_host = get_env_var(f"sftp_internal_server_{args.sftp_env}")
   sftp_port = 22
-  sftp_user = get_env_var("sftp_user_provision_nordic")
-  sftp_password = get_env_var("sftp_password_provision_nordic")
-  sftp_path = get_env_var("sftp_path_provision_nordic")
+  sftp_user = get_env_var(f"sftp_user_provision_nordic_{args.sftp_env}")
+  sftp_password = get_env_var(f"sftp_password_provision_nordic_{args.sftp_env}")
+  sftp_path = get_env_var(f"sftp_path_provision_nordic_{args.sftp_env}")
 
   timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
 
