@@ -1,7 +1,7 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: pn-upload-to-sftp-cron
+  name: pn-upload-to-sftp-cron-test
   labels:
     app: bicomponent
     bicomponent_cr: sdp

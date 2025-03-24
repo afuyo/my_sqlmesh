@@ -4,6 +4,8 @@ kind: Kustomization
 resources:
 - sqlmesh-cron.yaml
 - pn-upload-to-sftp-cron.yaml
+- pn-upload-to-sftp-cron-test.yaml
+- pn-upload-to-sftp-cron-preprod.yaml
 
 generatorOptions:
   disableNameSuffixHash: true
@@ -16,6 +18,8 @@ configMapGenerator:
 patchesStrategicMerge:
 - overlays/ENV/sqlmesh-cron-patch.yaml
 - overlays/ENV/pn-upload-to-sftp-cron-patch.yaml
+- overlays/ENV/pn-upload-to-sftp-cron-patch-test.yaml
+- overlays/ENV/pn-upload-to-sftp-cron-patch-preprod.yaml
 
 images:
 - name: IMAGENAME
