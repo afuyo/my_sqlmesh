@@ -316,7 +316,7 @@ WITH productagreement_activity AS (
     COALESCE(premium_detail.policyperiod_insuranceagreement_id, 'BUG i DATAT') AS activity_id,
     premium_detail.insuranceagreementstatus_txmetasourceeventtime AS ts, /* premium_type.meta_load_dts-->  DENNA ANVÄNDS I sales?? */
     premium_detail.insuranceagreement_identifier AS product,
-    'In Force' AS activity,
+    'Policy Change' AS activity,
     premium_detail.insuranceagreement_id AS anonymous_product_id,
     'null' AS link,
     0 AS activity_occurence, /* premium_type.feature_json as amount2, */

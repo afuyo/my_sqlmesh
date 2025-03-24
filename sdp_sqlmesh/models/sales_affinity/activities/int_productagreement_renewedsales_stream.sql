@@ -85,7 +85,7 @@ WITH productagreement_activity AS (
     productagreement_activity.insuranceagreementstatus_code = 'In Force'
     AND productagreement_activity.policyperiod_insuranceagreement_effectiveperiodstart < productagreement_activity.policyperiod_insuranceagreement_effectiveperiodend
     AND productagreement_activity.policyterm_insuranceagreement_txagreementidentifier_referencedassignedidentifierid IS NULL
-    AND productagreement_activity.insuranceagreementstatus_name = 'Submission'
+    AND productagreement_activity.insuranceagreementstatus_name = 'Renewal'
     AND productagreement_activity.covprem_premiumprovisionspecification_name = 'Risk Premium'
     AND productagreement_activity.covprem_premium_amount >= 0
 ), premium_type AS (
