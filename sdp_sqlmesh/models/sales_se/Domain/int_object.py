@@ -2,11 +2,39 @@ from typing import Union
 from sqlglot import exp
 from sqlmesh.core.model import model
 from sqlmesh.core.macros import MacroEvaluator
-from metadatautils.modelmetadata import (
+from metadatautils.modelmetadata2 import (
     get_select_columns,
     get_select_column_no_dts,
     generate_greatest_meta_load_dts,
     get_cte_query,
+)
+
+
+select_columns_enr_coveragespecification = get_select_columns(
+    "enr_coveragespecification", "sales_se", reduced=True
+)
+select_columns_enr_coveragespecification_no_dts = get_select_column_no_dts(
+    "enr_coveragespecification", "sales_se", reduced=True
+)
+select_columns_enr_productassociation = get_select_columns(
+    "enr_productassociation", "sales_se", reduced=True
+)
+select_columns_enr_productassociation_no_dts = get_select_column_no_dts(
+    "enr_productassociation", "sales_se", reduced=True
+)
+select_columns_enr_productspecification = get_select_columns(
+    "enr_productspecification", "sales_se", reduced=True
+)
+select_columns_enr_productspecification_no_dts = get_select_column_no_dts(
+    "enr_productspecification", "sales_se", reduced=True
+)
+select_columns_meta_load_dts = generate_greatest_meta_load_dts(
+    [
+        "enr_coveragespecification",
+        "enr_productassociation",
+        "enr_productspecification",
+    ],
+    "sales_se",
 )
 
 
@@ -15,34 +43,8 @@ from metadatautils.modelmetadata import (
 # Not supported in 3.9
 # def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
 def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
-    select_columns_enr_coveragespecification = get_select_columns(
-        "enr_coveragespecification", "sales_se"
-    )
-    select_columns_enr_coveragespecification_no_dts = get_select_column_no_dts(
-        "enr_coveragespecification", "sales_se"
-    )
-    select_columns_enr_productassociation = get_select_columns(
-        "enr_productassociation", "sales_se"
-    )
-    select_columns_enr_productassociation_no_dts = get_select_column_no_dts(
-        "enr_productassociation", "sales_se"
-    )
-    select_columns_enr_productspecification = get_select_columns(
-        "enr_productspecification", "sales_se"
-    )
-    select_columns_enr_productspecification_no_dts = get_select_column_no_dts(
-        "enr_productspecification", "sales_se"
-    )
-    select_columns_meta_load_dts = generate_greatest_meta_load_dts(
-        [
-            "enr_coveragespecification",
-            "enr_productassociation",
-            "enr_productspecification",
-        ],
-        "sales_se",
-    )
     cte_enr_coveragespecification_query = get_cte_query(
-        "enr_coveragespecification", select_columns_enr_coveragespecification
+        "enr_coveragespecification", select_columns_enr_coveragespecification, "1=1"
     )
     cte_enr_productassociation_query = get_cte_query(
         "enr_productassociation", select_columns_enr_productassociation, "1=1"
