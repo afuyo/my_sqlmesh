@@ -1,7 +1,7 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: pn-upload-to-sftp-cron-preprod
+  name: pn-upload-to-sftp-cron-prod
   namespace: ws-sdp-nordic-group
 spec:
   schedule: 30 4 * * *
