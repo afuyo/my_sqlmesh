@@ -10,6 +10,7 @@ global_list:
 - coveragespecification_name::VARCHAR as coveragespecification_name
 - coveragespecification_productcode::VARCHAR as coveragespecification_productcode
 - coveragespecification_txmetachange::VARCHAR as coveragespecification_txmetachange
+- coveragespecification_txmetasource::VARCHAR as coveragespecification_txmetasource
 - insuranceagreement_id::VARCHAR as insuranceagreement_id
 - insuranceagreement_issuedatetime::VARCHAR as insuranceagreement_issuedatetime
 - insuranceagreement_originalinceptiondatetime::VARCHAR as insuranceagreement_originalinceptiondatetime
@@ -63,9 +64,10 @@ global_list:
 - coveragespecification_id::VARCHAR as coveragespecification_id
 - coveragespecification_productcode::VARCHAR as coveragespecification_productcode
 - coveragespecification_name::VARCHAR as coveragespecification_name
-- productassociation_coverageSpecification_associatedProductspecificationBaseid::VARCHAR as productassociation_coverageSpecification_associatedProductspecificationBaseid
+- productassociation_coveragespecification_associatedproductspecificationbaseid::VARCHAR as productassociation_coveragespecification_associatedproductspecificationbaseid
 - productassociation_id::VARCHAR as productassociation_id
 - productassociation_txmetachange::VARCHAR as productassociation_txmetachange
+- productassociation_productspecification_includingproductspecificationbaseid::VARCHAR as productassociation_productspecification_includingproductspecificationbaseid
 - productspecification_id::VARCHAR as productspecification_id
 - productspecification_description::VARCHAR as productspecification_description
 - productspecification_name::VARCHAR as productspecification_name
