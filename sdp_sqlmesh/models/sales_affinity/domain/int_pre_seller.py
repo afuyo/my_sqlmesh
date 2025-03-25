@@ -2,60 +2,62 @@ from typing import Union
 from sqlglot import exp
 from sqlmesh.core.model import model
 from sqlmesh.core.macros import MacroEvaluator
-from metadatautils.modelmetadata import (
+from metadatautils.modelmetadata2 import (
     get_select_columns,
     get_select_column_no_dts,
     generate_greatest_meta_load_dts,
     get_cte_query,
+    get_cte_int_query,
+)
+
+
+select_columns_enr_partyroleinagreement = get_select_columns(
+    "enr_partyroleinagreement", "sales_affinity", reduced=True
+)
+select_columns_enr_partyroleinagreement_no_dts = get_select_column_no_dts(
+    "enr_partyroleinagreement", "sales_affinity", reduced=True
+)
+select_columns_int_pre_party = get_select_columns("int_pre_party", "sales_affinity")
+select_columns_int_pre_party_no_dts = get_select_column_no_dts(
+    "int_pre_party", "sales_affinity"
+)
+select_columns_enr_contactmethod = get_select_columns(
+    "enr_contactmethod", "sales_affinity", reduced=True
+)
+select_columns_enr_contactmethod_no_dts = get_select_column_no_dts(
+    "enr_contactmethod", "sales_affinity", reduced=True
+)
+select_columns_enr_postaladdress = get_select_columns(
+    "enr_postaladdress", "sales_affinity", reduced=True
+)
+select_columns_enr_postaladdress_no_dts = get_select_column_no_dts(
+    "enr_postaladdress", "sales_affinity", reduced=True
+)
+select_columns_enr_country = get_select_columns(
+    "enr_country", "sales_affinity", reduced=True
+)
+select_columns_enr_country_no_dts = get_select_column_no_dts(
+    "enr_country", "sales_affinity", reduced=True
+)
+select_columns_meta_load_dts = generate_greatest_meta_load_dts(
+    [
+        "enr_partyroleinagreement",
+        "int_pre_party",
+        "enr_contactmethod",
+        "enr_postaladdress",
+        "enr_country",
+    ],
+    "sales_affinity",
 )
 
 
 @model(name="sales_affinity.int_pre_seller", is_sql=True, kind="FULL")
-
-# Not supported in 3.9
-# def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
 def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
-    select_columns_enr_partyroleinagreement = get_select_columns(
-        "enr_partyroleinagreement", "sales_affinity"
-    )
-    select_columns_enr_partyroleinagreement_no_dts = get_select_column_no_dts(
-        "enr_partyroleinagreement", "sales_affinity"
-    )
-    select_columns_int_pre_party = get_select_columns("int_pre_party", "sales_affinity")
-    select_columns_int_pre_party_no_dts = get_select_column_no_dts(
-        "int_pre_party", "sales_affinity"
-    )
-    select_columns_enr_contactmethod = get_select_columns(
-        "enr_contactmethod", "sales_affinity"
-    )
-    select_columns_enr_contactmethod_no_dts = get_select_column_no_dts(
-        "enr_contactmethod", "sales_affinity"
-    )
-    select_columns_enr_postaladdress = get_select_columns(
-        "enr_postaladdress", "sales_affinity"
-    )
-    select_columns_enr_postaladdress_no_dts = get_select_column_no_dts(
-        "enr_postaladdress", "sales_affinity"
-    )
-    select_columns_enr_country = get_select_columns("enr_country", "sales_affinity")
-    select_columns_enr_country_no_dts = get_select_column_no_dts(
-        "enr_country", "sales_affinity"
-    )
-    select_columns_meta_load_dts = generate_greatest_meta_load_dts(
-        [
-            "enr_partyroleinagreement",
-            "int_pre_party",
-            "enr_contactmethod",
-            "enr_postaladdress",
-            "enr_country",
-        ],
-        "sales_affinity",
-    )
     cte_enr_partyroleinagreement_query = get_cte_query(
         "enr_partyroleinagreement", select_columns_enr_partyroleinagreement
     )
-    cte_int_pre_party_query = get_cte_query(
-        "int_pre_party", select_columns_int_pre_party, "1=1"
+    cte_int_pre_party_query = get_cte_int_query(
+        "int_pre_party", select_columns_int_pre_party, "sales_affinity", "1=1"
     )
     cte_enr_contactmethod_query = get_cte_query(
         "enr_contactmethod", select_columns_enr_contactmethod, "1=1"

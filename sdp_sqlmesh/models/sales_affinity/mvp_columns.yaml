@@ -25,12 +25,23 @@ global_list:
 - productgroup_productspecification_kindofelementname::VARCHAR as productgroup_productspecification_kindofelementname
 - productgroup_productspecification_productcode::VARCHAR as productgroup_productspecification_productcode
 - productgroup_productassociation_productspecification_associatedproductspecificationbaseid::VARCHAR as productgroup_productassociation_productspecification_associatedproductspecificationbaseid
+- childorganization_id::VARCHAR as childorganization_id
+- childorganization_party_playingpartyid::VARCHAR as childorganization_party_playingpartyid
+- childorganization_txmetasource::VARCHAR as childorganization_txmetasource
+- childorganization_txmetachange::VARCHAR as childorganization_txmetachange
+- contactmethod_party_preferringpartyid::VARCHAR as contactmethod_party_preferringpartyid
+- contactmethod_postaladdress_deliveryaddressid::VARCHAR as contactmethod_postaladdress_deliveryaddressid
+- contactmethod_txmetachange::VARCHAR as contactmethod_txmetachange
+- country_id::VARCHAR as country_id
+- country_txmetachange::VARCHAR as country_txmetachange
+- country_name::VARCHAR as country_name
 - coverage_coveragespecification_isbasedonspecificationid::VARCHAR as coverage_coveragespecification_isbasedonspecificationid
 - coverage_creationdatetime::VARCHAR as coverage_creationdatetime
 - coverage_id::VARCHAR as coverage_id
 - coverage_identifier::VARCHAR as coverage_identifier
 - coverage_structuralcomponent_includingagreementbaseid::VARCHAR as coverage_structuralcomponent_includingagreementbaseid
 - coverage_txmetachange::VARCHAR as coverage_txmetachange
+- coverage_txmetasource::VARCHAR as coverage_txmetasource
 - coverage_txtypecode::VARCHAR as coverage_txtypecode
 - coverage_txmetasourceeventtime::VARCHAR as coverage_txmetasourceeventtime
 - coveragespecification_id::VARCHAR as coveragespecification_id
@@ -53,13 +64,18 @@ global_list:
 - covprem_premiumprovisionspecification_txmetachange::VARCHAR as covprem_premiumprovisionspecification_txmetachange
 - insuranceagreement_effectiveperiodend::VARCHAR as insuranceagreement_effectiveperiodend
 - insuranceagreement_effectiveperiodstart::VARCHAR as insuranceagreement_effectiveperiodstart
+- insuranceagreement_creationdatetime::VARCHAR as insuranceagreement_creationdatetime
 - insuranceagreement_id::VARCHAR as insuranceagreement_id
 - insuranceagreement_identifier::VARCHAR as insuranceagreement_identifier
+- insuranceagreement_insuranceagreement_includingagreementid::VARCHAR as insuranceagreement_insuranceagreement_includingagreementid
+- insuranceagreement_renewalindicator::VARCHAR as insuranceagreement_renewalindicator
 - insuranceagreement_txmetachange::VARCHAR as insuranceagreement_txmetachange
 - insuranceagreement_txmetasource::VARCHAR as insuranceagreement_txmetasource
 - insuranceagreement_txmetasourcekey::VARCHAR as insuranceagreement_txmetasourcekey
+- insuranceagreement_txagreementidentifier_referencedassignedidentifierid::VARCHAR as insuranceagreement_txagreementidentifier_referencedassignedidentifierid
 - insuranceagreement_typename::VARCHAR as insuranceagreement_typename
 - insuranceagreement_version::VARCHAR as insuranceagreement_version
+- insuranceagreement_txmetasourceeventtime::VARCHAR as insuranceagreement_txmetasourceeventtime
 - insuranceagreementstatus_code::VARCHAR as insuranceagreementstatus_code
 - insuranceagreementstatus_creationdatetime::VARCHAR as insuranceagreementstatus_creationdatetime
 - insuranceagreementstatus_effectivedatetime::VARCHAR as insuranceagreementstatus_effectivedatetime
@@ -70,10 +86,14 @@ global_list:
 - insuranceagreementstatus_txmetachange::VARCHAR as insuranceagreementstatus_txmetachange
 - insuranceagreementstatus_txmetasourceeventtime::VARCHAR as insuranceagreementstatus_txmetasourceeventtime
 - insuredobject_id::VARCHAR as insuredobject_id
+- insuredobject_txmetasource::VARCHAR as insuredobject_txmetasource
+- insuredobject_txmetachange::VARCHAR as insuredobject_txmetachange
 - insuredobject_structuralcomponent_includingagreementbaseid::VARCHAR as insuredobject_structuralcomponent_includingagreementbaseid
 - insuredobject_manufactureditem_playingphysicalobjectid::VARCHAR as insuredobject_manufactureditem_playingphysicalobjectid
 - meta_load_dts::TIMESTAMP(6) as meta_load_dts
 - manufactureditem_id::VARCHAR as manufactureditem_id
+- manufactureditem_txmetasource::VARCHAR as manufactureditem_txmetasource
+- manufactureditem_txmetachange::VARCHAR as manufactureditem_txmetachange
 - manufactureditem_brandname::VARCHAR as manufactureditem_brandname
 - manufactureditem_name::VARCHAR as manufactureditem_name
 - organization_party_id::VARCHAR as organization_party_id
@@ -93,6 +113,41 @@ global_list:
 - organization_parentorg_partyname_fullname::VARCHAR as organization_parentorg_partyname_fullname
 - organization_parentorg_tier::INTEGER as organization_parentorg_tier
 - organization_parentorg_parentorganization_ext::VARCHAR as organization_parentorg_parentorganization_ext
+- organizationrelationship_ChildOrganization_ChildId::VARCHAR as organizationrelationship_ChildOrganization_ChildId
+- organizationrelationship_parentorganization_parentid::VARCHAR as organizationrelationship_parentorganization_parentid
+- organizationrelationship_txmetasource::VARCHAR as organizationrelationship_txmetasource
+- organizationrelationship_txmetachange::VARCHAR as organizationrelationship_txmetachange
+- organizationrelationship_childorganization_childid::VARCHAR as organizationrelationship_childorganization_childid
+- parentorganization_id::VARCHAR as parentorganization_id
+- parentorg_party_id::VARCHAR as parentorg_party_id
+- parentorg_partyname_fullname::VARCHAR as parentorg_partyname_fullname
+- parentorg_tier::INTEGER as parentorg_tier
+- parentorg_parentorganization_ext::VARCHAR as parentorg_parentorganization_ext
+- parentorganization_ext::VARCHAR as parentorg_parentorganization_ext
+- tier::INTEGER as tier
+- parentorganization_extparentorganization_ext parentorganization_extparentorganization_ext
+- parentorganization_party_playingpartyid::VARCHAR as parentorganization_party_playingpartyid
+- parentorganization_txmetasource::VARCHAR as parentorganization_txmetasource
+- parentorganization_txmetachange::VARCHAR as parentorganization_txmetachange
+- parentorganization_partyroleinrelationshipkind::VARCHAR as parentorganization_partyroleinrelationshipkind
+- party_id::VARCHAR as party_id
+- party_partykind::VARCHAR as party_partykind
+- party_txmetasource::VARCHAR as party_txmetasource
+- party_txmetachange::VARCHAR as party_txmetachange
+- party_txorganizationidentifier_referencedassignedidentifierid::VARCHAR as party_txorganizationidentifier_referencedassignedidentifierid
+- partyname_fullname::VARCHAR as partyname_fullname
+- partyname_id::VARCHAR as partyname_id
+- partyname_party_ownerid::VARCHAR as partyname_party_ownerid
+- partyname_txmetasource::VARCHAR as partyname_txmetasource
+- partyname_txmetachange::VARCHAR as partyname_txmetachange
+- partyroleinagreement_id::VARCHAR as partyroleinagreement_id
+- partyroleinagreement_insuranceagreement_includingagreementbaseid::VARCHAR
+  as partyroleinagreement_insuranceagreement_includingagreementbaseid
+- partyroleinagreement_partyroleinagreementkind::VARCHAR as partyroleinagreement_partyroleinagreementkind
+- partyroleinagreement_party_playingpartyid::VARCHAR as partyroleinagreement_party_playingpartyid
+- partyroleinagreement_partyRoleInAgreementKind::VARCHAR as partyroleinagreement_partyRoleInAgreementKind
+- partyroleinagreement_txmetasource::VARCHAR as partyroleinagreement_txmetasource
+- partyroleinagreement_txmetachange::VARCHAR as partyroleinagreement_txmetachange
 - policyperiod_insuranceagreement_creationdatetime::VARCHAR as policyperiod_insuranceagreement_creationdatetime
 - policyperiod_insuranceagreement_effectiveperiodend::VARCHAR as policyperiod_insuranceagreement_effectiveperiodend
 - policyperiod_insuranceagreement_effectiveperiodstart::VARCHAR as policyperiod_insuranceagreement_effectiveperiodstart
@@ -105,6 +160,7 @@ global_list:
 - policyperiod_insuranceagreement_txmetachange::VARCHAR as policyperiod_insuranceagreement_txmetachange
 - policyperiod_insuranceagreement_typename::VARCHAR as policyperiod_insuranceagreement_typename
 - policyperiod_insuranceagreement_version::VARCHAR as policyperiod_insuranceagreement_version
+- policyperiod_insuranceagreement_txmetasourceeventtime::VARCHAR as policyperiod_insuranceagreement_txmetasourceeventtime
 - policyterm_insuranceagreement_effectiveperiodend::VARCHAR as policyterm_insuranceagreement_effectiveperiodend
 - policyterm_insuranceagreement_effectiveperiodstart::VARCHAR as policyterm_insuranceagreement_effectiveperiodstart
 - policyterm_insuranceagreement_id::VARCHAR as policyterm_insuranceagreement_id
@@ -124,12 +180,40 @@ global_list:
 - policyterm_premium_txmetachange::VARCHAR as policyterm_premium_txmetachange
 - policyterm_premiumprovisionspecification_kindofelementname::VARCHAR as policyterm_premiumprovisionspecification_kindofelementname
 - policyterm_premiumprovisionspecification_txmetachange::VARCHAR as policyterm_premiumprovisionspecification_txmetachange
+- postaladdress_id::VARCHAR as postaladdress_id
+- postaladdress_txmetachange::VARCHAR as postaladdress_txmetachange
+- postaladdress_country_postalcountryid::VARCHAR as postaladdress_country_postalcountryid
+- premium_premiumprovisionspecification_isbasedonspecificationid::VARCHAR as premium_premiumprovisionspecification_isbasedonspecificationid
+- premium_id::VARCHAR as premium_id
+- premium_amount::DOUBLE as premium_amount
+- premium_amountcurrency::VARCHAR as premium_amountcurrency
+- premium_coverage_providingagreementbaseid::VARCHAR as premium_coverage_providingagreementbaseid
+- premium_creationdatetime::VARCHAR as premium_creationdatetime
+- premium_description::VARCHAR as premium_description
+- premium_insuranceagreement_providingagreementbaseid::VARCHAR as premium_insuranceagreement_providingagreementbaseid
+- premium_txmetachange::VARCHAR as premium_txmetachange
+- premium_txmetasource::VARCHAR as premium_txmetasource
+- premium_txmetasourceeventtime::VARCHAR as premium_txmetasourceeventtime
+- premium_txmetasourcekey::VARCHAR as premium_txmetasourcekey
+- premiumprovisionspecification_id::VARCHAR as premiumprovisionspecification_id
+- premiumprovisionspecification_txmetachange::VARCHAR as premiumprovisionspecification_txmetachange
+- premiumprovisionspecification_name::VARCHAR as premiumprovisionspecification_name
+- premiumprovisionspecification_kindofelementname::VARCHAR as premiumprovisionspecification_kindofelementname
 - productassociation_coveragespecification_associatedproductspecificationbaseid::VARCHAR
   as productassociation_coveragespecification_associatedproductspecificationbaseid
 - productassociation_productspecification_includingproductspecificationbaseid::VARCHAR
   as productassociation_productspecification_includingproductspecificationbaseid
 - productassociation_txmetachange::VARCHAR as productassociation_txmetachange
 - productassociation_txmetasource::VARCHAR as productassociation_txmetasource
+- productassociation_id::VARCHAR as productassociation_id
+- productassociation_productspecification_associatedproductspecificationbaseid::VARCHAR
+  as productassociation_productspecification_associatedproductspecificationbaseid
+- productspecification_marketableperiodstart::VARCHAR as productspecification_marketableperiodstart
+- productspecification_marketableperiodstartlocal::TIMESTAMP(6) as productspecification_marketableperiodstartlocal
+- productspecification_marketableperiodend::VARCHAR as productspecification_marketableperiodend
+- productspecification_name::VARCHAR as productspecification_name
+- productspecification_txtypecode::VARCHAR as productspecification_txtypecode
+- productspecification_version::VARCHAR as productspecification_version
 - productspecification_id::VARCHAR as productspecification_id
 - productspecification_kindofelementname::VARCHAR as productspecification_kindofelementname
 - productspecification_productcode::VARCHAR as productspecification_productcode
@@ -153,6 +237,7 @@ global_list:
 - structuralcomponent_identifier::VARCHAR as structuralcomponent_identifier
 - structuralcomponent_insuranceagreement_includingagreementbaseid::VARCHAR as structuralcomponent_insuranceagreement_includingagreementbaseid
 - structuralcomponent_name::VARCHAR as structuralcomponent_name
+- structuralcomponent_txmetasource::VARCHAR as structuralcomponent_txmetasource
 - structuralcomponent_txmetachange::VARCHAR as structuralcomponent_txmetachange
 - structuralcomponent_txtypecode::VARCHAR as structuralcomponent_txtypecode
 - uwcompany_party_id::VARCHAR as uwcompany_party_id
@@ -166,3 +251,4 @@ global_list:
   as uwcompany_partyroleinagreement_insuranceagreement_includingagreementbaseid
 - uwcompany_partyroleinagreement_partyroleinagreementkind::VARCHAR as uwcompany_partyroleinagreement_partyroleinagreementkind
 - uwcompany_partyroleinagreement_txmetachange::VARCHAR as uwcompany_partyroleinagreement_txmetachange
+- meta_load_dts::TIMESTAMP(6) as meta_load_dts
