@@ -2,48 +2,51 @@ from typing import Union
 from sqlglot import exp
 from sqlmesh.core.model import model
 from sqlmesh.core.macros import MacroEvaluator
-from metadatautils.modelmetadata import (
+from metadatautils.modelmetadata2 import (
     get_select_columns,
     get_select_column_no_dts,
     generate_greatest_meta_load_dts,
     get_cte_query,
+    get_cte_int_query,
+)
+
+
+select_columns_enr_structuralcomponent = get_select_columns(
+    "enr_structuralcomponent", "sales_affinity", reduced=True
+)
+select_columns_enr_structuralcomponent_no_dts = get_select_column_no_dts(
+    "enr_structuralcomponent", "sales_affinity", reduced=True
+)
+select_columns_enr_coverage = get_select_columns(
+    "enr_coverage", "sales_affinity", reduced=True
+)
+select_columns_enr_coverage_no_dts = get_select_column_no_dts(
+    "enr_coverage", "sales_affinity", reduced=True
+)
+select_columns_int_premium_provspec_coverage = get_select_columns(
+    "int_premium_provspec_coverage", "sales_affinity", reduced=True
+)
+select_columns_int_premium_provspec_coverage_no_dts = get_select_column_no_dts(
+    "int_premium_provspec_coverage", "sales_affinity", reduced=True
+)
+select_columns_meta_load_dts = generate_greatest_meta_load_dts(
+    ["enr_structuralcomponent", "enr_coverage", "int_premium_provspec_coverage"],
+    "sales_affinity",
 )
 
 
 @model(name="sales_affinity.int_productagreement2", is_sql=True, kind="FULL")
-
-# Not supported in 3.9
-# def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
 def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
-    select_columns_enr_structuralcomponent = get_select_columns(
-        "enr_structuralcomponent", "sales_affinity"
-    )
-    select_columns_enr_structuralcomponent_no_dts = get_select_column_no_dts(
-        "enr_structuralcomponent", "sales_affinity"
-    )
-    select_columns_enr_coverage = get_select_columns("enr_coverage", "sales_affinity")
-    select_columns_enr_coverage_no_dts = get_select_column_no_dts(
-        "enr_coverage", "sales_affinity"
-    )
-    select_columns_int_premium_provspec_coverage = get_select_columns(
-        "int_premium_provspec_coverage", "sales_affinity"
-    )
-    select_columns_int_premium_provspec_coverage_no_dts = get_select_column_no_dts(
-        "int_premium_provspec_coverage", "sales_affinity"
-    )
-    select_columns_meta_load_dts = generate_greatest_meta_load_dts(
-        ["enr_structuralcomponent", "enr_coverage", "int_premium_provspec_coverage"],
-        "sales_affinity",
-    )
     cte_enr_structuralcomponent_query = get_cte_query(
         "enr_structuralcomponent", select_columns_enr_structuralcomponent
     )
     cte_enr_coverage_query = get_cte_query(
         "enr_coverage", select_columns_enr_coverage, "1=1"
     )
-    cte_int_premium_provspec_coverage_query = get_cte_query(
+    cte_int_premium_provspec_coverage_query = get_cte_int_query(
         "int_premium_provspec_coverage",
         select_columns_int_premium_provspec_coverage,
+        "sales_affinity",
         "1=1",
     )
     return (

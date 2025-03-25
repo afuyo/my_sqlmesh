@@ -227,6 +227,17 @@
     productgroup_productspecification_invocation_ts: TIMESTAMP(6)
     productgroup_meta_load_dts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
+- name: sdp_test_gwaff
+  schema: sales_affinity
+  columns:
+    activity_id: VARCHAR
+    ts: VARCHAR
+    product: VARCHAR
+    activity: VARCHAR
+    anonymous_product_id: VARCHAR
+    revenue_impact: VARCHAR
+    activity_occurrence: VARCHAR
+    activity_repeated_at: VARCHAR
 - name: int_insuranceagreement_policyperiod
   schema: sales_affinity
   columns:
@@ -2284,6 +2295,51 @@
     organization_partyname_virtualparty_ownerid: VARCHAR
     organization_partyname_invocation_id: VARCHAR
     organization_partyname_invocation_ts: TIMESTAMP(6)
+    organization_childorganization_id: VARCHAR
+    organization_childorganization_basicdatacompletecode: VARCHAR
+    organization_childorganization_creationdatetime: VARCHAR
+    organization_childorganization_creationdatetimelocal: TIMESTAMP(6)
+    organization_childorganization_description: VARCHAR
+    organization_childorganization_informationmodelobjectkind: VARCHAR
+    organization_childorganization_partyroleinrelationshipkind: VARCHAR
+    organization_childorganization_partyrolekind: VARCHAR
+    organization_childorganization_rolekey: VARCHAR
+    organization_childorganization_rolekind: VARCHAR
+    organization_childorganization_roleplayerperiodend: VARCHAR
+    organization_childorganization_roleplayerperiodendlocal: TIMESTAMP(6)
+    organization_childorganization_roleplayerperiodstart: VARCHAR
+    organization_childorganization_roleplayerperiodstartlocal: TIMESTAMP(6)
+    organization_childorganization_txaccess: VARCHAR
+    organization_childorganization_txglobaltypename: VARCHAR
+    organization_childorganization_txmetaaccessfilter: VARCHAR
+    organization_childorganization_txmetacapturetime: VARCHAR
+    organization_childorganization_txmetacapturetimelocal: TIMESTAMP(6)
+    organization_childorganization_txmetachange: VARCHAR
+    organization_childorganization_txmetacorrection: VARCHAR
+    organization_childorganization_txmetaloadtime: TIMESTAMP(6)
+    organization_childorganization_txmetasource: VARCHAR
+    organization_childorganization_txmetasourceeventtime: VARCHAR
+    organization_childorganization_txmetasourceeventtimelocal: TIMESTAMP(6)
+    organization_childorganization_txmetasourcekey: VARCHAR
+    organization_childorganization_txmetastarteventtime: VARCHAR
+    organization_childorganization_txmetastarteventtimelocal: TIMESTAMP(6)
+    organization_childorganization_txprimarykey: VARCHAR
+    organization_childorganization_txtypecode: VARCHAR
+    organization_childorganization_typename: VARCHAR
+    organization_childorganization_partyname_nameid: VARCHAR
+    organization_childorganization_partyroleinrelationshipspecification_basingpartyroleinrelaid: VARCHAR
+    organization_childorganization_party_playingpartyid: VARCHAR
+    organization_childorganization_invocation_id: VARCHAR
+    organization_childorganization_invocation_ts: TIMESTAMP(6)
+    organization_organizationrelationship_id: VARCHAR
+    organization_organizationrelationship_basicdatacompletecode: VARCHAR
+    organization_organizationrelationship_creationdatetime: VARCHAR
+    organization_organizationrelationship_creationdatetimelocal: TIMESTAMP(6)
+    organization_organizationrelationship_description: VARCHAR
+    organization_organizationrelationship_effectiveperiodend: VARCHAR
+    organization_organizationrelationship_effectiveperiodendlocal: TIMESTAMP(6)
+    organization_organizationrelationship_effectiveperiodstart: VARCHAR
+    organization_organizationrelationship_effectiveperiodstartlocal: TIMESTAMP(6)
     organization_organizationrelationship_informationmodelobjectkind: VARCHAR
     organization_organizationrelationship_partyrolerelationshipkey: VARCHAR
     organization_organizationrelationship_partyrolerelationshipkind: VARCHAR
@@ -2433,51 +2489,6 @@
     organization_parentorg_partyname_invocation_ts: TIMESTAMP(6)
     organization_parentorg_tier: INTEGER
     organization_parentorg_parentorganization_ext: VARCHAR
-    organization_childorganization_id: VARCHAR
-    organization_childorganization_basicdatacompletecode: VARCHAR
-    organization_childorganization_creationdatetime: VARCHAR
-    organization_childorganization_creationdatetimelocal: TIMESTAMP(6)
-    organization_childorganization_description: VARCHAR
-    organization_childorganization_informationmodelobjectkind: VARCHAR
-    organization_childorganization_partyroleinrelationshipkind: VARCHAR
-    organization_childorganization_partyrolekind: VARCHAR
-    organization_childorganization_rolekey: VARCHAR
-    organization_childorganization_rolekind: VARCHAR
-    organization_childorganization_roleplayerperiodend: VARCHAR
-    organization_childorganization_roleplayerperiodendlocal: TIMESTAMP(6)
-    organization_childorganization_roleplayerperiodstart: VARCHAR
-    organization_childorganization_roleplayerperiodstartlocal: TIMESTAMP(6)
-    organization_childorganization_txaccess: VARCHAR
-    organization_childorganization_txglobaltypename: VARCHAR
-    organization_childorganization_txmetaaccessfilter: VARCHAR
-    organization_childorganization_txmetacapturetime: VARCHAR
-    organization_childorganization_txmetacapturetimelocal: TIMESTAMP(6)
-    organization_childorganization_txmetachange: VARCHAR
-    organization_childorganization_txmetacorrection: VARCHAR
-    organization_childorganization_txmetaloadtime: TIMESTAMP(6)
-    organization_childorganization_txmetasource: VARCHAR
-    organization_childorganization_txmetasourceeventtime: VARCHAR
-    organization_childorganization_txmetasourceeventtimelocal: TIMESTAMP(6)
-    organization_childorganization_txmetasourcekey: VARCHAR
-    organization_childorganization_txmetastarteventtime: VARCHAR
-    organization_childorganization_txmetastarteventtimelocal: TIMESTAMP(6)
-    organization_childorganization_txprimarykey: VARCHAR
-    organization_childorganization_txtypecode: VARCHAR
-    organization_childorganization_typename: VARCHAR
-    organization_childorganization_partyname_nameid: VARCHAR
-    organization_childorganization_partyroleinrelationshipspecification_basingpartyroleinrelaid: VARCHAR
-    organization_childorganization_party_playingpartyid: VARCHAR
-    organization_childorganization_invocation_id: VARCHAR
-    organization_childorganization_invocation_ts: TIMESTAMP(6)
-    organization_organizationrelationship_id: VARCHAR
-    organization_organizationrelationship_basicdatacompletecode: VARCHAR
-    organization_organizationrelationship_creationdatetime: VARCHAR
-    organization_organizationrelationship_creationdatetimelocal: TIMESTAMP(6)
-    organization_organizationrelationship_description: VARCHAR
-    organization_organizationrelationship_effectiveperiodend: VARCHAR
-    organization_organizationrelationship_effectiveperiodendlocal: TIMESTAMP(6)
-    organization_organizationrelationship_effectiveperiodstart: VARCHAR
-    organization_organizationrelationship_effectiveperiodstartlocal: TIMESTAMP(6)
     organization_meta_load_dts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: int_premium_provspec_policyterm
@@ -2835,6 +2846,51 @@
     partyname_virtualparty_ownerid: VARCHAR
     partyname_invocation_id: VARCHAR
     partyname_invocation_ts: TIMESTAMP(6)
+    childorganization_id: VARCHAR
+    childorganization_basicdatacompletecode: VARCHAR
+    childorganization_creationdatetime: VARCHAR
+    childorganization_creationdatetimelocal: TIMESTAMP(6)
+    childorganization_description: VARCHAR
+    childorganization_informationmodelobjectkind: VARCHAR
+    childorganization_partyroleinrelationshipkind: VARCHAR
+    childorganization_partyrolekind: VARCHAR
+    childorganization_rolekey: VARCHAR
+    childorganization_rolekind: VARCHAR
+    childorganization_roleplayerperiodend: VARCHAR
+    childorganization_roleplayerperiodendlocal: TIMESTAMP(6)
+    childorganization_roleplayerperiodstart: VARCHAR
+    childorganization_roleplayerperiodstartlocal: TIMESTAMP(6)
+    childorganization_txaccess: VARCHAR
+    childorganization_txglobaltypename: VARCHAR
+    childorganization_txmetaaccessfilter: VARCHAR
+    childorganization_txmetacapturetime: VARCHAR
+    childorganization_txmetacapturetimelocal: TIMESTAMP(6)
+    childorganization_txmetachange: VARCHAR
+    childorganization_txmetacorrection: VARCHAR
+    childorganization_txmetaloadtime: TIMESTAMP(6)
+    childorganization_txmetasource: VARCHAR
+    childorganization_txmetasourceeventtime: VARCHAR
+    childorganization_txmetasourceeventtimelocal: TIMESTAMP(6)
+    childorganization_txmetasourcekey: VARCHAR
+    childorganization_txmetastarteventtime: VARCHAR
+    childorganization_txmetastarteventtimelocal: TIMESTAMP(6)
+    childorganization_txprimarykey: VARCHAR
+    childorganization_txtypecode: VARCHAR
+    childorganization_typename: VARCHAR
+    childorganization_partyname_nameid: VARCHAR
+    childorganization_partyroleinrelationshipspecification_basingpartyroleinrelaid: VARCHAR
+    childorganization_party_playingpartyid: VARCHAR
+    childorganization_invocation_id: VARCHAR
+    childorganization_invocation_ts: TIMESTAMP(6)
+    organizationrelationship_id: VARCHAR
+    organizationrelationship_basicdatacompletecode: VARCHAR
+    organizationrelationship_creationdatetime: VARCHAR
+    organizationrelationship_creationdatetimelocal: TIMESTAMP(6)
+    organizationrelationship_description: VARCHAR
+    organizationrelationship_effectiveperiodend: VARCHAR
+    organizationrelationship_effectiveperiodendlocal: TIMESTAMP(6)
+    organizationrelationship_effectiveperiodstart: VARCHAR
+    organizationrelationship_effectiveperiodstartlocal: TIMESTAMP(6)
     organizationrelationship_informationmodelobjectkind: VARCHAR
     organizationrelationship_partyrolerelationshipkey: VARCHAR
     organizationrelationship_partyrolerelationshipkind: VARCHAR
@@ -2984,51 +3040,6 @@
     parentorg_partyname_invocation_ts: TIMESTAMP(6)
     parentorg_tier: INTEGER
     parentorg_parentorganization_ext: VARCHAR
-    childorganization_id: VARCHAR
-    childorganization_basicdatacompletecode: VARCHAR
-    childorganization_creationdatetime: VARCHAR
-    childorganization_creationdatetimelocal: TIMESTAMP(6)
-    childorganization_description: VARCHAR
-    childorganization_informationmodelobjectkind: VARCHAR
-    childorganization_partyroleinrelationshipkind: VARCHAR
-    childorganization_partyrolekind: VARCHAR
-    childorganization_rolekey: VARCHAR
-    childorganization_rolekind: VARCHAR
-    childorganization_roleplayerperiodend: VARCHAR
-    childorganization_roleplayerperiodendlocal: TIMESTAMP(6)
-    childorganization_roleplayerperiodstart: VARCHAR
-    childorganization_roleplayerperiodstartlocal: TIMESTAMP(6)
-    childorganization_txaccess: VARCHAR
-    childorganization_txglobaltypename: VARCHAR
-    childorganization_txmetaaccessfilter: VARCHAR
-    childorganization_txmetacapturetime: VARCHAR
-    childorganization_txmetacapturetimelocal: TIMESTAMP(6)
-    childorganization_txmetachange: VARCHAR
-    childorganization_txmetacorrection: VARCHAR
-    childorganization_txmetaloadtime: TIMESTAMP(6)
-    childorganization_txmetasource: VARCHAR
-    childorganization_txmetasourceeventtime: VARCHAR
-    childorganization_txmetasourceeventtimelocal: TIMESTAMP(6)
-    childorganization_txmetasourcekey: VARCHAR
-    childorganization_txmetastarteventtime: VARCHAR
-    childorganization_txmetastarteventtimelocal: TIMESTAMP(6)
-    childorganization_txprimarykey: VARCHAR
-    childorganization_txtypecode: VARCHAR
-    childorganization_typename: VARCHAR
-    childorganization_partyname_nameid: VARCHAR
-    childorganization_partyroleinrelationshipspecification_basingpartyroleinrelaid: VARCHAR
-    childorganization_party_playingpartyid: VARCHAR
-    childorganization_invocation_id: VARCHAR
-    childorganization_invocation_ts: TIMESTAMP(6)
-    organizationrelationship_id: VARCHAR
-    organizationrelationship_basicdatacompletecode: VARCHAR
-    organizationrelationship_creationdatetime: VARCHAR
-    organizationrelationship_creationdatetimelocal: TIMESTAMP(6)
-    organizationrelationship_description: VARCHAR
-    organizationrelationship_effectiveperiodend: VARCHAR
-    organizationrelationship_effectiveperiodendlocal: TIMESTAMP(6)
-    organizationrelationship_effectiveperiodstart: VARCHAR
-    organizationrelationship_effectiveperiodstartlocal: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: int_object_mvp
   schema: sales_affinity
@@ -3430,6 +3441,19 @@
     covprem_premiumprovisionspecification_invocation_ts: TIMESTAMP(6)
     covprem_meta_load_dts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
+- name: rpt_testgwaff
+  schema: sales_affinity
+  columns:
+    activity_id: VARCHAR
+    ts: VARCHAR
+    product: VARCHAR
+    activity: VARCHAR
+    anonymous_product_id: VARCHAR
+    feature_json: VARCHAR
+    revenue_impact: DOUBLE
+    link: VARCHAR
+    activity_occurrence: BIGINT
+    activity_repeated_at: VARCHAR
 - name: int_configuredproduct
   schema: sales_affinity
   columns:
@@ -5259,6 +5283,8 @@
     organization_partyname_txmetachange: VARCHAR
     organization_parentorganization_partyroleinrelationshipkind: VARCHAR
     organization_parentorg_partyname_fullname: VARCHAR
+    organization_parentorg_tier: INTEGER
+    organization_parentorg_parentorganization_ext: VARCHAR
     uwcompany_partyroleinagreement_id: VARCHAR
     uwcompany_partyroleinagreement_partyroleinagreementkind: VARCHAR
     uwcompany_partyroleinagreement_txmetachange: VARCHAR

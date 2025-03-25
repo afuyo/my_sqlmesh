@@ -2,77 +2,80 @@ from typing import Union
 from sqlglot import exp
 from sqlmesh.core.model import model
 from sqlmesh.core.macros import MacroEvaluator
-from metadatautils.modelmetadata import (
+from metadatautils.modelmetadata2 import (
     get_select_columns,
     get_select_column_no_dts,
     generate_greatest_meta_load_dts,
     get_cte_query,
+    get_cte_int_query,
+)
+
+
+select_columns_int_insuranceagreement = get_select_columns(
+    "int_insuranceagreement", "sales_affinity", reduced=True
+)
+select_columns_int_insuranceagreement_no_dts = get_select_column_no_dts(
+    "int_insuranceagreement", "sales_affinity", reduced=True
+)
+select_columns_int_insuranceagreement_policyterm = get_select_columns(
+    "int_insuranceagreement_policyterm", "sales_affinity", reduced=True
+)
+select_columns_int_insuranceagreement_policyterm_no_dts = get_select_column_no_dts(
+    "int_insuranceagreement_policyterm", "sales_affinity", reduced=True
+)
+select_columns_int_premium_provspec_policyterm = get_select_columns(
+    "int_premium_provspec_policyterm", "sales_affinity", reduced=True
+)
+select_columns_int_premium_provspec_policyterm_no_dts = get_select_column_no_dts(
+    "int_premium_provspec_policyterm", "sales_affinity", reduced=True
+)
+select_columns_int_insuranceagreement_policyperiod = get_select_columns(
+    "int_insuranceagreement_policyperiod", "sales_affinity", reduced=True
+)
+select_columns_int_insuranceagreement_policyperiod_no_dts = get_select_column_no_dts(
+    "int_insuranceagreement_policyperiod", "sales_affinity", reduced=True
+)
+select_columns_enr_insuranceagreementstatus = get_select_columns(
+    "enr_insuranceagreementstatus", "sales_affinity", reduced=True
+)
+select_columns_enr_insuranceagreementstatus_no_dts = get_select_column_no_dts(
+    "enr_insuranceagreementstatus", "sales_affinity", reduced=True
+)
+select_columns_meta_load_dts = generate_greatest_meta_load_dts(
+    [
+        "int_insuranceagreement",
+        "int_insuranceagreement_policyterm",
+        "int_premium_provspec_policyterm",
+        "int_insuranceagreement_policyperiod",
+        "enr_insuranceagreementstatus",
+    ],
+    "sales_affinity",
 )
 
 
 @model(name="sales_affinity.int_productagreement1", is_sql=True, kind="FULL")
-
-# Not supported in 3.9
-# def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
 def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
-    select_columns_int_insuranceagreement = get_select_columns(
-        "int_insuranceagreement", "sales_affinity"
-    )
-    select_columns_int_insuranceagreement_no_dts = get_select_column_no_dts(
-        "int_insuranceagreement", "sales_affinity"
-    )
-    select_columns_int_insuranceagreement_policyterm = get_select_columns(
-        "int_insuranceagreement_policyterm", "sales_affinity"
-    )
-    select_columns_int_insuranceagreement_policyterm_no_dts = get_select_column_no_dts(
-        "int_insuranceagreement_policyterm", "sales_affinity"
-    )
-    select_columns_int_premium_provspec_policyterm = get_select_columns(
-        "int_premium_provspec_policyterm", "sales_affinity"
-    )
-    select_columns_int_premium_provspec_policyterm_no_dts = get_select_column_no_dts(
-        "int_premium_provspec_policyterm", "sales_affinity"
-    )
-    select_columns_int_insuranceagreement_policyperiod = get_select_columns(
-        "int_insuranceagreement_policyperiod", "sales_affinity"
-    )
-    select_columns_int_insuranceagreement_policyperiod_no_dts = (
-        get_select_column_no_dts(
-            "int_insuranceagreement_policyperiod", "sales_affinity"
-        )
-    )
-    select_columns_enr_insuranceagreementstatus = get_select_columns(
-        "enr_insuranceagreementstatus", "sales_affinity"
-    )
-    select_columns_enr_insuranceagreementstatus_no_dts = get_select_column_no_dts(
-        "enr_insuranceagreementstatus", "sales_affinity"
-    )
-    select_columns_meta_load_dts = generate_greatest_meta_load_dts(
-        [
-            "int_insuranceagreement",
-            "int_insuranceagreement_policyterm",
-            "int_premium_provspec_policyterm",
-            "int_insuranceagreement_policyperiod",
-            "enr_insuranceagreementstatus",
-        ],
+    cte_int_insuranceagreement_query = get_cte_int_query(
+        "int_insuranceagreement",
+        select_columns_int_insuranceagreement,
         "sales_affinity",
     )
-    cte_int_insuranceagreement_query = get_cte_query(
-        "int_insuranceagreement", select_columns_int_insuranceagreement
-    )
-    cte_int_insuranceagreement_policyterm_query = get_cte_query(
+    cte_int_insuranceagreement_policyterm_query = get_cte_int_query(
         "int_insuranceagreement_policyterm",
         select_columns_int_insuranceagreement_policyterm,
+        "sales_affinity",
         "1=1",
     )
-    cte_int_premium_provspec_policyterm_query = get_cte_query(
+    cte_int_premium_provspec_policyterm_query = get_cte_int_query(
         "int_premium_provspec_policyterm",
         select_columns_int_premium_provspec_policyterm,
+        "sales_affinity",
         "1=1",
     )
-    cte_int_insuranceagreement_policyperiod_query = get_cte_query(
+    cte_int_insuranceagreement_policyperiod_query = get_cte_int_query(
         "int_insuranceagreement_policyperiod",
         select_columns_int_insuranceagreement_policyperiod,
+        "sales_affinity",
         "1=1",
     )
     cte_enr_insuranceagreementstatus_query = get_cte_query(
