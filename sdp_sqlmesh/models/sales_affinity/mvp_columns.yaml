@@ -76,6 +76,8 @@ global_list:
 - insuranceagreement_typename::VARCHAR as insuranceagreement_typename
 - insuranceagreement_version::VARCHAR as insuranceagreement_version
 - insuranceagreement_txmetasourceeventtime::VARCHAR as insuranceagreement_txmetasourceeventtime
+- insuranceagreement_paymenttype::VARCHAR as insuranceagreement_paymenttype
+- insuranceagreement_salesdate::TIMESTAMP(6) as insuranceagreement_salesdate
 - insuranceagreementstatus_code::VARCHAR as insuranceagreementstatus_code
 - insuranceagreementstatus_creationdatetime::VARCHAR as insuranceagreementstatus_creationdatetime
 - insuranceagreementstatus_effectivedatetime::VARCHAR as insuranceagreementstatus_effectivedatetime
@@ -156,6 +158,7 @@ global_list:
 - policyperiod_insuranceagreement_insuranceagreement_includingagreementid::VARCHAR
   as policyperiod_insuranceagreement_insuranceagreement_includingagreementid
 - policyperiod_insuranceagreement_renewalindicator::BOOLEAN as policyperiod_insuranceagreement_renewalindicator
+- policyperiod_insuranceagreement_paymenttype::VARCHAR as policyperiod_insuranceagreement_paymenttype
 - policyperiod_insuranceagreement_salesdate::TIMESTAMP(6) as policyperiod_insuranceagreement_salesdate
 - policyperiod_insuranceagreement_txmetachange::VARCHAR as policyperiod_insuranceagreement_txmetachange
 - policyperiod_insuranceagreement_typename::VARCHAR as policyperiod_insuranceagreement_typename

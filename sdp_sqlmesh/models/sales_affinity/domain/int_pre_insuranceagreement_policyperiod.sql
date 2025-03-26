@@ -6,9 +6,12 @@ MODEL (
 
 WITH sales_date AS (
   SELECT
-    CONCAT('GWAFF.id:', id::VARCHAR) AS id,
-    FROM_UNIXTIME(writtendate / 1000000)::TIMESTAMP(6) AS writtendate
+    CONCAT('GWAFF.id:', ehs_gwaff_pc_policyperiod1.id::VARCHAR) AS id,
+    FROM_UNIXTIME(ehs_gwaff_pc_policyperiod1.writtendate / 1000000)::TIMESTAMP(6) AS writtendate,
+    ehs_gwaff_pc_paymentplansummary1.name
   FROM sdp.agreement.ehs_gwaff_pc_policyperiod1
+  LEFT JOIN sdp.agreement.ehs_gwaff_pc_paymentplansummary1
+    ON ehs_gwaff_pc_policyperiod1.id = ehs_gwaff_pc_paymentplansummary1.policyperiod
   WHERE
     status = 10
 ), joined_period AS (
@@ -33,6 +36,7 @@ WITH sales_date AS (
     int_insuranceagreement.insuranceagreement_description,
     int_insuranceagreement.insuranceagreement_durationunitcode,
     int_insuranceagreement.insuranceagreement_durationvalue,
+    sales_date.name AS insuranceagreement_paymenttype,
     sales_date.writtendate AS insuranceagreement_salesdate,
     int_insuranceagreement.insuranceagreement_effectiveperiodend,
     int_insuranceagreement.insuranceagreement_effectiveperiodendlocal,
