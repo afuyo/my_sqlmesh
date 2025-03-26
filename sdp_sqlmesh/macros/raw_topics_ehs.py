@@ -30,6 +30,34 @@ def rename_complex_types(evaluator, column_name, kafka_topic) -> str:
     return get_complex_type_column_statements(raw_columns_with_types, str(kafka_topic))
 
 
+@macro()
+def gen_surrogate_key(evaluator, column_list: list):
+    """
+    Generates a SQL snippet that computes a hash64 by concatenating the given columns.
+
+    The generated SQL will be of the form:
+    from_big_endian_64(xxhash64(cast(CONCAT_WS('||',col1,col2,...,colN)as VARBINARY)))
+
+    Args:
+        column_list: A list of column names to be included in the surrogate key.
+
+    Example:
+    - gen_surrogate_key(['col1', 'col2', 'col3'])
+    - In a SQLMesh model : select @gen_surrogate_key([polvarident,t1_1]) as surrogate_key
+
+
+
+    Returns:
+        A SQL string.
+    """
+    flattened_columns = []
+    for column in column_list:
+        flattened_columns.append(str(column))
+
+    columns_expr = ",".join(flattened_columns)
+    return f"from_big_endian_64(xxhash64(cast(CONCAT_WS('||',{columns_expr})as VARBINARY)))"
+
+
 def get_simple_type_column_statements(columns_dict, kafka_topic):
     # Extract the single key-value pair from the dictionary
 

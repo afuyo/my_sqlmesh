@@ -126,7 +126,17 @@ WITH productagreement_activity /* AND productagreement_activity.insuranceagreeme
   FROM activity_feature_json
 )
 SELECT
-  *
+  activity_id,
+  ts2 AS ts, /* ts, */
+  meta_load_dts,
+  product,
+  activity,
+  anonymous_product_id,
+  link,
+  revenue_impact,
+  activity_occurrence,
+  activity_repeated_at,
+  feature_json
 FROM final
 WHERE
   meta_load_dts BETWEEN @start_dt AND @end_dt
