@@ -32,7 +32,7 @@ WITH base AS (
     uska,
     vaid,
     DATE_PARSE(t1_1, '%Y%m%d%H%i%s%f') AS meta_source_dts,
-    MURMUR3(CONCAT_WS('||', aktivitettype, fors, vaid)::VARBINARY)::UUID AS id
+    @gen_surrogate_key(ARRAY[aktivitetnr, t1_1]) AS id
   FROM agreement.ehs_tosca_sagstyrakt
   WHERE
     1 = 1
@@ -42,17 +42,20 @@ WITH base AS (
   FROM base AS dedup_sub
   WHERE
     1 = 1
-    AND /* and dedup_sub.meta_source_dts BETWEEN @start_dt AND @end_dt */ kafka_offset = (
+    AND kafka_offset = (
       SELECT
         MAX(kafka_offset)
       FROM agreement.ehs_tosca_sagstyrakt AS dedup_at
       WHERE
         1 = 1
-        AND /* and date_parse(dedup_at.t1_1, '%Y%m%d%H%i%s%f') BETWEEN @start_dt AND @end_dt */ MURMUR3(CONCAT_WS('||', dedup_at.aktivitettype, dedup_at.fors, dedup_at.vaid)::VARBINARY)::UUID = dedup_sub.id::UUID
+        AND dedup_at.aktivitetnr = dedup_sub.aktivitetnr
+        AND dedup_at.t1_1 = dedup_sub.t1_1
     )
 ), final AS (
   SELECT
-    *
+    *,
+    @generate_invocation_id(agreement.ehs_tosca_sagstyrakt) AS invocation_id,
+    @generate_invocation_ts()::TIMESTAMP(6) AS invocation_ts
   FROM dedup
 )
 SELECT

@@ -31,7 +31,9 @@ WITH productagreement_activity /* AND productagreement_activity.insuranceagreeme
     meta_load_dts
   FROM sales_dk.int_productagreement_obt AS productagreement_activity
   WHERE
-    1 = 1 AND insuranceagreement_txtypecode = 'NYTG'
+    1 = 1
+    AND insuranceagreement_txtypecode = 'NYTG'
+    AND productagreement_activity.insuranceagreement_typename IN ('POLICY', 'POLICY_H')
 ), premium_type AS (
   SELECT
     productagreement_activity.insuranceagreement_id,
@@ -123,9 +125,21 @@ WITH productagreement_activity /* AND productagreement_activity.insuranceagreeme
     LEAD(ts) OVER (PARTITION BY product ORDER BY ts) AS activity_repeated_at,
     feature_json
   FROM activity_feature_json
+  WHERE
+    1 = 1 AND ts2 IS NULL
 )
 SELECT
-  *
+  activity_id,
+  ts,
+  meta_load_dts, /* ts2 as ts, */
+  product,
+  activity,
+  anonymous_product_id,
+  link,
+  revenue_impact,
+  activity_occurrence,
+  activity_repeated_at,
+  feature_json
 FROM final
 WHERE
   meta_load_dts BETWEEN @start_dt AND @end_dt
