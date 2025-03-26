@@ -7,15 +7,12 @@ from metadatautils.modelmetadata2 import (
 )
 
 select_sales_activity_stream = get_select_columns(
-    "int_productagreement_migrated_stream", "sales_affinity"
+    "int_productagreement_newsales_stream", "sales_affinity"
 )
 
 
 @model(name="sales_affinity.int_sales_activity", is_sql=True, kind="VIEW")
 def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
-    select_migrated_stream = exp.select(*select_sales_activity_stream).from_(
-        "sales_affinity.int_productagreement_migrated_stream"
-    )
     select_newsales_stream = exp.select(*select_sales_activity_stream).from_(
         "sales_affinity.int_productagreement_newsales_stream"
     )
@@ -34,7 +31,6 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
 
     ##Create a union all statement
     union_all_statement = exp.union(
-        select_migrated_stream,
         select_newsales_stream,
         select_inforce_stream,
         select_policychange_stream,

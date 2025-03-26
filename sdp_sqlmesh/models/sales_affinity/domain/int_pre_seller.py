@@ -17,9 +17,11 @@ select_columns_enr_partyroleinagreement = get_select_columns(
 select_columns_enr_partyroleinagreement_no_dts = get_select_column_no_dts(
     "enr_partyroleinagreement", "sales_affinity", reduced=True
 )
-select_columns_int_pre_party = get_select_columns("int_pre_party", "sales_affinity")
+select_columns_int_pre_party = get_select_columns(
+    "int_pre_party", "sales_affinity", reduced=True
+)
 select_columns_int_pre_party_no_dts = get_select_column_no_dts(
-    "int_pre_party", "sales_affinity"
+    "int_pre_party", "sales_affinity", reduced=True
 )
 select_columns_enr_contactmethod = get_select_columns(
     "enr_contactmethod", "sales_affinity", reduced=True
