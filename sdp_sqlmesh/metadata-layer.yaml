@@ -664,6 +664,7 @@
     policyterm_premiumprovisionspecification_txmetachange: VARCHAR
     policyperiod_insuranceagreement_id: VARCHAR
     policyperiod_insuranceagreement_creationdatetime: VARCHAR
+    policyperiod_insuranceagreement_paymenttype: VARCHAR
     policyperiod_insuranceagreement_salesdate: TIMESTAMP(6)
     policyperiod_insuranceagreement_effectiveperiodend: VARCHAR
     policyperiod_insuranceagreement_effectiveperiodstart: VARCHAR
@@ -803,92 +804,15 @@
     partyroleinagreement_insuranceagreement_includingagreementbaseid: VARCHAR
     partyroleinagreement_party_playingpartyid: VARCHAR
     party_id: VARCHAR
-    party_basicdatacompletecode: VARCHAR
-    party_creationdatetime: VARCHAR
-    party_creationdatetimelocal: TIMESTAMP(6)
-    party_informationmodelobjectkind: VARCHAR
-    party_partykey: VARCHAR
     party_partykind: VARCHAR
-    party_txaccess: VARCHAR
-    party_txglobaltypename: VARCHAR
-    party_txmetaaccessfilter: VARCHAR
-    party_txmetacapturetime: VARCHAR
-    party_txmetacapturetimelocal: TIMESTAMP(6)
     party_txmetachange: VARCHAR
-    party_txmetacorrection: VARCHAR
-    party_txmetaloadtime: TIMESTAMP(6)
     party_txmetasource: VARCHAR
-    party_txmetasourceeventtime: VARCHAR
-    party_txmetasourceeventtimelocal: TIMESTAMP(6)
-    party_txmetasourcekey: VARCHAR
-    party_txmetastarteventtime: VARCHAR
-    party_txmetastarteventtimelocal: TIMESTAMP(6)
-    party_txprimarykey: VARCHAR
-    party_txtypecode: VARCHAR
-    party_typename: VARCHAR
-    party_assignedidentifier_identifyingassignedidentifierid: VARCHAR
-    party_generalaccount_ownedaccountid: VARCHAR
-    party_generalaccount_subjectaccountid: VARCHAR
-    party_riskexposure_identifyingriskexposureid: VARCHAR
-    party_txcustomeridentifier_referencedassignedidentifierid: VARCHAR
-    party_txemployeeidentifier_referencedassignedidentifierid: VARCHAR
-    party_txorganizationidentifier_identifyingassignedidentifierid: VARCHAR
     party_txorganizationidentifier_referencedassignedidentifierid: VARCHAR
-    party_txraw_referencingcommunicationcontentid: VARCHAR
-    party_txsocialsecuritynumber_referencedassignedidentifierid: VARCHAR
-    party_txstakeholderidentifier_identifyingassignedidentifierid: VARCHAR
-    party_txstakeholderidentifier_referencedassignedidentifierid: VARCHAR
-    party_txusernameidentifier_referencedassignedidentifierid: VARCHAR
-    party_invocation_id: VARCHAR
-    party_invocation_ts: TIMESTAMP(6)
     partyname_id: VARCHAR
-    partyname_basicdatacompletecode: VARCHAR
-    partyname_creationdatetime: VARCHAR
-    partyname_creationdatetimelocal: TIMESTAMP(6)
-    partyname_defaultindicator: BOOLEAN
-    partyname_description: VARCHAR
-    partyname_effectiveperiodend: VARCHAR
-    partyname_effectiveperiodendlocal: TIMESTAMP(6)
-    partyname_effectiveperiodstart: VARCHAR
-    partyname_effectiveperiodstartlocal: TIMESTAMP(6)
     partyname_fullname: VARCHAR
-    partyname_givenname: VARCHAR
-    partyname_informationmodelobjectkind: VARCHAR
-    partyname_middlename: VARCHAR
-    partyname_partynamekey: VARCHAR
-    partyname_partynamekind: VARCHAR
-    partyname_prefixtitlecode: VARCHAR
-    partyname_suffix: VARCHAR
-    partyname_surname: VARCHAR
-    partyname_txaccess: VARCHAR
-    partyname_txglobaltypename: VARCHAR
-    partyname_txmetaaccessfilter: VARCHAR
-    partyname_txmetacapturetime: VARCHAR
-    partyname_txmetacapturetimelocal: TIMESTAMP(6)
     partyname_txmetachange: VARCHAR
-    partyname_txmetacorrection: VARCHAR
-    partyname_txmetaloadtime: TIMESTAMP(6)
     partyname_txmetasource: VARCHAR
-    partyname_txmetasourceeventtime: VARCHAR
-    partyname_txmetasourceeventtimelocal: TIMESTAMP(6)
-    partyname_txmetasourcekey: VARCHAR
-    partyname_txmetastarteventtime: VARCHAR
-    partyname_txmetastarteventtimelocal: TIMESTAMP(6)
-    partyname_txprimarykey: VARCHAR
-    partyname_txtypecode: VARCHAR
-    partyname_typename: VARCHAR
-    partyname_usagecode: VARCHAR
-    partyname_company_ownerid: VARCHAR
-    partyname_financialtransactioncard_identifyingfinancialtransactioncaid: VARCHAR
-    partyname_governmentbody_ownerid: VARCHAR
-    partyname_group_ownerid: VARCHAR
-    partyname_organizationunit_ownerid: VARCHAR
-    partyname_organization_ownerid: VARCHAR
     partyname_party_ownerid: VARCHAR
-    partyname_person_ownerid: VARCHAR
-    partyname_virtualparty_ownerid: VARCHAR
-    partyname_invocation_id: VARCHAR
-    partyname_invocation_ts: TIMESTAMP(6)
     contactmethod_txmetachange: VARCHAR
     contactmethod_party_preferringpartyid: VARCHAR
     contactmethod_postaladdress_deliveryaddressid: VARCHAR
@@ -1577,92 +1501,15 @@
     seller_partyroleinagreement_insuranceagreement_includingagreementbaseid: VARCHAR
     seller_partyroleinagreement_party_playingpartyid: VARCHAR
     seller_party_id: VARCHAR
-    seller_party_basicdatacompletecode: VARCHAR
-    seller_party_creationdatetime: VARCHAR
-    seller_party_creationdatetimelocal: TIMESTAMP(6)
-    seller_party_informationmodelobjectkind: VARCHAR
-    seller_party_partykey: VARCHAR
     seller_party_partykind: VARCHAR
-    seller_party_txaccess: VARCHAR
-    seller_party_txglobaltypename: VARCHAR
-    seller_party_txmetaaccessfilter: VARCHAR
-    seller_party_txmetacapturetime: VARCHAR
-    seller_party_txmetacapturetimelocal: TIMESTAMP(6)
     seller_party_txmetachange: VARCHAR
-    seller_party_txmetacorrection: VARCHAR
-    seller_party_txmetaloadtime: TIMESTAMP(6)
     seller_party_txmetasource: VARCHAR
-    seller_party_txmetasourceeventtime: VARCHAR
-    seller_party_txmetasourceeventtimelocal: TIMESTAMP(6)
-    seller_party_txmetasourcekey: VARCHAR
-    seller_party_txmetastarteventtime: VARCHAR
-    seller_party_txmetastarteventtimelocal: TIMESTAMP(6)
-    seller_party_txprimarykey: VARCHAR
-    seller_party_txtypecode: VARCHAR
-    seller_party_typename: VARCHAR
-    seller_party_assignedidentifier_identifyingassignedidentifierid: VARCHAR
-    seller_party_generalaccount_ownedaccountid: VARCHAR
-    seller_party_generalaccount_subjectaccountid: VARCHAR
-    seller_party_riskexposure_identifyingriskexposureid: VARCHAR
-    seller_party_txcustomeridentifier_referencedassignedidentifierid: VARCHAR
-    seller_party_txemployeeidentifier_referencedassignedidentifierid: VARCHAR
-    seller_party_txorganizationidentifier_identifyingassignedidentifierid: VARCHAR
     seller_party_txorganizationidentifier_referencedassignedidentifierid: VARCHAR
-    seller_party_txraw_referencingcommunicationcontentid: VARCHAR
-    seller_party_txsocialsecuritynumber_referencedassignedidentifierid: VARCHAR
-    seller_party_txstakeholderidentifier_identifyingassignedidentifierid: VARCHAR
-    seller_party_txstakeholderidentifier_referencedassignedidentifierid: VARCHAR
-    seller_party_txusernameidentifier_referencedassignedidentifierid: VARCHAR
-    seller_party_invocation_id: VARCHAR
-    seller_party_invocation_ts: TIMESTAMP(6)
     seller_partyname_id: VARCHAR
-    seller_partyname_basicdatacompletecode: VARCHAR
-    seller_partyname_creationdatetime: VARCHAR
-    seller_partyname_creationdatetimelocal: TIMESTAMP(6)
-    seller_partyname_defaultindicator: BOOLEAN
-    seller_partyname_description: VARCHAR
-    seller_partyname_effectiveperiodend: VARCHAR
-    seller_partyname_effectiveperiodendlocal: TIMESTAMP(6)
-    seller_partyname_effectiveperiodstart: VARCHAR
-    seller_partyname_effectiveperiodstartlocal: TIMESTAMP(6)
     seller_partyname_fullname: VARCHAR
-    seller_partyname_givenname: VARCHAR
-    seller_partyname_informationmodelobjectkind: VARCHAR
-    seller_partyname_middlename: VARCHAR
-    seller_partyname_partynamekey: VARCHAR
-    seller_partyname_partynamekind: VARCHAR
-    seller_partyname_prefixtitlecode: VARCHAR
-    seller_partyname_suffix: VARCHAR
-    seller_partyname_surname: VARCHAR
-    seller_partyname_txaccess: VARCHAR
-    seller_partyname_txglobaltypename: VARCHAR
-    seller_partyname_txmetaaccessfilter: VARCHAR
-    seller_partyname_txmetacapturetime: VARCHAR
-    seller_partyname_txmetacapturetimelocal: TIMESTAMP(6)
     seller_partyname_txmetachange: VARCHAR
-    seller_partyname_txmetacorrection: VARCHAR
-    seller_partyname_txmetaloadtime: TIMESTAMP(6)
     seller_partyname_txmetasource: VARCHAR
-    seller_partyname_txmetasourceeventtime: VARCHAR
-    seller_partyname_txmetasourceeventtimelocal: TIMESTAMP(6)
-    seller_partyname_txmetasourcekey: VARCHAR
-    seller_partyname_txmetastarteventtime: VARCHAR
-    seller_partyname_txmetastarteventtimelocal: TIMESTAMP(6)
-    seller_partyname_txprimarykey: VARCHAR
-    seller_partyname_txtypecode: VARCHAR
-    seller_partyname_typename: VARCHAR
-    seller_partyname_usagecode: VARCHAR
-    seller_partyname_company_ownerid: VARCHAR
-    seller_partyname_financialtransactioncard_identifyingfinancialtransactioncaid: VARCHAR
-    seller_partyname_governmentbody_ownerid: VARCHAR
-    seller_partyname_group_ownerid: VARCHAR
-    seller_partyname_organizationunit_ownerid: VARCHAR
-    seller_partyname_organization_ownerid: VARCHAR
     seller_partyname_party_ownerid: VARCHAR
-    seller_partyname_person_ownerid: VARCHAR
-    seller_partyname_virtualparty_ownerid: VARCHAR
-    seller_partyname_invocation_id: VARCHAR
-    seller_partyname_invocation_ts: TIMESTAMP(6)
     seller_contactmethod_txmetachange: VARCHAR
     seller_contactmethod_party_preferringpartyid: VARCHAR
     seller_contactmethod_postaladdress_deliveryaddressid: VARCHAR

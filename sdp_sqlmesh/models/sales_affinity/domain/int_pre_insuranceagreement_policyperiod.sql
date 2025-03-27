@@ -13,7 +13,9 @@ WITH sales_date AS (
   LEFT JOIN sdp.agreement.ehs_gwaff_pc_paymentplansummary1
     ON ehs_gwaff_pc_policyperiod1.id = ehs_gwaff_pc_paymentplansummary1.policyperiod
   WHERE
-    status = 10
+    ehs_gwaff_pc_policyperiod1.status = 10
+    AND ehs_gwaff_pc_paymentplansummary1.retired = 0
+    AND ehs_gwaff_pc_policyperiod1.retired = 0
 ), joined_period AS (
   SELECT
     int_insuranceagreement.insuranceagreement_id,
