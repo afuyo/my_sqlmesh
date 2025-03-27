@@ -10,6 +10,8 @@ WITH tierandparentorg AS (
     tier,
     parentorganization_ext
   FROM sdp.party.ehs_gwaff_pc_organization1
+  WHERE
+    retired = 0
 ), joined_organization AS (
   SELECT
     int_pre_party.party_id,
