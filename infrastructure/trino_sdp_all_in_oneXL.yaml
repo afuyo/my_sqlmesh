@@ -1,0 +1,44 @@
+apiVersion: bi-factory.tryg.com/v2
+kind: Trino
+metadata:
+  name: sdpxl
+  namespace: ws-sdp-nordic-group
+spec:
+  authentication: # credentials for logging in to trino
+    credentials:
+      name: bf-database.sdp
+  catalogs:
+  - fromConfig:
+      name: trino-catalog-sdp-mal-raw
+      key: iceberg.properties
+    name: raw
+  - fromConfig:
+      name: trino-catalog-sdp-mal
+      key: iceberg.properties
+    name: sdp
+  - fromConfig:
+      name: trino-catalog-sdp-mal-w41
+      key: iceberg.properties
+    name: w41
+  - fromS3:
+      credentials:
+        name: bf-database.sdp
+      s3URL: http://bc-minio-sdp-mal-green:9000
+      metaStoreURL: thrift://bc-hive-meta-sdp-mal-green:9083
+    name: green
+  - fromS3:
+      credentials:
+        name: bf-database.sdp
+      s3URL: http://bc-minio-sdp-mal-blue:9000
+      metaStoreURL: thrift://bc-hive-meta-sdp-mal-blue:9083
+    name: blue
+  - fromConfig:
+      name: oracle-cm
+      key: oracle.properties
+    name: oracle
+  config:
+    minMemory: 3999Gi
+    nodePool: trino_auto
+  scaleDown:
+    afterInactivitySeconds: 3600
+    enabled: true
