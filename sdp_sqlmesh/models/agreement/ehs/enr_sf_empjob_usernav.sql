@@ -1,0 +1,75 @@
+MODEL (
+  name agreement.enr_sf_empjob_usernav,
+  kind VIEW
+);
+
+WITH base AS (
+  SELECT
+    businessunit,
+    company,
+    contracttype,
+    costcenter,
+    countryofcompany,
+    createddatetime,
+    createdon,
+    customstring25 AS tegningsagentur,
+    department,
+    division,
+    lastmodifieddatetime,
+    lastmodifiedby,
+    managerid,
+    timezone,
+    JSON_EXTRACT_SCALAR(usernav, '$.department') AS usernav_department,
+    JSON_EXTRACT_SCALAR(usernav, '$.username') AS usernav_username,
+    JSON_EXTRACT_SCALAR(usernav, '$.addressLine1') AS usernav_addressLine1,
+    JSON_EXTRACT_SCALAR(usernav, '$.assignmentUUID') AS usernav_assignmentUUID,
+    JSON_EXTRACT_SCALAR(usernav, '$.city') AS usernav_city,
+    JSON_EXTRACT_SCALAR(usernav, '$.country') AS usernav_country,
+    JSON_EXTRACT_SCALAR(usernav, '$.custom02') AS usernav_custom02,
+    JSON_EXTRACT_SCALAR(usernav, '$.custom03') AS usernav_custom03,
+    JSON_EXTRACT_SCALAR(usernav, '$.custom05') AS usernav_custom05,
+    JSON_EXTRACT_SCALAR(usernav, '$.custom06') AS usernav_custom06,
+    JSON_EXTRACT_SCALAR(usernav, '$.custom07') AS usernav_custom07,
+    JSON_EXTRACT_SCALAR(usernav, '$.custom08') AS usernav_custom08,
+    JSON_EXTRACT_SCALAR(usernav, '$.custom09') AS usernav_custom09,
+    JSON_EXTRACT_SCALAR(usernav, '$.custom11') AS usernav_custom11,
+    JSON_EXTRACT_SCALAR(usernav, '$.custom12') AS usernav_custom12,
+    JSON_EXTRACT_SCALAR(usernav, '$.custom14') AS usernav_custom14,
+    JSON_EXTRACT_SCALAR(usernav, '$.dateOfBirth') AS usernav_dateOfBirth,
+    JSON_EXTRACT_SCALAR(usernav, '$.defaultFullName') AS usernav_defaultFullName,
+    JSON_EXTRACT_SCALAR(usernav, '$.defaultLocale') AS usernav_defaultLocale,
+    JSON_EXTRACT_SCALAR(usernav, '$.displayName') AS usernav_displayName,
+    JSON_EXTRACT_SCALAR(usernav, '$.division') AS usernav_division,
+    JSON_EXTRACT_SCALAR(usernav, '$.email') AS usernav_email,
+    JSON_EXTRACT_SCALAR(usernav, '$.empId') AS usernav_empId,
+    JSON_EXTRACT_SCALAR(usernav, '$.firstName') AS usernav_firstName,
+    JSON_EXTRACT_SCALAR(usernav, '$.futureLeader') AS usernav_futureLeader,
+    JSON_EXTRACT_SCALAR(usernav, '$.gender') AS usernav_gender,
+    JSON_EXTRACT_SCALAR(usernav, '$.hireDate') AS usernav_hireDate,
+    JSON_EXTRACT_SCALAR(usernav, '$.isPrimaryAssignment') AS usernav_isPrimaryAssignment,
+    JSON_EXTRACT_SCALAR(usernav, '$.jobCode') AS usernav_jobCode,
+    JSON_EXTRACT_SCALAR(usernav, '$.keyPosition') AS usernav_keyPosition,
+    JSON_EXTRACT_SCALAR(usernav, '$.lastModified') AS usernav_lastModified,
+    JSON_EXTRACT_SCALAR(usernav, '$.lastModifiedDateTime') AS usernav_lastModifiedDateTime,
+    JSON_EXTRACT_SCALAR(usernav, '$.lastModifiedWithTZ') AS usernav_lastModifiedWithTZ,
+    JSON_EXTRACT_SCALAR(usernav, '$.lastName') AS usernav_lastName,
+    JSON_EXTRACT_SCALAR(usernav, '$.location') AS usernav_location,
+    JSON_EXTRACT_SCALAR(usernav, '$.loginMethod') AS usernav_loginMethod,
+    JSON_EXTRACT_SCALAR(usernav, '$.matrixManaged') AS usernav_matrixManaged,
+    JSON_EXTRACT_SCALAR(usernav, '$.newToPosition') AS usernav_newToPosition,
+    JSON_EXTRACT_SCALAR(usernav, '$.potential') AS usernav_potential,
+    JSON_EXTRACT_SCALAR(usernav, '$.sciLastModified') AS usernav_sciLastModified,
+    JSON_EXTRACT_SCALAR(usernav, '$.status') AS usernav_status,
+    JSON_EXTRACT_SCALAR(usernav, '$.teamMembersSize') AS usernav_teamMembersSize,
+    JSON_EXTRACT_SCALAR(usernav, '$.timeZone') AS usernav_timeZone,
+    JSON_EXTRACT_SCALAR(usernav, '$.title') AS usernav_title,
+    JSON_EXTRACT_SCALAR(usernav, '$.totalTeamSize') AS usernav_totalTeamSize,
+    JSON_EXTRACT_SCALAR(usernav, '$.userId') AS usernav_userId,
+    JSON_EXTRACT_SCALAR(usernav, '$.zipCode') AS usernav_zipCode
+  FROM sdp.agreement.rhs_successfactors_deduplicated_empjob
+  WHERE
+    NOT usernav IS NULL
+)
+SELECT
+  *
+FROM base

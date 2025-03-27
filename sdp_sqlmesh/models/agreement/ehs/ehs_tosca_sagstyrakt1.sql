@@ -47,9 +47,7 @@ WITH base AS (
         MAX(kafka_offset)
       FROM agreement.ehs_tosca_sagstyrakt AS dedup_at
       WHERE
-        1 = 1
-        AND dedup_at.aktivitetnr = dedup_sub.aktivitetnr
-        AND dedup_at.t1_1 = dedup_sub.t1_1
+        1 = 1 AND dedup_at.aktivitetnr = dedup_sub.aktivitetnr
     )
 ), final AS (
   SELECT
