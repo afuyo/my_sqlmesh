@@ -2,7 +2,8 @@
 MODEL (
   name agreement.ehs_PMS_SF_TS_PIF_43RX_PRODUKT_type1,
   kind INCREMENTAL_BY_UNIQUE_KEY (
-    unique_key ARRAY[avtalenr, modulnr, stednr, produktnr, produktsekvens]
+    unique_key ARRAY[avtalenr, modulnr, stednr, produktnr, produktsekvens],
+    batch_size 10
   ),
   start '2024-03-01',
   cron '@daily',
@@ -12,41 +13,29 @@ MODEL (
 
 @DEF(column_, ARRAY[avtalenr, modulnr, stednr, produktnr, produktsekvens]);
 
+WITH CTE AS (
+  SELECT
+    *,
+    CONCAT(
+      'PMS.AVTALENR|MODULNR|STEDNR|PRODUKTNR|PRODUKTSEKVENS:',
+      AVTALENR,
+      '|',
+      MODULNR,
+      '|',
+      STEDNR,
+      '|',
+      PRODUKTNR,
+      '|',
+      PRODUKTSEKVENS
+    ) AS id,
+    FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) AS meta_load_dts,
+    ROW_NUMBER() OVER (PARTITION BY @EACH(@column_, x -> x) ORDER BY dwh_fra DESC) AS rn
+  FROM agreement.rhs_PMS_SF_TS_PIF_43RX_PRODUKT
+  WHERE
+    FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
+)
 SELECT
-  *,
-  CONCAT(
-    'PMS.AVTALENR|MODULNR|STEDNR|PRODUKTNR|PRODUKTSEKVENS:',
-    AVTALENR,
-    '|',
-    MODULNR,
-    '|',
-    STEDNR,
-    '|',
-    PRODUKTNR,
-    '|',
-    PRODUKTSEKVENS
-  ) AS id,
-  FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) AS meta_load_dts
-FROM agreement.rhs_PMS_SF_TS_PIF_43RX_PRODUKT AS dedup_sub
+  *
+FROM CTE
 WHERE
-  FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
-  AND dedup_sub.dwh_fra = (
-    SELECT
-      MAX(dwh_fra) AS dwh_fra
-    FROM agreement.rhs_PMS_SF_TS_PIF_43RX_PRODUKT AS dedup_at
-    WHERE
-      FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
-      AND @generate_dedup_where_clause(@column_)
-    GROUP BY
-      @EACH(@column_, x -> x)
-  )
-  AND dedup_sub.kafka_offset = (
-    SELECT
-      MAX(kafka_offset) AS kafka_offset
-    FROM agreement.rhs_PMS_SF_TS_PIF_43RX_PRODUKT AS dedup_at
-    WHERE
-      FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
-      AND @generate_dedup_where_clause(@column_)
-    GROUP BY
-      @EACH(@column_, x -> x)
-  )
+  rn = 1

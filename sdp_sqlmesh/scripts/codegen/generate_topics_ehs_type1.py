@@ -52,33 +52,17 @@ def main():
         enriched_model_code = f"""
             {incremental_model_decorator}
             {macro_variables}
+            WITH CTE AS (
             SELECT
             *,
-            concat('{prefix}',{values}) as id,
-            FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) AS meta_load_dts
-            FROM {args.domain}.{rhsModel} AS dedup_sub
-            WHERE
-            FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
-            AND dedup_sub.dwh_fra = (
-                SELECT
-                MAX(dwh_fra) AS dwh_fra
-                FROM {args.domain}.{rhsModel} AS dedup_at
-                WHERE
-                FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
-                AND @generate_dedup_where_clause(@column_)
-                GROUP BY
-                @EACH(@column_, x -> x)
+            CONCAT('{prefix}',{values}) AS id,
+            FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) AS meta_load_dts,
+            ROW_NUMBER() OVER (PARTITION BY @EACH(@column_, x -> x) ORDER BY dwh_fra DESC) AS rn
+            FROM {args.domain}.{rhsModel}
+            WHERE FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
             )
-            AND dedup_sub.kafka_offset = (
-                SELECT
-                MAX(kafka_offset) AS kafka_offset
-                FROM {args.domain}.{rhsModel} AS dedup_at
-                WHERE
-                FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
-                AND @generate_dedup_where_clause(@column_)
-                GROUP BY
-                @EACH(@column_, x -> x)
-            )
+            SELECT * FROM CTE
+            WHERE rn=1
         """
 
         with enriched_model_file.open("w") as f:
