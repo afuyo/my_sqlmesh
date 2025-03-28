@@ -1,0 +1,67 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: finance
+  name: financialprovision
+spec:
+  gql: ' { FinancialProvision {
+    id
+    InsuranceAgreement_ProvidingAgreementBaseId
+    FinancialProvisionSpecification_IsBasedOnSpecificationId
+    txIdentifier
+    amount
+    txMetaSourceKey
+    amountCurrency
+    ClaimComponent_InvolvingClaimBaseId
+    ClaimCoverage_InvolvingClaimBaseId
+    ClaimOffer_InvolvingClaimBaseId
+    Claim_InvolvingClaimBaseId
+    Coverage_ProvidingAgreementBaseId
+    FinancialProvisionSummary_IncludingFinancialProvisionId
+    FinancialProvision_ComprisedFinancialProvisionId
+    FinancialProvision_IsBaseForId
+    FinancialProvision_IsBasedOnId
+    FinancialScheduler_SchedulingFinancialSchedulerId
+    FinancialTransaction_UtilizingFinancialTransactionId
+    PaidLoss_IsBasedOnId
+    PaymentDue_UtilizingFinancialTransactionId
+    Payment_UtilizingFinancialTransactionId
+    Reserve_IsBasedOnId
+    TxAgreementIdentifier_ReferencedAssignedIdentifierId
+    TxClaimProvisionTransaction_InvolvingClaimBaseId
+    basicDataCompleteCode
+    calculationBasisAmount
+    calculationBasisAmountCurrency
+    calculationMethodCode
+    creationDateTime
+    creationDateTimeLocal
+    description
+    effectivePeriodEnd
+    effectivePeriodEndLocal
+    effectivePeriodStart
+    effectivePeriodStartLocal
+    estimateIndicator
+    financialProvisionKey
+    financialProvisionKind
+    grandfatheredIndicator
+    informationModelObjectKind
+    rate
+    txAccess
+    txGlobalTypeName
+    txMetaAccessFilter
+    txMetaCaptureTime
+    txMetaCaptureTimeLocal
+    txMetaChange
+    txMetaCorrection
+    txMetaLoadTime
+    txMetaSource
+    txMetaSourceEventTime
+    txMetaSourceEventTimeLocal
+    txMetaStartEventTime
+    txMetaStartEventTimeLocal
+    txPrimaryKey
+    txTypeCode
+    typeName
+  } } '
+  mode: versioned

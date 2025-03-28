@@ -1,0 +1,24 @@
+apiVersion: bi-factory.tryg.com/v2
+kind: Flink
+metadata:
+  name: sdp-mal-blue-subs-misc
+  namespace: ws-sdp-nordic-group
+spec:
+  config:
+    jobMemory: 5Gi
+    maxReplicas: 5
+    minReplicas: 1
+    parallelism: 2
+    stateFolderPath: flink-subs-misc
+    taskMemory: 25Gi
+  fromS3:
+    credentials:
+      name: bf-database.sdp
+    metaStoreURL: thrift://bc-hive-meta-sdp-mal-blue:9083
+    s3URL: http://bc-minio-sdp-mal-blue:9000
+  kafkaCredentials:
+    name: subscription-strimzi
+  tablesNamedByTopics: false
+  topics:
+    avro:
+    - name: 
