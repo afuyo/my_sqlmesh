@@ -1,0 +1,175 @@
+MODEL (
+  name sales_se.int_productagreement_mineventtime_rp_stream,
+  kind FULL
+);
+
+WITH productagreement_activity AS (
+  SELECT
+    productagreement_activity.*,
+    CASE
+      WHEN LAG(productagreement_activity.insuranceagreement_id) OVER (
+        PARTITION BY productagreement_activity.insuranceagreement_identifier
+        ORDER BY productagreement_activity.insuranceagreement_version
+      ) IS NULL THEN 'New Policy'
+      ELSE 'Renewal'
+    END AS policy_type
+  FROM sales_se.int_productagreement_obt AS productagreement_activity
+  WHERE
+    productagreement_activity.premiumprovisionspecification_description = 'AP'
+    AND insuranceagreementstatus_code = 'In Force'
+),
+
+premium_type AS (
+  SELECT
+    productagreement_activity.*,
+    JSON_OBJECT(
+      'premium_id': productagreement_activity.premium_id,
+      'premium_type': productagreement_activity.premiumprovisionspecification_name,
+      'premium_amountcurrency': productagreement_activity.premium_amountcurrency,
+      'premiumprovisionspecification_description': productagreement_activity.premiumprovisionspecification_description,
+      'amount': productagreement_activity.premium_amount
+    ) AS premium_json
+  FROM productagreement_activity
+),
+
+calendar_months AS (
+  SELECT
+    date_trunc('month', dt) AS month
+  FROM UNNEST(
+    SEQUENCE(DATE '2020-01-01', DATE '2030-12-31', INTERVAL '1' MONTH)
+  ) AS t(dt)
+),
+
+spread_premiums AS (
+  SELECT
+    p.*,
+    m.month
+  FROM premium_type p
+  JOIN calendar_months m
+    ON m.month BETWEEN date_trunc('month', p.insuranceagreement_effectiveperiodstart)
+                  AND date_trunc('month', p.insuranceagreement_effectiveperiodend)
+),
+
+premium_with_duration AS (
+  SELECT
+    *,
+    MONTHS_BETWEEN(
+      date_trunc('month', insuranceagreement_effectiveperiodend),
+      date_trunc('month', insuranceagreement_effectiveperiodstart)
+    ) + 1 AS duration_months
+  FROM spread_premiums
+),
+
+allocated_premiums AS (
+  SELECT
+    insuranceagreement_id,
+    insuranceagreement_identifier,
+    month AS ts,
+    premium_amount / duration_months AS monthly_premium,
+    premiumprovisionspecification_name,
+    premiumprovisionspecification_id,
+    premiumprovisionspecification_description,
+    premium_amountcurrency,
+    insuranceagreementstatus_code,
+    policy_type,
+    productspecification_description,
+    premium_json,
+    JSON_OBJECT(
+      'coverage_id': coverage_id,
+      'coverage_name': coverage_name,
+      'coveragespecification_productcode': coveragespecification_productcode,
+      'coveragespecification_txtypecode': coveragespecification_txtypecode,
+      'coveragespecification_name': coveragespecification_name,
+      'coveragespecification_id': coveragespecification_id
+    ) AS coverage_json,
+    JSON_OBJECT(
+      'insuranceagreement_version': insuranceagreement_version,
+      'insuranceagreement_issuedatetime': insuranceagreement_issuedatetime,
+      'insuranceagreement_originalinceptiondatetime': insuranceagreement_originalinceptiondatetime,
+      'insuranceagreement_effectiveperiodstart': insuranceagreement_effectiveperiodstart,
+      'insuranceagreement_effectiveperiodend': insuranceagreement_effectiveperiodend,
+      'insuranceagreement_txtypecode': insuranceagreement_txtypecode,
+      'insuranceagreement_description': insuranceagreement_description,
+      'structuralcomponent_id': structuralcomponent_id,
+      'structuralcomponent_identifier': structuralcomponent_identifier,
+      'structuralcomponent_version': structuralcomponent_version,
+      'productassociation_id': productassociation_id,
+      'productspecification_id': productspecification_id,
+      'productspecification_name': productspecification_name,
+      'productspecification_productcode': productspecification_productcode
+    ) AS additional_details
+  FROM premium_with_duration
+),
+
+grouped_final_premiums AS (
+  SELECT
+    insuranceagreement_id,
+    insuranceagreement_identifier,
+    ts,
+    insuranceagreementstatus_code,
+    policy_type,
+    productspecification_description,
+    premiumprovisionspecification_name,
+    premiumprovisionspecification_id,
+    premiumprovisionspecification_description,
+    premium_amountcurrency,
+    SUM(monthly_premium) AS total_premium_amount,
+    '[' || LISTAGG(premium_json, ', ') || ']' AS premium_details,
+    '[' || LISTAGG(coverage_json, ', ') || ']' AS coverage_details,
+    ARBITRARY(additional_details) AS additional_details
+  FROM allocated_premiums
+  GROUP BY
+    insuranceagreement_id,
+    insuranceagreement_identifier,
+    ts,
+    insuranceagreementstatus_code,
+    policy_type,
+    productspecification_description,
+    premiumprovisionspecification_name,
+    premiumprovisionspecification_id,
+    premiumprovisionspecification_description,
+    premium_amountcurrency
+),
+
+activity_feature_json AS (
+  SELECT
+    insuranceagreement_id AS activity_id,
+    ts,
+    insuranceagreement_identifier AS product,
+    'in force' AS activity,
+    insuranceagreement_id AS anonymous_product_id,
+    'null' AS link,
+    0 AS activity_occurence,
+    CURRENT_TIMESTAMP AS activity_repeated_at,
+    JSON_OBJECT(
+      'insuranceagreement_id': insuranceagreement_id,
+      'insuranceagreement_identifier': insuranceagreement_identifier,
+      'policy_type': policy_type,
+      'insuranceagreementstatus_code': insuranceagreementstatus_code,
+      'premium_txmetasourceeventtime': ts,
+      'premiumprovisionspecification_id': premiumprovisionspecification_id,
+      'premiumprovisionspecification_description': premiumprovisionspecification_description,
+      'premiumprovisionspecification_name': premiumprovisionspecification_name,
+      'productspecification_description': productspecification_description,
+      'premium_details': premium_details,
+      'coverage_details': coverage_details,
+      'additional_details': additional_details,
+      'total_premium_amount': total_premium_amount
+    ) AS feature_json
+  FROM grouped_final_premiums
+),
+
+final AS (
+  SELECT
+    activity_id,
+    ts,
+    product,
+    activity,
+    anonymous_product_id,
+    feature_json,
+    CAST(JSON_EXTRACT(feature_json, '$.total_premium_amount') AS DECIMAL) AS revenue_impact,
+    link
+  FROM activity_feature_json
+)
+
+SELECT * FROM final;

@@ -74,4 +74,4 @@ SELECT
     '2200-01-01 00:00:00.000'
   ) AS groupmember_roleplayerperiodend,
   is_current
-FROM agent_final;
+FROM agent_final
