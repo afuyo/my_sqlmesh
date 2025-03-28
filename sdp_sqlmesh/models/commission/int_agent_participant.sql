@@ -1,0 +1,77 @@
+MODEL (
+  name commission.int_agentno_participant,
+  kind VIEW,
+  start '2021-01-01',
+  cron '@daily'
+);
+
+WITH base AS (
+  SELECT
+    party_identifier,
+    partyrolerelationshipstatus_reason,
+    party_fullname,
+    productgroup_lineofbusiness,
+    rolecategory_name,
+    groupmember_roleplayerperiodstart,
+    accessregistration_username,
+    MD5(
+      CONCAT(
+        COALESCE(party_identifier::VARCHAR, ''),
+        COALESCE(partyrolerelationshipstatus_reason::VARCHAR, ''),
+        COALESCE(party_fullname::VARCHAR, '')
+      )::VARBINARY
+    ) AS ID
+  FROM sdp.commission.int_agentno
+), updated_agents AS (
+  SELECT
+    party_identifier,
+    partyrolerelationshipstatus_reason,
+    party_fullname,
+    productgroup_lineofbusiness,
+    rolecategory_name,
+    groupmember_roleplayerperiodstart,
+    accessregistration_username,
+    id,
+    ROW_NUMBER() OVER (PARTITION BY id ORDER BY groupmember_roleplayerperiodstart ASC) AS rn
+  FROM base
+), updated_agents_shaped AS (
+  SELECT
+    *,
+    '700101' AS employmentrelationship_effectiveperiodstart, /* -dummy values 1970-01-01 hire date, 2050-01-01 termination date */
+    CASE WHEN partyrolerelationshipstatus_reason = '2' THEN '500101' ELSE NULL END AS employmentrelationship_effectiveperiodend,
+    ROW_NUMBER() OVER (PARTITION BY party_identifier ORDER BY groupmember_roleplayerperiodstart DESC) AS is_current_rn
+  FROM updated_agents
+  WHERE
+    rn = 1
+), agent_final AS (
+  SELECT
+    party_identifier,
+    partyrolerelationshipstatus_reason,
+    party_fullname,
+    productgroup_lineofbusiness,
+    rolecategory_name,
+    employmentrelationship_effectiveperiodstart,
+    employmentrelationship_effectiveperiodend,
+    accessregistration_username,
+    groupmember_roleplayerperiodstart,
+    LEAD(groupmember_roleplayerperiodstart) OVER (PARTITION BY party_identifier ORDER BY groupmember_roleplayerperiodstart) AS groupmember_roleplayerperiodend,
+    CASE WHEN is_current_rn = 1 THEN 1 ELSE 0 END AS is_current,
+    id
+  FROM updated_agents_shaped
+)
+SELECT
+  party_identifier,
+  partyrolerelationshipstatus_reason,
+  party_fullname,
+  productgroup_lineofbusiness,
+  rolecategory_name,
+  accessregistration_username,
+  DATE_PARSE(employmentrelationship_effectiveperiodstart, '%y%m%d')::VARCHAR AS employmentrelationship_effectiveperiodstart,
+  DATE_PARSE(employmentrelationship_effectiveperiodend, '%y%m%d')::VARCHAR AS employmentrelationship_effectiveperiodend,
+  DATE_PARSE(groupmember_roleplayerperiodstart, '%y%m%d')::VARCHAR AS groupmember_roleplayerperiodstart,
+  COALESCE(
+    DATE_PARSE(groupmember_roleplayerperiodend, '%y%m%d')::VARCHAR,
+    '2200-01-01 00:00:00.000'
+  ) AS groupmember_roleplayerperiodend,
+  is_current
+FROM agent_final;
