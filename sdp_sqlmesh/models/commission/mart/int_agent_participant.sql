@@ -37,8 +37,12 @@ WITH base AS (
 ), updated_agents_shaped AS (
   SELECT
     *,
-    '700101' AS employmentrelationship_effectiveperiodstart, /* -dummy values 1970-01-01 hire date, 2050-01-01 termination date */
-    CASE WHEN partyrolerelationshipstatus_reason = '2' THEN '500101' ELSE NULL END AS employmentrelationship_effectiveperiodend,
+    '1970-01-01 00:00:00.000' AS employmentrelationship_effectiveperiodstart, /* -dummy values 1970-01-01 hire date, 2050-01-01 termination date */
+    CASE
+      WHEN partyrolerelationshipstatus_reason = '2'
+      THEN '2050-01-01 00:00:00.000'
+      ELSE NULL
+    END AS employmentrelationship_effectiveperiodend,
     ROW_NUMBER() OVER (PARTITION BY party_identifier ORDER BY groupmember_roleplayerperiodstart DESC) AS is_current_rn
   FROM updated_agents
   WHERE
@@ -66,12 +70,24 @@ SELECT
   productgroup_lineofbusiness,
   rolecategory_name,
   accessregistration_username,
-  DATE_PARSE(employmentrelationship_effectiveperiodstart, '%y%m%d')::VARCHAR AS employmentrelationship_effectiveperiodstart,
-  DATE_PARSE(employmentrelationship_effectiveperiodend, '%y%m%d')::VARCHAR AS employmentrelationship_effectiveperiodend,
-  DATE_PARSE(groupmember_roleplayerperiodstart, '%y%m%d')::VARCHAR AS groupmember_roleplayerperiodstart,
+  FORMAT_DATETIME(
+    employmentrelationship_effectiveperiodstart::TIMESTAMP,
+    'yyyy-MM-dd''T''HH:mm:ss.SSS'
+  )::VARCHAR AS employmentrelationship_effectiveperiodstart,
+  FORMAT_DATETIME(
+    employmentrelationship_effectiveperiodend::TIMESTAMP,
+    'yyyy-MM-dd''T''HH:mm:ss.SSS'
+  )::VARCHAR AS employmentrelationship_effectiveperiodend,
+  FORMAT_DATETIME(
+    DATE_PARSE(groupmember_roleplayerperiodstart, '%y%m%d'),
+    'yyyy-MM-dd''T''HH:mm:ss.SSS'
+  )::VARCHAR AS groupmember_roleplayerperiodstart,
   COALESCE(
-    DATE_PARSE(groupmember_roleplayerperiodend, '%y%m%d')::VARCHAR,
-    '2200-01-01 00:00:00.000'
+    FORMAT_DATETIME(
+      DATE_PARSE(groupmember_roleplayerperiodend, '%y%m%d'),
+      'yyyy-MM-dd''T''HH:mm:ss.SSS'
+    )::VARCHAR,
+    '2200-01-01T00:00:00.000'
   ) AS groupmember_roleplayerperiodend,
   is_current
 FROM agent_final

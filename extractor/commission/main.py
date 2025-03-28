@@ -30,7 +30,9 @@ def prepare_transaction_query(cols):
   replace(substr(premium_txmetasourceeventtime, 1, 10), '-', '') AS SUBLINENUMBER,
   'SC-NO-001-001' AS EVENTTYPEID,
   """ + cols + """
-  FROM commission.int_sales_commission_obt
+  FROM commission.int_sales_commission_obt obt
+  JOIN (SELECT DISTINCT party_identifier FROM sdp.commission.int_agentno WHERE productgroup_lineofbusiness='18') agent
+  ON obt.product_agentnr1 = agent.party_identifier
   WHERE
   policy_startdate >= '2024-07-01'
   AND product_code <> '599'
@@ -38,7 +40,16 @@ def prepare_transaction_query(cols):
   AND product_tilgangskode IN ('2', '6')
   AND NOT (product_code='542' and coverage_nr='758501' and premium_amount IS NULL)
   AND NOT (product_code='300' and coverage_nr='518560' and premium_amount IS NULL)
-  AND (product_agentnr1 in (""" + caval.CAVAL_AGENTS + """))
+  """
+  return query
+
+
+def prepare_participant_query(cols):
+  query = """
+  SELECT
+  """ + cols + """
+  FROM commission.int_agentno_participant
+  WHERE productgroup_lineofbusiness = '18'
   """
   return query
 
@@ -138,7 +149,7 @@ def main():
   export_data_to_sftp(prepare_transaction_query, caval.TXSTA_COLS, conn, f"2058_TXSTA_TST_{timestamp}.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
   export_data_to_sftp(prepare_transaction_query, caval.TXTA_COLS, conn, f"2058_TXTA_TST_{timestamp}.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
   export_data_to_sftp(prepare_agent_query, caval.OGPO_COLS, conn, f"2058_OGPO_TST_{timestamp}.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
-  export_data_to_sftp(prepare_agent_query, caval.OGPT_COLS, conn, f"2058_OGPT_TST_{timestamp}.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
+  export_data_to_sftp(prepare_participant_query, caval.OGPT_COLS, conn, f"2058_OGPT_TST_{timestamp}.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
 
 
 if __name__ == "__main__":
