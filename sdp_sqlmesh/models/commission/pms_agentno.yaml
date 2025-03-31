@@ -46,3 +46,8 @@ dataObjectMappings:
       name: memoid
     targetDataItem:
       name: accessregistration_username
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: hovedagentnr
+    targetDataItem:
+      name: manager_party_identifier
