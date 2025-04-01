@@ -16,6 +16,26 @@ WITH sales_date AS (
     ehs_gwaff_pc_policyperiod1.status = 10
     AND ehs_gwaff_pc_paymentplansummary1.retired = 0
     AND ehs_gwaff_pc_policyperiod1.retired = 0
+), clientpremium AS (
+  SELECT
+    financialprovision_id,
+    financialprovision_amount,
+    financialprovision_amountcurrency,
+    financialprovision_description,
+    financialprovision_txidentifier,
+    financialprovision_txmetaloadtime,
+    financialprovision_txmetasource,
+    financialprovision_txmetasourceeventtime,
+    financialprovision_txmetasourceeventtimelocal,
+    financialprovision_txmetasourcekey,
+    financialprovision_financialprovisionspecification_isbasedonspecificationid,
+    financialprovision_insuranceagreement_providingagreementbaseid,
+    financialprovisionspecification_id,
+    financialprovisionspecification_description,
+    financialprovisionspecification_internalname,
+    financialprovisionspecification_name,
+    financialprovisionspecification_txmetasourcekey
+  FROM sdp.sales_affinity.int_clientpremium
 ), joined_period AS (
   SELECT
     int_insuranceagreement.insuranceagreement_id,
@@ -134,10 +154,31 @@ WITH sales_date AS (
     int_insuranceagreement.insuranceagreement_txraw_referencingcommunicationcontentid,
     int_insuranceagreement.insuranceagreement_invocation_id,
     int_insuranceagreement.insuranceagreement_invocation_ts,
+    clientpremium.financialprovision_id,
+    clientpremium.financialprovision_amount,
+    clientpremium.financialprovision_amountcurrency,
+    clientpremium.financialprovision_description,
+    clientpremium.financialprovision_txidentifier,
+    clientpremium.financialprovision_txmetaloadtime,
+    clientpremium.financialprovision_txmetasource,
+    clientpremium.financialprovision_txmetasourceeventtime,
+    clientpremium.financialprovision_txmetasourceeventtimelocal,
+    clientpremium.financialprovision_txmetasourcekey,
+    clientpremium.financialprovision_financialprovisionspecification_isbasedonspecificationid,
+    clientpremium.financialprovision_insuranceagreement_providingagreementbaseid,
+    clientpremium.financialprovisionspecification_id,
+    clientpremium.financialprovisionspecification_description,
+    clientpremium.financialprovisionspecification_internalname,
+    clientpremium.financialprovisionspecification_name,
+    clientpremium.financialprovisionspecification_txmetasourcekey,
     int_insuranceagreement.meta_load_dts
   FROM sdp.sales_affinity.int_insuranceagreement
   LEFT JOIN sales_date
     ON int_insuranceagreement.insuranceagreement_id = sales_date.id
+  LEFT JOIN clientpremium
+    ON int_insuranceagreement.insuranceagreement_id = clientpremium.financialprovision_insuranceagreement_providingagreementbaseid
+  WHERE
+    int_insuranceagreement.insuranceagreement_typename = 'Policy Period Agreement'
 )
 SELECT
   *
