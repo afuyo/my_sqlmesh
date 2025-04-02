@@ -49,7 +49,7 @@ def prepare_participant_query(cols):
   SELECT
   """ + cols + """
   FROM commission.int_agentno_participant
-  WHERE productgroup_lineofbusiness = '18'
+  WHERE party_identifier = 40646 OR manager_party_identifier = 40646
   """
   return query
 
@@ -58,6 +58,8 @@ def prepare_agent_query(cols):
   query = """
   SELECT
   """ + cols + """
+  FROM commission.int_agentno_position
+  WHERE party_identifier = 40646 OR manager_party_identifier = 40646
   """
   return query
 
