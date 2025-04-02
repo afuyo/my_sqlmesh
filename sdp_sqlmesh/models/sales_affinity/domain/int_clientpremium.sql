@@ -28,7 +28,7 @@ FROM finance.enr_financialprovision AS fp
 INNER JOIN finance.enr_financialprovisionspecification AS fps
   ON fp.financialprovision_financialprovisionspecification_isbasedonspecificationid = fps.financialprovisionspecification_id
 WHERE
-  financialprovisionspecification_name = 'Risk Premium'
+  financialprovisionspecification_internalname = 'RiskPremium_Ext'
   AND financialprovisionspecification_txmetachange = 'UpsertReplace'
   AND financialprovision_txmetachange = 'UpsertReplace'
   AND financialprovision_txmetasource = 'GWAFF'
