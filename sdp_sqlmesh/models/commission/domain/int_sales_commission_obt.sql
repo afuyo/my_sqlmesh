@@ -1,6 +1,22 @@
 MODEL (
   name commission.int_sales_commission_obt,
-  kind FULL
+  kind FULL,
+  audits (
+    UNIQUE_COMBINATION_OF_COLUMNS(
+      columns := (
+        policy_nr,
+        policy_version_modul_sqn,
+        stednr,
+        product_code,
+        product_sequence,
+        object_nr,
+        coverage_nr,
+        premium_txtypecode,
+        premium_txmetasourceeventtime
+      )
+    ),
+    DATA_FRESHNESS(column := premium_txmetasourceeventtime, threshold := '5')
+  )
 );
 
 WITH structural_component_object AS (
