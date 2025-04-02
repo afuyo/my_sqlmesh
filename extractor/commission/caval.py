@@ -235,14 +235,14 @@ accessregistration_username AS USERID,
 """
 
 OGPO_COLS = """
-'' AS POSITIONNAME,
-'' AS EFFECTIVESTARTDATE,
-'' AS EFFECTIVEENDDATE,
-'' AS PAYEEID,
+position_name AS POSITIONNAME,
+date_format(from_iso8601_timestamp(groupmember_roleplayerperiodstart), '%m/%d/%Y') AS EFFECTIVESTARTDATE,
+date_format(from_iso8601_timestamp(groupmember_roleplayerperiodend), '%m/%d/%Y') AS EFFECTIVEENDDATE,
+party_identifier AS PAYEEID,
 'Participant' AS PAYEETYPE,
 'Agentur Caval' AS PLANNAME,
-'' AS MANAGERNAME,
-'' AS TITLENAME,
+manager_position_name AS MANAGERNAME,
+title_name AS TITLENAME,
 '' AS POSITIONGROUPNAME,
 '' AS TARGETCOMPENSATION,
 '' AS UNITTYPEFORTARGETCOMPENSATION,
@@ -278,7 +278,7 @@ OGPO_COLS = """
 '' AS UNITTYPEFORGENERICNUMBER6,
 '' AS GENERICDATE1,
 '' AS GENERICDATE2,
-'' AS GENERICDATE3,
+date_format(from_iso8601_timestamp(employmentrelationship_effectiveperiodend), '%m/%d/%Y') AS GENERICDATE3,
 '' AS GENERICDATE4,
 '' AS GENERICDATE5,
 '' AS GENERICDATE6,
@@ -288,8 +288,8 @@ OGPO_COLS = """
 '' AS GENERICBOOLEAN4,
 '' AS GENERICBOOLEAN5,
 '' AS GENERICBOOLEAN6,
-'' AS CREDITSTARTDATE,
-'' AS CREDITENDDATE,
-'' AS PROCESSINGSTARTDATE,
-'' AS PROCESSINGENDDATE
+date_format(from_iso8601_timestamp(creditstartdate), '%m/%d/%Y') AS CREDITSTARTDATE,
+date_format(from_iso8601_timestamp(creditend), '%m/%d/%Y') AS CREDITENDDATE,
+date_format(from_iso8601_timestamp(processingstartdate), '%m/%d/%Y') AS PROCESSINGSTARTDATE,
+date_format(from_iso8601_timestamp(processingenddate), '%m/%d/%Y') AS PROCESSINGENDDATE
 """

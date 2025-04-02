@@ -43,8 +43,8 @@ WITH base AS (
     '1970-01-01 00:00:00.000' AS employmentrelationship_effectiveperiodstart, /* -dummy values 1970-01-01 hire date, 2050-01-01 termination date */
     CASE
       WHEN partyrolerelationshipstatus_reason = '2'
-      THEN '2050-01-01 00:00:00.000'
-      ELSE NULL
+      THEN FORMAT_DATETIME(DATE_PARSE(groupmember_roleplayerperiodstart, '%y%m%d'), 'yyyy-MM-dd HH:mm:ss.SSS')::VARCHAR
+      ELSE '2200-01-01 00:00:00.000'
     END AS employmentrelationship_effectiveperiodend,
     ROW_NUMBER() OVER (PARTITION BY party_identifier ORDER BY groupmember_roleplayerperiodstart DESC) AS is_current_rn
   FROM updated_agents
@@ -69,24 +69,25 @@ WITH base AS (
 )
 SELECT
   CASE
-    WHEN productgroup_lineofbusiness = '18'
-    THEN CONCAT('CAVAL_AGENT_', TO_HEX(MD5(COALESCE(party_identifier::VARCHAR, '')::VARBINARY)))
+    WHEN party_identifier = 40646 OR manager_party_identifier = 40646
+    THEN CONCAT('AGENTUR-CAVAL-', TO_HEX(MD5(COALESCE(party_identifier::VARCHAR, '')::VARBINARY)))
     ELSE NULL
   END AS position_name,
   CASE
-    WHEN productgroup_lineofbusiness = '18'
-    THEN CASE
-      WHEN manager_party_identifier = 0
-      THEN NULL
-      ELSE CONCAT(
-        'CAVAL_AGENT_',
-        TO_HEX(MD5(COALESCE(manager_party_identifier::VARCHAR, '')::VARBINARY))
-      )
-    END
-    ELSE ''
+    WHEN manager_party_identifier = 40646
+    THEN CONCAT(
+      'AGENTUR-CAVAL-',
+      TO_HEX(MD5(COALESCE(manager_party_identifier::VARCHAR, '')::VARBINARY))
+    )
+    ELSE NULL
   END AS manager_position_name,
-  CASE WHEN productgroup_lineofbusiness = '18' THEN 'Agentur-Caval' ELSE '' END AS title_name,
-  CASE WHEN productgroup_lineofbusiness = '18' THEN 'Participant' ELSE '' END AS participant_name,
+  CASE
+    WHEN manager_party_identifier = 40646
+    THEN 'Caval Agent'
+    WHEN party_identifier = 40646
+    THEN 'Caval Forsikring'
+    ELSE NULL
+  END AS title_name,
   FORMAT_DATETIME(
     DATE_PARSE(groupmember_roleplayerperiodstart, '%y%m%d'),
     'yyyy-MM-dd''T''HH:mm:ss.SSS'
