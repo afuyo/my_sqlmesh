@@ -70,15 +70,12 @@ WITH base AS (
 SELECT
   CASE
     WHEN party_identifier = 40646 OR manager_party_identifier = 40646
-    THEN CONCAT('AGENTUR-CAVAL-', TO_HEX(MD5(COALESCE(party_identifier::VARCHAR, '')::VARBINARY)))
+    THEN CONCAT('AGENTUR-CAVAL-', to_base(party_identifier*78,16)::VARCHAR)
     ELSE NULL
   END AS position_name,
   CASE
     WHEN manager_party_identifier = 40646
-    THEN CONCAT(
-      'AGENTUR-CAVAL-',
-      TO_HEX(MD5(COALESCE(manager_party_identifier::VARCHAR, '')::VARBINARY))
-    )
+    THEN CONCAT('AGENTUR-CAVAL-', to_base(manager_party_identifier*78,16)::VARCHAR)
     ELSE NULL
   END AS manager_position_name,
   CASE
