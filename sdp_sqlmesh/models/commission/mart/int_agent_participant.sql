@@ -14,6 +14,7 @@ WITH base AS (
     rolecategory_name,
     groupmember_roleplayerperiodstart,
     accessregistration_username,
+    manager_party_identifier,
     MD5(
       CONCAT(
         COALESCE(party_identifier::VARCHAR, ''),
@@ -31,6 +32,7 @@ WITH base AS (
     rolecategory_name,
     groupmember_roleplayerperiodstart,
     accessregistration_username,
+    manager_party_identifier,
     id,
     ROW_NUMBER() OVER (PARTITION BY id ORDER BY groupmember_roleplayerperiodstart ASC) AS rn
   FROM base
@@ -57,6 +59,7 @@ WITH base AS (
     employmentrelationship_effectiveperiodstart,
     employmentrelationship_effectiveperiodend,
     accessregistration_username,
+    manager_party_identifier,
     groupmember_roleplayerperiodstart,
     LEAD(groupmember_roleplayerperiodstart) OVER (PARTITION BY party_identifier ORDER BY groupmember_roleplayerperiodstart) AS groupmember_roleplayerperiodend,
     CASE WHEN is_current_rn = 1 THEN 1 ELSE 0 END AS is_current,
@@ -70,6 +73,7 @@ SELECT
   productgroup_lineofbusiness,
   rolecategory_name,
   accessregistration_username,
+  manager_party_identifier,
   FORMAT_DATETIME(
     employmentrelationship_effectiveperiodstart::TIMESTAMP,
     'yyyy-MM-dd''T''HH:mm:ss.SSS'
