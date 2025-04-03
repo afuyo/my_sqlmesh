@@ -76,6 +76,8 @@ def fetch_and_save(conn, query, csv_filename):
 
 
 def upload_to_sftp(csv_filename, sftp_remote_file, sftp_host, sftp_port, sftp_user, sftp_password):
+  transport = None
+  sftp = None
   try:
     transport = paramiko.Transport((sftp_host, sftp_port))
     transport.connect(username=sftp_user, password=sftp_password)
@@ -87,8 +89,10 @@ def upload_to_sftp(csv_filename, sftp_remote_file, sftp_host, sftp_port, sftp_us
     print(f"Failed to upload file: {e}")
     raise
   finally:
-    sftp.close()
-    transport.close()
+    if sftp is not None:
+      sftp.close()
+    if transport is not None:
+      transport.close()
   return message
 
 
