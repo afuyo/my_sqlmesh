@@ -275,6 +275,7 @@ global_list:
 - structuralcomponent_insuranceagreement_includingagreementbaseid::VARCHAR as structuralcomponent_insuranceagreement_includingagreementbaseid
 - structuralcomponent_name::VARCHAR as structuralcomponent_name
 - structuralcomponent_txmetasource::VARCHAR as structuralcomponent_txmetasource
+- structuralcomponent_txmetasourcekey::VARCHAR as structuralcomponent_txmetasourcekey
 - structuralcomponent_txmetachange::VARCHAR as structuralcomponent_txmetachange
 - structuralcomponent_txtypecode::VARCHAR as structuralcomponent_txtypecode
 - uwcompany_party_id::VARCHAR as uwcompany_party_id
