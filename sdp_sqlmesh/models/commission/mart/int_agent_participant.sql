@@ -42,8 +42,8 @@ WITH base AS (
     '1970-01-01 00:00:00.000' AS employmentrelationship_effectiveperiodstart, /* -dummy values 1970-01-01 hire date, 2050-01-01 termination date */
     CASE
       WHEN partyrolerelationshipstatus_reason = '2'
-      THEN '2050-01-01 00:00:00.000'
-      ELSE NULL
+      THEN FORMAT_DATETIME(DATE_PARSE(groupmember_roleplayerperiodstart, '%y%m%d'), 'yyyy-MM-dd HH:mm:ss.SSS')::VARCHAR
+      ELSE '2200-01-01 00:00:00.000'
     END AS employmentrelationship_effectiveperiodend,
     ROW_NUMBER() OVER (PARTITION BY party_identifier ORDER BY groupmember_roleplayerperiodstart DESC) AS is_current_rn
   FROM updated_agents
