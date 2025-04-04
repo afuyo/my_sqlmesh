@@ -1,0 +1,11 @@
+MODEL(
+    name agreement.rhs_test_join,
+    kind FULL
+);
+
+with base(
+select a.hc as src_hc, b.policevariantident as tgt_hc
+from agreement.rhs_test a
+left join agreement.enr_tosca_policy_all b
+on a.hc = b.policevariantident
+) select * from base where tgt_hc is null
