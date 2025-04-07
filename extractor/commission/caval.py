@@ -240,7 +240,7 @@ date_format(from_iso8601_timestamp(groupmember_roleplayerperiodstart), '%m/%d/%Y
 date_format(from_iso8601_timestamp(groupmember_roleplayerperiodend), '%m/%d/%Y') AS EFFECTIVEENDDATE,
 party_identifier AS PAYEEID,
 'Participant' AS PAYEETYPE,
-'Agentur Caval' AS PLANNAME,
+'' AS PLANNAME,
 manager_position_name AS MANAGERNAME,
 title_name AS TITLENAME,
 '' AS POSITIONGROUPNAME,
