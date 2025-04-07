@@ -198,3 +198,35 @@ dataObjectMappings:
       name: t1_1
     targetDataItem:
       name: meta_load_dts
+- name: bag__sf__sales_person_to_int_sales_person1
+  sourceDataObjects:
+  - dataObjectType: dataObject
+    name: bag__sf__sales_person
+  targetDataObject:
+    name: int_sales_person1
+  dataItemMappings:
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: sales_person__usernav_firstname
+    targetDataItem:
+      name: person_name__firstName
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: sales_person__usernav_lastname
+    targetDataItem:
+      name: person_name__lastName
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: sales_person__usernav_userid
+    targetDataItem:
+      name: seller__userid
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: sales_person__usernav_username
+    targetDataItem:
+      name: seller__username
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: sales_person__tegningsagentur
+    targetDataItem:
+      name: insurance_agency__identifier

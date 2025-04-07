@@ -85,5 +85,5 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
             on="int_insuranceagreement_identifier.insuranceagreement_id = enr_insuranceagreementstatus.insuranceagreementstatus_id",
             join_type="LEFT",
         )
-        .where("1 = 1")
+        .where("1 = 0")
     )

@@ -26,7 +26,11 @@ WITH productagreement_activity /* AND productagreement_activity.insuranceagreeme
     agreementstatuschangeactivity_masteragreement_subjectid,
     agreementstatuschangeactivity_typename,
     agreementstatuschangeactivity_txmetasourceupdatedddatetime,
-    insuranceagent_agentnumber,
+    person_name__firstname,
+    person_name__lastname,
+    seller__userid,
+    seller__username,
+    insurance_agency__identifier,
     CONCAT(insuranceagreement_id, ':', coveragespecification_productcode) AS premium_id,
     meta_load_dts
   FROM sales_dk.int_productagreement_obt AS productagreement_activity
@@ -46,7 +50,11 @@ WITH productagreement_activity /* AND productagreement_activity.insuranceagreeme
     productagreement_activity.agreementstatuschangeactivity_masteragreement_subjectid,
     productagreement_activity.agreementstatuschangeactivity_typename,
     productagreement_activity.agreementstatuschangeactivity_txmetasourceupdatedddatetime,
-    productagreement_activity.insuranceagent_agentnumber,
+    productagreement_activity.person_name__firstname,
+    productagreement_activity.person_name__lastname,
+    productagreement_activity.seller__userid,
+    productagreement_activity.seller__username,
+    productagreement_activity.insurance_agency__identifier,
     meta_load_dts,
     LISTAGG(
       '{"premium_id":"' || premium_id || '","coveragespecification_productcode":"' || coveragespecification_productcode || '","premium_amount_net":"' || FORMAT('%.1f', premium_amount_net::DOUBLE) || '","premium_amount_gross":"' || FORMAT('%.1f', premium_amount_gross::DOUBLE) || '"}',
@@ -66,7 +74,11 @@ WITH productagreement_activity /* AND productagreement_activity.insuranceagreeme
     productagreement_activity.agreementstatuschangeactivity_masteragreement_subjectid,
     productagreement_activity.agreementstatuschangeactivity_typename,
     productagreement_activity.agreementstatuschangeactivity_txmetasourceupdatedddatetime,
-    productagreement_activity.insuranceagent_agentnumber,
+    productagreement_activity.person_name__firstname,
+    productagreement_activity.person_name__lastname,
+    productagreement_activity.seller__userid,
+    productagreement_activity.seller__username,
+    productagreement_activity.insurance_agency__identifier,
     meta_load_dts
 ), premium_detail AS (
   SELECT
@@ -81,7 +93,11 @@ WITH productagreement_activity /* AND productagreement_activity.insuranceagreeme
     premium_type.agreementstatuschangeactivity_masteragreement_subjectid,
     premium_type.agreementstatuschangeactivity_typename,
     premium_type.agreementstatuschangeactivity_txmetasourceupdatedddatetime,
-    premium_type.insuranceagent_agentnumber,
+    premium_type.person_name__firstname,
+    premium_type.person_name__lastname,
+    premium_type.seller__userid,
+    premium_type.seller__username,
+    premium_type.insurance_agency__identifier,
     '[' || feature_json || ']' AS feature_json,
     meta_load_dts
   FROM premium_type
@@ -105,7 +121,11 @@ WITH productagreement_activity /* AND productagreement_activity.insuranceagreeme
       'agreement_activity_id': agreementstatuschangeactivity_activitykey,
       'agreement_activity': agreementstatuschangeactivity_typename,
       'product_code': productspecification_productcode,
-      'insuranceagent_agentnumber': insuranceagent_agentnumber,
+      'person_name__firstname': person_name__firstname,
+      'person_name__lastname': person_name__lastname,
+      'seller__userid': seller__userid,
+      'seller__username': seller__username,
+      'insurance_agency__identifier': insurance_agency__identifier,
       'premium': feature_json
     ) AS feature_json
   FROM premium_detail AS premium_detail

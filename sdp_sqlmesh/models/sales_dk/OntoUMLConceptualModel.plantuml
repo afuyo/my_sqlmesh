@@ -1,0 +1,29 @@
+@startuml
+' Define Classes with stereotypes
+class "«kind» Person" as Person
+class "«role» Employee" as Employee
+class "«role» Customer" as Customer
+class "«role» Seller" as Seller
+class "«role» AgreementHolder" as AgreementHolder
+class "«relator» ProductAgreement" as ProdAgreement
+class "«relator» InsuranceAgreement" as InsAgreement
+class "«event» AgreementStatusChangeActivity" as StatusChange
+class "«event» CancellationActivity" as Cancellation
+
+' Specialization and Role Relationships
+Person --> Employee
+Person --> Customer
+Employee --> Seller
+Customer --> AgreementHolder
+
+Seller -- ProdAgreement
+AgreementHolder -- ProdAgreement
+ProdAgreement <|-- InsAgreement
+
+' Participation Associations for Events
+Seller -- StatusChange : "performed by"
+InsAgreement -- StatusChange : "performed on"
+
+AgreementHolder -- Cancellation : "performed by"
+InsAgreement -- Cancellation : "performed on"
+@enduml

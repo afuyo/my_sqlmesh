@@ -1,0 +1,49 @@
+bags:
+  - name : "bag__sf__employee"
+    source_table: "agreement.enr_sf_empjob_usernav"
+    column_prefix: "employee"
+    hooks:
+      - name: "__hook__person__employee"
+        keyset: "person__employee__sf"
+        business_key_field: "usernav_userid"
+        primary: true
+      - name: "__hook__person__seller"
+        keyset: "person__seller__sf"
+        business_key_field: "usernav_username"
+        primary: true
+  - name: "bag__tosca__agreement_premium"
+    source_table: "agreement.enr_tosca_policy_all"
+    column_prefix: "agreement_premium"
+    hooks:
+      - name: "__hook__agreement__agreement_premium"
+        keyset: "agreement__agreement_premium__tosca"
+        business_key_field: "policedekningtype"
+        primary: false
+      - name: "__hook__agreement__insurance_agreement"
+        keyset: "agreement__insurance_agreement__tosca"
+        business_key_field: "policevariantident"
+        primary: false
+  - name: "bag__tosca__insurance_agreement"
+    source_table: "agreement.enr_tosca_policy_all"
+    column_prefix: "insurance_agreement"
+    hooks:
+      - name: "__hook__agreement__insurance_agreement"
+        keyset: "agreement__insurance_agreement__tosca"
+        business_key_field: "policevariantident"
+        primary: true
+  - name: "bag__tosca__agreement_status_change_activity"
+    source_table: "agreement.ehs_tosca_sagstyrakt1"
+    column_prefix: "agreement_status_change_activity"
+    hooks:
+      - name: "__hook__activity__agreement_status_change_activity"
+        keyset: "activity__agreement_status_change_activity__tosca"
+        business_key_field: "aktivitetnr"
+        primary: true
+      - name: "__hook__person__seller"
+        keyset: "person__seller__sf"
+        business_key_field: "oprettid"
+        primary: false
+      - name: "__hook__agreement__insurance_agreement"
+        keyset: "agreement__insurance_agreement__tosca"
+        business_key_field: "vaid"
+        primary: false

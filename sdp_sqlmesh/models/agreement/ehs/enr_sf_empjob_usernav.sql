@@ -65,7 +65,12 @@ WITH base AS (
     JSON_EXTRACT_SCALAR(usernav, '$.title') AS usernav_title,
     JSON_EXTRACT_SCALAR(usernav, '$.totalTeamSize') AS usernav_totalTeamSize,
     JSON_EXTRACT_SCALAR(usernav, '$.userId') AS usernav_userId,
-    JSON_EXTRACT_SCALAR(usernav, '$.zipCode') AS usernav_zipCode
+    JSON_EXTRACT_SCALAR(usernav, '$.zipCode') AS usernav_zipCode,
+    kafka_key,
+    kafka_offset,
+    kafka_partition,
+    kafka_timestamp,
+    kafka_topic
   FROM sdp.agreement.rhs_successfactors_deduplicated_empjob
   WHERE
     NOT usernav IS NULL

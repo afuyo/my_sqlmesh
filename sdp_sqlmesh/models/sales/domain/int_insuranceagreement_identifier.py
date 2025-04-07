@@ -63,6 +63,7 @@ def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
             join_type="LEFT",
         )
         .where(
-            "enr_insuranceagreement.insuranceagreement_id <> 'TOSCA.ZB|A6:8200015218765|998'"
+            #  "enr_insuranceagreement.insuranceagreement_id <> 'TOSCA.ZB|A6:8200015218765|998' "
+            "1=0"
         )
     )
