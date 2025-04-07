@@ -105,7 +105,7 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
                 on="enr_party.party_id = enr_partyname.partyname_party_ownerid",
                 join_type="LEFT",
             )
-            .where("1 = 1"),
+            .where("1 = 0"),
         )
         .select("*")
         .from_("final")

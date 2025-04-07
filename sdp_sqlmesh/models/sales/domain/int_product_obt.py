@@ -58,13 +58,13 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
         "int_product_agreement", select_columns_int_product_agreement
     )
     cte__int_jt_product_premium_query = get_cte_query(
-        "_int_jt_product_premium", select_columns__int_jt_product_premium, "1=1"
+        "_int_jt_product_premium", select_columns__int_jt_product_premium, "1=0"
     )
     cte__int_customer_query = get_cte_query(
-        "_int_customer", select_columns__int_customer, "1=1"
+        "_int_customer", select_columns__int_customer, "1=0"
     )
     cte__int_seller_query = get_cte_query(
-        "_int_seller", select_columns__int_seller, "1=1"
+        "_int_seller", select_columns__int_seller, "1=0"
     )
     return (
         exp.select()
@@ -93,5 +93,5 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
             on="int_product_agreement.insuranceagreement_id = _int_seller.seller_partyroleinagreement_insuranceagreement_includingagreementbaseid",
             join_type="LEFT",
         )
-        .where("1 = 1")
+        .where("1 = 0")
     )

@@ -1,0 +1,29 @@
+core_business_concepts:
+  - name: party
+    description: "A foundational entity that participates in a buiness activities"
+    taxonomy:
+      - person
+      - organization
+    keysets:
+    bags:
+
+  - name: person
+    description: "An individual who interacts with the Tryg organization in any capacity."
+    taxonomy:
+      - employee
+      - sales_person
+    keysets:
+      - person__fks
+      - person__employee__sf
+      - person__sales_person__sf
+    bags:
+      - bag__sf__employee
+      - bag__sf__sales_person
+  - name: organization
+    description: "A legal entity that interacts with the Tryg organization in any capacity."
+    taxonomy:
+      - insurance_broker
+    keysets:
+      - insurance_broker__sf
+    bags:
+      - bag__sf__insurance_broker

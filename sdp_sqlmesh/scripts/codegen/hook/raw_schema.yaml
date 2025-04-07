@@ -1,0 +1,632 @@
+version: 2
+version_hash: random_hash_value
+engine_version: 11
+name: generated_schema
+tables:
+  agreement.enr_sf_empjob_usernav:
+    description: Generated table for agreement.enr_sf_empjob_usernav
+    columns:
+      businessUnit:
+        description: Generated column for businessUnit
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      company:
+        description: Generated column for company
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      contracttype:
+        description: Generated column for contracttype
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      costcenter:
+        description: Generated column for costcenter
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      countryofcompany:
+        description: Generated column for countryofcompany
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      createddatetime:
+        description: Generated column for createddatetime
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      createdon:
+        description: Generated column for createdon
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      department:
+        description: Generated column for department
+        nullable: true
+        primary_key: false
+        data_type: varchara
+      division:
+        description: Generated column for division
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      lastmodifiedby:
+        description: Generated column for lastmodifiedby
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      lastmodifieddatetime:
+        description: Generated column for lastmodifieddatetime
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      managerid:
+        description: Generated column for managerid
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      tegningsagentur:
+        description: Generated column for tegningsagentur
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      timezone:
+        description: Generated column for timezone
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_addressline1:
+        description: Generated column for usernav_addressline1
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_assignmentuuid:
+        description: Generated column for usernav_assignmentuuid
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_city:
+        description: Generated column for usernav_city
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_dateofbirth:
+        description: Generated column for usernav_dateofbirth
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_defaultfullname:
+        description: Generated column for usernav_defaultfullname
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_defaultlocale:
+        description: Generated column for usernav_defaultlocale
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_department:
+        description: Generated column for usernav_department
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_displayname:
+        description: Generated column for usernav_displayname
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_division:
+        description: Generated column for usernav_division
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_email:
+        description: Generated column for usernav_email
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_empid:
+        description: Generated column for usernav_empid
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_firstname:
+        description: Generated column for usernav_firstname
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_futureleader:
+        description: Generated column for usernav_futureleader
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_gender:
+        description: Generated column for usernav_gender
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_hiredate:
+        description: Generated column for usernav_hiredate
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_isprimaryassignment:
+        description: Generated column for usernav_isprimaryassignment
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_jobcode:
+        description: Generated column for usernav_jobcode
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_keyposition:
+        description: Generated column for usernav_keyposition
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_lastmodified:
+        description: Generated column for usernav_lastmodified
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_lastmodifieddatetime:
+        description: Generated column for usernav_lastmodifieddatetime
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_lastmodifiedwithtz:
+        description: Generated column for usernav_lastmodifiedwithtz
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_lastname:
+        description: Generated column for usernav_lastname
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_location:
+        description: Generated column for usernav_location
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_loginmethod:
+        description: Generated column for usernav_loginmethod
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_matrixmanaged:
+        description: Generated column for usernav_matrixmanaged
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_newtoposition:
+        description: Generated column for usernav_newtoposition
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_potential:
+        description: Generated column for usernav_potential
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_scilastmodified:
+        description: Generated column for usernav_scilastmodified
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_status:
+        description: Generated column for usernav_status
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_teammemberssize:
+        description: Generated column for usernav_teammemberssize
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_timezone:
+        description: Generated column for usernav_timezone
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_title:
+        description: Generated column for usernav_title
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_totalteamsize:
+        description: Generated column for usernav_totalteamsize
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_userid:
+        description: Generated column for usernav_userid
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_username:
+        description: Generated column for usernav_username
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      usernav_zipcode:
+        description: Generated column for usernav_zipcode
+        nullable: true
+        primary_key: false
+        data_type: varchar
+  agreement.enr_tosca_policy_all:
+    description: Generated table for agreement.enr_tosca_policy_all
+    columns:
+      afgangdato:
+        description: Generated column for afgangdato
+        nullable: true
+        primary_key: false
+        data_type: timestamp(6)
+      afgangselskabkode:
+        description: Generated column for afgangselskabkode
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      afgangtype:
+        description: Generated column for afgangtype
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      bruttodaekningialtbeloeb:
+        description: Generated column for bruttodaekningialtbeloeb
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      forsident:
+        description: Generated column for forsident
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      gruppenr:
+        description: Generated column for gruppenr
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      helarligialtprm:
+        description: Generated column for helarligialtprm
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      ikraftdato:
+        description: Generated column for ikraftdato
+        nullable: true
+        primary_key: false
+        data_type: timestamp(6)
+      insuranceagreement_typename:
+        description: Generated column for insuranceagreement_typename
+        nullable: true
+        primary_key: false
+        data_type: varchar(9)
+      kafka_key:
+        description: Generated column for kafka_key
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      kafka_offset:
+        description: Generated column for kafka_offset
+        nullable: true
+        primary_key: false
+        data_type: bigint
+      kafka_partition:
+        description: Generated column for kafka_partition
+        nullable: true
+        primary_key: false
+        data_type: integer
+      kafka_timestamp:
+        description: Generated column for kafka_timestamp
+        nullable: true
+        primary_key: false
+        data_type: bigint
+      kafka_topic:
+        description: Generated column for kafka_topic
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      komplementerlobenr:
+        description: Generated column for komplementerlobenr
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      meta_kafka_dts:
+        description: Generated column for meta_kafka_dts
+        nullable: true
+        primary_key: false
+        data_type: timestamp(6)
+      meta_source_dts:
+        description: Generated column for meta_source_dts
+        nullable: true
+        primary_key: false
+        data_type: timestamp(3)
+      minimumprm:
+        description: Generated column for minimumprm
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      operation:
+        description: Generated column for operation
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      policebelobtype:
+        description: Generated column for policebelobtype
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      policebruttobelob:
+        description: Generated column for policebruttobelob
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      policedekningtype:
+        description: Generated column for policedekningtype
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      policekategoritype:
+        description: Generated column for policekategoritype
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      policenettobelob:
+        description: Generated column for policenettobelob
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      policevariantident:
+        description: Generated column for policevariantident
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      produktbetegnelsetype:
+        description: Generated column for produktbetegnelsetype
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      t1_1:
+        description: Generated column for t1_1
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      t2:
+        description: Generated column for t2
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      tilgangselskabkode:
+        description: Generated column for tilgangselskabkode
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      tilgangtype:
+        description: Generated column for tilgangtype
+        nullable: true
+        primary_key: false
+        data_type: varchar
+  agreement.enr_sagstyrakt_bu:
+    description: Generated table for agreement.enr_sagstyrakt_bu
+    columns:
+      aktivitetbeskrivelse:
+        description: Generated column for aktivitetbeskrivelse
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      aktivitetdato:
+        description: Generated column for aktivitetdato
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      aktivitetnr:
+        description: Generated column for aktivitetnr
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      aktivitettype:
+        description: Generated column for aktivitettype
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      kafka_key:
+        description: Generated column for kafka_key
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      kafka_offset:
+        description: Generated column for kafka_offset
+        nullable: true
+        primary_key: false
+        data_type: bigint
+      kafka_partition:
+        description: Generated column for kafka_partition
+        nullable: true
+        primary_key: false
+        data_type: integer
+      kafka_timestamp:
+        description: Generated column for kafka_timestamp
+        nullable: true
+        primary_key: false
+        data_type: bigint
+      kafka_topic:
+        description: Generated column for kafka_topic
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      meta_kafka_dts:
+        description: Generated column for meta_kafka_dts
+        nullable: true
+        primary_key: false
+        data_type: timestamp(6)
+      operation:
+        description: Generated column for operation
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      opretdato:
+        description: Generated column for opretdato
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      opretid:
+        description: Generated column for opretid
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      oprettid:
+        description: Generated column for oprettid
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      soegenoegleid:
+        description: Generated column for soegenoegleid
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      soegenoegleprioritet:
+        description: Generated column for soegenoegleprioritet
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      soegenoeglevaerdi:
+        description: Generated column for soegenoeglevaerdi
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      t1_1:
+        description: Generated column for t1_1
+        nullable: true
+        primary_key: false
+        data_type: timestamp(6)
+      t2:
+        description: Generated column for t2
+        nullable: true
+        primary_key: false
+        data_type: timestamp(6)
+  agreement.ehs_tosca_sagstyrakt1:
+    description: Generated table for agreement.ehs_tosca_sagstyrakt1
+    columns:
+      aktivitetbeskrivelse:
+        description: Generated column for aktivitetbeskrivelse
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      aktivitetdato:
+        description: Generated column for aktivitetdato
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      aktivitetnr:
+        description: Generated column for aktivitetnr
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      aktivitettype:
+        description: Generated column for aktivitettype
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      edi:
+        description: Generated column for edi
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      ffnr:
+        description: Generated column for ffnr
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      fors:
+        description: Generated column for fors
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      kafka_key:
+        description: Generated column for kafka_key
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      kafka_offset:
+        description: Generated column for kafka_offset
+        nullable: true
+        primary_key: false
+        data_type: bigint
+      kafka_partition:
+        description: Generated column for kafka_partition
+        nullable: true
+        primary_key: false
+        data_type: integer
+      kafka_timestamp:
+        description: Generated column for kafka_timestamp
+        nullable: true
+        primary_key: false
+        data_type: bigint
+      kafka_topic:
+        description: Generated column for kafka_topic
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      meta_kafka_dts:
+        description: Generated column for meta_kafka_dts
+        nullable: true
+        primary_key: false
+        data_type: timestamp(6)
+      mfen:
+        description: Generated column for mfen
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      operation:
+        description: Generated column for operation
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      opretdato:
+        description: Generated column for opretdato
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      opretid:
+        description: Generated column for opretid
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      oprettid:
+        description: Generated column for oprettid
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      t1_1:
+        description: Generated column for t1_1
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      t2:
+        description: Generated column for t2
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      uska:
+        description: Generated column for uska
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      vaid:
+        description: Generated column for vaid
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      meta_source_dts:
+        description: Generated column for meta_source_dts
+        nullable: true
+        primary_key: false
+        data_type: timestamp(6)
+      id:
+        description: Generated column for id
+        nullable: true
+        primary_key: false
+        data_type: bigint

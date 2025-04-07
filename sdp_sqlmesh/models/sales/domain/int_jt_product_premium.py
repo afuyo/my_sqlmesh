@@ -84,6 +84,7 @@ def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
             join_type="LEFT",
         )
         .where(
-            "enr_premium.premium_typename IN ('Policy_Level_Coverage_Net_Premium', 'HELÅRLIG-IALT-PRM')"
+            #  "enr_premium.premium_typename IN ('Policy_Level_Coverage_Net_Premium', 'HELÅRLIG-IALT-PRM')"
+            "1=0"
         )
     )
