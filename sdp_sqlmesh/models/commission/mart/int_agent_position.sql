@@ -91,10 +91,7 @@ SELECT
   )::VARCHAR AS creditstartdate,
   CASE
     WHEN partyrolerelationshipstatus_reason = '2'
-    THEN FORMAT_DATETIME(
-      employmentrelationship_effectiveperiodend::TIMESTAMP,
-      'yyyy-MM-dd''T''HH:mm:ss.SSS'
-    )::VARCHAR
+    THEN FORMAT_DATETIME(date_add('month',1,employmentrelationship_effectiveperiodend::TIMESTAMP),'yyyy-MM')::VARCHAR||'-23T00:00:00.000'
     ELSE COALESCE(
       FORMAT_DATETIME(
         DATE_PARSE(groupmember_roleplayerperiodend, '%y%m%d'),
@@ -109,10 +106,7 @@ SELECT
   )::VARCHAR AS processingstartdate,
   CASE
     WHEN partyrolerelationshipstatus_reason = '2'
-    THEN FORMAT_DATETIME(
-      employmentrelationship_effectiveperiodend::TIMESTAMP,
-      'yyyy-MM-dd''T''HH:mm:ss.SSS'
-    )::VARCHAR
+    THEN FORMAT_DATETIME(date_add('month',1,employmentrelationship_effectiveperiodend::TIMESTAMP),'yyyy-MM')::VARCHAR||'-23T00:00:00.000'
     ELSE COALESCE(
       FORMAT_DATETIME(
         DATE_PARSE(groupmember_roleplayerperiodend, '%y%m%d'),
