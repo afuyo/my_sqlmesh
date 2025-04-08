@@ -39,6 +39,12 @@ WITH sales_streams AS (
   FROM sdp.sales_dk.int_productagreement_rejected_stream
   WHERE
     1 = 1
+   UNION ALL
+   SELECT
+    @STAR(sdp.sales_dk.int_productagreement_winback_stream)
+  FROM sdp.sales_dk.int_productagreement_winback_stream
+  WHERE
+    1 = 1
 ), final AS (
   SELECT
     *
