@@ -149,5 +149,5 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
             on="int_productagreement1.policyperiod_insuranceagreement_id = int_agreement_servicer.uwcompany_partyroleinagreement_insuranceagreement_includingagreementbaseid",
             join_type="LEFT",
         )
-        .where("int_productagreement2.covprem_premium_txmetasource = 'GWAFF'")
+        .where("1=1")
     )
