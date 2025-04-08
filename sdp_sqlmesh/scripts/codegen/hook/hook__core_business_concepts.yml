@@ -11,20 +11,16 @@ core_business_concepts:
     description: "An individual who interacts with the organization in any capacity."
     taxonomy:
       - employee
-      - sales_person
       - seller
       - customer
       - agreement_holder
     keysets:
       - person__fks
       - person__employee__sf
-      - person__sales_person__sf
       - person__seller__sf
       - person__agreement_holder__tosca
     bags:
       - bag__sf__employee
-      - bag__sf__ehs_sales_person
-      - bag__adventure_works__sf__ehs_sales_person
       - bag__sf__seller
       - bag__tosca__agreement_holder
   - name: organization
