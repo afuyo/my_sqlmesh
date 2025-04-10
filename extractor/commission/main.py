@@ -149,13 +149,14 @@ def main():
   sftp_user = get_env_var(f"sftp_user_provision_nordic_{args.sftp_env}")
   sftp_password = get_env_var(f"sftp_password_provision_nordic_{args.sftp_env}")
   sftp_path = get_env_var(f"sftp_path_provision_nordic_{args.sftp_env}")
+  sap_env = get_env_var(f"sap_pn_{args.sftp_env}")
 
   timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
 
-  export_data_to_sftp(prepare_transaction_query, caval.TXSTA_COLS, conn, f"2058_TXSTA_TST_{timestamp}.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
-  export_data_to_sftp(prepare_transaction_query, caval.TXTA_COLS, conn, f"2058_TXTA_TST_{timestamp}.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
-  export_data_to_sftp(prepare_agent_query, caval.OGPO_COLS, conn, f"2058_OGPO_TST_{timestamp}.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
-  export_data_to_sftp(prepare_participant_query, caval.OGPT_COLS, conn, f"2058_OGPT_TST_{timestamp}.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
+  export_data_to_sftp(prepare_transaction_query, caval.TXSTA_COLS, conn, f"{sap_env}_TXSTA_TST_{timestamp}.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
+  export_data_to_sftp(prepare_transaction_query, caval.TXTA_COLS, conn, f"{sap_env}_TXTA_TST_{timestamp}.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
+  export_data_to_sftp(prepare_agent_query, caval.OGPO_COLS, conn, f"{sap_env}_OGPO_TST_{timestamp}.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
+  export_data_to_sftp(prepare_participant_query, caval.OGPT_COLS, conn, f"{sap_env}_OGPT_TST_{timestamp}.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
 
 
 if __name__ == "__main__":
