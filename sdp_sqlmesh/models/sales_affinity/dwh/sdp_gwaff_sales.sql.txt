@@ -1,7 +1,0 @@
-model(
-    kind='external',
-    dialect='your-dialect',  # e.g., snowflake, bigquery, etc.
-    schema='target_schema',
-    alias='target_table',
-    materialized='custom'
-)
