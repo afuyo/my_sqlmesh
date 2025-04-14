@@ -40,6 +40,7 @@ def prepare_transaction_query(cols):
   AND product_tilgangskode IN ('2', '6')
   AND NOT (product_code='542' and coverage_nr='758501' and premium_amount IS NULL)
   AND NOT (product_code='300' and coverage_nr='518560' and premium_amount IS NULL)
+  AND NOT (policy_nr='3731206' and product_code='414' and coverage_nr='021725' and premium_amount IS NULL)
   """
   return query
 
