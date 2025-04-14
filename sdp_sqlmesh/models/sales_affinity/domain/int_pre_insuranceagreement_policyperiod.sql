@@ -3,12 +3,13 @@ MODEL (
   name sales_affinity.int_pre_insuranceagreement_policyperiod,
   kind VIEW
 );
-
+--sales_date, paymenttype and clientpremium
 WITH sales_date AS (
   SELECT
     CONCAT('GWAFF.id:', ehs_gwaff_pc_policyperiod1.id::VARCHAR) AS id,
     FROM_UNIXTIME(ehs_gwaff_pc_policyperiod1.writtendate / 1000000)::TIMESTAMP(6) AS writtendate,
-    ehs_gwaff_pc_paymentplansummary1.name
+    ehs_gwaff_pc_paymentplansummary1.name,
+    ehs_gwaff_pc_policyperiod1.TotalCostRPT
   FROM sdp.agreement.ehs_gwaff_pc_policyperiod1
   LEFT JOIN sdp.agreement.ehs_gwaff_pc_paymentplansummary1
     ON ehs_gwaff_pc_policyperiod1.id = ehs_gwaff_pc_paymentplansummary1.policyperiod
@@ -60,6 +61,7 @@ WITH sales_date AS (
     int_insuranceagreement.insuranceagreement_durationvalue,
     sales_date.name AS insuranceagreement_paymenttype,
     sales_date.writtendate AS insuranceagreement_salesdate,
+    sales_date.TotalCostRPT AS insuranceagreement_clientpremium,
     int_insuranceagreement.insuranceagreement_effectiveperiodend,
     int_insuranceagreement.insuranceagreement_effectiveperiodendlocal,
     int_insuranceagreement.insuranceagreement_effectiveperiodstart,
