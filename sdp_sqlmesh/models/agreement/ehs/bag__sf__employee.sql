@@ -1,10 +1,10 @@
 MODEL (
   name agreement.bag__sf__employee,
   kind INCREMENTAL_BY_UNIQUE_KEY (
-    unique_key __pit_hook__person__employee
+    unique_key _pit_hook__person__employee
   ),
   tags hook,
-  grain (__pit_hook__person__employee, __hook__person__employee),
+  grain (_pit_hook__person__employee, _hook__person__employee),
   description 'Hook viewpoint of bag__sf__employee data: Generated table for agreement.enr_sf_empjob_usernav',
   column_descriptions (
     employee__businessUnit = 'Generated column for businessUnit',
@@ -63,9 +63,9 @@ MODEL (
     employee__record_valid_from = 'Timestamp from which this record version is valid',
     employee__record_valid_to = 'Timestamp until which this record version is valid',
     employee__is_current_record = 'Flag indicating if this is the current valid version of the record',
-    __hook__person__employee = 'Reference hook to person hook',
-    __hook__person__seller = 'Reference hook to person hook',
-    __pit_hook__person__employee = 'Point-in-time hook that combines the primary hook with a validity timestamp'
+    _hook__person__employee = 'Reference hook to person hook',
+    _hook__person__seller = 'Reference hook to person hook',
+    _pit_hook__person__employee = 'Point-in-time hook that combines the primary hook with a validity timestamp'
   )
 );
 
@@ -151,20 +151,26 @@ WITH staging AS (
   FROM _validity
 ), hooks AS (
   SELECT
-    CONCAT('person__employee__sf|', employee__usernav_username) AS __hook__person__employee,
-    CONCAT('person__seller__sf|', employee__usernav_username) AS __hook__person__seller,
+    CONCAT('person__employee__sf|', employee__usernav_username) AS _hook__person__employee,
+    CONCAT('person__seller__sf|', employee__usernav_username) AS _hook__person__seller,
     CONCAT_WS(
       '~',
-      __hook__person__employee,
+      _hook__person__employee,
       'epoch__valid_from|' || employee__record_valid_from::VARCHAR
-    ) AS __pit_hook__person__employee,
+    ) AS _pit_hook__person__employee,
+        CONCAT_WS(
+      '~',
+      _hook__person__seller,
+      'epoch__valid_from|' || employee__record_valid_from::VARCHAR
+    ) AS _pit_hook__person__seller,
     *
   FROM validity
 )
 SELECT
-  __pit_hook__person__employee::VARBINARY,
-  __hook__person__employee::VARBINARY,
-  __hook__person__seller::VARBINARY,
+  _pit_hook__person__employee::VARBINARY,
+  _hook__person__employee::VARBINARY,
+  _pit_hook__person__seller::VARBINARY,
+  _hook__person__seller::VARBINARY,
   employee__businessUnit::VARCHAR,
   employee__company::VARCHAR,
   employee__contracttype::VARCHAR,

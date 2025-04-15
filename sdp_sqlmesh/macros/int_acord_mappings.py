@@ -18,6 +18,18 @@ AS VARCHAR)
 
 
 @macro()
+def hex_to_decimal2(evaluator, hex_value: str):
+    return f"""
+TRY(
+    CAST(
+  CAST(from_base(substr({hex_value}, 1, 8), 16) AS DECIMAL(38,0)) * 4294967296 +
+  CAST(from_base(substr({hex_value}, 9, 8), 16) AS DECIMAL(38,0))
+AS VARCHAR)
+    )
+"""
+
+
+@macro()
 def rename_ehs_to_acord(evaluator, mapping_name, mapping_file) -> list:
     """
     This macro is used to rename the raw columns based on the metadata file DATAOBJECTMAPPINGS

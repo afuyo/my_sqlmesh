@@ -1,15 +1,15 @@
 MODEL (
   name agreement.bag__tosca__agreement_status_change_activity,
   kind INCREMENTAL_BY_UNIQUE_KEY (
-    unique_key __pit_hook__activity__agreement_status_change_activity
+    unique_key _pit_hook__activity__agreement_status_change_activity
   ),
   tags hook,
   grain (
-    __pit_hook__activity__agreement_status_change_activity,
-    __hook__activity__agreement_status_change_activity
+    _pit_hook__activity__agreement_status_change_activity,
+    _hook__activity__agreement_status_change_activity
   ),
   description 'Hook viewpoint of bag__tosca__agreement_status_change_activity data: Generated table for agreement.enr_sagstyrakt_bu',
-  references (__hook__person__seller, __hook__agreement__insurance_agreement),
+  references (__hook__person__seller, _hook__agreement__insurance_agreement),
   column_descriptions (
     agreement_status_change_activity__aktivitetbeskrivelse = 'Generated column for aktivitetbeskrivelse',
     agreement_status_change_activity__aktivitetdato = 'Generated column for aktivitetdato',
@@ -41,10 +41,10 @@ MODEL (
     agreement_status_change_activity__record_valid_from = 'Timestamp from which this record version is valid',
     agreement_status_change_activity__record_valid_to = 'Timestamp until which this record version is valid',
     agreement_status_change_activity__is_current_record = 'Flag indicating if this is the current valid version of the record',
-    __hook__activity__agreement_status_change_activity = 'Reference hook to activity hook',
-    __hook__person__seller = 'Reference hook to person hook',
-    __hook__agreement__insurance_agreement = 'Reference hook to agreement hook',
-    __pit_hook__activity__agreement_status_change_activity = 'Point-in-time hook that combines the primary hook with a validity timestamp'
+    _hook__activity__agreement_status_change_activity = 'Reference hook to activity hook',
+   _hook__person__seller = 'Reference hook to person hook',
+    _hook__agreement__insurance_agreement = 'Reference hook to agreement hook',
+    _pit_hook__activity__agreement_status_change_activity = 'Point-in-time hook that combines the primary hook with a validity timestamp'
   )
 );
 
@@ -71,7 +71,7 @@ WITH staging AS (
     t1_1 AS agreement_status_change_activity__t1_1,
     t2 AS agreement_status_change_activity__t2,
     uska AS agreement_status_change_activity__uska,
-    vaid AS agreement_status_change_activity__vaid,
+    @hex_to_decimal2(vaid) AS agreement_status_change_activity__vaid,
     meta_source_dts AS agreement_status_change_activity__meta_source_dts,
     id AS agreement_status_change_activity__id,
     @parse_tosca_ts(t1_1, "agreement_status_change_activity__modified_date"),
@@ -107,22 +107,22 @@ WITH staging AS (
     CONCAT(
       'activity__agreement_status_change_activity__tosca|',
       agreement_status_change_activity__aktivitetnr
-    ) AS __hook__activity__agreement_status_change_activity,
-    CONCAT('person__seller__sf|', agreement_status_change_activity__oprettid) AS __hook__person__seller,
-    CONCAT('agreement__insurance_agreement__tosca|', agreement_status_change_activity__vaid) AS __hook__agreement__insurance_agreement,
+    ) AS _hook__activity__agreement_status_change_activity,
+    CONCAT('person__seller__sf|', agreement_status_change_activity__opretid) AS _hook__person__seller,
+    CONCAT('agreement__insurance_agreement__tosca|', agreement_status_change_activity__vaid) AS _hook__agreement__insurance_agreement,
     CONCAT_WS(
       '~',
-      __hook__activity__agreement_status_change_activity,
+      _hook__activity__agreement_status_change_activity,
       'epoch__valid_from|' || agreement_status_change_activity__record_valid_from::VARCHAR
-    ) AS __pit_hook__activity__agreement_status_change_activity,
+    ) AS _pit_hook__activity__agreement_status_change_activity,
     *
   FROM validity2
 )
 SELECT
-  __pit_hook__activity__agreement_status_change_activity::VARBINARY,
-  __hook__activity__agreement_status_change_activity::VARBINARY,
-  __hook__person__seller::VARBINARY,
-  __hook__agreement__insurance_agreement::VARBINARY,
+  _pit_hook__activity__agreement_status_change_activity::VARBINARY,
+  _hook__activity__agreement_status_change_activity::VARBINARY,
+  _hook__person__seller::VARBINARY,
+  _hook__agreement__insurance_agreement::VARBINARY,
   agreement_status_change_activity__aktivitetbeskrivelse::VARCHAR,
   agreement_status_change_activity__aktivitetdato::VARCHAR,
   agreement_status_change_activity__aktivitetnr::VARCHAR,

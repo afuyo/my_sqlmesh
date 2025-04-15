@@ -3,23 +3,25 @@ bags:
     source_table: "agreement.enr_sf_empjob_usernav"
     column_prefix: "employee"
     hooks:
-      - name: "__hook__person__employee"
+      - name: "_hook__person__employee"
         keyset: "person__employee__sf"
         business_key_field: "usernav_userid"
         primary: true
-      - name: "__hook__person__seller"
+      - name: "_hook__person__seller"
         keyset: "person__seller__sf"
         business_key_field: "usernav_username"
         primary: true
-  - name: "bag__tosca__agreement_premium"
+  - name: "bag__tosca__product_agreement"
     source_table: "agreement.enr_tosca_policy_all"
-    column_prefix: "agreement_premium"
+    column_prefix: "product_agreement"
     hooks:
-      - name: "__hook__agreement__agreement_premium"
-        keyset: "agreement__agreement_premium__tosca"
-        business_key_field: "policedekningtype"
-        primary: false
-      - name: "__hook__agreement__insurance_agreement"
+      - name: "_hook__agreement__product_agreement"
+        keyset: "agreement__product_agreement__tosca"
+        composite_key:
+          - "policedekningtype"
+          - "policevariantident"
+        primary: true
+      - name: "_hook__agreement__insurance_agreement"
         keyset: "agreement__insurance_agreement__tosca"
         business_key_field: "policevariantident"
         primary: false
@@ -27,7 +29,7 @@ bags:
     source_table: "agreement.enr_tosca_policy_all"
     column_prefix: "insurance_agreement"
     hooks:
-      - name: "__hook__agreement__insurance_agreement"
+      - name: "_hook__agreement__insurance_agreement"
         keyset: "agreement__insurance_agreement__tosca"
         business_key_field: "policevariantident"
         primary: true
@@ -35,15 +37,15 @@ bags:
     source_table: "agreement.ehs_tosca_sagstyrakt1"
     column_prefix: "agreement_status_change_activity"
     hooks:
-      - name: "__hook__activity__agreement_status_change_activity"
+      - name: "_hook__activity__agreement_status_change_activity"
         keyset: "activity__agreement_status_change_activity__tosca"
         business_key_field: "aktivitetnr"
         primary: true
-      - name: "__hook__person__seller"
+      - name: "_hook__person__seller"
         keyset: "person__seller__sf"
-        business_key_field: "oprettid"
+        business_key_field: "opretid"
         primary: false
-      - name: "__hook__agreement__insurance_agreement"
+      - name: "_hook__agreement__insurance_agreement"
         keyset: "agreement__insurance_agreement__tosca"
         business_key_field: "vaid"
         primary: false

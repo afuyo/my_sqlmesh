@@ -230,3 +230,30 @@ dataObjectMappings:
       name: sales_person__tegningsagentur
     targetDataItem:
       name: insurance_agency__identifier
+- name: bag__tosca__insurance_agreement_to_insurance_agreement
+  sourceDataObjects:
+  - dataObjectType: dataObject
+    name: bag__tosca__insurance_agreement
+  targetDataObject:
+    name: insurance_agreement
+  dataItemMappings:
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: insurance_agreement__forsident
+    targetDataItem:
+      name: insurance_agreement__identifier
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: insurance_agreement__komplementerlobenr
+    targetDataItem:
+      name: insurance_agreement__version
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: insurance_agreement__ikraftdato
+    targetDataItem:
+      name: insurance_agreement__issue_date_start
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: insurance_agreement__insuranceagreement_typename
+    targetDataItem:
+      name: insurance_agreement__insurance_agreement_kind

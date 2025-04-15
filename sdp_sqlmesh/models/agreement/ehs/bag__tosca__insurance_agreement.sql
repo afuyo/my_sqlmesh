@@ -1,12 +1,12 @@
 MODEL (
   name agreement.bag__tosca__insurance_agreement,
   kind INCREMENTAL_BY_UNIQUE_KEY (
-    unique_key __pit_hook__agreement__insurance_agreement
+    unique_key _pit_hook__agreement__insurance_agreement
   ),
   tags hook,
   grain (
-    __pit_hook__agreement__insurance_agreement,
-    __hook__agreement__insurance_agreement
+    _pit_hook__agreement__insurance_agreement,
+    _hook__agreement__insurance_agreement
   ),
   description 'Hook viewpoint of bag__tosca__insurance_agreement data: Generated table for agreement.enr_tosca_policy_all',
   column_descriptions (
@@ -38,8 +38,8 @@ MODEL (
     insurance_agreement__record_valid_from = 'Timestamp from which this record version is valid',
     insurance_agreement__record_valid_to = 'Timestamp until which this record version is valid',
     insurance_agreement__is_current_record = 'Flag indicating if this is the current valid version of the record',
-    __hook__agreement__insurance_agreement = 'Reference hook to agreement hook',
-    __pit_hook__agreement__insurance_agreement = 'Point-in-time hook that combines the primary hook with a validity timestamp'
+    _hook__agreement__insurance_agreement = 'Reference hook to agreement hook',
+    _pit_hook__agreement__insurance_agreement = 'Point-in-time hook that combines the primary hook with a validity timestamp'
   )
 );
 
@@ -68,7 +68,7 @@ WITH staging AS (
     tilgangselskabkode AS insurance_agreement__tilgangselskabkode,
     tilgangtype AS insurance_agreement__tilgangtype,
     @parse_tosca_ts(t1_1, "insurance_agreement__modified_date"), /* modified_date AS insurance_agreement__modified_date, */
-    ROW_NUMBER() OVER (PARTITION BY insurance_agreement__policevariantident ORDER BY FROM_UNIXTIME(kafka_timestamp / 1000.0)) AS insurance_agreement__record_version,
+    ROW_NUMBER() OVER (PARTITION BY forsident ORDER BY DATE_PARSE(t1_1, '%Y%m%d%H%i%s%f')) AS insurance_agreement__record_version,
     FROM_UNIXTIME(kafka_timestamp / 1000.0)::TIMESTAMP(6) AS insurance_agreement__record_loaded_at
   FROM agreement.ehs_tosca_pol
 ), validity1 AS (
@@ -80,7 +80,7 @@ WITH staging AS (
       ELSE insurance_agreement__record_loaded_at
     END AS insurance_agreement__record_valid_from, /* ROW_NUMBER() OVER (PARTITION BY insurance_agreement__policevariantident ORDER BY insurance_agreement__record_loaded_at) AS insurance_agreement__record_version, */
     COALESCE(
-      LEAD(insurance_agreement__record_loaded_at) OVER (PARTITION BY insurance_agreement__policevariantident ORDER BY insurance_agreement__record_loaded_at),
+      LEAD(insurance_agreement__record_loaded_at) OVER (PARTITION BY insurance_agreement__forsident ORDER BY insurance_agreement__record_loaded_at),
       '9999-12-31 23:59:59'::TIMESTAMP
     ) AS insurance_agreement__record_valid_to
   /* insurance_agreement__record_valid_to = '9999-12-31 23:59:59'::TIMESTAMP AS insurance_agreement__is_current_record, */ /* CASE */ /* WHEN insurance_agreement__is_current_record */ /* THEN insurance_agreement__record_loaded_at */ /* ELSE insurance_agreement__record_valid_to */ /* END AS insurance_agreement__record_updated_at */
@@ -97,18 +97,18 @@ WITH staging AS (
   FROM validity1
 ), hooks AS (
   SELECT
-    CONCAT('agreement__insurance_agreement__tosca|', insurance_agreement__policevariantident) AS __hook__agreement__insurance_agreement,
+    CONCAT('agreement__insurance_agreement__tosca|', insurance_agreement__policevariantident) AS _hook__agreement__insurance_agreement,
     CONCAT_WS(
       '~',
-      __hook__agreement__insurance_agreement,
+      _hook__agreement__insurance_agreement,
       'epoch__valid_from|' || insurance_agreement__record_valid_from::VARCHAR
-    ) AS __pit_hook__agreement__insurance_agreement,
+    ) AS _pit_hook__agreement__insurance_agreement,
     *
   FROM validity2
 )
 SELECT
-  __pit_hook__agreement__insurance_agreement::VARBINARY,
-  __hook__agreement__insurance_agreement::VARBINARY,
+  _pit_hook__agreement__insurance_agreement::VARBINARY,
+  _hook__agreement__insurance_agreement::VARBINARY,
   insurance_agreement__afgangdato::VARCHAR,
   insurance_agreement__afgangselskabkode::VARCHAR,
   insurance_agreement__afgangtype::VARCHAR,
