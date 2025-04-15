@@ -140,6 +140,7 @@ global_list:
 - organizationrelationship_childorganization_childid::VARCHAR as organizationrelationship_childorganization_childid
 - parentorganization_id::VARCHAR as parentorganization_id
 - parentorg_party_id::VARCHAR as parentorg_party_id
+- parentorg_partyname_id::VARCHAR as parentorg_partyname_id
 - parentorg_partyname_fullname::VARCHAR as parentorg_partyname_fullname
 - parentorg_tier::INTEGER as parentorg_tier
 - parentorg_parentorganization_ext::VARCHAR as parentorg_parentorganization_ext
@@ -179,6 +180,7 @@ global_list:
 - policyperiod_insuranceagreement_paymenttype::VARCHAR as policyperiod_insuranceagreement_paymenttype
 - policyperiod_insuranceagreement_salesdate::TIMESTAMP(6) as policyperiod_insuranceagreement_salesdate
 - policyperiod_insuranceagreement_clientpremium::VARCHAR as policyperiod_insuranceagreement_clientpremium
+- insuranceagreement_clientpremium::VARCHAR as insuranceagreement_clientpremium
 - policyperiod_insuranceagreement_txmetachange::VARCHAR as policyperiod_insuranceagreement_txmetachange
 - policyperiod_insuranceagreement_typename::VARCHAR as policyperiod_insuranceagreement_typename
 - policyperiod_insuranceagreement_version::VARCHAR as policyperiod_insuranceagreement_version
