@@ -14,7 +14,7 @@ MODEL (
 );
 
 /* @DEF(filter_, NOT typename IN ('MASTER')); */
-@DEF(column_, ARRAY[agentnr, kafka_partition]);
+@DEF(column_, ARRAY[agentnr, oppdateringsdato]);
 
 WITH base AS (
   SELECT
