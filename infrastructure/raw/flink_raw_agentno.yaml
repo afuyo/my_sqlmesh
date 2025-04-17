@@ -25,3 +25,4 @@ spec:
   topics:
     avro:
     - name: raw.perun.ui-agent-deduplicated-prod
+    - name: raw.perun.ui-agent-deduplicated-prod-v2
