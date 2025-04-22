@@ -4,6 +4,9 @@ MODEL (
     time_column meta_load_dts,
     batch_size 360
   ),
+  audits (
+    UNIQUE_COMBINATION_OF_COLUMNS_NON_BLOCKING(columns := (ts, product, activity))
+  ),
   start '2021-01-01',
   cron '@daily',
   partitioned_by DAY(meta_load_dts)
@@ -37,6 +40,7 @@ WITH productagreement_activity /* AND productagreement_activity.insuranceagreeme
   WHERE
     1 = 1
     AND productagreement_activity.agreementstatuschangeactivity_typename = 'WINB'
+    AND NOT productagreement_activity.coveragespecification_productcode IN ('ULD@', 'HD@D', 'FVS@', 'H3R@', 'Å2@R', 'U5R@', 'L3R@', 'LBS@', 'H4R@', 'BUR@', 'Å2@V', 'BD@D', 'HER@', 'R@RS', 'LUR@', 'FD@D', 'H5R@')
 ), premium_type AS (
   SELECT
     productagreement_activity.insuranceagreement_id,

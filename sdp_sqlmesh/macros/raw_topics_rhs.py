@@ -65,6 +65,11 @@ def parse_tosca_ts(evaluator, time_column, as_column_name="meta_load_dts"):
 
 
 @macro()
+def parse_tosca_date(evaluator, time_column):
+    return f"date_parse({time_column}, '%Y%m%d%H%i%s%f')"
+
+
+@macro()
 def unpack_raw_record(evaluator, kafka_topic, record) -> str:
     """
     Unpack raw record from a Kafka topic and generate SQL select statements.

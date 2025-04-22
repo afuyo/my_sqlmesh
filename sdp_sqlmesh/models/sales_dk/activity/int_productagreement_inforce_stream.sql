@@ -4,12 +4,15 @@ MODEL (
     time_column meta_load_dts,
     batch_size 360
   ),
+  audits(
+    unique_combination_of_columns_non_blocking(columns := (ts,product,activity))
+  ),
   start '2021-01-01',
   cron '@daily',
   partitioned_by DAY(meta_load_dts)
 );
 
-WITH productagreement_activity /* AND productagreement_activity.insuranceagreement_identifier = '6055003903894' */ AS (
+WITH productagreement_activity AS (
   SELECT
     insuranceagreement_id,
     insuranceagreement_identifier,

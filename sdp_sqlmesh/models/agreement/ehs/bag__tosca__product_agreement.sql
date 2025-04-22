@@ -84,49 +84,42 @@ WITH staging AS (
     t2 AS product_agreement__t2,
     tilgangselskabkode AS product_agreement__tilgangselskabkode,
     tilgangtype AS product_agreement__tilgangtype,
-    @parse_tosca_ts(t1_1, "product_agreement__modified_date"),
-    ROW_NUMBER() OVER (PARTITION BY policedekningtype, forsident ORDER BY DATE_PARSE(t1_1, '%Y%m%d%H%i%s%f')) AS product_agreement__record_version,
-    FROM_UNIXTIME(kafka_timestamp / 1000.0)::TIMESTAMP(6) AS product_agreement__record_loaded_at
-  FROM agreement.ehs_tosca_policy1
-), _validity AS (
-  SELECT
-    *,
-    CASE
-      WHEN product_agreement__record_version = 1
-      THEN '1970-01-01 00:00:00'::TIMESTAMP
-      ELSE product_agreement__record_loaded_at
-    END AS product_agreement__record_valid_from, /*  ROW_NUMBER() OVER (PARTITION BY product_agreement__policedekningtype ORDER BY product_agreement__record_loaded_at) AS product_agreement__record_version, */
-    COALESCE(
-      LEAD(product_agreement__record_loaded_at) OVER (PARTITION BY product_agreement__policedekningtype, product_agreement__forsident ORDER BY product_agreement__record_loaded_at),
-      '9999-12-31 23:59:59'::TIMESTAMP
-    ) AS product_agreement__record_valid_to
-  /* product_agreement__record_valid_to = '9999-12-31 23:59:59'::TIMESTAMP AS product_agreement__is_current_record, */ /* CASE */ /*   WHEN product_agreement__is_current_record */ /* THEN product_agreement__record_loaded_at */ /* ELSE product_agreement__record_valid_to */ /* END AS product_agreement__record_updated_at */
-  FROM staging
-), validity AS (
-  SELECT
-    *,
-    product_agreement__record_valid_to = '9999-12-31 23:59:59'::TIMESTAMP AS product_agreement__is_current_record,
-    CASE
-      WHEN product_agreement__is_current_record
-      THEN product_agreement__record_loaded_at
-      ELSE product_agreement__record_valid_to
-    END AS product_agreement__record_updated_at
-  FROM _validity
+    insurance_agreement__modified_date AS product_agreement__modified_date,
+    insurance_agreement__record_loaded_at AS product_agreement__record_loaded_at,
+    insurance_agreement__record_updated_at AS product_agreement__record_updated_at,
+    insurance_agreement__record_valid_from AS product_agreement__record_valid_from,
+    insurance_agreement__record_valid_to AS product_agreement__record_valid_to,
+    insurance_agreement__is_current_record AS product_agreement__is_current_record,
+    ROW_NUMBER() OVER (PARTITION BY policedekningtype, forsident ORDER BY DATE_PARSE(t1_1, '%Y%m%d%H%i%s%f')) AS product_agreement__record_version
+  FROM agreement.ehs__tosca__deduped__premiums AS a
+  LEFT JOIN agreement.bag__tosca__insurance_agreement AS b /* we will inherit history from insurance agreement */
+    ON a.forsident = b.insurance_agreement__forsident
+    AND a.policevariantident = b.insurance_agreement__policevariantident
+    AND a.insuranceagreement_typename = b.insurance_agreement__insuranceagreement_typename
+  WHERE
+    1 = 1
 ), hooks AS (
   SELECT
-    CONCAT(
+    CONCAT_WS(
+      '~',
       'agreement__product_agreement__tosca|',
       product_agreement__policedekningtype,
-      product_agreement__policevariantident
+      product_agreement__policevariantident,
+      product_agreement__insuranceagreement_typename
     ) AS _hook__agreement__product_agreement,
-    CONCAT('agreement__insurance_agreement__tosca|', product_agreement__policevariantident) AS _hook__agreement__insurance_agreement,
+    CONCAT_WS(
+      '~',
+      'agreement__insurance_agreement__tosca|',
+      product_agreement__policevariantident,
+      product_agreement__insuranceagreement_typename
+    ) AS _hook__agreement__insurance_agreement,
     CONCAT_WS(
       '~',
       _hook__agreement__product_agreement,
       'epoch__valid_from|' || product_agreement__record_valid_from::VARCHAR
     ) AS _pit_hook__agreement__product_agreement,
     *
-  FROM validity
+  FROM staging
 )
 SELECT
   _pit_hook__agreement__product_agreement::VARBINARY,
@@ -168,7 +161,9 @@ SELECT
   product_agreement__record_version::VARCHAR,
   product_agreement__record_valid_from::TIMESTAMP,
   product_agreement__record_valid_to::TIMESTAMP,
-  product_agreement__is_current_record::BOOLEAN
+  product_agreement__is_current_record::BOOLEAN,
+  @generate_invocation_id(agreement.bag__tosca__product_agreement) AS invocation_id,
+  @generate_invocation_ts()::TIMESTAMP(6) AS invocation_ts
 FROM hooks
 WHERE
   1 = 1 AND product_agreement__record_updated_at BETWEEN @start_dt AND @end_dt
