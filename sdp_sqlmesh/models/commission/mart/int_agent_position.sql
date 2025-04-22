@@ -2,7 +2,10 @@ MODEL (
   name commission.int_agentno_position,
   kind VIEW,
   start '2021-01-01',
-  cron '@daily'
+  cron '@daily',
+  audits (
+    unique_combination_of_columns_non_blocking(columns := (party_identifier, groupmember_roleplayerperiodstart))
+  )
 );
 
 WITH base AS (
