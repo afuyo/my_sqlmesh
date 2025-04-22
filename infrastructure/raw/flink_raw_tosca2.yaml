@@ -1,7 +1,7 @@
 apiVersion: bi-factory.tryg.com/v2
 kind: Flink
 metadata:
-  name: sdp-mal-raw-tosca
+  name: sdp-mal-raw-tosca2
   namespace: ws-sdp-nordic-group
 spec:
   config:

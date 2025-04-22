@@ -4,13 +4,10 @@ MODEL (
   tags unified_star_schema,
   description 'Business viewpoint of ehs_sales_person data:',
   column_descriptions (
-    sales_person__managerid = 'Generated column for managerid',
-    sales_person__tegningsagentur = 'Generated column for tegningsagentur',
-    sales_person__usernav_firstname = 'Generated column for usernav_firstname',
-    sales_person__usernav_lastname = 'Generated column for usernav_lastname',
-    sales_person__usernav_userid = 'Generated column for usernav_userid',
-    sales_person__usernav_username = 'Generated column for usernav_username',
-    sales_person__is_current_record = 'Flag indicating if this is the current valid version of the record'
+    person_name__firstname = 'Generated column for usernav_firstname',
+    person_name__lastname = 'Generated column for usernav_lastname',
+    seller__userid = 'Generated column for usernav_userid',
+    seller__username = 'Generated column for usernav_username',
   )
 );
 
