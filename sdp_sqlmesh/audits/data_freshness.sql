@@ -1,5 +1,6 @@
 AUDIT (
-  name data_freshness
+  name data_freshness,
+  blocking false
 );
 
 SELECT

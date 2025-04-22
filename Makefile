@@ -50,7 +50,7 @@ apply:
 	poetry run sqlmesh -p $(PROJ_PATH) plan --skip-tests --auto-apply
 
 run:
-	poetry run sqlmesh -p $(PROJ_PATH) run
+	poetry run sqlmesh -p $(PROJ_PATH) run --log-level DEBUG
 
 docs:
 	poetry run sqlmesh -p $(PROJ_PATH) ui --mode docs

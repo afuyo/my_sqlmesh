@@ -2,7 +2,10 @@ MODEL (
   name commission.int_agentno,
   kind VIEW,
   start '2021-01-01',
-  cron '@daily'
+  cron '@daily',
+  audits (
+    not_null_non_blocking(columns := (party_fullname, partyrolerelationshipstatus_reason, productgroup_lineofbusiness, manager_party_identifier))
+  )
 );
 
 @DEF(mapping_name, ehs_agentno_type2_to_int_agentno);
