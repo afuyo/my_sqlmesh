@@ -1,0 +1,42 @@
+apiVersion: subscription.tryg.com/v1alpha1
+kind: T360Subscription
+metadata:
+  labels:
+    domain: party
+  name: txemailaddress
+spec:
+  gql: ' {  TxEmailAddress {
+    TxNetworkAddressIdentifier_IdentifyingAssignedIdentifierId
+    TxNetworkAddressIdentifier_ReferencedAssignedIdentifierId
+    TxWebPageTracking_ReferencingCommunicationContentId
+    addressKey
+    addressKind
+    basicDataCompleteCode
+    creationDateTime
+    creationDateTimeLocal
+    id
+    identifier
+    informationModelObjectKind
+    networkAddressKind
+    txAccess
+    txGlobalTypeName
+    txMetaAccessFilter
+    txMetaCaptureTime
+    txMetaCaptureTimeLocal
+    txMetaChange
+    txMetaCorrection
+    txMetaLoadTime
+    txMetaSource
+    txMetaSourceEventTime
+    txMetaSourceEventTimeLocal
+    txMetaSourceKey
+    txMetaStartEventTime
+    txMetaStartEventTimeLocal
+    txPrimaryKey
+    txTypeCode
+    typeName
+    uniformResourceLocatorKind
+  }}
+
+    '
+  mode: versioned
