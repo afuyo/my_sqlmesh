@@ -2526,6 +2526,50 @@
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
   gateway: trino_gateway
+- name: '"blue"."dbo"."telephonenumber"'
+  columns:
+    id: VARCHAR
+    addresskey: VARCHAR
+    addresskind: VARCHAR
+    areacode: VARCHAR
+    basicdatacompletecode: VARCHAR
+    countrycode: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    extension: VARCHAR
+    fullnumber: VARCHAR
+    identifier: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    localnumber: VARCHAR
+    networkaddresskind: VARCHAR
+    telecommunicationaddresskind: VARCHAR
+    trunkprefix: VARCHAR
+    txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
+    txprimarykey: VARCHAR
+    txtypecode: VARCHAR
+    typename: VARCHAR
+    txnetworkaddressidentifier_identifyingassignedidentifierid: VARCHAR
+    txnetworkaddressidentifier_referencedassignedidentifierid: VARCHAR
+    txwebpagetracking_referencingcommunicationcontentid: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"blue"."dbo"."txagreementadministrativeactivity"'
   columns:
     id: VARCHAR
