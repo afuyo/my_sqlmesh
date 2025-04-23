@@ -154,10 +154,10 @@ def main():
 
   timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
 
-  export_data_to_sftp(prepare_transaction_query, caval.TXSTA_COLS, conn, f"{sap_env}_TXSTA_TST_{timestamp}.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
-  export_data_to_sftp(prepare_transaction_query, caval.TXTA_COLS, conn, f"{sap_env}_TXTA_TST_{timestamp}.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
-  export_data_to_sftp(prepare_agent_query, caval.OGPO_COLS, conn, f"{sap_env}_OGPO_TST_{timestamp}.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
-  export_data_to_sftp(prepare_participant_query, caval.OGPT_COLS, conn, f"{sap_env}_OGPT_TST_{timestamp}.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
+  export_data_to_sftp(prepare_transaction_query, caval.TXSTA_COLS, conn, f"{sap_env}_TXSTA_TST_{timestamp}_SCNO001001.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
+  export_data_to_sftp(prepare_transaction_query, caval.TXTA_COLS, conn, f"{sap_env}_TXTA_TST_{timestamp}_SCNO001001.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
+  export_data_to_sftp(prepare_agent_query, caval.OGPO_COLS, conn, f"{sap_env}_OGPO_TST_{timestamp}_SCNO003004.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
+  export_data_to_sftp(prepare_participant_query, caval.OGPT_COLS, conn, f"{sap_env}_OGPT_TST_{timestamp}_SCNO003001.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
 
 
 if __name__ == "__main__":
