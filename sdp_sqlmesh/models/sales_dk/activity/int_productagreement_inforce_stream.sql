@@ -4,8 +4,8 @@ MODEL (
     time_column meta_load_dts,
     batch_size 360
   ),
-  audits(
-    unique_combination_of_columns_non_blocking(columns := (ts,product,activity))
+  audits (
+    UNIQUE_COMBINATION_OF_COLUMNS_NON_BLOCKING(columns := (ts, product, activity))
   ),
   start '2021-01-01',
   cron '@daily',

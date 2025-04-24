@@ -3,7 +3,8 @@ MODEL (
   name sales_affinity.int_pre_insuranceagreement_policyperiod,
   kind VIEW
 );
---sales_date, paymenttype and clientpremium
+
+/* sales_date, paymenttype and clientpremium */
 WITH sales_date AS (
   SELECT
     CONCAT('GWAFF.id:', ehs_gwaff_pc_policyperiod1.id::VARCHAR) AS id,

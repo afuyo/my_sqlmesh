@@ -144,7 +144,7 @@ WITH base /* where product in ('W100000005423', 'W100000106628') */ AS (
     organization_partyname_fullname
 )
 SELECT DISTINCT
-  activity_id::VARCHAR as id,
+  activity_id::VARCHAR AS id,
   activity_id::VARCHAR,
   ts::VARCHAR,
   Product::VARCHAR,

@@ -158,7 +158,7 @@ WITH staging AS (
       _hook__person__employee,
       'epoch__valid_from|' || employee__record_valid_from::VARCHAR
     ) AS _pit_hook__person__employee,
-        CONCAT_WS(
+    CONCAT_WS(
       '~',
       _hook__person__seller,
       'epoch__valid_from|' || employee__record_valid_from::VARCHAR

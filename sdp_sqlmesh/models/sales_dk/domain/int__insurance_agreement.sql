@@ -7,7 +7,7 @@ MODEL (
   ),
   description 'Business viewpoint of insurance_agreement data: Generated table for agreement.enr_tosca_policy_all',
   column_descriptions (
-     insurance_agreement__afgangdato = 'Generated column for afgangdato',
+    insurance_agreement__afgangdato = 'Generated column for afgangdato',
     insurance_agreement__afgangselskabkode = 'Generated column for afgangselskabkode',
     insurance_agreement__afgangtype = 'Generated column for afgangtype',
     insurance_agreement__forsident = 'Generated column for forsident',

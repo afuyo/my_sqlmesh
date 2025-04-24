@@ -7,15 +7,16 @@ MODEL (
   ),
   start '2024-04-01',
   cron '@daily',
-  grain (id),
+  grain (
+    id
+  ),
   depends_on ARRAY[party.rhs_telephonenumber],
   partitioned_by DAY(meta_load_dts)
 );
 
-
 @DEF(filter_, txmetasource = 'GWAFF');
 
-@DEF(column_, [id,kafka_partition]);
+@DEF(column_, ARRAY[id, kafka_partition]);
 
 WITH base AS (
   SELECT

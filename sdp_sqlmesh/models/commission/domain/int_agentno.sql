@@ -4,7 +4,14 @@ MODEL (
   start '2021-01-01',
   cron '@daily',
   audits (
-    not_null_non_blocking(columns := (party_fullname, partyrolerelationshipstatus_reason, productgroup_lineofbusiness, manager_party_identifier))
+    NOT_NULL_NON_BLOCKING(
+      columns := (
+        party_fullname,
+        partyrolerelationshipstatus_reason,
+        productgroup_lineofbusiness,
+        manager_party_identifier
+      )
+    )
   )
 );
 

@@ -8,7 +8,7 @@ MODEL (
   start '2021-01-01',
   cron '@daily',
   partitioned_by DAY(meta_source_dts),
-  description "see esh__tosca__deduped__prepolicy.md for details",
+  description "see esh__tosca__deduped__prepolicy.md for details"
 );
 
 WITH base AS (

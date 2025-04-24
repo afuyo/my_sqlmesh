@@ -7,7 +7,7 @@ MODEL (
     person_name__firstname = 'Generated column for usernav_firstname',
     person_name__lastname = 'Generated column for usernav_lastname',
     seller__userid = 'Generated column for usernav_userid',
-    seller__username = 'Generated column for usernav_username',
+    seller__username = 'Generated column for usernav_username'
   )
 );
 

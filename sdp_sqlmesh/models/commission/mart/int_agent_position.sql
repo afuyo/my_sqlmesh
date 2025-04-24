@@ -4,7 +4,7 @@ MODEL (
   start '2021-01-01',
   cron '@daily',
   audits (
-    unique_combination_of_columns_non_blocking(columns := (party_identifier, groupmember_roleplayerperiodstart))
+    UNIQUE_COMBINATION_OF_COLUMNS_NON_BLOCKING(columns := (party_identifier, groupmember_roleplayerperiodstart))
   )
 );
 
@@ -73,12 +73,12 @@ WITH base AS (
 SELECT
   CASE
     WHEN party_identifier = 40646 OR manager_party_identifier = 40646
-    THEN CONCAT('AGENTUR-CAVAL-', to_base(party_identifier*78,16)::VARCHAR)
+    THEN CONCAT('AGENTUR-CAVAL-', TO_BASE(party_identifier * 78, 16)::VARCHAR)
     ELSE NULL
   END AS position_name,
   CASE
     WHEN manager_party_identifier = 40646
-    THEN CONCAT('AGENTUR-CAVAL-', to_base(manager_party_identifier*78,16)::VARCHAR)
+    THEN CONCAT('AGENTUR-CAVAL-', TO_BASE(manager_party_identifier * 78, 16)::VARCHAR)
     ELSE NULL
   END AS manager_position_name,
   CASE
@@ -94,7 +94,10 @@ SELECT
   )::VARCHAR AS creditstartdate,
   CASE
     WHEN partyrolerelationshipstatus_reason = '2'
-    THEN FORMAT_DATETIME(date_add('month',1,employmentrelationship_effectiveperiodend::TIMESTAMP),'yyyy-MM')::VARCHAR||'-23T00:00:00.000'
+    THEN FORMAT_DATETIME(
+      DATE_ADD('MONTH', 1, employmentrelationship_effectiveperiodend::TIMESTAMP),
+      'yyyy-MM'
+    )::VARCHAR || '-23T00:00:00.000'
     ELSE COALESCE(
       FORMAT_DATETIME(
         DATE_PARSE(groupmember_roleplayerperiodend, '%y%m%d'),
@@ -109,7 +112,10 @@ SELECT
   )::VARCHAR AS processingstartdate,
   CASE
     WHEN partyrolerelationshipstatus_reason = '2'
-    THEN FORMAT_DATETIME(date_add('month',1,employmentrelationship_effectiveperiodend::TIMESTAMP),'yyyy-MM')::VARCHAR||'-23T00:00:00.000'
+    THEN FORMAT_DATETIME(
+      DATE_ADD('MONTH', 1, employmentrelationship_effectiveperiodend::TIMESTAMP),
+      'yyyy-MM'
+    )::VARCHAR || '-23T00:00:00.000'
     ELSE COALESCE(
       FORMAT_DATETIME(
         DATE_PARSE(groupmember_roleplayerperiodend, '%y%m%d'),

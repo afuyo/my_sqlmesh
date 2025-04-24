@@ -28,8 +28,7 @@ WITH base AS (
   FROM raw.dbo.raw_eir_tosca_v16_F036
   WHERE
     kafka_topic = @kafka_topic
-  AND
-    json_extract_scalar(data,'$.HC')= '15091860638778303073'
+    AND JSON_EXTRACT_SCALAR(data, '$.HC') = '15091860638778303073'
 ), final AS (
   SELECT
     *,

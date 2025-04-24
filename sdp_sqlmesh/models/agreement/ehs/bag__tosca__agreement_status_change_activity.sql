@@ -42,7 +42,7 @@ MODEL (
     agreement_status_change_activity__record_valid_to = 'Timestamp until which this record version is valid',
     agreement_status_change_activity__is_current_record = 'Flag indicating if this is the current valid version of the record',
     _hook__activity__agreement_status_change_activity = 'Reference hook to activity hook',
-   _hook__person__seller = 'Reference hook to person hook',
+    _hook__person__seller = 'Reference hook to person hook',
     _hook__agreement__insurance_agreement = 'Reference hook to agreement hook',
     _pit_hook__activity__agreement_status_change_activity = 'Point-in-time hook that combines the primary hook with a validity timestamp'
   )

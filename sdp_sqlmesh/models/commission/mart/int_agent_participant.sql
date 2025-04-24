@@ -4,7 +4,7 @@ MODEL (
   start '2021-01-01',
   cron '@daily',
   audits (
-    unique_combination_of_columns_non_blocking(columns := (party_identifier, groupmember_roleplayerperiodstart))
+    UNIQUE_COMBINATION_OF_COLUMNS_NON_BLOCKING(columns := (party_identifier, groupmember_roleplayerperiodstart))
   )
 );
 

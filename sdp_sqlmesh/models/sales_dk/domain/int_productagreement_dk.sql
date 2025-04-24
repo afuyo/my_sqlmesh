@@ -12,7 +12,7 @@ MODEL (
 WITH base AS (
   SELECT
     @rename_ehs_to_acord(@mapping_name, @mapping_file)
-  --FROM agreement.ehs_tosca_policy1
+  /* FROM agreement.ehs_tosca_policy1 */
   FROM agreement.ehs__tosca__deduped__premiums
   WHERE
     1 = 1
