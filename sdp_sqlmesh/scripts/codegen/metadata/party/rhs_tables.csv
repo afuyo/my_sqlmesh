@@ -15,3 +15,4 @@ party,"txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR', 'PMS', 'K
 partyroleinactivity,,Y,"[id,kafka_partition]",,180
 postaladdress,,Y,"[id,kafka_partition]",,
 telephonenumber,,Y,"[id,kafka_partition]",,
+txemailaddress,,Y,"[id,kafka_partition]",,
