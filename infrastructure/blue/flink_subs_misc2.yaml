@@ -21,6 +21,8 @@ spec:
   tablesNamedByTopics: false
   topics:
     avro:
+    - name: t360.InsuranceAgreementStatus.SOL-1.edhsolinsuranceagreement.2509
+    - name: t360.TxEmailAddress.GWAFF-1.edhgwaffpccontact.2509
     - name: t360.FinancialProvision.GRUS-1.edhgruspaymentdueparent.2509
     - name: t360.FinancialProvision.GRUS-1.edhgrustransactioner.2509
     - name: t360.FinancialProvision.GWAFF-1.edhgwaffbccharge.2509
