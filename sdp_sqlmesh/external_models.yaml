@@ -348,40 +348,6 @@
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
   gateway: trino_gateway
-- name: '"blue"."dbo"."communicationcontentspecificationcomposition"'
-  columns:
-    id: VARCHAR
-    basicdatacompletecode: VARCHAR
-    communicationcontentspecificationcompositionkey: VARCHAR
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    informationmodelobjectkind: VARCHAR
-    sequencenumber: INTEGER
-    txaccess: VARCHAR
-    txglobaltypename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txtypecode: VARCHAR
-    typename: VARCHAR
-    questiontemplate_includedcommunicationcontentspecificationid: VARCHAR
-    questionnaire_includedcommunicationcontenttemplateid: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-  gateway: trino_gateway
 - name: '"blue"."dbo"."computer"'
   columns:
     id: VARCHAR
@@ -2029,49 +1995,6 @@
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
   gateway: trino_gateway
-- name: '"blue"."dbo"."predefinedanswer"'
-  columns:
-    id: VARCHAR
-    basicdatacompletecode: VARCHAR
-    communicationcontentspecificationkind: VARCHAR
-    contentcode: VARCHAR
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    description: VARCHAR
-    informationmodelobjectkind: VARCHAR
-    kindofelementname: VARCHAR
-    name: VARCHAR
-    shortname: VARCHAR
-    specificationkey: VARCHAR
-    specificationkind: VARCHAR
-    statictextblockkind: VARCHAR
-    text: VARCHAR
-    title: VARCHAR
-    txaccess: VARCHAR
-    txglobaltypename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txtypecode: VARCHAR
-    typename: VARCHAR
-    version: VARCHAR
-    language_utilizedlanguageid: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-  gateway: trino_gateway
 - name: '"blue"."dbo"."premium"'
   columns:
     id: VARCHAR
@@ -2370,93 +2293,6 @@
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
   gateway: trino_gateway
-- name: '"blue"."dbo"."questionnaire"'
-  columns:
-    id: VARCHAR
-    basicdatacompletecode: VARCHAR
-    communicationcontentspecificationkind: VARCHAR
-    communicationcontenttemplatekind: VARCHAR
-    contentcode: VARCHAR
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    description: VARCHAR
-    informationmodelobjectkind: VARCHAR
-    kindofelementname: VARCHAR
-    name: VARCHAR
-    shortname: VARCHAR
-    specificationkey: VARCHAR
-    specificationkind: VARCHAR
-    title: VARCHAR
-    txaccess: VARCHAR
-    txglobaltypename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txtypecode: VARCHAR
-    typename: VARCHAR
-    version: VARCHAR
-    language_utilizedlanguageid: VARCHAR
-    txraw_referencingcommunicationcontentid: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-  gateway: trino_gateway
-- name: '"blue"."dbo"."questiontemplate"'
-  columns:
-    id: VARCHAR
-    basicdatacompletecode: VARCHAR
-    communicationcontentspecificationkind: VARCHAR
-    contentcode: VARCHAR
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    description: VARCHAR
-    informationmodelobjectkind: VARCHAR
-    kindofelementname: VARCHAR
-    name: VARCHAR
-    shortname: VARCHAR
-    specificationkey: VARCHAR
-    specificationkind: VARCHAR
-    statictextblockkind: VARCHAR
-    text: VARCHAR
-    title: VARCHAR
-    txaccess: VARCHAR
-    txglobaltypename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txtypecode: VARCHAR
-    typename: VARCHAR
-    version: VARCHAR
-    language_utilizedlanguageid: VARCHAR
-    predefinedanswer_defaultedpredefinedanswerid: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-  gateway: trino_gateway
 - name: '"blue"."dbo"."structuralcomponent"'
   columns:
     id: VARCHAR
@@ -2692,6 +2528,44 @@
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
   gateway: trino_gateway
+- name: '"blue"."dbo"."txemailaddress"'
+  columns:
+    id: VARCHAR
+    addresskey: VARCHAR
+    addresskind: VARCHAR
+    basicdatacompletecode: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    identifier: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    networkaddresskind: VARCHAR
+    txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
+    txprimarykey: VARCHAR
+    txtypecode: VARCHAR
+    typename: VARCHAR
+    uniformresourcelocatorkind: VARCHAR
+    txnetworkaddressidentifier_identifyingassignedidentifierid: VARCHAR
+    txnetworkaddressidentifier_referencedassignedidentifierid: VARCHAR
+    txwebpagetracking_referencingcommunicationcontentid: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+  gateway: trino_gateway
 - name: '"blue"."dbo"."txproperty"'
   columns:
     id: VARCHAR
@@ -2729,54 +2603,6 @@
     txtypecode: VARCHAR
     typename: VARCHAR
     riskexposure_identifyingriskexposureid: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-  gateway: trino_gateway
-- name: '"blue"."dbo"."txsurveyquestion"'
-  columns:
-    id: VARCHAR
-    actualtimeperiodend: VARCHAR
-    actualtimeperiodendlocal: TIMESTAMP(6)
-    actualtimeperiodstart: VARCHAR
-    actualtimeperiodstartlocal: TIMESTAMP(6)
-    basicdatacompletecode: VARCHAR
-    communicationcontentkey: VARCHAR
-    communicationcontentkind: VARCHAR
-    content: VARCHAR
-    creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
-    informationmodelobjectkind: VARCHAR
-    specifiedcontentkind: VARCHAR
-    txaccess: VARCHAR
-    txglobaltypename: VARCHAR
-    txmetaaccessfilter: VARCHAR
-    txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
-    txmetachange: VARCHAR
-    txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
-    txmetasource: VARCHAR
-    txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
-    txmetasourcekey: VARCHAR
-    txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
-    txprimarykey: VARCHAR
-    txtypecode: VARCHAR
-    typename: VARCHAR
-    email_includingcommunicationid: VARCHAR
-    predefinedanswer_isbasedonspecificationid: VARCHAR
-    questiontemplate_isbasedonspecificationid: VARCHAR
-    questionnaire_isbasedonspecificationid: VARCHAR
-    sms_includingcommunicationid: VARCHAR
-    telephone_includingcommunicationid: VARCHAR
-    txsurveycommunication_includingcommunicationid: VARCHAR
-    txsurveyquestionnaire_includingcommunicationcontentid: VARCHAR
-    txsurvey_includedcommunicationcontentid: VARCHAR
-    webpage_includingcommunicationid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
