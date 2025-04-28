@@ -52,7 +52,15 @@ MODEL (
   )
 );
 
-WITH staging AS (
+WITH union_deduped_policies AS (
+  SELECT
+    *
+  FROM agreement.ehs__tosca__deduped__poli
+  UNION ALL
+  SELECT
+    *
+  FROM agreement.ehs__tosca__deduped__prep
+), staging AS (
   SELECT
     afgangdato AS product_agreement__afgangdato,
     afgangselskabkode AS product_agreement__afgangselskabkode,
@@ -63,6 +71,7 @@ WITH staging AS (
     helarligialtprm AS product_agreement__helarligialtprm,
     ikraftdato AS product_agreement__ikraftdato,
     insuranceagreement_typename AS product_agreement__insuranceagreement_typename,
+     case when insuranceagreement_typename in ('POLICY', 'POLICY_H') then 'POLI' else 'PREP' end AS insurance_agreement__insurancea_agreement_kind,
     kafka_key AS product_agreement__kafka_key,
     kafka_offset AS product_agreement__kafka_offset,
     kafka_partition AS product_agreement__kafka_partition,
@@ -91,7 +100,7 @@ WITH staging AS (
     insurance_agreement__record_valid_to AS product_agreement__record_valid_to,
     insurance_agreement__is_current_record AS product_agreement__is_current_record,
     ROW_NUMBER() OVER (PARTITION BY policedekningtype, forsident ORDER BY DATE_PARSE(t1_1, '%Y%m%d%H%i%s%f')) AS product_agreement__record_version
-  FROM agreement.ehs__tosca__deduped__premiums AS a
+  FROM  union_deduped_policies AS a
   LEFT JOIN agreement.bag__tosca__insurance_agreement AS b /* we will inherit history from insurance agreement */
     ON a.forsident = b.insurance_agreement__forsident
     AND a.policevariantident = b.insurance_agreement__policevariantident
@@ -105,13 +114,13 @@ WITH staging AS (
       'agreement__product_agreement__tosca|',
       product_agreement__policedekningtype,
       product_agreement__policevariantident,
-      product_agreement__insuranceagreement_typename
+      insurance_agreement__insurancea_agreement_kind
     ) AS _hook__agreement__product_agreement,
     CONCAT_WS(
       '~',
       'agreement__insurance_agreement__tosca|',
       product_agreement__policevariantident,
-      product_agreement__insuranceagreement_typename
+      insurance_agreement__insurancea_agreement_kind
     ) AS _hook__agreement__insurance_agreement,
     CONCAT_WS(
       '~',

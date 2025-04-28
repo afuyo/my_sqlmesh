@@ -26,9 +26,9 @@ WITH activities AS (
     kafka_topic,
     meta_kafka_dts,
     @gen_surrogate_key(ARRAY[forsident, aktivitettype, t1]) AS id,
-    MAX(CASE WHEN nogleid = 'FOID' THEN noglevaerdi END) AS fors, /* MAX(CASE WHEN nogleid = 'EDI' THEN noglevaerdi END) AS edi, */
+    MAX(CASE WHEN nogleid = 'FOID' THEN noglevaerdi END) AS fors,
     MAX(CASE WHEN nogleid = 'VAID' THEN noglevaerdi END) AS vaid,
-    MAX(CASE WHEN nogleid = 'FFNR' THEN noglevaerdi END) AS ffnr /* MAX(CASE WHEN nogleid = 'USKA' THEN noglevaerdi END) AS uska, */ /* MAX(CASE WHEN nogleid = 'MFEN' THEN noglevaerdi END) AS mfen, */
+    MAX(CASE WHEN nogleid = 'FFNR' THEN noglevaerdi END) AS ffnr
   FROM sdp.agreement.enr_aktivitetskade_ax
   WHERE
     1 = 1 AND nogleid IN ('VAID', 'FOID', 'FFNR') AND NOT t1 IS NULL

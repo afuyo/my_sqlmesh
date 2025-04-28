@@ -14,6 +14,7 @@ MODEL (
     agreement_status_change_activity__aktivitetbeskrivelse = 'Generated column for aktivitetbeskrivelse',
     agreement_status_change_activity__aktivitetdato = 'Generated column for aktivitetdato',
     agreement_status_change_activity__aktivitetnr = 'Generated column for aktivitetnr',
+    agreement_status_change_activity__systemid = 'Manually created column for systemid',
     agreement_status_change_activity__aktivitettype = 'Generated column for aktivitettype',
     agreement_status_change_activity__edi = 'Generated column for edi',
     agreement_status_change_activity__ffnr = 'Generated column for ffnr',
@@ -53,6 +54,7 @@ WITH staging AS (
     aktivitetbeskrivelse AS agreement_status_change_activity__aktivitetbeskrivelse,
     aktivitetdato AS agreement_status_change_activity__aktivitetdato,
     aktivitetnr AS agreement_status_change_activity__aktivitetnr,
+    systemid AS agreement_status_change_activity__systemid,
     aktivitettype AS agreement_status_change_activity__aktivitettype,
     edi AS agreement_status_change_activity__edi,
     ffnr AS agreement_status_change_activity__ffnr,
@@ -77,7 +79,7 @@ WITH staging AS (
     @parse_tosca_ts(t1_1, "agreement_status_change_activity__modified_date"),
     ROW_NUMBER() OVER (PARTITION BY aktivitetnr ORDER BY FROM_UNIXTIME(kafka_timestamp / 1000.0)) AS agreement_status_change_activity__record_version, /* modified_date AS agreement_status_change_activity__modified_date, */
     FROM_UNIXTIME(kafka_timestamp / 1000.0)::TIMESTAMP(6) AS agreement_status_change_activity__record_loaded_at
-  FROM agreement.ehs_tosca_sagstyrakt1
+  FROM agreement.ehs__tosca__deduped__sagstyrakt
 ), validity1 AS (
   SELECT
     *,
@@ -85,12 +87,11 @@ WITH staging AS (
       WHEN agreement_status_change_activity__record_version = 1
       THEN '1970-01-01 00:00:00'::TIMESTAMP
       ELSE agreement_status_change_activity__record_loaded_at
-    END AS agreement_status_change_activity__record_valid_from, /*  ROW_NUMBER() OVER (PARTITION BY agreement_status_change_activity__aktivitetnr ORDER BY agreement_status_change_activity__record_loaded_at) AS agreement_status_change_activity__record_version, */
+    END AS agreement_status_change_activity__record_valid_from,
     COALESCE(
       LEAD(agreement_status_change_activity__record_loaded_at) OVER (PARTITION BY agreement_status_change_activity__aktivitetnr ORDER BY agreement_status_change_activity__record_loaded_at),
       '9999-12-31 23:59:59'::TIMESTAMP
     ) AS agreement_status_change_activity__record_valid_to
-  /*  agreement_status_change_activity__record_valid_to = '9999-12-31 23:59:59'::TIMESTAMP AS agreement_status_change_activity__is_current_record, */ /*  CASE */ /*  WHEN agreement_status_change_activity__is_current_record */ /*    THEN agreement_status_change_activity__record_loaded_at */ /*  ELSE agreement_status_change_activity__record_valid_to */ /* END AS agreement_status_change_activity__record_updated_at */
   FROM staging
 ), validity2 AS (
   SELECT
@@ -104,18 +105,23 @@ WITH staging AS (
   FROM validity1
 ), hooks AS (
   SELECT
+    *,
     CONCAT(
       'activity__agreement_status_change_activity__tosca|',
       agreement_status_change_activity__aktivitetnr
     ) AS _hook__activity__agreement_status_change_activity,
     CONCAT('person__seller__sf|', agreement_status_change_activity__opretid) AS _hook__person__seller,
-    CONCAT('agreement__insurance_agreement__tosca|', agreement_status_change_activity__vaid) AS _hook__agreement__insurance_agreement,
+    CONCAT_WS(
+      '~',
+      'agreement__insurance_agreement__tosca|',
+      agreement_status_change_activity__vaid,
+      agreement_status_change_activity__systemid
+    ) AS _hook__agreement__insurance_agreement,
     CONCAT_WS(
       '~',
       _hook__activity__agreement_status_change_activity,
       'epoch__valid_from|' || agreement_status_change_activity__record_valid_from::VARCHAR
-    ) AS _pit_hook__activity__agreement_status_change_activity,
-    *
+    ) AS _pit_hook__activity__agreement_status_change_activity
   FROM validity2
 )
 SELECT
@@ -126,6 +132,7 @@ SELECT
   agreement_status_change_activity__aktivitetbeskrivelse::VARCHAR,
   agreement_status_change_activity__aktivitetdato::VARCHAR,
   agreement_status_change_activity__aktivitetnr::VARCHAR,
+  agreement_status_change_activity__systemid::VARCHAR,
   agreement_status_change_activity__aktivitettype::VARCHAR,
   agreement_status_change_activity__edi::VARCHAR,
   agreement_status_change_activity__ffnr::VARCHAR,

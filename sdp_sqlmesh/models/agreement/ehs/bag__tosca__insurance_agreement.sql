@@ -49,6 +49,7 @@ WITH staging AS (
     gruppenr AS insurance_agreement__gruppenr,
     ikraftdato AS insurance_agreement__ikraftdato,
     insuranceagreement_typename AS insurance_agreement__insuranceagreement_typename,
+    case when insuranceagreement_typename in ('POLICY', 'POLICY_H') then 'POLI' else 'PREP' end AS insurance_agreement__insurance_agreement_kind,
     kafka_key AS insurance_agreement__kafka_key,
     kafka_offset AS insurance_agreement__kafka_offset,
     kafka_partition AS insurance_agreement__kafka_partition,
@@ -66,7 +67,7 @@ WITH staging AS (
     tilgangtype AS insurance_agreement__tilgangtype,
     @parse_tosca_ts(t1_1, "insurance_agreement__modified_date"),
     ROW_NUMBER() OVER (PARTITION BY forsident ORDER BY DATE_PARSE(t1_1, '%Y%m%d%H%i%s%f')) AS insurance_agreement__record_version,
-    @parse_tosca_date(t1_1) /* FROM_UNIXTIME(kafka_timestamp / 1000.0)::TIMESTAMP(6) AS insurance_agreement__record_loaded_at */::TIMESTAMP(6) AS insurance_agreement__record_loaded_at
+    @parse_tosca_date(t1_1)::TIMESTAMP(6) AS insurance_agreement__record_loaded_at
   FROM agreement.ehs__tosca__deduped__policies
 ), validity1 AS (
   SELECT
@@ -97,7 +98,7 @@ WITH staging AS (
       '~',
       'agreement__insurance_agreement__tosca|',
       insurance_agreement__policevariantident,
-      insurance_agreement__insuranceagreement_typename
+      insurance_agreement__insurance_agreement_kind
     ) AS _hook__agreement__insurance_agreement,
     CONCAT_WS(
       '~',
@@ -117,6 +118,7 @@ SELECT
   insurance_agreement__gruppenr::VARCHAR,
   insurance_agreement__ikraftdato::VARCHAR,
   insurance_agreement__insuranceagreement_typename::VARCHAR,
+  insurance_agreement__insurance_agreement_kind::VARCHAR,
   insurance_agreement__kafka_key::VARCHAR,
   insurance_agreement__kafka_offset::BIGINT,
   insurance_agreement__kafka_partition::VARCHAR,
