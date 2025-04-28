@@ -6,11 +6,11 @@ MODEL (
 WITH union_deduped_policies AS (
   SELECT
     *
-  FROM agreement.ehs__tosca__deduped__policy
+  FROM agreement.ehs__tosca__deduped__poli
   UNION ALL
   SELECT
     *
-  FROM agreement.ehs__tosca__deduped__prepolicy
+  FROM agreement.ehs__tosca__deduped__prep
 )
 SELECT
   *

@@ -132,12 +132,11 @@ WITH staging AS (
       WHEN employee__record_version = 1
       THEN '1970-01-01 00:00:00'::TIMESTAMP
       ELSE employee__record_loaded_at
-    END AS employee__record_valid_from, /* ROW_NUMBER() OVER (PARTITION BY employee__usernav_username ORDER BY employee__record_loaded_at) AS employee__record_version, */
+    END AS employee__record_valid_from,
     COALESCE(
       LEAD(employee__record_loaded_at) OVER (PARTITION BY employee__usernav_username ORDER BY employee__record_loaded_at),
       '9999-12-31 23:59:59'::TIMESTAMP
     ) AS employee__record_valid_to
-  /* employee__record_valid_to = '9999-12-31 23:59:59'::TIMESTAMP AS employee__is_current_record, */ /* CASE */ /* WHEN employee__is_current_record */ /* THEN employee__record_loaded_at */ /* ELSE employee__record_valid_to */ /* END AS employee__record_updated_at */
   FROM staging
 ), validity AS (
   SELECT

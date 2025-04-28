@@ -2,8 +2,8 @@
 MODEL (
   name agreement.ehs__tosca__deduped__policies,
   kind INCREMENTAL_BY_UNIQUE_KEY (
-    unique_key _hook__policy,
-    batch_size 10
+    unique_key (_hook__policy),
+    batch_size 30
   ),
   tags agreement_raw_ehs,
   start '2021-01-01',
@@ -15,28 +15,28 @@ MODEL (
 
 WITH base AS (
   SELECT
-    afgangdato::VARCHAR,
-    afgangselskabkode::VARCHAR,
-    afgangtype::VARCHAR,
-    forsident::VARCHAR,
-    gruppenr::VARCHAR,
-    ikraftdato::VARCHAR,
-    insuranceagreement_typename::VARCHAR,
-    kafka_key::VARCHAR,
-    kafka_offset::BIGINT,
-    kafka_partition::VARCHAR,
-    kafka_timestamp::BIGINT,
-    kafka_topic::VARCHAR,
-    komplementerlobenr::VARCHAR,
-    meta_kafka_dts::VARCHAR,
-    meta_source_dts::VARCHAR,
-    operation::VARCHAR,
-    policevariantident::VARCHAR,
-    produktbetegnelsetype::VARCHAR,
-    t1_1::VARCHAR,
-    t2::VARCHAR,
-    tilgangselskabkode::VARCHAR,
-    tilgangtype::VARCHAR
+    afgangdato,
+    afgangselskabkode,
+    afgangtype,
+    forsident,
+    gruppenr,
+    ikraftdato,
+    insuranceagreement_typename,
+    kafka_key,
+    kafka_offset,
+    kafka_partition,
+    kafka_timestamp,
+    kafka_topic,
+    komplementerlobenr,
+    meta_kafka_dts,
+    meta_source_dts,
+    operation,
+    policevariantident,
+    produktbetegnelsetype,
+    t1_1,
+    t2,
+    tilgangselskabkode,
+    tilgangtype
   FROM agreement.ehs__tosca__deduped__premiums
   WHERE
     1 = 1
@@ -69,12 +69,14 @@ WITH base AS (
   FROM base AS dedup_sub
   WHERE
     1 = 1
+    AND DATE_TRUNC('SECOND', meta_kafka_dts) BETWEEN DATE_TRUNC('SECOND', @start_dt) AND DATE_TRUNC('SECOND', @end_dt)
     AND kafka_offset = (
       SELECT
         MAX(kafka_offset)
       FROM agreement.ehs__tosca__deduped__premiums AS dedup_at
       WHERE
         1 = 1
+        AND DATE_TRUNC('SECOND', meta_kafka_dts) BETWEEN DATE_TRUNC('SECOND', @start_dt) AND DATE_TRUNC('SECOND', @end_dt)
         AND dedup_at.policevariantident = dedup_sub.policevariantident
         AND dedup_at.insuranceagreement_typename = dedup_sub.insuranceagreement_typename
     )
@@ -102,7 +104,7 @@ SELECT
   kafka_topic::VARCHAR,
   komplementerlobenr::VARCHAR,
   meta_kafka_dts::TIMESTAMP(6),
-  meta_source_dts::VARCHAR,
+  meta_source_dts::TIMESTAMP(6),
   operation::VARCHAR,
   policevariantident::VARCHAR,
   produktbetegnelsetype::VARCHAR,
@@ -114,4 +116,5 @@ SELECT
   @generate_invocation_ts()::TIMESTAMP(6) AS invocation_ts
 FROM final
 WHERE
-  1 = 1 AND meta_kafka_dts::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
+  1 = 1
+  AND DATE_TRUNC('SECOND', meta_kafka_dts) BETWEEN DATE_TRUNC('SECOND', @start_dt) AND DATE_TRUNC('SECOND', @end_dt)

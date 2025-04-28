@@ -11,7 +11,7 @@ MODEL (
   partitioned_by DAY(meta_kafka_dts)
 );
 
-@DEF(bk, ARRAY[AF, AG, AM, AN, AP, AY, AC, T1_1, T2]);
+@DEF(bk, ARRAY[AF, AE, AG, AM, AN, AP, AY, AC, T1_1, T2]);
 
 @DEF(unpack_json, BU);
 
