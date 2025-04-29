@@ -19,10 +19,12 @@ MODEL (
 
 @DEF(column_as_map, AX_map);
 
+@DEF(default_map, MAP(ARRAY['1'], ARRAY[JSON_PARSE('{"AY":"UNDEF","AZ":"UNDEF"}')]));
+
 WITH base AS (
   SELECT
     @EACH(@bk, x -> x AS x),
-    JSON_PARSE(@unpack_json)::MAP(VARCHAR, JSON) AS @unpack_json,
+    COALESCE(JSON_PARSE(@unpack_json)::MAP(VARCHAR, JSON), @default_map) AS @unpack_json,
     operation AS operation,
     kafka_key,
     kafka_offset,
