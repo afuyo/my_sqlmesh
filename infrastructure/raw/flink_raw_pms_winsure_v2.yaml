@@ -1,0 +1,39 @@
+apiVersion: bi-factory.tryg.com/v2
+kind: Flink
+metadata:
+  name: sdp-mal-raw-pms-winsure-v2
+  namespace: ws-sdp-nordic-group
+spec:
+  config:
+    jobMemory: 5Gi
+    maxReplicas: 5
+    minReplicas: 1
+    parallelism: 2
+    stateFolderPath: flink-raw-pms-winsure-v2
+    taskMemory: 25Gi
+  fromS3: # this determines which minio / hive-metastore you connect to
+    credentials:
+      name: bf-database.sdp
+    metaStoreURL: thrift://bc-hive-meta-sdp-mal-raw:9083
+    s3URL: http://bc-minio-sdp-mal-raw:9000
+  kafkaCredentials:
+    name: subscription-strimzi
+  tablesNamedByTopics: true
+  transformations:
+  - name: coerce
+    function: CoerceUnsupportedFields
+  topics:
+    avro:
+    - name: raw.stribog.PRO_WINSURE.t01objekt
+    - name: raw.stribog.PMS.SF_GTAM_SELTAB
+    - name: raw.stribog.PMS.SF_GTAM_SNA6
+    - name: raw.stribog.PMS.SF_TS_PIF_43JJ_PILA
+    - name: raw.stribog.PMS.SF_TS_PIF_43GX_AVTALE
+    - name: raw.stribog.PMS.SF_TS_PIF_43RX_PRODUKT
+    - name: raw.stribog.PMS.SF_TS_PIF_02_AVTALE
+    - name: raw.stribog.PMS.SF_TS_PIF_43XX_DEKNING
+    - name: raw.stribog.PMS.SF_TS_PIF_43XX_DEKNING_EIENDOM
+    - name: raw.stribog.PMS.SF_TS_PIF_43UX_OBJEKT_AUTO
+    - name: raw.stribog.PMS.SF_TS_PIF_43UX_OBJEKT_BAAT
+    - name: raw.stribog.PMS.SF_TS_PIF_43UX_OBJEKT_EIENDOM
+    - name: raw.stribog.PMS.SF_TS_PIF_43UX_OBJEKT_TRANSPOR
