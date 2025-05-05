@@ -90,8 +90,6 @@ WITH productagreement_activity AS (
   FROM sales_affinity.int_productagreement_obt AS productagreement_activity
   WHERE
     productagreement_activity.insuranceagreementstatus_code = 'Cancelled'
-    AND productagreement_activity.covprem_premiumprovisionspecification_name = 'Risk Premium'
-    AND productagreement_activity.covprem_premium_amount >= 0
 ), premium_type AS (
   SELECT
     productagreement_activity.insuranceagreement_id,
@@ -339,12 +337,12 @@ WITH productagreement_activity AS (
 ), activity_feature_json AS (
   SELECT
     COALESCE(premium_detail.policyperiod_insuranceagreement_id, 'BUG i DATAT') AS activity_id,
-    premium_detail.insuranceagreementstatus_txmetasourceeventtime AS ts, /* premium_type.meta_load_dts-->  DENNA ANVÄNDS I sales?? */
+    premium_detail.insuranceagreementstatus_txmetasourceeventtime AS ts,
     premium_detail.insuranceagreement_identifier AS product,
     'Cancelled' AS activity,
     premium_detail.insuranceagreement_id AS anonymous_product_id,
     'null' AS link,
-    0 AS activity_occurence, /* premium_type.feature_json as amount2, */
+    0 AS activity_occurence,
     CURRENT_TIMESTAMP AS activity_repeated_at,
     JSON_OBJECT(
       'insuranceagreement_id': insuranceagreement_id,

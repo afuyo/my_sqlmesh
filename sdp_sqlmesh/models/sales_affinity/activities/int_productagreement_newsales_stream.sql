@@ -341,12 +341,12 @@ WITH productagreement_activity AS (
 ), activity_feature_json AS (
   SELECT
     COALESCE(premium_detail.policyperiod_insuranceagreement_id, 'BUG i DATAT') AS activity_id,
-    premium_detail.insuranceagreementstatus_txmetasourceeventtime AS ts, /* premium_type.meta_load_dts-->  DENNA ANVÄNDS I sales?? */
+    premium_detail.insuranceagreementstatus_txmetasourceeventtime AS ts, /* policyperiod_insuranceagreement_salesdate */
     premium_detail.insuranceagreement_identifier AS product,
     'New Sales' AS activity,
     premium_detail.insuranceagreement_id AS anonymous_product_id,
     'null' AS link,
-    0 AS activity_occurence, /* premium_type.feature_json as amount2, */
+    0 AS activity_occurence,
     CURRENT_TIMESTAMP AS activity_repeated_at,
     JSON_OBJECT(
       'insuranceagreement_id': insuranceagreement_id,
