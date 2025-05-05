@@ -34,10 +34,13 @@ def main():
     print("DDC2E5D0F270C596: " + get_hex_to_dec("DDC2E5D0F270C596"))
     print("DDF7E02CB01DD792: " + get_hex_to_dec("DDF7E02CB01DD792"))
     print("DDFD33E2B8BBED91: " + get_hex_to_dec("DDFD33E2B8BBED91"))
+    print("E0A866993AE4DD92: " + get_hex_to_dec("E0A866993AE4DD92"))
+    print("C38E2770C6182A83: " + get_hex_to_dec("C38E2770C6182A83"))
 
     # Test the decimal to hex conversions
-    print("15901693399205440404: " + get_dec_to_hex("15901693399205440404"))
+
     print("---------------------TIDA-TS-------------------")
+    print("15901693399205440404: " + get_dec_to_hex("15901693399205440404"))
     print("15586006286252992677: " + get_dec_to_hex("15586006286252992677"))
     print("15994792683316412306: " + get_dec_to_hex("15994792683316412306"))
     print("16034395895098619793: " + get_dec_to_hex("16034395895098619793"))
