@@ -6,11 +6,11 @@ MODEL (
 WITH base /* where product in ('W100000005423', 'W100000106628') */ AS (
   SELECT
     activity_id,
-    ts,
+    FROM_ISO8601_TIMESTAMP(ts)::TIMESTAMP(6) AS ts,
     product AS Product,
     activity AS Activity,
     anonymous_product_id AS Anonymous_Product_Id,
-    COALESCE(revenue_impact, 0) AS Revenue_Impact,
+    FORMAT('%.2f', COALESCE(revenue_impact::DOUBLE, 0.0)) AS Revenue_Impact,
     activity_occurrence AS Activity_Occurrence,
     activity_repeated_at,
     JSON_EXTRACT_SCALAR(feature_json, '$.insuranceagreement_identifier') AS Policy_Number,
@@ -53,12 +53,15 @@ WITH base /* where product in ('W100000005423', 'W100000106628') */ AS (
     JSON_EXTRACT_SCALAR(feature_json, '$.organization_parentorg_partyname_fullname') AS Organization,
     JSON_EXTRACT_SCALAR(feature_json, '$.organization_parentorg_parentorganization_ext') AS Parent_Organization,
     JSON_EXTRACT_SCALAR(feature_json, '$.organization_parentorg_tier') AS Partner_Segment,
-    JSON_EXTRACT_SCALAR(feature_json, '$.policyperiod_insuranceagreement_paymenttype') AS Payment_Type
+    JSON_EXTRACT_SCALAR(feature_json, '$.policyperiod_insuranceagreement_paymenttype') AS Payment_Type,
+    JSON_EXTRACT_SCALAR(feature_json, '$.policyperiod_insuranceagreement_clientpremium') AS Client_Premium,
+    JSON_EXTRACT_SCALAR(feature_json, '$.organization_partyname_id') AS organization_partyname_id,
+    JSON_EXTRACT_SCALAR(feature_json, '$.organization_parentorg_partyname_id') AS organization_parentorg_partyname_id
   FROM sdp.sales_affinity.int_sales_activity
 ), transformedType AS (
   SELECT
     activity_id,
-    FROM_ISO8601_TIMESTAMP(ts)::TIMESTAMP(6) AS ts, /* ,ts */
+    ts, /* ,ts */
     Product,
     Activity,
     Anonymous_Product_Id,
@@ -72,22 +75,15 @@ WITH base /* where product in ('W100000005423', 'W100000106628') */ AS (
       YEAR(Sales_Date::TIMESTAMP(6))::VARCHAR(4),
       LPAD(MONTH(Sales_Date::TIMESTAMP(6))::VARCHAR(2), 2, '0')
     ) AS Sales_Date_Year_Month,
-    YEAR(CURRENT_TIMESTAMP) - 1 AS Last_Year,
-    CONCAT(
-      (
-        YEAR(CURRENT_TIMESTAMP) - 1
-      )::VARCHAR(4),
-      LPAD(MONTH(CURRENT_TIMESTAMP)::VARCHAR(2), 2, '0')
-    )::INTEGER AS Last_Year_Month,
     Policy_Type,
     Term_Type,
     Term_Version,
     Winsure_Policy_Key,
     Winsure_Contract_Number,
-    Term_Effective_Start_Date,
-    Term_Effective_End_Date,
-    Period_Effective_Start_Date,
-    Period_Effective_End_Date,
+    FROM_ISO8601_TIMESTAMP(Term_Effective_Start_Date)::TIMESTAMP(6) AS Term_Effective_Start_Date,
+    FROM_ISO8601_TIMESTAMP(Term_Effective_End_Date)::TIMESTAMP(6) AS Term_Effective_End_Date,
+    FROM_ISO8601_TIMESTAMP(Period_Effective_Start_Date)::TIMESTAMP(6) AS Period_Effective_Start_Date,
+    FROM_ISO8601_TIMESTAMP(Period_Effective_End_Date)::TIMESTAMP(6) AS Period_Effective_End_Date,
     Period_Number,
     Renewal_Indicator,
     Period_Type,
@@ -121,7 +117,10 @@ WITH base /* where product in ('W100000005423', 'W100000106628') */ AS (
       THEN 'D'
       ELSE Partner_Segment
     END AS Partner_Segment,
-    Payment_Type
+    Payment_Type,
+    FORMAT('%.2f', COALESCE(Client_Premium::DOUBLE, 0.0)) AS Client_Premium,
+    organization_partyname_id,
+    organization_parentorg_partyname_id
   FROM base
 ), newPartner AS (
   SELECT
@@ -135,11 +134,12 @@ WITH base /* where product in ('W100000005423', 'W100000106628') */ AS (
 ), newProduct AS (
   SELECT
     YEAR(MIN(ts)) AS New_Product,
-    organization_partyname_fullname AS Reference_Number,
+    organization_partyname_fullname,
+    Reference_Number,
     Item_Code
   FROM transformedType
   GROUP BY
-    2,
+    Reference_Number,
     Item_Code,
     organization_partyname_fullname
 )
@@ -157,8 +157,6 @@ SELECT DISTINCT
   Sales_Date::VARCHAR,
   Sales_Date_Year::VARCHAR,
   Sales_Date_Year_Month::VARCHAR,
-  Last_Year::VARCHAR,
-  Last_Year_Month::VARCHAR,
   Policy_Type::VARCHAR,
   Term_Type::VARCHAR,
   Term_Version::VARCHAR,
@@ -195,7 +193,10 @@ SELECT DISTINCT
   Partner_Segment::VARCHAR,
   Payment_Type::VARCHAR,
   newPartner.New_Partner::VARCHAR,
-  newProduct.New_Product::VARCHAR
+  newProduct.New_Product::VARCHAR,
+  Client_Premium::VARCHAR,
+  organization_partyname_id::VARCHAR,
+  organization_parentorg_partyname_id::VARCHAR
 FROM transformedType
 LEFT JOIN newPartner
   ON transformedType.organization_partyname_fullname = newPartner.organization_partyname_fullname

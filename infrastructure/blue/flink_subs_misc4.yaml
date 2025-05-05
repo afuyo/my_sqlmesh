@@ -1,7 +1,7 @@
 apiVersion: bi-factory.tryg.com/v2
 kind: Flink
 metadata:
-  name: sdp-mal-blue-subs-misc2
+  name: sdp-mal-blue-subs-misc4
   namespace: ws-sdp-nordic-group
 spec:
   config:
@@ -9,7 +9,7 @@ spec:
     maxReplicas: 5
     minReplicas: 1
     parallelism: 2
-    stateFolderPath: flink-subs-misc2
+    stateFolderPath: flink-subs-misc4
     taskMemory: 25Gi
   fromS3:
     credentials:
@@ -21,7 +21,6 @@ spec:
   tablesNamedByTopics: false
   topics:
     avro:
-    - name: t360.InsuranceAgreementStatus.SOL-1.edhsolinsuranceagreement.2509
     - name: t360.TxEmailAddress.GWAFF-1.edhgwaffpccontact.2509
     - name: t360.FinancialProvision.GRUS-1.edhgruspaymentdueparent.2509
     - name: t360.FinancialProvision.GRUS-1.edhgrustransactioner.2509
