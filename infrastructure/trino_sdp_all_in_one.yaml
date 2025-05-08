@@ -23,12 +23,6 @@ spec:
   - fromS3:
       credentials:
         name: bf-database.sdp
-      s3URL: http://bc-minio-sdp-mal-green:9000
-      metaStoreURL: thrift://bc-hive-meta-sdp-mal-green:9083
-    name: green
-  - fromS3:
-      credentials:
-        name: bf-database.sdp
       s3URL: http://bc-minio-sdp-mal-blue:9000
       metaStoreURL: thrift://bc-hive-meta-sdp-mal-blue:9083
     name: blue
