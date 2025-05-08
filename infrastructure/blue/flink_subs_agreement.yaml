@@ -21,6 +21,8 @@ spec:
   tablesNamedByTopics: false
   topics:
     avro:    
+    - name: t360.InsuranceAgreementStatus.SOL-1.edhsolinsuranceagreement.2509  
+    - name: t360.TxEmailAddress.GWAFF-1.edhgwaffpccontact.2509 
     - name: t360.AgreementStatusChangeActivity.TOSCA-1.edhtoscapolice.2509
     - name: t360.AgreementStatusChangeActivity.TOSCA-1.edhtoscaprepolice.2509
     - name: t360.AgreementStatusChangeActivity.WINSUREPRV-1.edhwsprvinsuredobject.2509

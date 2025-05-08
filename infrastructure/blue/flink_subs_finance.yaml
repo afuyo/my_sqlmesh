@@ -21,6 +21,55 @@ spec:
   tablesNamedByTopics: false
   topics:
     avro:
+    - name: t360.FinancialProvision.GRUS-1.edhgruspaymentdueparent.2509
+    - name: t360.FinancialProvision.GRUS-1.edhgrustransactioner.2509
+    - name: t360.FinancialProvision.GWAFF-1.edhgwaffbccharge.2509
+    - name: t360.FinancialProvision.GWAFF-1.edhgwaffbcclaimrecoverycharge.2509
+    - name: t360.FinancialProvision.GWAFF-1.edhgwaffbctransaction.2509
+    - name: t360.FinancialProvision.GWAFF-1.edhgwaffinvoice.2509
+    - name: t360.FinancialProvision.HAC-1.edhhacgeneralaccount.2509
+    - name: t360.FinancialProvision.MOTOR-1.edhmotorgeneralaccount.2509
+    - name: t360.FinancialProvision.PROSIT-1.edhprositinvoicespecification.2509
+    - name: t360.FinancialProvision.PROSIT-1.edhprositpayment.2509
+    - name: t360.FinancialProvision.SOL-1.edhsolgeneralaccount.2509
+    - name: t360.FinancialProvision.TIACODAN-1.edhtiacodanaccitem.2509
+    - name: t360.FinancialProvision.TIACODAN-1.edhtiacodanaccitemmatch.2509
+    - name: t360.FinancialProvision.WINSUREPRV-1.edhwsprvpaymentin.2509
+    - name: t360.FinancialProvision.WINSUREPRV-1.edhwsprvpaymentnotification.2509
+    - name: t360.FinancialProvision.WINSUREPRV-1.edhwsprvpayments.2509
+    - name: t360.FinancialProvisionSpecification.CLAN-1.edhclanrecoverydetails.2509
+    - name: t360.FinancialProvisionSpecification.CONTEMI-1.edhcontemicscaseestimatespayments.2509
+    - name: t360.FinancialProvisionSpecification.GWAFF-1.edhgwaffbcchargepattern.2509
+    - name: t360.FinancialProvisionSpecification.GWAFF-1.edhgwaffbctltransaction.2509
+    - name: t360.FinancialProvisionSpecification.GWAFF-1.edhgwaffcctransaction.2509
+    - name: t360.FinancialProvisionSpecification.GWAFF-1.edhgwaffcctransactionlineitem.2509
+    - name: t360.FinancialProvisionSpecification.GWAFF-1.edhgwaffinvoice.2509
+    - name: t360.FinancialProvisionSpecification.GWDK-1.edhgwdkcloudcctransaction.2509
+    - name: t360.FinancialProvisionSpecification.GWDK-1.edhgwdkcloudcctransactionlineitem.2509
+    - name: t360.FinancialProvisionSpecification.GWNO-1.edhgwnocloudcctransaction.2509
+    - name: t360.FinancialProvisionSpecification.GWNO-1.edhgwnocloudcctransactionlineitem.2509
+    - name: t360.FinancialProvisionSpecification.PROSIT-1.edhprositinvoicespecification.2509
+    - name: t360.FinancialProvisionSpecification.TIACODAN-1.edhtiacodanxlareferencetranslatedvalue.2509
+    - name: t360.FinancialProvisionSpecification.TRYG360-1.edhclanclaimreserve.2509
+    - name: t360.FinancialProvisionSpecification.TRYG360-1.edhclanpaymentreservedetails.2509
+    - name: t360.FinancialProvisionSpecification.TRYG360-1.edhgrustransactioner.2509
+    - name: t360.FinancialProvisionSpecification.TRYG360-1.edhgwaffcctransactionlineitem.2509
+    - name: t360.FinancialProvisionSpecification.TRYG360-1.edhgwdkcloudcctransactionlineitem.2509
+    - name: t360.FinancialProvisionSpecification.TRYG360-1.edhgwnocloudcctransactionlineitem.2509
+    - name: t360.FinancialProvisionSpecification.TRYG360-1.edhhacgeneralaccount.2509
+    - name: t360.FinancialProvisionSpecification.TRYG360-1.edhmotorgeneralaccount.2509
+    - name: t360.FinancialProvisionSpecification.TRYG360-1.edhpmsclaimtransactions.2509
+    - name: t360.FinancialProvisionSpecification.TRYG360-1.edhsicsfinancialprovision.2509
+    - name: t360.FinancialProvisionSpecification.TRYG360-1.edhsolgeneralaccount.2509
+    - name: t360.FinancialProvisionSpecification.TRYG360-1.edhtiacodanaccitem.2509
+    - name: t360.FinancialProvisionSpecification.TRYG360-1.edhtiacodanclaitem.2509
+    - name: t360.FinancialProvisionSpecification.TRYG360-1.edhwinsurecomclaimadvice.2509
+    - name: t360.FinancialProvisionSpecification.TRYG360-1.edhwinsurecomclaimpayments.2509
+    - name: t360.FinancialProvisionSpecification.TRYG360-1.edhwinsurecomreserve.2509
+    - name: t360.FinancialProvisionSpecification.TRYG360-1.edhwsaffbalanskonto.2509
+    - name: t360.FinancialProvisionSpecification.WINSUREAFFINITY-1.edhwsaffbetal.2509
+    - name: t360.FinancialProvisionSpecification.WINSUREAFFINITY-1.edhwsaffclaimpayments.2509
+    - name: t360.FinancialProvisionSpecification.WINSUREPRV-1.edhwsprvatgard.2509
     - name: t360.Commission.WINSURECOM-2.edhwinsurecomcommissionstats.2509
     - name: t360.Commission.GWAFF-2.edhgwaffeceventcosts.2509
     - name: t360.Commission.CONTEMI-2.edhcontemicltranshist.2509
