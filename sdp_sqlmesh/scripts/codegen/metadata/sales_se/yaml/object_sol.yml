@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: enr_coveragespecification
+    meta:
+      hidden: false
+      joins:
+        - to: enr_productassociation
+          type: left
+          join_on:
+            - from_field: enr_coveragespecification.coveragespecification_id
+              exp: '='
+              to_field: enr_productassociation.productassociation_coveragespecification_associatedproductspecificationbaseid
+        - to: enr_productspecification
+          type: left
+          join_on:
+            - from_field: enr_productassociation.productassociation_productspecification_includingproductspecificationbaseid
+              exp: '='
+              to_field: enr_productspecification.productspecification_id
+      predicate:
+        - operator: 'AND'
+          conditions:
+            - field: enr_coveragespecification.coveragespecification_txmetasource
+              exp: '='
+              value: "SOL"
+            - field: enr_coveragespecification.coveragespecification_txmetachange
+              exp: '='
+              value: "UpsertReplace"
+            - field: enr_productassociation.productassociation_txmetasource
+              exp: '='
+              value: "SOL"
+            - field: enr_productspecification.productspecification_txmetasource
+              exp: '='
+              value: "SOL"

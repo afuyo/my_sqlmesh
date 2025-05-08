@@ -6,18 +6,29 @@ models:
       hidden: false
       joins:
         - to: enr_productassociation
-          type: left #inner, left, right, full
-          join_on: #allows for multiple columns
+          type: left
+          join_on:
             - from_field: enr_coveragespecification.coveragespecification_id
-              exp: '=' #optional; default '='; '=','<>'
+              exp: '='
               to_field: enr_productassociation.productassociation_coveragespecification_associatedproductspecificationbaseid
         - to: enr_productspecification
-          type: left #inner, left, right, full
-          join_on: #allows for multiple columns
+          type: left
+          join_on:
             - from_field: enr_productassociation.productassociation_productspecification_includingproductspecificationbaseid
-              exp: '=' #optional; default '='; '=','<>'
+              exp: '='
               to_field: enr_productspecification.productspecification_id
       predicate:
-        - field: enr_coveragespecification.coveragespecification_txmetasource
-          exp: '=' #optional; default '='; '=','<>','>','>'
-          value: "HAC"
+        - operator: 'AND'
+          conditions:
+            - field: enr_coveragespecification.coveragespecification_txmetasource
+              exp: '='
+              value: "HAC"
+            - field: enr_coveragespecification.coveragespecification_txmetachange
+              exp: '='
+              value: "UpsertReplace"
+            - field: enr_productassociation.productassociation_txmetasource
+              exp: '='
+              value: "HAC"
+            - field: enr_productspecification.productspecification_txmetasource
+              exp: '='
+              value: "HAC"

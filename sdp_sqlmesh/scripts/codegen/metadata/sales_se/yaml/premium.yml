@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: enr_premium
+    meta:
+      hidden: false
+      joins:
+        - to: enr_premiumprovisionspecification
+          type: left
+          join_on:
+            - from_field: enr_premium.premium_premiumprovisionspecification_isbasedonspecificationid
+              exp: '='
+              to_field: enr_premiumprovisionspecification.premiumprovisionspecification_id
+      predicate:
+        - operator: 'AND'
+          conditions:
+            - field: enr_premium.premium_txmetasource
+              exp: '=' #optional; default '='; '=','<>','>','>'
+              value: "SOL"
+            - field: enr_premium.premium_txmetachange
+              exp: '='
+              value: "UpsertReplace"

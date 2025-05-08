@@ -6,23 +6,22 @@ models:
       hidden: false
       joins:
         - to: enr_insuranceagreementstatus
-          type: left #inner, left, right, full
-          join_on: #allows for multiple columns
+          type: left
+          join_on:
             - from_field: enr_insuranceagreement.insuranceagreement_id
-              exp: '=' #optional; default '='; '=','<>'
+              exp: '='
               to_field: enr_insuranceagreementstatus.insuranceagreementstatus_insuranceagreement_owningagreementbaseid
-            #optional; default 'AND'; 'AND', 'OR' 'NOT'; TODO: grouping
         - to: enr_structuralcomponent
-          type: left #inner, left, right, full
-          join_on: #allows for multiple columns
+          type: left
+          join_on:
             - from_field: enr_insuranceagreement.insuranceagreement_id
-              exp: '=' #optional; default '='; '=','<>'
+              exp: '='
               to_field: enr_structuralcomponent.structuralcomponent_insuranceagreement_includingagreementbaseid
         - to: enr_coverage
-          type: left #inner, left, right, full
-          join_on: #allows for multiple columns
+          type: left
+          join_on:
             - from_field: enr_coverage.coverage_structuralcomponent_includingagreementbaseid
-              exp: '=' #optional; default '='; '=','<>'
+              exp: '='
               to_field: enr_structuralcomponent.structuralcomponent_id
         - to: enr_premium
           type: left
@@ -45,3 +44,24 @@ models:
             - field: enr_premium.premium_txmetasource
               exp: '=' #optional; default '='; '=','<>','>','>'
               value: "HAC"
+            - field: enr_insuranceagreementstatus.insuranceagreementstatus_txmetasource
+              exp: '=' #optional; default '='; '=','<>','>','>'
+              value: "HAC"
+            - field: enr_structuralcomponent.structuralcomponent_txmetasource
+              exp: '=' #optional; default '='; '=','<>','>','>'
+              value: "HAC"
+            - field: enr_coverage.coverage_txmetasource
+              exp: '=' #optional; default '='; '=','<>','>','>'
+              value: "HAC"
+            - field: enr_structuralcomponent.structuralcomponent_txmetachange
+              exp: '=' #optional; default '='; '=','<>','>','>'
+              value: "UpsertReplace"
+            - field: enr_insuranceagreement.insuranceagreement_txmetachange
+              exp: '=' #optional; default '='; '=','<>','>','>'
+              value: "UpsertReplace"
+            - field: enr_insuranceagreementstatus.insuranceagreementstatus_txmetachange
+              exp: '=' #optional; default '='; '=','<>','>','>'
+              value: "UpsertReplace"
+            - field: enr_coverage.coverage_txmetachange
+              exp: '=' #optional; default '='; '=','<>','>','>'
+              value: "UpsertReplace"

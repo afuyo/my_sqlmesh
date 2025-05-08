@@ -2,6 +2,7 @@ global_list:
 - coverage_id::VARCHAR as coverage_id
 - coverage_name::VARCHAR as coverage_name
 - coverage_version::VARCHAR as coverage_version
+- coverage_txmetasource::VARCHAR as coverage_txmetasource
 - coverage_structuralcomponent_includingagreementbaseid::VARCHAR as coverage_structuralcomponent_includingagreementbaseid
 - coverage_txmetachange::VARCHAR as coverage_txmetachange
 - coverage_coveragespecification_isbasedonspecificationid::VARCHAR as coverage_coveragespecification_isbasedonspecificationid
@@ -24,6 +25,7 @@ global_list:
 - insuranceagreementstatus_name::VARCHAR as insuranceagreementstatus_name
 - insuranceagreementstatus_code::VARCHAR as insuranceagreementstatus_code
 - insuranceagreementstatus_id::VARCHAR as insuranceagreementstatus_id
+- insuranceagreementstatus_txmetasource::VARCHAR as insuranceagreementstatus_txmetasource
 - insuranceagreementstatus_insuranceagreement_owningagreementbaseid::VARCHAR as insuranceagreementstatus_insuranceagreement_owningagreementbaseid
 - insuranceagreement_description::VARCHAR as insuranceagreement_description
 - insuranceagreement_txmetasource::VARCHAR as insuranceagreement_txmetasource
@@ -35,6 +37,7 @@ global_list:
 - premium_amount::DOUBLE as premium_amount
 - premium_amountcurrency::VARCHAR as premium_amountcurrency
 - premium_id::VARCHAR as premium_id
+- premium_txmetachange::VARCHAR as premium_txmetachange
 - premium_coverage_providingagreementbaseid::VARCHAR as premium_coverage_providingagreementbaseid
 - premium_premiumprovisionspecification_isbasedonspecificationid::VARCHAR as premium_premiumprovisionspecification_isbasedonspecificationid
 - premium_txmetasource::VARCHAR as premium_txmetasource
@@ -60,12 +63,14 @@ global_list:
 - structuralcomponent_identifier::VARCHAR as structuralcomponent_identifier
 - structuralcomponent_version::VARCHAR as structuralcomponent_version
 - structuralcomponent_txmetachange::VARCHAR as structuralcomponent_txmetachange
+- structuralcomponent_txmetasource::VARCHAR as structuralcomponent_txmetasource
 - coveragespecification_txtypecode::VARCHAR as coveragespecification_txtypecode
 - coveragespecification_id::VARCHAR as coveragespecification_id
 - coveragespecification_productcode::VARCHAR as coveragespecification_productcode
 - coveragespecification_name::VARCHAR as coveragespecification_name
 - productassociation_coveragespecification_associatedproductspecificationbaseid::VARCHAR as productassociation_coveragespecification_associatedproductspecificationbaseid
 - productassociation_id::VARCHAR as productassociation_id
+- productassociation_txmetasource::VARCHAR as productassociation_txmetasource
 - productassociation_txmetachange::VARCHAR as productassociation_txmetachange
 - productassociation_productspecification_includingproductspecificationbaseid::VARCHAR as productassociation_productspecification_includingproductspecificationbaseid
 - productspecification_id::VARCHAR as productspecification_id
@@ -74,4 +79,5 @@ global_list:
 - productspecification_productcode::VARCHAR as productspecification_productcode
 - productspecification_txtypecode::VARCHAR as productspecification_txtypecode
 - productspecification_txmetachange::VARCHAR as productspecification_txmetachange
+- productspecification_txmetasource::VARCHAR as productspecification_txmetasource
 - meta_load_dts::TIMESTAMP(6) as meta_load_dts

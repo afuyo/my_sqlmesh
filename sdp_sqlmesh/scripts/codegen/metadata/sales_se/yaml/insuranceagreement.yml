@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: enr_insuranceagreement
+    meta:
+      hidden: false
+      joins:
+        - to: enr_insuranceagreementstatus
+          type: left
+          join_on:
+            - from_field: enr_insuranceagreement.insuranceagreement_id
+              exp: '='
+              to_field: enr_insuranceagreementstatus.insuranceagreementstatus_insuranceagreement_owningagreementbaseid
+      predicate:
+        - operator: 'AND'
+          conditions:
+            - field: enr_insuranceagreement.insuranceagreement_txmetasource
+              exp: '='
+              value: "SOL"
+            - field: enr_insuranceagreement.insuranceagreement_txmetachange
+              exp: '='
+              value: "UpsertReplace"
+            - field: enr_insuranceagreementstatus.insuranceagreementstatus_txmetachange
+              exp: '='
+              value: "UpsertReplace"
+            - field: enr_insuranceagreementstatus.insuranceagreementstatus_txmetasource
+              exp: '='
+              value: "SOL"

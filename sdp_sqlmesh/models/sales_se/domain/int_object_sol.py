@@ -72,5 +72,7 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
             on="enr_productassociation.productassociation_productspecification_includingproductspecificationbaseid = enr_productspecification.productspecification_id",
             join_type="LEFT",
         )
-        .where("enr_coveragespecification.coveragespecification_txmetasource = 'HAC'")
+        .where(
+            "enr_coveragespecification.coveragespecification_txmetasource = 'SOL' AND enr_coveragespecification.coveragespecification_txmetachange = 'UpsertReplace' AND enr_productassociation.productassociation_txmetasource = 'SOL' AND  enr_productspecification.productspecification_txmetasource = 'SOL'"
+        )
     )
