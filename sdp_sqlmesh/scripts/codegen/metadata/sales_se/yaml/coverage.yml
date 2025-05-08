@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: enr_structuralcomponent
+    meta:
+      hidden: false
+      joins:
+        - to: enr_coverage
+          type: left
+          join_on:
+            - from_field: enr_coverage.coverage_structuralcomponent_includingagreementbaseid
+              exp: '='
+              to_field: enr_structuralcomponent.structuralcomponent_id
+      predicate:
+        - operator: 'AND'
+          conditions:
+            - field: enr_structuralcomponent.structuralcomponent_txmetasource
+              exp: '='
+              value: "SOL"
+            - field: enr_coverage.coverage_txmetasource
+              exp: '='
+              value: "SOL"
+            - field: enr_coverage.coverage_txmetachange
+              exp: '='
+              value: "UpsertReplace"
+            - field: enr_structuralcomponent.structuralcomponent_txmetachange
+              exp: '='
+              value: "UpsertReplace"

@@ -133,6 +133,6 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
             join_type="LEFT",
         )
         .where(
-            "enr_insuranceagreement.insuranceagreement_txmetasource = 'HAC' AND enr_coverage.coverage_txmetachange = 'UpsertReplace' AND enr_premium.premium_txmetasource = 'HAC' AND enr_insuranceagreementstatus.insuranceagreementstatus_txmetachange = 'UpsertReplace'"
+            "enr_insuranceagreement.insuranceagreement_txmetasource = 'HAC' AND enr_premium.premium_txmetasource = 'HAC' AND enr_insuranceagreementstatus.insuranceagreementstatus_txmetasource = 'HAC' AND enr_structuralcomponent.structuralcomponent_txmetasource = 'HAC' AND enr_coverage.coverage_txmetasource = 'HAC' AND enr_structuralcomponent.structuralcomponent_txmetachange = 'UpsertReplace' AND enr_insuranceagreement.insuranceagreement_txmetachange = 'UpsertReplace' AND enr_insuranceagreementstatus.insuranceagreementstatus_txmetachange = 'UpsertReplace' AND enr_coverage.coverage_txmetachange = 'UpsertReplace'"
         )
     )
