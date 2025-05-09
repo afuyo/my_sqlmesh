@@ -5,4 +5,4 @@ metadata:
   namespace: ws-sdp-nordic-group
 spec:
   schedule: 0 4 * * *
-  suspend: false
+  suspend: true
