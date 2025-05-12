@@ -202,7 +202,18 @@ Only use in cases other than mentioned above
 
 
 ## Create RHS layer
-RHS, Raw Historize Layer, stores all the raw data and history of changes as it looks in the source eg. Tryg360. We are currently only taking care of the deduplication. Generation of this layer is fully automated and metadata driven.
+Due to our sources being kafka-topics, there is a decently high chance that they contain duplicates.\
+This applies to sources coming from Tryg360\
+These may stem from "the nature of streaming" itself, reprocessing/reloads being done upstream etc. \
+Irrespective of the reason(s), we deduplicate the data in our sources, as our first processing step. This is done in what we refer to as the RHS-layer - Raw Historized.
+Essentially, we do two things:\
+1) we **deduplicate the data** - at the source-topics' level of granularity. Ie. we keep all columns/fields in the underlying source-topic. Any (technical) duplicates are removed.\
+2) we **persist the data** from our source in a table. This is deliberate, to keep a persisted "copy" of the data, (somewhat) less subject tom upstream-processing and -glitches. Ie, less volatile.
+
+(Please note that for sources that are coming from raw kafka-topics (i.e not Tryg360), this is done somewhat differently: the data is ismply persisted in the RHS-layer, the deduplication takes place in the EHS-layer)
+
+As a consequence of these actions, the RHS-layer stores all the raw data and history of changes as it looks in the source eg. Tryg360. We are currently only taking care of the deduplication. Generation of this layer is fully automated and metadata driven - it is a pattern of logic applied to all sources. For more instructions on how to process a given source-topic and apply RHS-logic, see below:
+
 
 1. In order to create RHS layer you need to create or add metadata. If not alerady present you will need to add the source table csv file. For `agreement` domain you would need to add the table to `agreement\rhs_tables.csv` and so on:
 
@@ -267,7 +278,151 @@ models/
 ```
 
 ## Create EHS Layer
-This where we'd like to handle business validity timeline and schema or schema evolution. This layer is virtual, creating views on top of RHS table and handles following concerns:
+Once we have a deduplicated set of data stored in a table, we apply an additional layer/step of processing, in what we refer to as the EHS-layer - Enriched historized.
+All EHS-logic is applied using RHS-tables as sources.
+
+ 
+
+1) **Historization/SCD2-timelines**: all of our sources contain SCD2-/type2-data. That is to say, that for a given key/id we have multiple records, each with their own timestamp/startdate. \
+Each record and it's timestamp/startdate is representative of a change in attribution - in a sense, a change to the record/key. \
+In order to be able to handle and process SCD2-/type2-timelines in a decently straightforward manner, we calculate an endddate for each record/key. \
+This is essentially done by using an analytical lead-function which finds the "next" or subsequent startdate for a given record/key when the records associated with the key are ordered by the startdate/timestamp.\
+This "next-startdate" is used as an endddate. In the case of a "current-state"-record, we define the enddate as "9999-12-31 23:59:59". This allows us to easily find and define current-states (ie type1), which is what likely will be needed and used in many/mopst downstream usages.
+
+
+Thus, assume we have the following records for a given key/ID
+
+ 
+
+RHS_Person
+
+<figure>
+
+<table>
+<tr>
+<td>ID</td>
+<td>Name</td>
+<td>Surname</td>
+<td>valid_from</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Kjetil</td>
+<td>Johnsen</td>
+<td>20230212</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Kjetil</td>
+<td>Mollatveit</td>
+<td>20250101</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Kjetil</td>
+<td>Mollatveit-Johnsen</td>
+<td>20250401</td>
+</tr>
+</table>
+
+</figure> 
+
+ 
+
+By applying the aforementioned logic, by using the lead-function to calculcate a valid_to-date, we end up with this:\
+ 
+
+<figure>
+
+<table>
+<tr>
+<td>ID</td>
+<td>Name</td>
+<td>Surname</td>
+<td>valid_from</td>
+<td>valid_to</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Kjetil</td>
+<td>Johnsen</td>
+<td>20230212</td>
+<td>20250101</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Kjetil</td>
+<td>Mollatveit</td>
+<td>20250101</td>
+<td>20250401</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Kjetil</td>
+<td>Mollatveit-Johnsen</td>
+<td>20250401</td>
+<td>9991231 </td>
+</tr>
+</table>
+
+</figure>(the 9991231-value for valid-to on the last/most recent record signifies that is the current, valid, record)
+
+ 
+
+2) **Enrichment/renaming**: many of sources contain the exact same columns/fields in multiple, different, topics. \
+In order to ensure that all fields/columns have completely unique names, we rename all columns. That is essentially done by simply prefixing the column with the name of the table/topic\
+Ie, asssume we have an RHS-table called RHS_PERSON, containing the columns ID, Name, Surname, valid_from and valid_to.\
+The renamed version of these coliumns are thus Person_ID, Person_Name, Person_Surname, Person_valid_from and Person_valid_to\
+(note that we use the original topic-name in our renaming, we skip the RHS-prefix)
+
+ 
+
+\
+Thus, after applying both SCD2-logic and renaming, we end up with this:
+
+ 
+
+<figure>
+
+<table>
+<tr>
+<td>PERSON_ID</td>
+<td>PERSON_Name</td>
+<td>PERSON_Surname</td>
+<td>PERSON_valid_from</td>
+<td>PERSON_valid_to</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Kjetil</td>
+<td>Johnsen</td>
+<td>20230212</td>
+<td>20250101</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Kjetil</td>
+<td>Mollatveit</td>
+<td>20250101</td>
+<td>20250401</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Kjetil</td>
+<td>Mollatveit-Johnsen</td>
+<td>20250401</td>
+<td> </td>
+</tr>
+</table>
+
+</figure> 
+
+ 
+
+All EHS-logic is applied to RHS-tables and are for the most part stored as views - Tosca-data being the exception. For Tosca, EHS is persisted as tables
+EHS is done in an automated way - it is a pattern of logic applied to all sources. For more instructions on how to process a given source-topic and apply RHS-logic, see below
+
+In summary, where we'd like to handle business validity timeline and schema or schema evolution. This layer is virtual, creating views on top of RHS table and handles following concerns:
 
 - decoupling from integration layer
 - rule based automaton
