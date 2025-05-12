@@ -1,0 +1,81 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: sales-activity-export-cron
+  labels:
+    app: bicomponent
+    bicomponent_cr: sdp
+  namespace: ws-sdp-nordic-group
+spec:
+ # schedule: "0 2 * * *"  # Adjust schedule as needed (currently: every day at 2 AM)
+  concurrencyPolicy: Forbid
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    metadata:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: bicomponent
+            bicomponent_cr: sdp
+        spec:
+          automountServiceAccountToken: true
+          containers:
+          - name: sales-activity-export
+            image: IMAGENAME  # Replace with your image tag
+            imagePullPolicy: Always
+            command:
+            - /bin/sh
+            - -c
+            args:
+            - |
+              cd /app && python export_sales_activity.py
+            env:
+            - name: bicomponent
+              value: sdp
+            - name: bc_namespace
+              value: ws-sdp-nordic-group
+            - name: bc_uid
+              value: 087d0a71-8b90-4e04-b787-d02a36d6af1e
+            - name: namespace
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: metadata.namespace
+            - name: pod_name
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: metadata.name
+            envFrom:
+            - secretRef:
+                name: subscription-strimzi
+                optional: false
+            - secretRef:
+                name: bf-database.sdp
+                optional: false
+            - secretRef:
+                name: state-database
+                optional: false
+            - configMapRef:
+                name: env-config
+            resources:
+              limits:
+                cpu: "2"
+                memory: 8Gi
+              requests:
+                cpu: "2"
+                memory: 4Gi
+            terminationMessagePath: /dev/termination-log
+            terminationMessagePolicy: File
+          dnsPolicy: ClusterFirst
+          imagePullSecrets:
+          - name: wecapacrdev001-azurecr-io-pull-secret
+          restartPolicy: OnFailure
+          schedulerName: default-scheduler
+          securityContext: {}
+          serviceAccount: ws-sdp-nordic-group
+          serviceAccountName: ws-sdp-nordic-group
+          terminationGracePeriodSeconds: 30
+  startingDeadlineSeconds: 300
+  successfulJobsHistoryLimit: 2

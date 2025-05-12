@@ -118,3 +118,7 @@ kafkaui:
 SFTP_ENV?=test
 export:
 	poetry run python extractor/commission/main.py --sftp_env $(SFTP_ENV)
+
+export-gwaff:
+	poetry run python extractor/sales_affinity/main.py
+
