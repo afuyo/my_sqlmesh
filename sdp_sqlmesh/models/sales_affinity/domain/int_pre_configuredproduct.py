@@ -2,36 +2,34 @@ from typing import Union
 from sqlglot import exp
 from sqlmesh.core.model import model
 from sqlmesh.core.macros import MacroEvaluator
-from metadatautils.modelmetadata import (
+from metadatautils.modelmetadata2 import (
     get_select_columns,
     get_select_column_no_dts,
     generate_greatest_meta_load_dts,
     get_cte_query,
 )
 
+select_columns_enr_productassociation = get_select_columns(
+    "enr_productassociation", "sales_affinity", reduced=True
+)
+select_columns_enr_productassociation_no_dts = get_select_column_no_dts(
+    "enr_productassociation", "sales_affinity", reduced=True
+)
+select_columns_enr_productspecification = get_select_columns(
+    "enr_productspecification", "sales_affinity", reduced=True
+)
+select_columns_enr_productspecification_no_dts = get_select_column_no_dts(
+    "enr_productspecification", "sales_affinity", reduced=True
+)
+select_columns_meta_load_dts = generate_greatest_meta_load_dts(
+    ["enr_productassociation", "enr_productspecification"], "sales_affinity"
+)
+
 
 @model(name="sales_affinity.int_pre_configuredproduct", is_sql=True, kind="FULL")
-
-# Not supported in 3.9
-# def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:
 def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
-    select_columns_enr_productassociation = get_select_columns(
-        "enr_productassociation", "sales_affinity"
-    )
-    select_columns_enr_productassociation_no_dts = get_select_column_no_dts(
-        "enr_productassociation", "sales_affinity"
-    )
-    select_columns_enr_productspecification = get_select_columns(
-        "enr_productspecification", "sales_affinity"
-    )
-    select_columns_enr_productspecification_no_dts = get_select_column_no_dts(
-        "enr_productspecification", "sales_affinity"
-    )
-    select_columns_meta_load_dts = generate_greatest_meta_load_dts(
-        ["enr_productassociation", "enr_productspecification"], "sales_affinity"
-    )
     cte_enr_productassociation_query = get_cte_query(
-        "enr_productassociation", select_columns_enr_productassociation
+        "enr_productassociation", select_columns_enr_productassociation, "1=1"
     )
     cte_enr_productspecification_query = get_cte_query(
         "enr_productspecification", select_columns_enr_productspecification, "1=1"

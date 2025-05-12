@@ -6,6 +6,7 @@ from metadatautils.modelmetadata2 import (
     get_select_columns,
     get_select_column_no_dts,
     generate_greatest_meta_load_dts,
+    get_cte_query,
     get_cte_int_query,
 )
 
@@ -28,11 +29,18 @@ select_columns_int_insuranceagreement_policyperiod = get_select_columns(
 select_columns_int_insuranceagreement_policyperiod_no_dts = get_select_column_no_dts(
     "int_insuranceagreement_policyperiod", "sales_affinity", reduced=True
 )
+select_columns_enr_insuranceagreementstatus = get_select_columns(
+    "enr_insuranceagreementstatus", "sales_affinity", reduced=True
+)
+select_columns_enr_insuranceagreementstatus_no_dts = get_select_column_no_dts(
+    "enr_insuranceagreementstatus", "sales_affinity", reduced=True
+)
 select_columns_meta_load_dts = generate_greatest_meta_load_dts(
     [
         "int_insuranceagreement",
         "int_insuranceagreement_policyterm",
         "int_insuranceagreement_policyperiod",
+        "enr_insuranceagreementstatus",
     ],
     "sales_affinity",
 )
@@ -58,6 +66,11 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
         "sales_affinity",
         "1=1",
     )
+    cte_enr_insuranceagreementstatus_query = get_cte_query(
+        "enr_insuranceagreementstatus",
+        select_columns_enr_insuranceagreementstatus,
+        "1=1",
+    )
     return (
         exp.select()
         .with_("int_insuranceagreement", cte_int_insuranceagreement_query)
@@ -69,9 +82,11 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
             "int_insuranceagreement_policyperiod",
             cte_int_insuranceagreement_policyperiod_query,
         )
+        .with_("enr_insuranceagreementstatus", cte_enr_insuranceagreementstatus_query)
         .select(*select_columns_int_insuranceagreement_no_dts)
         .select(*select_columns_int_insuranceagreement_policyterm_no_dts)
         .select(*select_columns_int_insuranceagreement_policyperiod_no_dts)
+        .select(*select_columns_enr_insuranceagreementstatus_no_dts)
         .select(*select_columns_meta_load_dts)
         .from_("int_insuranceagreement")
         .join(
@@ -84,5 +99,12 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
             on="int_insuranceagreement_policyterm.policyterm_insuranceagreement_id = int_insuranceagreement_policyperiod.policyperiod_insuranceagreement_insuranceagreement_includingagreementid",
             join_type="LEFT",
         )
-        .where("1=1")
+        .join(
+            "enr_insuranceagreementstatus",
+            on="int_insuranceagreement_policyperiod.policyperiod_insuranceagreement_id = enr_insuranceagreementstatus.insuranceagreementstatus_insuranceagreement_owningagreementbaseid",
+            join_type="LEFT",
+        )
+        .where(
+            "enr_insuranceagreementstatus.insuranceagreementstatus_txmetachange = 'UpsertReplace'"
+        )
     )
