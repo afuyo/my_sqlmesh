@@ -1,0 +1,39 @@
+version: 2
+models:
+  - name: int_insuranceagreement_full
+    meta:
+      hidden: false
+      joins:
+        - to: enr_structuralcomponent
+          type: left
+          join_on:
+            - from_field: int_insuranceagreement_full.policyperiod_insuranceagreement_id
+              exp: '='
+              to_field: enr_structuralcomponent.structuralcomponent_insuranceagreement_includingagreementbaseid
+        - to: enr_coverage
+          type: left
+          join_on:
+            - from_field: enr_structuralcomponent.structuralcomponent_id
+              exp: '='
+              to_field: enr_coverage.coverage_structuralcomponent_includingagreementbaseid
+        - to: int_premium_provspec_coverage
+          type: left
+          join_on:
+            - from_field: enr_coverage.coverage_id
+              exp: '='
+              to_field: int_premium_provspec_coverage.covprem_premium_coverage_providingagreementbaseid
+      predicate:
+        - operator: 'AND'
+          conditions:
+            - field: enr_structuralcomponent.structuralcomponent_txmetasource
+              exp: '='
+              value: "'GWAFF'"
+            - field: enr_coverage.coverage_txmetasource
+              exp: '='
+              value: "'GWAFF'"
+            - field: enr_structuralcomponent.structuralcomponent_txmetachange
+              exp: '='
+              value: "'UpsertReplace'"
+            - field: enr_coverage.coverage_txmetachange
+              exp: '='
+              value: "'UpsertReplace'"

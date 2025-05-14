@@ -83,7 +83,7 @@ def main():
                 ,payment_type
                 ,new_partner
                 ,new_product
-        FROM sdp.sales_affinity__350_prioritering_af_billetlugen_casen_og_kundeudtraek4.rpt_gwaff_sales
+        FROM sdp.sales_affinity.rpt_gwaff_sales
         """)
 
       #  cur.execute("COMMIT")
