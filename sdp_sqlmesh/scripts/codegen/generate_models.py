@@ -1,0 +1,71 @@
+import time
+from generate_hook_bags import generate_hook_bags
+from pathlib import Path
+
+
+PROJECT_PATH = Path(__file__).parent.parent.parent.resolve()
+# CODEGEN_PATH = PROJECT_PATH / "scripts" / "codegen"
+print(PROJECT_PATH)
+assert (PROJECT_PATH / "config.yaml").exists()
+
+
+def extract_schema_name(path):
+    """Extract schema name from a path (e.g., './models/agreement/ehs' -> 'agreement', './models/sales_dk/domain' -> 'sales_dk')"""
+    # Remove trailing slashes and split by directory separator
+    normalized_path = path.rstrip("/")
+    parts = normalized_path.split("/")
+
+    # Return the second-to-last part of the path as the schema name
+    if len(parts) > 3:
+        return parts[-2]
+    elif len(parts) > 2:  # It will always be at least 2 eg. ['.','models']
+        return parts[-1]
+    return "default"  # Default to 'public' if no schema name is found
+
+
+def main(
+    hook_dir="./models/agreementtest/ehs/",
+    bridge_dir="./models/sales_dktest/dar_staging/",
+    events_dir="./models/sales_dktest/dar_staging/",
+    bridge_union_dir="./models/sales_dktest/",
+    peripheral_dir="./models/sales_dktest/domain/",
+):
+    """Generate all models for  with configurable output paths"""
+    print("Starting model generation...")
+    total_start_time = time.time()
+    n_models = 0
+
+    # Extract schema names from directories
+    table_catalog = "sdp"
+    # hook_schema = extract_schema_name(hook_dir)
+    # bridge_schema = extract_schema_name(bridge_dir)
+    # events_schema = extract_schema_name(events_dir)
+    # bridge_schema = extract_schema_name(bridge_union_dir)
+
+    # Step 1: Generate hook models
+    print(f"\n=== Generating Hook Models in {hook_dir} ===")
+    step_start = time.time()
+    hook_count = generate_hook_bags(output_dir=hook_dir, table_catalog=table_catalog)
+    step_elapsed = time.time() - step_start
+    print(f"Runtime: {step_elapsed:.2f} seconds")
+    n_models += hook_count
+
+    # Step 2: Generate bridge models
+
+    # Step 4: Generate event models
+
+    # Step 5: Generate bridge union
+
+    # Step 6: Generate peripheral models
+
+    # Step 7: Generate cbo models
+
+    # Step 8: Generate activity schemas models
+
+    total_elapsed = time.time() - total_start_time
+    print(f"\nGenerated {n_models} models in {total_elapsed:.2f} seconds")
+    print("✅ Model generation complete")
+
+
+if __name__ == "__main__":
+    main()

@@ -17,10 +17,8 @@ bags:
     hooks:
       - name: "_hook__agreement__product_agreement"
         keyset: "agreement__product_agreement__tosca"
-        composite_key:
-          - "policedekningtype"
-          - "policevariantident"
-        primary: true
+        business_key_field: "policedekningtype"
+        primary: false
       - name: "_hook__agreement__insurance_agreement"
         keyset: "agreement__insurance_agreement__tosca"
         business_key_field: "policevariantident"
@@ -48,4 +46,16 @@ bags:
       - name: "_hook__agreement__insurance_agreement"
         keyset: "agreement__insurance_agreement__tosca"
         business_key_field: "vaid"
+        primary: false
+  - name: "bag__tosca__agreement_holder"
+    source_table: "agreement.rhs_tnku021"
+    column_prefix: "agreement_holder"
+    hooks:
+      - name: "_hook__person__agreement_holder"
+        keyset: "person__agreement_holder__tosca"
+        business_key_field: "ff_nr"
+        primary: true
+      - name: "_hook__agreement__insurance_agreement"
+        keyset: "agreement__insurance_agreement__tosca"
+        buiness_key_field: "produkt_nr"
         primary: false

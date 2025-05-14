@@ -630,3 +630,166 @@ tables:
         nullable: true
         primary_key: false
         data_type: bigint
+  agreement.rhs_tnku021:
+    description: Generated table for agreement.rhs_tnku021
+    columns:
+      ff_nr:
+        description: Generated column for ff_nr
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      produkt_noegleart:
+        description: Generated column for produkt_noegleart
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      produkt_nr:
+        description: Generated column for produkt_nr
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      produkt_rolle_nr:
+        description: Generated column for produkt_rolle_nr
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      produkt_rolle_lbnr:
+        description: Generated column for produkt_rolle_lbnr
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      sikkerhed_gruppe1:
+        description: Generated column for sikkerhed_gruppe1
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      sikkerhed_gruppe2:
+        description: Generated column for sikkerhed_gruppe2
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      sikkerhed_gruppe3:
+        description: Generated column for sikkerhed_gruppe3
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      supl_betal_type:
+        description: Generated column for supl_betal_type
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      ret_sbh:
+        description: Generated column for ret_sbh
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      ret_timestamp:
+        description: Generated column for ret_timestamp
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      opret_sbh:
+        description: Generated column for opret_sbh
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      opret_timestamp:
+        description: Generated column for opret_timestamp
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      opret_program:
+        description: Generated column for opret_program
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      opret_program_bib:
+        description: Generated column for opret_program_bib
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      supl_betal_nr:
+        description: Generated column for supl_betal_nr
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      operation:
+        description: Generated column for operation
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      changesequence:
+        description: Generated column for changesequence
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      timestamp:
+        description: Generated column for timestamp
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      streamposition:
+        description: Generated column for streamposition
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      transactionid:
+        description: Generated column for transactionid
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      changemask:
+        description: Generated column for changemask
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      columnmask:
+        description: Generated column for columnmask
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      externalschemaid:
+        description: Generated column for externalschemaid
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      transactioneventcounter:
+        description: Generated column for transactioneventcounter
+        nullable: true
+        primary_key: false
+        data_type: bigint
+      transactionlastevent:
+        description: Generated column for transactionlastevent
+        nullable: true
+        primary_key: false
+        data_type: boolean
+      kafka_key:
+        description: Generated column for kafka_key
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      kafka_offset:
+        description: Generated column for kafka_offset
+        nullable: true
+        primary_key: false
+        data_type: bigint
+      kafka_partition:
+        description: Generated column for kafka_partition
+        nullable: true
+        primary_key: false
+        data_type: integer
+      kafka_timestamp:
+        description: Generated column for kafka_timestamp
+        nullable: true
+        primary_key: false
+        data_type: bigint
+      kafka_topic:
+        description: Generated column for kafka_topic
+        nullable: true
+        primary_key: false
+        data_type: varchar
+      meta_kafka_dts:
+        description: Generated column for meta_kafka_dts
+        nullable: true
+        primary_key: false
+        data_type: timestamp(6)
