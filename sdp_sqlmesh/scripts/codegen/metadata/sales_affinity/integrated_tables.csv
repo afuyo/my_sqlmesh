@@ -11,3 +11,4 @@ pre_seller,pre_seller.yml,models/sales_affinity/domain/,sales_affinity,2024-01-0
 productagreement1,productagreement1.yml,models/sales_affinity/domain/,sales_affinity,2023-01-01
 productagreement2,productagreement2.yml,models/sales_affinity/domain/,sales_affinity,2023-01-01
 parentorg,parentorg.yml,models/sales_affinity/domain/,sales_affinity,2024-01-01
+productagreement3,productagreement3.yml,models/sales_affinity/domain/,sales_affinity,2023-01-01
