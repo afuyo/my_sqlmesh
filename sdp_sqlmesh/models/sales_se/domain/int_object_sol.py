@@ -38,7 +38,7 @@ select_columns_meta_load_dts = generate_greatest_meta_load_dts(
 )
 
 
-@model(name="sales_se.int_object", is_sql=True, kind="FULL")
+@model(name="sales_se.int_object_sol", is_sql=True, kind="FULL")
 
 # Not supported in 3.9
 # def entrypoint(evaluator: MacroEvaluator) -> str | exp.Expression:

@@ -1,0 +1,86 @@
+from typing import Union
+from sqlglot import exp
+from sqlmesh.core.model import model
+from sqlmesh.core.macros import MacroEvaluator
+from metadatautils.modelmetadata2 import (
+    get_select_columns,
+    get_select_column_no_dts,
+    generate_greatest_meta_load_dts,
+    get_cte_int_query,
+)
+
+
+select_columns_int_insuranceagreement = get_select_columns(
+    "int_insuranceagreement", "sales_se", reduced=True
+)
+select_columns_int_insuranceagreement_no_dts = get_select_column_no_dts(
+    "int_insuranceagreement", "sales_se", reduced=True
+)
+select_columns_int_coverage = get_select_columns(
+    "int_coverage", "sales_se", reduced=True
+)
+select_columns_int_coverage_no_dts = get_select_column_no_dts(
+    "int_coverage", "sales_se", reduced=True
+)
+select_columns_int_premium = get_select_columns("int_premium", "sales_se", reduced=True)
+select_columns_int_premium_no_dts = get_select_column_no_dts(
+    "int_premium", "sales_se", reduced=True
+)
+select_columns_int_object_sol = get_select_columns(
+    "int_object_sol", "sales_se", reduced=True
+)
+select_columns_int_object_sol_no_dts = get_select_column_no_dts(
+    "int_object_sol", "sales_se", reduced=True
+)
+select_columns_meta_load_dts = generate_greatest_meta_load_dts(
+    ["int_insuranceagreement", "int_coverage", "int_premium", "int_object_sol"],
+    "sales_se",
+)
+
+
+@model(name="sales_se.int_productagreement_sol_obt", is_sql=True, kind="FULL")
+def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
+    cte_int_insuranceagreement_query = get_cte_int_query(
+        "int_insuranceagreement",
+        select_columns_int_insuranceagreement,
+        "sales_se",
+        "1=1",
+    )
+    cte_int_coverage_query = get_cte_int_query(
+        "int_coverage", select_columns_int_coverage, "sales_se", "1=1"
+    )
+    cte_int_premium_query = get_cte_int_query(
+        "int_premium", select_columns_int_premium, "sales_se", "1=1"
+    )
+    cte_int_object_sol_query = get_cte_int_query(
+        "int_object_sol", select_columns_int_object_sol, "sales_se", "1=1"
+    )
+    return (
+        exp.select()
+        .with_("int_insuranceagreement", cte_int_insuranceagreement_query)
+        .with_("int_coverage", cte_int_coverage_query)
+        .with_("int_premium", cte_int_premium_query)
+        .with_("int_object_sol", cte_int_object_sol_query)
+        .select(*select_columns_int_insuranceagreement_no_dts)
+        .select(*select_columns_int_coverage_no_dts)
+        .select(*select_columns_int_premium_no_dts)
+        .select(*select_columns_int_object_sol_no_dts)
+        .select(*select_columns_meta_load_dts)
+        .from_("int_insuranceagreement")
+        .join(
+            "int_coverage",
+            on="int_insuranceagreement.insuranceagreement_id = int_coverage.structuralcomponent_insuranceagreement_includingagreementbaseid",
+            join_type="LEFT",
+        )
+        .join(
+            "int_premium",
+            on="int_coverage.coverage_id = int_premium.premium_coverage_providingagreementbaseid",
+            join_type="LEFT",
+        )
+        .join(
+            "int_object_sol",
+            on="int_coverage.coverage_coveragespecification_isbasedonspecificationid = int_object_sol.coveragespecification_id",
+            join_type="LEFT",
+        )
+        .where("1 = 1")
+    )
