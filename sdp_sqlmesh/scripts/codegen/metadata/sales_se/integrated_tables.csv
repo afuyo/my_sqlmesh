@@ -1,4 +1,2 @@
 model_name,yaml_path,integrated_model_directory,domain,start
-coverage,coverage.yml,models/sales_se/domain,sales_se,
-premium,premium.yml,models/sales_se/domain,sales_se,
-insuranceagreement,insuranceagreement.yml,models/sales_se/domain,sales_se,
+productagreement_sol_obt,productagreement_sol_obt.yml,models/sales_se/domain,sales_se,

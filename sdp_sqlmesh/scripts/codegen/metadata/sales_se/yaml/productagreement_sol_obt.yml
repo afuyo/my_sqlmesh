@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: int_insuranceagreement
+    meta:
+      hidden: false
+      joins:
+        - to: int_coverage
+          type: left
+          join_on:
+            - from_field: int_insuranceagreement.insuranceagreement_id
+              exp: '='
+              to_field: int_coverage.structuralcomponent_insuranceagreement_includingagreementbaseid
+        - to: int_premium
+          type: left
+          join_on:
+            - from_field: int_coverage.coverage_id
+              exp: '='
+              to_field: int_premium.premium_coverage_providingagreementbaseid
+        - to: int_object_sol
+          type: left # Or inner, depending on your need
+          join_on:
+            - from_field: int_coverage.coverage_coveragespecification_isbasedonspecificationid
+              exp: '='
+              to_field: int_object_sol.coveragespecification_id
+      predicate:
