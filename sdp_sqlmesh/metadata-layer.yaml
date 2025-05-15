@@ -220,6 +220,100 @@
     link: VARCHAR
     activity_occurrence: BIGINT
     activity_repeated_at: VARCHAR
+- name: int_productagreement3
+  schema: sales_affinity
+  columns:
+    insuranceagreement_id: VARCHAR
+    insuranceagreement_creationdatetime: VARCHAR
+    insuranceagreement_effectiveperiodend: VARCHAR
+    insuranceagreement_effectiveperiodstart: VARCHAR
+    insuranceagreement_identifier: VARCHAR
+    insuranceagreement_txmetachange: VARCHAR
+    insuranceagreement_txmetasource: VARCHAR
+    insuranceagreement_txmetasourceeventtime: VARCHAR
+    insuranceagreement_txmetasourcekey: VARCHAR
+    insuranceagreement_typename: VARCHAR
+    insuranceagreement_version: VARCHAR
+    insuranceagreement_insuranceagreement_includingagreementid: VARCHAR
+    insuranceagreement_txagreementidentifier_referencedassignedidentifierid: VARCHAR
+    policyterm_insuranceagreement_id: VARCHAR
+    policyterm_insuranceagreement_effectiveperiodend: VARCHAR
+    policyterm_insuranceagreement_effectiveperiodstart: VARCHAR
+    policyterm_insuranceagreement_identifier: VARCHAR
+    policyterm_insuranceagreement_txmetachange: VARCHAR
+    policyterm_insuranceagreement_typename: VARCHAR
+    policyterm_insuranceagreement_version: VARCHAR
+    policyterm_insuranceagreement_insuranceagreement_includingagreementid: VARCHAR
+    policyterm_insuranceagreement_txagreementidentifier_referencedassignedidentifierid: VARCHAR
+    policyperiod_insuranceagreement_id: VARCHAR
+    policyperiod_insuranceagreement_creationdatetime: VARCHAR
+    policyperiod_insuranceagreement_paymenttype: VARCHAR
+    policyperiod_insuranceagreement_salesdate: TIMESTAMP(6)
+    policyperiod_insuranceagreement_clientpremium: VARCHAR
+    policyperiod_insuranceagreement_effectiveperiodend: VARCHAR
+    policyperiod_insuranceagreement_effectiveperiodstart: VARCHAR
+    policyperiod_insuranceagreement_identifier: VARCHAR
+    policyperiod_insuranceagreement_renewalindicator: BOOLEAN
+    policyperiod_insuranceagreement_txmetachange: VARCHAR
+    policyperiod_insuranceagreement_txmetasourceeventtime: VARCHAR
+    policyperiod_insuranceagreement_typename: VARCHAR
+    policyperiod_insuranceagreement_version: VARCHAR
+    policyperiod_insuranceagreement_insuranceagreement_includingagreementid: VARCHAR
+    policyperiod_financialprovision_id: VARCHAR
+    policyperiod_financialprovision_amount: DOUBLE
+    policyperiod_financialprovision_amountcurrency: VARCHAR
+    policyperiod_financialprovision_description: VARCHAR
+    policyperiod_financialprovision_txidentifier: VARCHAR
+    policyperiod_financialprovision_txmetaloadtime: TIMESTAMP(6)
+    policyperiod_financialprovision_txmetasource: VARCHAR
+    policyperiod_financialprovision_txmetasourceeventtime: VARCHAR
+    policyperiod_financialprovision_txmetasourcekey: VARCHAR
+    policyperiod_financialprovision_financialprovisionspecification_isbasedonspecificationid: VARCHAR
+    policyperiod_financialprovision_insuranceagreement_providingagreementbaseid: VARCHAR
+    policyperiod_financialprovisionspecification_id: VARCHAR
+    policyperiod_financialprovisionspecification_description: VARCHAR
+    policyperiod_financialprovisionspecification_internalname: VARCHAR
+    policyperiod_financialprovisionspecification_name: VARCHAR
+    policyperiod_financialprovisionspecification_txmetasourcekey: VARCHAR
+    insuranceagreementstatus_id: VARCHAR
+    insuranceagreementstatus_code: VARCHAR
+    insuranceagreementstatus_creationdatetime: VARCHAR
+    insuranceagreementstatus_effectivedatetime: VARCHAR
+    insuranceagreementstatus_name: VARCHAR
+    insuranceagreementstatus_reason: VARCHAR
+    insuranceagreementstatus_txmetachange: VARCHAR
+    insuranceagreementstatus_txmetasourceeventtime: VARCHAR
+    insuranceagreementstatus_insuranceagreement_owningagreementbaseid: VARCHAR
+    structuralcomponent_id: VARCHAR
+    structuralcomponent_identifier: VARCHAR
+    structuralcomponent_name: VARCHAR
+    structuralcomponent_txmetachange: VARCHAR
+    structuralcomponent_txmetasource: VARCHAR
+    structuralcomponent_txmetasourcekey: VARCHAR
+    structuralcomponent_txtypecode: VARCHAR
+    structuralcomponent_insuranceagreement_includingagreementbaseid: VARCHAR
+    coverage_id: VARCHAR
+    coverage_creationdatetime: VARCHAR
+    coverage_identifier: VARCHAR
+    coverage_txmetachange: VARCHAR
+    coverage_txmetasource: VARCHAR
+    coverage_txmetasourceeventtime: VARCHAR
+    coverage_txtypecode: VARCHAR
+    coverage_coveragespecification_isbasedonspecificationid: VARCHAR
+    coverage_structuralcomponent_includingagreementbaseid: VARCHAR
+    covprem_premium_id: VARCHAR
+    covprem_premium_amount: DOUBLE
+    covprem_premium_amountcurrency: VARCHAR
+    covprem_premium_creationdatetime: VARCHAR
+    covprem_premium_description: VARCHAR
+    covprem_premium_txmetachange: VARCHAR
+    covprem_premium_txmetasource: VARCHAR
+    covprem_premium_txmetasourceeventtime: VARCHAR
+    covprem_premium_txmetasourcekey: VARCHAR
+    covprem_premium_coverage_providingagreementbaseid: VARCHAR
+    covprem_premiumprovisionspecification_name: VARCHAR
+    covprem_premiumprovisionspecification_txmetachange: VARCHAR
+    meta_load_dts: TIMESTAMP(6)
 - name: int_parentorg
   schema: sales_affinity
   columns:
@@ -309,10 +403,10 @@
     policyterm_premiumprovisionspecification_kindofelementname: VARCHAR
     policyterm_premiumprovisionspecification_txmetachange: VARCHAR
     policyperiod_insuranceagreement_id: VARCHAR
-    policyperiod_insuranceagreement_creationdatetime: VARCHAR
     policyperiod_insuranceagreement_paymenttype: VARCHAR
     policyperiod_insuranceagreement_salesdate: TIMESTAMP(6)
     policyperiod_insuranceagreement_clientpremium: VARCHAR
+    policyperiod_insuranceagreement_creationdatetime: VARCHAR
     policyperiod_insuranceagreement_effectiveperiodend: VARCHAR
     policyperiod_insuranceagreement_effectiveperiodstart: VARCHAR
     policyperiod_insuranceagreement_identifier: VARCHAR
@@ -531,10 +625,10 @@
     policyterm_insuranceagreement_insuranceagreement_includingagreementid: VARCHAR
     policyterm_insuranceagreement_txagreementidentifier_referencedassignedidentifierid: VARCHAR
     policyperiod_insuranceagreement_id: VARCHAR
-    policyperiod_insuranceagreement_creationdatetime: VARCHAR
     policyperiod_insuranceagreement_paymenttype: VARCHAR
     policyperiod_insuranceagreement_salesdate: TIMESTAMP(6)
     policyperiod_insuranceagreement_clientpremium: VARCHAR
+    policyperiod_insuranceagreement_creationdatetime: VARCHAR
     policyperiod_insuranceagreement_effectiveperiodend: VARCHAR
     policyperiod_insuranceagreement_effectiveperiodstart: VARCHAR
     policyperiod_insuranceagreement_identifier: VARCHAR
@@ -1115,7 +1209,7 @@
     insuranceagreement_id: VARCHAR
     insuranceagreement_paymenttype: VARCHAR
     insuranceagreement_salesdate: TIMESTAMP(6)
-    insuranceagreement_clientpremium: VARCHAR
+    insuranceagreement_clientpremium: DECIMAL(38,2)
     insuranceagreement_creationdatetime: VARCHAR
     insuranceagreement_effectiveperiodend: VARCHAR
     insuranceagreement_effectiveperiodstart: VARCHAR
@@ -1404,11 +1498,11 @@
     organization_partyname_id: VARCHAR
     organization_partyname_fullname: VARCHAR
     organization_partyname_txmetachange: VARCHAR
+    organization_parentorganization_partyroleinrelationshipkind: VARCHAR
     organization_parentorg_partyname_id: VARCHAR
     organization_parentorg_partyname_fullname: VARCHAR
     organization_parentorg_tier: INTEGER
     organization_parentorg_parentorganization_ext: VARCHAR
-    organization_parentorganization_partyroleinrelationshipkind: VARCHAR
     uwcompany_partyroleinagreement_id: VARCHAR
     uwcompany_partyroleinagreement_partyroleinagreementkind: VARCHAR
     uwcompany_partyroleinagreement_txmetachange: VARCHAR
@@ -1815,167 +1909,20 @@
   columns:
     structuralcomponent_id: VARCHAR
     structuralcomponent_agreementbasekey: VARCHAR
-    structuralcomponent_agreementbasekind: VARCHAR
-    structuralcomponent_agreementcomponentkind: VARCHAR
-    structuralcomponent_applicabilitytypecode: VARCHAR
-    structuralcomponent_basicdatacompletecode: VARCHAR
-    structuralcomponent_creationdatetime: VARCHAR
-    structuralcomponent_creationdatetimelocal: TIMESTAMP(6)
-    structuralcomponent_description: VARCHAR
-    structuralcomponent_durationunitcode: VARCHAR
-    structuralcomponent_durationvalue: DOUBLE
-    structuralcomponent_effectiveperiodend: VARCHAR
-    structuralcomponent_effectiveperiodendlocal: TIMESTAMP(6)
-    structuralcomponent_effectiveperiodstart: VARCHAR
-    structuralcomponent_effectiveperiodstartlocal: TIMESTAMP(6)
     structuralcomponent_identifier: VARCHAR
-    structuralcomponent_informationmodelobjectkind: VARCHAR
-    structuralcomponent_issuedatetime: VARCHAR
-    structuralcomponent_issuedatetimelocal: TIMESTAMP(6)
     structuralcomponent_name: VARCHAR
-    structuralcomponent_originalinceptiondatetime: VARCHAR
-    structuralcomponent_originalinceptiondatetimelocal: TIMESTAMP(6)
-    structuralcomponent_purposecode: VARCHAR
-    structuralcomponent_taxqualificationcode: VARCHAR
-    structuralcomponent_txaccess: VARCHAR
-    structuralcomponent_txglobaltypename: VARCHAR
-    structuralcomponent_txmetaaccessfilter: VARCHAR
-    structuralcomponent_txmetacapturetime: VARCHAR
-    structuralcomponent_txmetacapturetimelocal: TIMESTAMP(6)
     structuralcomponent_txmetachange: VARCHAR
-    structuralcomponent_txmetacorrection: VARCHAR
-    structuralcomponent_txmetaloadtime: TIMESTAMP(6)
     structuralcomponent_txmetasource: VARCHAR
-    structuralcomponent_txmetasourceeventtime: VARCHAR
-    structuralcomponent_txmetasourceeventtimelocal: TIMESTAMP(6)
-    structuralcomponent_txmetasourcekey: VARCHAR
-    structuralcomponent_txmetastarteventtime: VARCHAR
-    structuralcomponent_txmetastarteventtimelocal: TIMESTAMP(6)
-    structuralcomponent_txprimarykey: VARCHAR
-    structuralcomponent_txtypecode: VARCHAR
-    structuralcomponent_typename: VARCHAR
     structuralcomponent_version: VARCHAR
-    structuralcomponent_commission_providedfinancialprovisionid: VARCHAR
-    structuralcomponent_driverrating_includingagreementbaseid: VARCHAR
-    structuralcomponent_fee_providedfinancialprovisionid: VARCHAR
-    structuralcomponent_frontingagreement_includingagreementbaseid: VARCHAR
     structuralcomponent_insuranceagreement_includingagreementbaseid: VARCHAR
-    structuralcomponent_insuredrating_includingagreementbaseid: VARCHAR
-    structuralcomponent_premium_providedfinancialprovisionid: VARCHAR
-    structuralcomponent_ratingcomponent_includingagreementbaseid: VARCHAR
-    structuralcomponent_reinsurancearrangement_arrangedreinsuranceid: VARCHAR
-    structuralcomponent_structuralcomponentspecification_isbasedonspecificationid: VARCHAR
-    structuralcomponent_structuralcomponent_includingagreementbaseid: VARCHAR
-    structuralcomponent_structurerating_includingagreementbaseid: VARCHAR
-    structuralcomponent_tax_providedfinancialprovisionid: VARCHAR
-    structuralcomponent_txagreementidentifier_identifyingassignedidentifierid: VARCHAR
-    structuralcomponent_txagreementidentifier_referencedassignedidentifierid: VARCHAR
-    structuralcomponent_txagreementrequestedcontent_referencingcommunicationcontenid: VARCHAR
-    structuralcomponent_txlocationofrisk_governingplaceid: VARCHAR
-    structuralcomponent_txraw_referencingcommunicationcontentid: VARCHAR
-    structuralcomponent_vehiclerating_includingagreementbaseid: VARCHAR
-    structuralcomponent_invocation_id: VARCHAR
-    structuralcomponent_invocation_ts: TIMESTAMP(6)
     coverage_id: VARCHAR
-    coverage_agreementbasekey: VARCHAR
-    coverage_agreementbasekind: VARCHAR
-    coverage_agreementcomponentkind: VARCHAR
-    coverage_applicabilitytypecode: VARCHAR
-    coverage_basicdatacompletecode: VARCHAR
-    coverage_benefitkind: VARCHAR
-    coverage_coinsurancepercent: DOUBLE
-    coverage_coveragekind: VARCHAR
-    coverage_creationdatetime: VARCHAR
-    coverage_creationdatetimelocal: TIMESTAMP(6)
-    coverage_deathbenefitoptiontypecode: VARCHAR
-    coverage_deathbenefitpaymentoptioncode: VARCHAR
-    coverage_description: VARCHAR
-    coverage_durationunitcode: VARCHAR
-    coverage_durationvalue: DOUBLE
-    coverage_effectiveperiodend: VARCHAR
-    coverage_effectiveperiodendlocal: TIMESTAMP(6)
-    coverage_effectiveperiodstart: VARCHAR
-    coverage_effectiveperiodstartlocal: TIMESTAMP(6)
-    coverage_eligibilitydurationunitcode: VARCHAR
-    coverage_eligibilitydurationvalue: DOUBLE
-    coverage_exercisedatetime: VARCHAR
-    coverage_exercisedatetimelocal: TIMESTAMP(6)
-    coverage_extendedreportingdurationunitcode: VARCHAR
-    coverage_extendedreportingdurationvalue: DOUBLE
-    coverage_identifier: VARCHAR
-    coverage_indexpercent: DOUBLE
-    coverage_informationmodelobjectkind: VARCHAR
-    coverage_issuedatetime: VARCHAR
-    coverage_issuedatetimelocal: TIMESTAMP(6)
-    coverage_lifetimequalificationage: INTEGER
-    coverage_livescount: INTEGER
-    coverage_livestypecode: VARCHAR
     coverage_name: VARCHAR
-    coverage_originalinceptiondatetime: VARCHAR
-    coverage_originalinceptiondatetimelocal: TIMESTAMP(6)
-    coverage_paidtodatetime: VARCHAR
-    coverage_paidtodatetimelocal: TIMESTAMP(6)
-    coverage_paidupdatetime: VARCHAR
-    coverage_paidupdatetimelocal: TIMESTAMP(6)
-    coverage_paymentfrequencycode: VARCHAR
-    coverage_periodtypecode: VARCHAR
-    coverage_premiumpaymentdurationunitcode: VARCHAR
-    coverage_premiumpaymentdurationvalue: DOUBLE
-    coverage_premiumpaymentuntilage: INTEGER
-    coverage_prioritycode: VARCHAR
-    coverage_purposecode: VARCHAR
-    coverage_qualifiedplantypecode: VARCHAR
-    coverage_retroactivestartdatetime: VARCHAR
-    coverage_retroactivestartdatetimelocal: TIMESTAMP(6)
-    coverage_structurecode: VARCHAR
-    coverage_taxqualificationcode: VARCHAR
-    coverage_toage: INTEGER
-    coverage_txaccess: VARCHAR
-    coverage_txglobaltypename: VARCHAR
-    coverage_txmetaaccessfilter: VARCHAR
-    coverage_txmetacapturetime: VARCHAR
-    coverage_txmetacapturetimelocal: TIMESTAMP(6)
     coverage_txmetachange: VARCHAR
-    coverage_txmetacorrection: VARCHAR
-    coverage_txmetaloadtime: TIMESTAMP(6)
     coverage_txmetasource: VARCHAR
     coverage_txmetasourceeventtime: VARCHAR
-    coverage_txmetasourceeventtimelocal: TIMESTAMP(6)
-    coverage_txmetasourcekey: VARCHAR
-    coverage_txmetastarteventtime: VARCHAR
-    coverage_txmetastarteventtimelocal: TIMESTAMP(6)
-    coverage_txprimarykey: VARCHAR
-    coverage_txtypecode: VARCHAR
-    coverage_typename: VARCHAR
     coverage_version: VARCHAR
-    coverage_commission_providedfinancialprovisionid: VARCHAR
-    coverage_condition_identifiedconditionid: VARCHAR
     coverage_coveragespecification_isbasedonspecificationid: VARCHAR
-    coverage_driverrating_includingagreementbaseid: VARCHAR
-    coverage_fee_providedfinancialprovisionid: VARCHAR
-    coverage_financialprovision_providedfinancialprovisionid: VARCHAR
-    coverage_frontingagreement_includingagreementbaseid: VARCHAR
-    coverage_insuranceagreement_includingagreementbaseid: VARCHAR
-    coverage_insuredrating_includingagreementbaseid: VARCHAR
-    coverage_operatingcondition_identifiedconditionid: VARCHAR
-    coverage_paidloss_providedfinancialprovisionid: VARCHAR
-    coverage_premium_providedfinancialprovisionid: VARCHAR
-    coverage_ratingcomponent_includingagreementbaseid: VARCHAR
-    coverage_ratingterritory_utilizedratingterritoryid: VARCHAR
-    coverage_reinsurancearrangement_arrangedreinsuranceid: VARCHAR
-    coverage_reserve_providedfinancialprovisionid: VARCHAR
     coverage_structuralcomponent_includingagreementbaseid: VARCHAR
-    coverage_structurerating_includingagreementbaseid: VARCHAR
-    coverage_tax_providedfinancialprovisionid: VARCHAR
-    coverage_txagreementidentifier_identifyingassignedidentifierid: VARCHAR
-    coverage_txagreementidentifier_referencedassignedidentifierid: VARCHAR
-    coverage_txagreementrequestedcontent_referencingcommunicationcontenid: VARCHAR
-    coverage_txlocationofrisk_governingplaceid: VARCHAR
-    coverage_txraw_referencingcommunicationcontentid: VARCHAR
-    coverage_txsubjectofrisk_includingagreementbaseid: VARCHAR
-    coverage_vehiclerating_includingagreementbaseid: VARCHAR
-    coverage_invocation_id: VARCHAR
-    coverage_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: int_productagreement_initial_latest_stream
   schema: sales_se
@@ -2008,6 +1955,7 @@
     insuranceagreementstatus_code: VARCHAR
     insuranceagreementstatus_name: VARCHAR
     insuranceagreementstatus_txmetachange: VARCHAR
+    insuranceagreementstatus_txmetasource: VARCHAR
     insuranceagreementstatus_txmetasourceeventtime: VARCHAR
     insuranceagreementstatus_insuranceagreement_owningagreementbaseid: VARCHAR
     structuralcomponent_id: VARCHAR
@@ -2015,11 +1963,13 @@
     structuralcomponent_identifier: VARCHAR
     structuralcomponent_name: VARCHAR
     structuralcomponent_txmetachange: VARCHAR
+    structuralcomponent_txmetasource: VARCHAR
     structuralcomponent_version: VARCHAR
     structuralcomponent_insuranceagreement_includingagreementbaseid: VARCHAR
     coverage_id: VARCHAR
     coverage_name: VARCHAR
     coverage_txmetachange: VARCHAR
+    coverage_txmetasource: VARCHAR
     coverage_txmetasourceeventtime: VARCHAR
     coverage_version: VARCHAR
     coverage_coveragespecification_isbasedonspecificationid: VARCHAR
@@ -2027,6 +1977,7 @@
     premium_id: VARCHAR
     premium_amount: DOUBLE
     premium_amountcurrency: VARCHAR
+    premium_txmetachange: VARCHAR
     premium_txmetasource: VARCHAR
     premium_txmetasourceeventtime: VARCHAR
     premium_txtypecode: VARCHAR
@@ -2046,6 +1997,7 @@
     coveragespecification_txtypecode: VARCHAR
     productassociation_id: VARCHAR
     productassociation_txmetachange: VARCHAR
+    productassociation_txmetasource: VARCHAR
     productassociation_coveragespecification_associatedproductspecificationbaseid: VARCHAR
     productassociation_productspecification_includingproductspecificationbaseid: VARCHAR
     productspecification_id: VARCHAR
@@ -2053,6 +2005,7 @@
     productspecification_name: VARCHAR
     productspecification_productcode: VARCHAR
     productspecification_txmetachange: VARCHAR
+    productspecification_txmetasource: VARCHAR
     productspecification_txtypecode: VARCHAR
     meta_load_dts: TIMESTAMP(6)
 - name: int_premium
@@ -2061,273 +2014,42 @@
     premium_id: VARCHAR
     premium_amount: DOUBLE
     premium_amountcurrency: VARCHAR
-    premium_basicdatacompletecode: VARCHAR
-    premium_calculationbasisamount: DOUBLE
-    premium_calculationbasisamountcurrency: VARCHAR
-    premium_calculationmethodcode: VARCHAR
-    premium_creationdatetime: VARCHAR
-    premium_creationdatetimelocal: TIMESTAMP(6)
-    premium_description: VARCHAR
-    premium_effectiveperiodend: VARCHAR
-    premium_effectiveperiodendlocal: TIMESTAMP(6)
-    premium_effectiveperiodstart: VARCHAR
-    premium_effectiveperiodstartlocal: TIMESTAMP(6)
-    premium_estimateindicator: BOOLEAN
-    premium_financialprovisionkey: VARCHAR
-    premium_financialprovisionkind: VARCHAR
-    premium_grandfatheredindicator: BOOLEAN
-    premium_informationmodelobjectkind: VARCHAR
-    premium_rate: DOUBLE
-    premium_txaccess: VARCHAR
-    premium_txaccountingmonth: VARCHAR
-    premium_txchangedatetime: VARCHAR
-    premium_txchangedatetimelocal: TIMESTAMP(6)
-    premium_txglobaltypename: VARCHAR
-    premium_txidentifier: VARCHAR
-    premium_txmetaaccessfilter: VARCHAR
-    premium_txmetacapturetime: VARCHAR
-    premium_txmetacapturetimelocal: TIMESTAMP(6)
     premium_txmetachange: VARCHAR
-    premium_txmetacorrection: VARCHAR
-    premium_txmetaloadtime: TIMESTAMP(6)
     premium_txmetasource: VARCHAR
     premium_txmetasourceeventtime: VARCHAR
-    premium_txmetasourceeventtimelocal: TIMESTAMP(6)
-    premium_txmetasourcekey: VARCHAR
-    premium_txmetastarteventtime: VARCHAR
-    premium_txmetastarteventtimelocal: TIMESTAMP(6)
-    premium_txprimarykey: VARCHAR
-    premium_txreasonforchange: VARCHAR
     premium_txtypecode: VARCHAR
-    premium_txunderwritingyear: VARCHAR
     premium_typename: VARCHAR
-    premium_claimcoverage_involvingclaimbaseid: VARCHAR
-    premium_commission_isbasedonid: VARCHAR
     premium_coverage_providingagreementbaseid: VARCHAR
-    premium_financialactivity_utilizingfinancialactivityid: VARCHAR
-    premium_financialprovisionsummary_includingfinancialprovisionid: VARCHAR
-    premium_financialprovision_comprisedfinancialprovisionid: VARCHAR
-    premium_financialscheduler_schedulingfinancialschedulerid: VARCHAR
-    premium_financialtransaction_utilizingfinancialtransactionid: VARCHAR
-    premium_frontingagreement_providingagreementbaseid: VARCHAR
-    premium_insuranceagreement_providingagreementbaseid: VARCHAR
-    premium_paymentdue_utilizingfinancialtransactionid: VARCHAR
-    premium_payment_utilizingfinancialtransactionid: VARCHAR
-    premium_premiumfactor_providingagreementbaseid: VARCHAR
     premium_premiumprovisionspecification_isbasedonspecificationid: VARCHAR
-    premium_premium_comprisedfinancialprovisionid: VARCHAR
-    premium_premium_isbaseforid: VARCHAR
-    premium_premium_isbasedonid: VARCHAR
-    premium_structuralcomponent_providingagreementbaseid: VARCHAR
-    premium_txagreementidentifier_referencedassignedidentifierid: VARCHAR
-    premium_txfreetext_referencingcommunicationcontentid: VARCHAR
-    premium_invocation_id: VARCHAR
-    premium_invocation_ts: TIMESTAMP(6)
     premiumprovisionspecification_id: VARCHAR
-    premiumprovisionspecification_basicdatacompletecode: VARCHAR
-    premiumprovisionspecification_broadlineofbusinesscode: VARCHAR
-    premiumprovisionspecification_claimbasiscode: VARCHAR
-    premiumprovisionspecification_creationdatetime: VARCHAR
-    premiumprovisionspecification_creationdatetimelocal: TIMESTAMP(6)
-    premiumprovisionspecification_currencycode: VARCHAR
     premiumprovisionspecification_description: VARCHAR
-    premiumprovisionspecification_exposurebase: VARCHAR
-    premiumprovisionspecification_filedformnumber: VARCHAR
-    premiumprovisionspecification_financialprovisionspecificationkind: VARCHAR
-    premiumprovisionspecification_informationmodelobjectkind: VARCHAR
-    premiumprovisionspecification_internalname: VARCHAR
-    premiumprovisionspecification_kindofelementname: VARCHAR
-    premiumprovisionspecification_lineofbusinesscode: VARCHAR
-    premiumprovisionspecification_marketableindicator: BOOLEAN
-    premiumprovisionspecification_marketableperiodend: VARCHAR
-    premiumprovisionspecification_marketableperiodendlocal: TIMESTAMP(6)
-    premiumprovisionspecification_marketableperiodstart: VARCHAR
-    premiumprovisionspecification_marketableperiodstartlocal: TIMESTAMP(6)
-    premiumprovisionspecification_marketingname: VARCHAR
     premiumprovisionspecification_name: VARCHAR
     premiumprovisionspecification_productcode: VARCHAR
-    premiumprovisionspecification_productcomponentspecificationkind: VARCHAR
-    premiumprovisionspecification_productspecificationbasekind: VARCHAR
-    premiumprovisionspecification_productspecificationkind: VARCHAR
-    premiumprovisionspecification_shortname: VARCHAR
-    premiumprovisionspecification_specificationkey: VARCHAR
-    premiumprovisionspecification_specificationkind: VARCHAR
-    premiumprovisionspecification_txaccess: VARCHAR
-    premiumprovisionspecification_txglobaltypename: VARCHAR
-    premiumprovisionspecification_txmetaaccessfilter: VARCHAR
-    premiumprovisionspecification_txmetacapturetime: VARCHAR
-    premiumprovisionspecification_txmetacapturetimelocal: TIMESTAMP(6)
-    premiumprovisionspecification_txmetachange: VARCHAR
-    premiumprovisionspecification_txmetacorrection: VARCHAR
-    premiumprovisionspecification_txmetaloadtime: TIMESTAMP(6)
-    premiumprovisionspecification_txmetasource: VARCHAR
-    premiumprovisionspecification_txmetasourceeventtime: VARCHAR
-    premiumprovisionspecification_txmetasourceeventtimelocal: TIMESTAMP(6)
-    premiumprovisionspecification_txmetasourcekey: VARCHAR
-    premiumprovisionspecification_txmetastarteventtime: VARCHAR
-    premiumprovisionspecification_txmetastarteventtimelocal: TIMESTAMP(6)
-    premiumprovisionspecification_txprimarykey: VARCHAR
     premiumprovisionspecification_txtypecode: VARCHAR
-    premiumprovisionspecification_typecode: VARCHAR
-    premiumprovisionspecification_typename: VARCHAR
-    premiumprovisionspecification_version: VARCHAR
-    premiumprovisionspecification_invocation_id: VARCHAR
-    premiumprovisionspecification_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: int_insuranceagreement
   schema: sales_se
   columns:
     insuranceagreement_id: VARCHAR
-    insuranceagreement_accountfrequencycode: VARCHAR
-    insuranceagreement_agreementbasekey: VARCHAR
-    insuranceagreement_agreementbasekind: VARCHAR
-    insuranceagreement_agreementkind: VARCHAR
-    insuranceagreement_atrisklimitamount: DOUBLE
-    insuranceagreement_atrisklimitamountcurrency: VARCHAR
-    insuranceagreement_attachmentpointamount: DOUBLE
-    insuranceagreement_attachmentpointamountcurrency: VARCHAR
-    insuranceagreement_basicdatacompletecode: VARCHAR
-    insuranceagreement_categorycode: VARCHAR
-    insuranceagreement_cessionrate: DOUBLE
-    insuranceagreement_commissioncalculationmode: VARCHAR
-    insuranceagreement_commissionrate: DOUBLE
-    insuranceagreement_cosubscriptionindicator: BOOLEAN
-    insuranceagreement_creationdatetime: VARCHAR
-    insuranceagreement_creationdatetimelocal: TIMESTAMP(6)
     insuranceagreement_description: VARCHAR
-    insuranceagreement_durationunitcode: VARCHAR
-    insuranceagreement_durationvalue: DOUBLE
     insuranceagreement_effectiveperiodend: VARCHAR
-    insuranceagreement_effectiveperiodendlocal: TIMESTAMP(6)
     insuranceagreement_effectiveperiodstart: VARCHAR
-    insuranceagreement_effectiveperiodstartlocal: TIMESTAMP(6)
-    insuranceagreement_facultativereinsuranceagreementkind: VARCHAR
-    insuranceagreement_finalretentionamount: DOUBLE
-    insuranceagreement_finalretentionamountcurrency: VARCHAR
-    insuranceagreement_finalretentionobjectiveamount: DOUBLE
-    insuranceagreement_finalretentionobjectiveamountcurrency: VARCHAR
-    insuranceagreement_financialservicesagreementkind: VARCHAR
-    insuranceagreement_frequencycode: VARCHAR
     insuranceagreement_identifier: VARCHAR
-    insuranceagreement_individualagreementkind: VARCHAR
-    insuranceagreement_informationmodelobjectkind: VARCHAR
-    insuranceagreement_insuranceagreementkind: VARCHAR
     insuranceagreement_issuedatetime: VARCHAR
-    insuranceagreement_issuedatetimelocal: TIMESTAMP(6)
-    insuranceagreement_losscoveragebasiscode: VARCHAR
-    insuranceagreement_losstypecode: VARCHAR
-    insuranceagreement_name: VARCHAR
-    insuranceagreement_nonproportionaltreatyagreementkind: VARCHAR
     insuranceagreement_originalinceptiondatetime: VARCHAR
-    insuranceagreement_originalinceptiondatetimelocal: TIMESTAMP(6)
-    insuranceagreement_overridingcommissionrate: DOUBLE
-    insuranceagreement_profitcommissioncalculationmode: VARCHAR
-    insuranceagreement_profitcommissionrate: DOUBLE
-    insuranceagreement_proportionalfacultativeagreementkind: VARCHAR
-    insuranceagreement_proportionaltreatyagreementkind: VARCHAR
-    insuranceagreement_purposecode: VARCHAR
-    insuranceagreement_quotashareperclaimpercentage: DOUBLE
-    insuranceagreement_rangeamount: DOUBLE
-    insuranceagreement_rangeamountcurrency: VARCHAR
-    insuranceagreement_reinstatementcount: DOUBLE
-    insuranceagreement_reinsuranceagreementkind: VARCHAR
-    insuranceagreement_renewalindicator: BOOLEAN
-    insuranceagreement_retentionrate: DOUBLE
-    insuranceagreement_risk: VARCHAR
-    insuranceagreement_semiautomaticarrangementkind: VARCHAR
-    insuranceagreement_taxqualificationcode: VARCHAR
-    insuranceagreement_taxstatuscode: VARCHAR
-    insuranceagreement_temporaryindicator: BOOLEAN
-    insuranceagreement_thresholdamount: DOUBLE
-    insuranceagreement_thresholdamountcurrency: VARCHAR
-    insuranceagreement_treatyreinsuranceagreementkind: VARCHAR
-    insuranceagreement_txaccess: VARCHAR
-    insuranceagreement_txglobaltypename: VARCHAR
-    insuranceagreement_txmetaaccessfilter: VARCHAR
-    insuranceagreement_txmetacapturetime: VARCHAR
-    insuranceagreement_txmetacapturetimelocal: TIMESTAMP(6)
     insuranceagreement_txmetachange: VARCHAR
-    insuranceagreement_txmetacorrection: VARCHAR
-    insuranceagreement_txmetaloadtime: TIMESTAMP(6)
     insuranceagreement_txmetasource: VARCHAR
-    insuranceagreement_txmetasourceeventtime: VARCHAR
-    insuranceagreement_txmetasourceeventtimelocal: TIMESTAMP(6)
-    insuranceagreement_txmetasourcekey: VARCHAR
-    insuranceagreement_txmetastarteventtime: VARCHAR
-    insuranceagreement_txmetastarteventtimelocal: TIMESTAMP(6)
-    insuranceagreement_txprimarykey: VARCHAR
     insuranceagreement_txtypecode: VARCHAR
     insuranceagreement_typename: VARCHAR
     insuranceagreement_version: VARCHAR
-    insuranceagreement_xllayerlabel: VARCHAR
-    insuranceagreement_accountagreement_payingagreementid: VARCHAR
-    insuranceagreement_assignedidentifier_identifyingassignedidentifierid: VARCHAR
-    insuranceagreement_commission_providedfinancialprovisionid: VARCHAR
-    insuranceagreement_consentagreement_referencingagreementbaseid: VARCHAR
-    insuranceagreement_consentcomponent_referencingagreementbaseid: VARCHAR
-    insuranceagreement_country_governingplaceid: VARCHAR
-    insuranceagreement_customgrouping_referencedagreementbaseid: VARCHAR
-    insuranceagreement_fee_providedfinancialprovisionid: VARCHAR
-    insuranceagreement_financialprovision_providedfinancialprovisionid: VARCHAR
-    insuranceagreement_insuranceagreement_includingagreementid: VARCHAR
-    insuranceagreement_insuranceagreement_referencedagreementbaseid: VARCHAR
-    insuranceagreement_insuranceagreement_referencingagreementbaseid: VARCHAR
-    insuranceagreement_insuranceagreement_temporaryinsuranceagreementid: VARCHAR
-    insuranceagreement_masteragreement_includingagreementid: VARCHAR
-    insuranceagreement_masteragreement_integratingagreementid: VARCHAR
-    insuranceagreement_paidloss_providedfinancialprovisionid: VARCHAR
-    insuranceagreement_partymarketinginformation_utilizingpartymarketinginformatiid: VARCHAR
-    insuranceagreement_premium_providedfinancialprovisionid: VARCHAR
     insuranceagreement_productspecification_isbasedonspecificationid: VARCHAR
-    insuranceagreement_provideragreement_governingprovideragreementid: VARCHAR
-    insuranceagreement_provideragreement_referencingagreementbaseid: VARCHAR
-    insuranceagreement_reserve_providedfinancialprovisionid: VARCHAR
-    insuranceagreement_tax_providedfinancialprovisionid: VARCHAR
-    insuranceagreement_txagreementidentifier_identifyingassignedidentifierid: VARCHAR
-    insuranceagreement_txagreementidentifier_referencedassignedidentifierid: VARCHAR
-    insuranceagreement_txagreementrequestedcontent_referencingcommunicationcontenid: VARCHAR
-    insuranceagreement_txbenefitagreementspecification_isbasedonspecificationid: VARCHAR
-    insuranceagreement_txbenefitagreement_referencedagreementbaseid: VARCHAR
-    insuranceagreement_txraw_referencingcommunicationcontentid: VARCHAR
-    insuranceagreement_invocation_id: VARCHAR
-    insuranceagreement_invocation_ts: TIMESTAMP(6)
     insuranceagreementstatus_id: VARCHAR
-    insuranceagreementstatus_agreementbasestatuskind: VARCHAR
-    insuranceagreementstatus_basicdatacompletecode: VARCHAR
     insuranceagreementstatus_code: VARCHAR
-    insuranceagreementstatus_creationdatetime: VARCHAR
-    insuranceagreementstatus_creationdatetimelocal: TIMESTAMP(6)
-    insuranceagreementstatus_effectivedatetime: VARCHAR
-    insuranceagreementstatus_effectivedatetimelocal: TIMESTAMP(6)
-    insuranceagreementstatus_informationmodelobjectkind: VARCHAR
     insuranceagreementstatus_name: VARCHAR
-    insuranceagreementstatus_reason: VARCHAR
-    insuranceagreementstatus_reasoncode: VARCHAR
-    insuranceagreementstatus_statuskey: VARCHAR
-    insuranceagreementstatus_statuskind: VARCHAR
-    insuranceagreementstatus_txaccess: VARCHAR
-    insuranceagreementstatus_txglobaltypename: VARCHAR
-    insuranceagreementstatus_txmetaaccessfilter: VARCHAR
-    insuranceagreementstatus_txmetacapturetime: VARCHAR
-    insuranceagreementstatus_txmetacapturetimelocal: TIMESTAMP(6)
     insuranceagreementstatus_txmetachange: VARCHAR
-    insuranceagreementstatus_txmetacorrection: VARCHAR
-    insuranceagreementstatus_txmetaloadtime: TIMESTAMP(6)
     insuranceagreementstatus_txmetasource: VARCHAR
     insuranceagreementstatus_txmetasourceeventtime: VARCHAR
-    insuranceagreementstatus_txmetasourceeventtimelocal: TIMESTAMP(6)
-    insuranceagreementstatus_txmetasourcekey: VARCHAR
-    insuranceagreementstatus_txmetastarteventtime: VARCHAR
-    insuranceagreementstatus_txmetastarteventtimelocal: TIMESTAMP(6)
-    insuranceagreementstatus_txprimarykey: VARCHAR
-    insuranceagreementstatus_txtypecode: VARCHAR
-    insuranceagreementstatus_typename: VARCHAR
-    insuranceagreementstatus_coverage_owningagreementbaseid: VARCHAR
-    insuranceagreementstatus_frontingagreement_owningagreementbaseid: VARCHAR
     insuranceagreementstatus_insuranceagreement_owningagreementbaseid: VARCHAR
-    insuranceagreementstatus_structuralcomponent_owningagreementbaseid: VARCHAR
-    insuranceagreementstatus_invocation_id: VARCHAR
-    insuranceagreementstatus_invocation_ts: TIMESTAMP(6)
     meta_load_dts: TIMESTAMP(6)
 - name: int_productagreement
   schema: sales_se
