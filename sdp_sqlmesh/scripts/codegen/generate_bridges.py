@@ -231,8 +231,8 @@ def generate_join_fragments(dependencies, all_bag_info, bridge_schema):
 
         join_fragment = f"""  LEFT JOIN {bridge_schema}.{dep_bridge}
   ON cte__bridge.{dep_hook['name']} = {dep_bridge}.{dep_hook['name']}
-  AND cte__bridge.bridge__record_valid_from >= {dep_bridge}.bridge__record_valid_from
-  AND cte__bridge.bridge__record_valid_to <= {dep_bridge}.bridge__record_valid_to"""
+  AND  DATE_TRUNC('SECOND',cte__bridge.bridge__record_valid_from) >= DATE_TRUNC('SECOND',GREATEST(cte__bridge.bridge__record_valid_from,{dep_bridge}.bridge__record_valid_from)) /*bridge__record_valid_from */
+  AND DATE_TRUNC('SECOND',cte__bridge.bridge__record_valid_to) <= DATE_TRUNC('SECOND',GREATEST(cte__bridge.bridge__record_valid_to,{dep_bridge}.bridge__record_valid_to))/* bridge__record_valid_to */"""
 
         join_fragments.append(
             {"sql": join_fragment, "bridge_name": dep_bridge, "hook": dep_hook}
@@ -319,98 +319,94 @@ def generate_temporal_calculations(dependencies, all_bag_info):
     sql += "\n    ) AS bridge__record_valid_to,\n"
 
     # Generate is_current_record check
-    sql += "    LIST_HAS_ALL(\n"
-    sql += "      ARRAY[True],\n"
+    sql += "    ALL_MATCH(\n"
     sql += "        ARRAY[\n"
     sql += "          cte__bridge.bridge__is_current_record"
     for bridge_name in bridge_names:
         sql += f",\n          {bridge_name}.bridge__is_current_record"
-    sql += "\n        ]\n    ) AS bridge__is_current_record"
-
-    return sql
-
-
-def generate_pit_lookup_cte(
-    bag_info, dependencies, all_bag_info, join_fragments, bag_name
-):
-    """Generate PIT lookup CTE with joins"""
-
-    sql = "cte__pit_lookup AS (\n"
-    sql += "  SELECT\n"
-    sql += "    cte__bridge.peripheral,\n"
-
-    # Add all PIT hooks
-    pit_hooks = build_pit_hooks_list(bag_info, all_bag_info)
-    for pit_hook in pit_hooks:
-        sql += f"    {pit_hook},\n"
-
-    # Add primary hook
-    sql += f"    cte__bridge.{bag_info['primary_hook']['name']},\n"
-
-    # Add temporal calculations
-    sql += generate_temporal_calculations(dependencies, all_bag_info)
-
-    # Add FROM clause with joins
-    sql += "\n  FROM cte__bridge\n"
-    for jf in join_fragments:
-        sql += jf["sql"] + "\n"
-
-    sql += ")"
+    sql += "\n        ],\n        x -> CONTAINS(ARRAY[TRUE], x) \n  ) AS bridge__is_current_record"
 
     return sql
 
 
 def generate_pit_hook_cte(bag_info, all_bag_info, join_fragments=None):
     """Generate CTE that creates the bridge PIT hook"""
-
+    
     sql = "cte__bridge_pit_hook AS (\n"
     sql += "  SELECT\n"
     sql += "    *,\n"
     sql += "    CONCAT_WS(\n"
     sql += "      '~',\n"
     sql += "      'peripheral|'||peripheral,\n"
-    sql += "      'epoch__valid_from|'||bridge__record_valid_from"
-
+    sql += "      'epoch__valid_from|'||bridge__record_valid_from::VARCHAR"
+    
     # Add all PIT hooks to the concatenation
-    for pit_hook in sorted(bag_info["all_pit_hooks"]):
-        sql += f",\n      {pit_hook}::TEXT"
-
+    for pit_hook in sorted(bag_info['all_pit_hooks']):
+        sql += f",\n      FROM_UTF8({pit_hook})"
+    
     sql += "\n    ) AS _pit_hook__bridge\n"
-
+    
     if join_fragments:
         sql += "  FROM cte__pit_lookup\n"
     else:
         sql += "  FROM cte__bridge\n"
-
+    
     sql += ")"
+    
+    return sql
 
+
+def generate_pit_hook_cte(bag_info, all_bag_info, join_fragments=None):
+    """Generate CTE that creates the bridge PIT hook"""
+    
+    sql = "cte__bridge_pit_hook AS (\n"
+    sql += "  SELECT\n"
+    sql += "    *,\n"
+    sql += "    CONCAT_WS(\n"
+    sql += "      '~',\n"
+    sql += "      'peripheral|'||peripheral,\n"
+    sql += "      'epoch__valid_from|'||bridge__record_valid_from::VARCHAR"
+    
+    # Add all PIT hooks to the concatenation
+    for pit_hook in sorted(bag_info['all_pit_hooks']):
+        sql += f",\n      FROM_UTF8({pit_hook})"
+    
+    sql += "\n    ) AS _pit_hook__bridge\n"
+    
+    if join_fragments:
+        sql += "  FROM cte__pit_lookup\n"
+    else:
+        sql += "  FROM cte__bridge\n"
+    
+    sql += ")"
+    
     return sql
 
 
 def generate_final_select(bag_info, bag_name):
     """Generate the final SELECT statement"""
-
+    
     sql = "SELECT\n"
-    sql += "  peripheral::TEXT,\n"
-    sql += "  _pit_hook__bridge::BLOB,\n"
-
+    sql += "  peripheral::VARCHAR,\n"
+    sql += "  _pit_hook__bridge::VARBINARY,\n"
+    
     # Add all PIT hooks
-    for pit_hook in sorted(bag_info["all_pit_hooks"]):
-        sql += f"  {pit_hook}::BLOB,\n"
-
+    for pit_hook in sorted(bag_info['all_pit_hooks']):
+        sql += f"  {pit_hook}::VARBINARY,\n"
+    
     # Add primary hook
-    sql += f"  {bag_info['primary_hook']['name']}::BLOB,\n"
-
+    sql += f"  {bag_info['primary_hook']['name']}::VARBINARY,\n"
+    
     # Add temporal fields
     sql += """  bridge__record_loaded_at::TIMESTAMP,
   bridge__record_updated_at::TIMESTAMP,
   bridge__record_valid_from::TIMESTAMP,
   bridge__record_valid_to::TIMESTAMP,
-  bridge__is_current_record::BOOL
+  bridge__is_current_record::BOOLEAN
 FROM cte__bridge_pit_hook
 WHERE 1 = 1
-AND bridge__record_updated_at BETWEEN @start_ts AND @end_ts"""
-
+AND bridge__record_updated_at BETWEEN @start_dt AND @end_dt"""
+    
     return sql
 
 
@@ -515,6 +511,7 @@ def generate_intermediate_bridge(
         # Write MODEL declaration
         sql_file.write(f"""MODEL (
   enabled TRUE,
+  name {bridge_schema}.{bridge_name},
   kind INCREMENTAL_BY_UNIQUE_KEY(
     unique_key _pit_hook__bridge
   ),
