@@ -1,11 +1,10 @@
 import time
 from generate_hook_bags import generate_hook_bags
+from generate_bridges import generate_bridges
 from pathlib import Path
 
 
 PROJECT_PATH = Path(__file__).parent.parent.parent.resolve()
-# CODEGEN_PATH = PROJECT_PATH / "scripts" / "codegen"
-print(PROJECT_PATH)
 assert (PROJECT_PATH / "config.yaml").exists()
 
 
@@ -37,8 +36,8 @@ def main(
 
     # Extract schema names from directories
     table_catalog = "sdp"
-    # hook_schema = extract_schema_name(hook_dir)
-    # bridge_schema = extract_schema_name(bridge_dir)
+    hook_schema = extract_schema_name(hook_dir)
+    bridge_schema = extract_schema_name(bridge_dir)
     # events_schema = extract_schema_name(events_dir)
     # bridge_schema = extract_schema_name(bridge_union_dir)
 
@@ -51,16 +50,24 @@ def main(
     n_models += hook_count
 
     # Step 2: Generate bridge models
+    print(f"\n=== Generating Bridge Models in {bridge_dir} ===")
+    step_start = time.time()
+    bridge_count = generate_bridges(
+        output_dir=bridge_dir, hook_schema=hook_schema, bridge_schema=bridge_schema
+    )
+    step_elapsed = time.time() - step_start
+    print(f"Runtime: {step_elapsed:.2f} seconds")
+    n_models += bridge_count
 
-    # Step 4: Generate event models
+    # Step 3: Generate event models
 
-    # Step 5: Generate bridge union
+    # Step 4: Generate bridge union
 
-    # Step 6: Generate peripheral models
+    # Step 5: Generate peripheral models
 
-    # Step 7: Generate cbo models
+    # Step 6: Generate cbo models
 
-    # Step 8: Generate activity schemas models
+    # Step 7: Generate activity schemas models
 
     total_elapsed = time.time() - total_start_time
     print(f"\nGenerated {n_models} models in {total_elapsed:.2f} seconds")
