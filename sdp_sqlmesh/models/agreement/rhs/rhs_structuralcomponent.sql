@@ -14,7 +14,7 @@ MODEL (
   partitioned_by DAY(meta_load_dts)
 );
 
-@DEF(filter_, 1 = 1);
+@DEF(filter_, NOT txmetasource IN ('TOSCA'));
 
 @DEF(column_, ARRAY[id, kafka_partition]);
 
