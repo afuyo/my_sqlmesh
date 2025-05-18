@@ -14,7 +14,7 @@ MODEL (
   partitioned_by DAY(meta_load_dts)
 );
 
-@DEF(filter_, txmetasource IN ('SUCCESSFACTOR', 'TOSCA', 'BISNODE', 'FKS', 'CVR', 'PMS', 'KN', 'GWAFF', 'GWNO', 'GWDK')
+@DEF(filter_, txmetasource IN ('SUCCESSFACTOR', 'BISNODE', 'FKS', 'CVR', 'PMS', 'KN', 'GWAFF', 'GWNO', 'GWDK')
 AND NOT id IN ('CVR.Enhedsnummer:4006202323', 'CVR.Enhedsnummer:4000481588', 'CVR.Enhedsnummer:4003972035', 'CVR.Enhedsnummer:4003934505', 'CVR.Enhedsnummer:4006188261', 'CVR.Enhedsnummer:4006450744'));
 
 @DEF(column_, ARRAY[id, kafka_partition]);

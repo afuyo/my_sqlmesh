@@ -3,9 +3,9 @@ MODEL (
   name finance.rhs_premium,
   kind INCREMENTAL_BY_UNIQUE_KEY (
     unique_key ARRAY[id],
-    batch_size 30
+    batch_size 5
   ),
-  start '2022-01-01',
+  start '2023-01-01',
   cron '@daily',
   grain (
     id
@@ -14,7 +14,7 @@ MODEL (
   partitioned_by DAY(meta_load_dts)
 );
 
-@DEF(filter_, NOT txmetasource IN ('TOSCA'));
+@DEF(filter_, NOT txmetasource IN ('TOSCA', 'DUMMY'));
 
 @DEF(column_, ARRAY[id, kafka_partition]);
 
