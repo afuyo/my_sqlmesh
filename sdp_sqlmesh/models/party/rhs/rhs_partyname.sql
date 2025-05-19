@@ -5,7 +5,7 @@ MODEL (
     unique_key ARRAY[id],
     batch_size 360
   ),
-  start '2024-04-01',
+  start '2023-01-01',
   cron '@daily',
   grain (
     id
@@ -15,6 +15,7 @@ MODEL (
 );
 
 @DEF(filter_, txmetasource IN ('SUCCESSFACTOR', 'BISNODE', 'FKS', 'CVR', 'PMS', 'KN', 'GWAFF', 'GWNO', 'GWDK')
+AND NOT txmetasource IN ('DUMMY')
 AND NOT id IN ('CVR.Enhedsnummer:4006202323', 'CVR.Enhedsnummer:4000481588', 'CVR.Enhedsnummer:4003972035', 'CVR.Enhedsnummer:4003934505', 'CVR.Enhedsnummer:4006188261', 'CVR.Enhedsnummer:4006450744'));
 
 @DEF(column_, ARRAY[id, kafka_partition]);

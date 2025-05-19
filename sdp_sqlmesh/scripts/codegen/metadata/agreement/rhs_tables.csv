@@ -9,7 +9,7 @@ jt_insuranceagreement_premium,,Y,"[premium,insuranceagreement,kafka_partition]",
 jt_insuranceagreement_txagreementidentifier," txagreementidentifier <> 'TOSCA.AC:'",Y,"[insuranceagreement,txagreementidentifier]","insuranceagreement,txagreementidentifier",,2021-01-01
 productassociation," txmetasource is not null",Y,"[id,kafka_partition]",,,
 productattributespecification,,Y,"[id,kafka_partition]",,,
-productspecification,"txmetasource not in ('TOSCA')",Y,"[id,kafka_partition]",,,
+productspecification,"txmetasource not in ('TOSCA','DUMMY')",Y,"[id,kafka_partition]",,,2023-01-01
 structuralcomponent,"txmetasource not in ('TOSCA')",Y,"[id,kafka_partition]",,,2023-01-01
 txagreementadministrativeactivity," txmetasource='TOSCA' and typename not in ('DOPA','DOPP') ",Y,"[id,kafka_partition]",,,2021-01-01
 txagreementidentifier,,Y,"[id,kafka_partition]",,,2021-01-01
