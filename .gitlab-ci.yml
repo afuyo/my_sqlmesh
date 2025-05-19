@@ -113,10 +113,28 @@ apply_to_dev:
     - make apply ENV=dev
   resource_group: deploy_group_dev
 
+restate_in_virtual_data_environment:
+  extends: .tags
+  image: $SQLMESH_IMAGE
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH  == "master" && $MODEL_NAME == null
+      when: never
+    - if: $CI_COMMIT_BRANCH == "master"
+      when: on_success
+  environment:
+    name: prod
+  script:
+    - make restate MODEL_NAME=$MODEL_NAME
+  when: manual
+
 apply_to_prod:
   extends: .tags
   image: $SQLMESH_IMAGE
   stage: deploy
+  needs:
+    - job: restate_in_virtual_data_environment
+      optional: true
   rules:
     - if: $CI_COMMIT_BRANCH  == "master"
       changes:

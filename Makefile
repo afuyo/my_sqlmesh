@@ -3,6 +3,7 @@ IMAGE?=IMAGENAME:v1
 PROJ_PATH:=sdp_sqlmesh
 DOMAIN?=
 LAYER_ALLOWED:=rhs enr int
+MODEL_NAME?=
 
 include config/$(ENV).env
 -include config/secret_$(ENV).env
@@ -50,7 +51,7 @@ apply:
 	poetry run sqlmesh -p $(PROJ_PATH) plan --skip-tests --auto-apply
 
 run:
-	poetry run sqlmesh -p $(PROJ_PATH) run 
+	poetry run sqlmesh -p $(PROJ_PATH) run
 
 docs:
 	poetry run sqlmesh -p $(PROJ_PATH) ui --mode docs
@@ -122,3 +123,8 @@ export:
 export-gwaff:
 	poetry run python extractor/sales_affinity/main.py
 
+restate_env := restate_$(subst .,_,$(MODEL_NAME))_$(shell date +"%Y%m%d%H%M%S")
+restate:
+	echo "Restating $(MODEL_NAME) in $(restate_env)"
+	poetry run sqlmesh -p $(PROJ_PATH) plan --include-unmodified --auto-apply $(restate_env)
+	poetry run sqlmesh -p $(PROJ_PATH) plan -v -r ${MODEL_NAME} --auto-apply $(restate_env)
