@@ -25,7 +25,7 @@ def main():
        # cur.execute("START TRANSACTION")
 
         cur.execute("""
-        DELETE FROM shared_write_layer."sdp-nordic-group"."marketplace-sdp-nordic-group.sales-activity-gwaff.sales-activity-gwaff_v1"
+        TRUNCATE TABLE shared_write_layer."sdp-nordic-group"."marketplace-sdp-nordic-group.sales-activity-gwaff.sales-activity-gwaff_v1"
         """)
 
         cur.execute("""
@@ -44,8 +44,6 @@ def main():
                 ,sales_date
                 ,sales_date_year
                 ,sales_date_year_month
-                ,'' as last_year
-                ,'' as last_year_month
                 ,policy_type
                 ,term_type
                 ,term_version

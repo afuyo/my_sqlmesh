@@ -3,7 +3,7 @@ MODEL (
   kind FULL
 );
 
-WITH productagreement_activity AS (
+WITH productagreement_activity /* AND productagreement_activity.covprem_premium_amount >= 0 */ AS (
   SELECT
     productagreement_activity.insuranceagreement_id,
     productagreement_activity.insuranceagreement_identifier,
@@ -93,7 +93,6 @@ WITH productagreement_activity AS (
     AND productagreement_activity.policyperiod_insuranceagreement_effectiveperiodstart < productagreement_activity.policyperiod_insuranceagreement_effectiveperiodend
     AND productagreement_activity.insuranceagreementstatus_name = 'Submission'
     AND productagreement_activity.covprem_premiumprovisionspecification_name = 'Risk Premium'
-    AND productagreement_activity.covprem_premium_amount >= 0
 ), premium_type AS (
   SELECT
     productagreement_activity.insuranceagreement_id,
