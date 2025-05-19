@@ -166,6 +166,7 @@ global_list:
   as partyroleinagreement_insuranceagreement_includingagreementbaseid
 - partyroleinagreement_partyroleinagreementkind::VARCHAR as partyroleinagreement_partyroleinagreementkind
 - partyroleinagreement_party_playingpartyid::VARCHAR as partyroleinagreement_party_playingpartyid
+- party_playingpartyid::VARCHAR as party_playingpartyid
 - partyroleinagreement_partyRoleInAgreementKind::VARCHAR as partyroleinagreement_partyRoleInAgreementKind
 - partyroleinagreement_txmetasource::VARCHAR as partyroleinagreement_txmetasource
 - partyroleinagreement_txmetachange::VARCHAR as partyroleinagreement_txmetachange
