@@ -32,6 +32,7 @@ spec:
     name: oracle
   config:
     minMemory: 2999Gi
+    querySpillSize: 300Gi
   scaleDown:
     afterInactivitySeconds: 3600
     enabled: true
