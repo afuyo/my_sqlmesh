@@ -17,6 +17,7 @@ services:
 stages:
   - build
   - test
+  - restate
   - deploy
 
 .tags:
@@ -116,7 +117,7 @@ apply_to_dev:
 restate_in_virtual_data_environment:
   extends: .tags
   image: $SQLMESH_IMAGE
-  stage: deploy
+  stage: restate
   rules:
     - if: $CI_COMMIT_BRANCH  == "master" && $MODEL_NAME == null
       when: never
@@ -132,9 +133,6 @@ apply_to_prod:
   extends: .tags
   image: $SQLMESH_IMAGE
   stage: deploy
-  needs:
-    - job: restate_in_virtual_data_environment
-      optional: true
   rules:
     - if: $CI_COMMIT_BRANCH  == "master"
       changes:
