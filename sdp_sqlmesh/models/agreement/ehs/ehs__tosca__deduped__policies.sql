@@ -2,7 +2,7 @@
 MODEL (
   name agreement.ehs__tosca__deduped__policies,
   kind INCREMENTAL_BY_UNIQUE_KEY (
-    unique_key (_hook__policy),
+    unique_key (_pit_hook__policy),
     batch_size 30
   ),
   tags agreement_raw_ehs,
@@ -79,17 +79,18 @@ WITH base AS (
         AND DATE_TRUNC('SECOND', meta_kafka_dts) BETWEEN DATE_TRUNC('SECOND', @start_dt) AND DATE_TRUNC('SECOND', @end_dt)
         AND dedup_at.policevariantident = dedup_sub.policevariantident
         AND dedup_at.insuranceagreement_typename = dedup_sub.insuranceagreement_typename
+        AND dedup_at.t1_1 = dedup_sub.t1_1
     )
 ), final AS (
   SELECT
     *,
-    CONCAT_WS('~', 'tosca|', insuranceagreement_typename, policevariantident) AS _hook__policy
+    CONCAT_WS('~', 'tosca|', insuranceagreement_typename, policevariantident, t1_1) AS _pit_hook__policy
   FROM dedup
   WHERE
     1 = 1
 )
 SELECT
-  _hook__policy::VARBINARY,
+  _pit_hook__policy::VARBINARY,
   afgangdato::VARCHAR,
   afgangselskabkode::VARCHAR,
   afgangtype::VARCHAR,

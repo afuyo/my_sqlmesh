@@ -1,8 +1,12 @@
 MODEL (
   name agreement.bag__tosca__product_agreement,
   kind INCREMENTAL_BY_UNIQUE_KEY (
-    unique_key _pit_hook__agreement__product_agreement
+    unique_key _pit_hook__agreement__product_agreement,
+    batch_size 10
   ),
+  start '2021-01-01',
+  cron '@daily',
+  partitioned_by MONTH(product_agreement__record_updated_at),
   tags hook,
   grain (_pit_hook__agreement__product_agreement, _hook__agreement__product_agreement),
   description 'Hook viewpoint of bag__tosca__product_agreement data: Generated table for agreement.enr_tosca_policy_all',
@@ -52,15 +56,7 @@ MODEL (
   )
 );
 
-WITH union_deduped_policies AS (
-  SELECT
-    *
-  FROM agreement.ehs__tosca__deduped__poli
-  UNION ALL
-  SELECT
-    *
-  FROM agreement.ehs__tosca__deduped__prep
-), staging AS (
+WITH staging AS (
   SELECT
     afgangdato AS product_agreement__afgangdato,
     afgangselskabkode AS product_agreement__afgangselskabkode,
@@ -71,7 +67,11 @@ WITH union_deduped_policies AS (
     helarligialtprm AS product_agreement__helarligialtprm,
     ikraftdato AS product_agreement__ikraftdato,
     insuranceagreement_typename AS product_agreement__insuranceagreement_typename,
-     case when insuranceagreement_typename in ('POLICY', 'POLICY_H') then 'POLI' else 'PREP' end AS insurance_agreement__insurancea_agreement_kind,
+    CASE
+      WHEN insuranceagreement_typename IN ('POLICY', 'POLICY_H')
+      THEN 'POLI'
+      ELSE 'PREP'
+    END AS produc_agreement__insurancea_agreement_kind,
     kafka_key AS product_agreement__kafka_key,
     kafka_offset AS product_agreement__kafka_offset,
     kafka_partition AS product_agreement__kafka_partition,
@@ -99,12 +99,13 @@ WITH union_deduped_policies AS (
     insurance_agreement__record_valid_from AS product_agreement__record_valid_from,
     insurance_agreement__record_valid_to AS product_agreement__record_valid_to,
     insurance_agreement__is_current_record AS product_agreement__is_current_record,
-    ROW_NUMBER() OVER (PARTITION BY policedekningtype, forsident ORDER BY DATE_PARSE(t1_1, '%Y%m%d%H%i%s%f')) AS product_agreement__record_version
-  FROM  union_deduped_policies AS a
+    b.insurance_agreement__record_version AS product_agreement__record_version /* ROW_NUMBER() OVER (PARTITION BY policedekningtype, forsident ORDER BY DATE_PARSE(t1_1, '%Y%m%d%H%i%s%f')) AS product_agreement__record_version */
+  FROM agreement.ehs__tosca__deduped__premiums AS a
   LEFT JOIN agreement.bag__tosca__insurance_agreement AS b /* we will inherit history from insurance agreement */
     ON a.forsident = b.insurance_agreement__forsident
     AND a.policevariantident = b.insurance_agreement__policevariantident
     AND a.insuranceagreement_typename = b.insurance_agreement__insuranceagreement_typename
+    AND a.t1_1 = b.insurance_agreement__t1_1
   WHERE
     1 = 1
 ), hooks AS (
@@ -114,13 +115,13 @@ WITH union_deduped_policies AS (
       'agreement__product_agreement__tosca|',
       product_agreement__policedekningtype,
       product_agreement__policevariantident,
-      insurance_agreement__insurancea_agreement_kind
+      produc_agreement__insurancea_agreement_kind
     ) AS _hook__agreement__product_agreement,
     CONCAT_WS(
       '~',
       'agreement__insurance_agreement__tosca|',
       product_agreement__policevariantident,
-      insurance_agreement__insurancea_agreement_kind
+      produc_agreement__insurancea_agreement_kind
     ) AS _hook__agreement__insurance_agreement,
     CONCAT_WS(
       '~',
@@ -142,6 +143,7 @@ SELECT
   product_agreement__gruppenr::VARCHAR,
   product_agreement__helarligialtprm::VARCHAR,
   product_agreement__ikraftdato::VARCHAR,
+  produc_agreement__insurancea_agreement_kind::VARCHAR,
   product_agreement__insuranceagreement_typename::VARCHAR,
   product_agreement__kafka_key::VARCHAR,
   product_agreement__kafka_offset::BIGINT,

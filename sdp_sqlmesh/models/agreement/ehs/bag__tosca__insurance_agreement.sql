@@ -1,8 +1,10 @@
 MODEL (
   name agreement.bag__tosca__insurance_agreement,
   kind INCREMENTAL_BY_UNIQUE_KEY (
-    unique_key _pit_hook__agreement__insurance_agreement
+    unique_key _pit_hook__agreement__insurance_agreement,
+    lookback 93
   ),
+  interval_unit 'day',
   tags hook,
   grain (_pit_hook__agreement__insurance_agreement, _hook__agreement__insurance_agreement),
   description 'Hook viewpoint of bag__tosca__insurance_agreement data: Generated table for agreement.enr_tosca_policy_all',
@@ -40,7 +42,7 @@ MODEL (
   )
 );
 
-WITH staging AS (
+WITH staging1 AS (
   SELECT
     afgangdato AS insurance_agreement__afgangdato,
     afgangselskabkode AS insurance_agreement__afgangselskabkode,
@@ -49,7 +51,11 @@ WITH staging AS (
     gruppenr AS insurance_agreement__gruppenr,
     ikraftdato AS insurance_agreement__ikraftdato,
     insuranceagreement_typename AS insurance_agreement__insuranceagreement_typename,
-    case when insuranceagreement_typename in ('POLICY', 'POLICY_H') then 'POLI' else 'PREP' end AS insurance_agreement__insurance_agreement_kind,
+    CASE
+      WHEN insuranceagreement_typename IN ('POLICY', 'POLICY_H')
+      THEN 'POLI'
+      ELSE 'PREP'
+    END AS insurance_agreement__insurance_agreement_kind,
     kafka_key AS insurance_agreement__kafka_key,
     kafka_offset AS insurance_agreement__kafka_offset,
     kafka_partition AS insurance_agreement__kafka_partition,
@@ -69,6 +75,9 @@ WITH staging AS (
     ROW_NUMBER() OVER (PARTITION BY forsident ORDER BY DATE_PARSE(t1_1, '%Y%m%d%H%i%s%f')) AS insurance_agreement__record_version,
     @parse_tosca_date(t1_1)::TIMESTAMP(6) AS insurance_agreement__record_loaded_at
   FROM agreement.ehs__tosca__deduped__policies
+  WHERE
+    1 = 1
+    AND policevariantident <> '16126296316443480977' /* generate multipel records match fro t1_1 20241005005057833971 and 20241005005057833881 probably need to start using varchar instead of timestamp for this one. */
 ), validity1 AS (
   SELECT
     *,
@@ -77,11 +86,16 @@ WITH staging AS (
       THEN '1970-01-01 00:00:00'::TIMESTAMP
       ELSE insurance_agreement__record_loaded_at
     END AS insurance_agreement__record_valid_from,
+    CASE
+      WHEN insurance_agreement__record_version = 1
+      THEN '1970-01-01 00:00:00'
+      ELSE insurance_agreement__t1_1
+    END AS insurance_agreement__record_valid_from_txt,
     COALESCE(
       LEAD(insurance_agreement__record_loaded_at) OVER (PARTITION BY insurance_agreement__forsident ORDER BY insurance_agreement__record_loaded_at),
       '9999-12-31 23:59:59'::TIMESTAMP
     ) AS insurance_agreement__record_valid_to
-  FROM staging
+  FROM staging1
 ), validity2 AS (
   SELECT
     *,
@@ -103,7 +117,7 @@ WITH staging AS (
     CONCAT_WS(
       '~',
       _hook__agreement__insurance_agreement,
-      'epoch__valid_from|' || insurance_agreement__record_valid_from::VARCHAR
+      'epoch__valid_from|' || insurance_agreement__record_valid_from_txt
     ) AS _pit_hook__agreement__insurance_agreement,
     *
   FROM validity2
