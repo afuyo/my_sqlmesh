@@ -41,7 +41,7 @@ WITH base AS (
     t2,
     tilgangselskabkode,
     tilgangtype,
-    CONCAT_WS('~', 'tosca|', policedekningtype, policevariantident) AS _hook__policy
+    CONCAT_WS('~', 'tosca|', policedekningtype, policevariantident, t1_1) AS _hook__policy
   FROM agreement.enr_tosca_policy_all
   WHERE
     1 = 1
@@ -72,6 +72,7 @@ WITH base AS (
         AND dedup_at.policekategoritype = 'PRIV'
         AND insuranceagreement_typename IN ('POLICY', 'POLICY_H')
         AND dedup_sub.policevariantident = dedup_at.policevariantident
+        AND dedup_sub.t1_1 = dedup_at.t1_1
     )
 ), final AS (
   SELECT
