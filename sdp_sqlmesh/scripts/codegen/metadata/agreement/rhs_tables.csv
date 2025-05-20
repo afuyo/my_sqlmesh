@@ -10,6 +10,6 @@ jt_insuranceagreement_txagreementidentifier," txagreementidentifier <> 'TOSCA.AC
 productassociation," txmetasource is not null",Y,"[id,kafka_partition]",,,
 productattributespecification,,Y,"[id,kafka_partition]",,,
 productspecification,"txmetasource not in ('TOSCA','DUMMY')",Y,"[id,kafka_partition]",,,2023-01-01
-structuralcomponent,"txmetasource not in ('TOSCA')",Y,"[id,kafka_partition]",,,2023-01-01
+structuralcomponent,"txmetasource not in ('TOSCA','Dummy')",Y,"[id,kafka_partition]",,,2023-01-01
 txagreementadministrativeactivity," txmetasource='TOSCA' and typename not in ('DOPA','DOPP') ",Y,"[id,kafka_partition]",,,2021-01-01
 txagreementidentifier,,Y,"[id,kafka_partition]",,,2021-01-01
