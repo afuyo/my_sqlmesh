@@ -1,10 +1,11 @@
 /* This file is manually added by Pernilla Irevång may-25 */
 MODEL (
-  name sales_affinity.int_insuranceagreement_full2,
+  name sales_affinity.int_insuranceagreement_full,
   kind VIEW
 );
 
-/* This model contains Gidewire affinity hierarchical insuranceagreement, policyterm and policy period. As well as insruanceagrementstatus */
+/* This model contains Guidewire affinity hierarchical insuranceagreement, policyterm and policy period. As well as insruanceagrementstatus,
+ writtendate=salesdate, name=paymenttype and TotalCostRPT=clientpremium from raw topic policyperiod. */
 WITH sales_date AS (
   SELECT
     CONCAT('GWAFF.id:', ehs_gwaff_pc_policyperiod1.id::VARCHAR) AS id,
@@ -62,11 +63,24 @@ WITH sales_date AS (
     insuranceagreement_txmetasourceeventtime AS policyperiod_insuranceagreement_txmetasourceeventtime,
     insuranceagreement_typename AS policyperiod_insuranceagreement_typename,
     insuranceagreement_version AS policyperiod_insuranceagreement_version,
-    insuranceagreement_insuranceagreement_includingagreementid AS policyperiod_insuranceagreement_insuranceagreement_includingagreementid, /*  ,insuranceagreementstatus_id */ /*  ,insuranceagreementstatus_code */ /*  ,insuranceagreementstatus_creationdatetime */ /*  ,insuranceagreementstatus_effectivedatetime */ /*  ,insuranceagreementstatus_name */ /*  ,insuranceagreementstatus_reason */ /*  ,insuranceagreementstatus_txmetachange */ /*  ,insuranceagreementstatus_txmetasourceeventtime */ /*   ,insuranceagreementstatus_insuranceagreement_owningagreementbaseid */
-    meta_load_dts
+    insuranceagreement_insuranceagreement_includingagreementid AS policyperiod_insuranceagreement_insuranceagreement_includingagreementid,
+    insuranceagreementstatus_id,
+    insuranceagreementstatus_code,
+    insuranceagreementstatus_creationdatetime,
+    insuranceagreementstatus_effectivedatetime,
+    insuranceagreementstatus_name,
+    insuranceagreementstatus_reason,
+    insuranceagreementstatus_txmetachange,
+    insuranceagreementstatus_txmetasourceeventtime,
+    insuranceagreementstatus_insuranceagreement_owningagreementbaseid,
+    int_insuranceagreement.meta_load_dts
   FROM sdp.sales_affinity.int_insuranceagreement
+  LEFT JOIN sdp.agreement.enr_insuranceagreementstatus
+    ON int_insuranceagreement.insuranceagreement_id = enr_insuranceagreementstatus.insuranceagreementstatus_insuranceagreement_owningagreementbaseid
   WHERE
     insuranceagreement_typename = 'Policy Period Agreement'
+    AND insuranceagreementstatus_txmetasource = 'GWAFF'
+    AND insuranceagreementstatus_txmetachange = 'UpsertReplace'
 ), joined_period AS (
   SELECT DISTINCT
     insuranceagreement_id,
@@ -104,8 +118,17 @@ WITH sales_date AS (
     policyperiod_insuranceagreement_insuranceagreement_includingagreementid,
     policyperiod_insuranceagreement_paymenttype,
     policyperiod_insuranceagreement_salesdate,
-    policyperiod_insuranceagreement_clientpremium, /*   ,insuranceagreementstatus_id */ /*   ,insuranceagreementstatus_code */ /*  ,insuranceagreementstatus_creationdatetime */ /*   ,insuranceagreementstatus_effectivedatetime */ /*   ,insuranceagreementstatus_name */ /*   ,insuranceagreementstatus_reason */ /*   ,insuranceagreementstatus_txmetachange */ /*   ,insuranceagreementstatus_txmetasourceeventtime */ /*   ,insuranceagreementstatus_insuranceagreement_owningagreementbaseid */
-    policyperiod.meta_load_dts, /* ,from_unixtime(kafka_timestamp/1000.0) AS meta_load_dts */
+    policyperiod_insuranceagreement_clientpremium,
+    insuranceagreementstatus_id,
+    insuranceagreementstatus_code,
+    insuranceagreementstatus_creationdatetime,
+    insuranceagreementstatus_effectivedatetime,
+    insuranceagreementstatus_name,
+    insuranceagreementstatus_reason,
+    insuranceagreementstatus_txmetachange,
+    insuranceagreementstatus_txmetasourceeventtime,
+    insuranceagreementstatus_insuranceagreement_owningagreementbaseid,
+    policyperiod.meta_load_dts,
     @generate_invocation_id(sales_affinity.int_insuranceagreement_full) AS invocation_id,
     @generate_invocation_ts()::TIMESTAMP(6) AS invocation_ts
   FROM noversionedagre
