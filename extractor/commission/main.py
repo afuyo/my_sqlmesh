@@ -34,7 +34,7 @@ def prepare_transaction_query(cols):
   JOIN (SELECT DISTINCT party_identifier FROM sdp.commission.int_agentno WHERE productgroup_lineofbusiness='18') agent
   ON obt.product_agentnr1 = agent.party_identifier
   WHERE
-  policy_startdate >= '2024-07-01'
+  policy_startdate >= '2024-01-01'
   AND product_code <> '599'
   AND coverage_nr <> '020002'
   AND product_tilgangskode IN ('2', '6')
