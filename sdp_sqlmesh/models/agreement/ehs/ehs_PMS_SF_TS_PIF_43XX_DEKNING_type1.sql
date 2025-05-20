@@ -5,7 +5,7 @@ MODEL (
     unique_key ARRAY[avtalenr, modulnr, stednr, produktnr, produktsekvens, objektnr, dekningsnr],
     batch_size 10
   ),
-  start '2024-03-01',
+  start '2023-01-01',
   cron '@daily',
   grain (avtalenr, modulnr, stednr, produktnr, produktsekvens, objektnr, dekningsnr),
   partitioned_by DAY(meta_load_dts)
