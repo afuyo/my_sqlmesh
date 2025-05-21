@@ -8,6 +8,8 @@ SELECT DISTINCT
   postaladdress_id,
   postaladdress_unstructuredAddress,
   postaladdress_country_postalcountryid,
+  postaladdress_txmetachange,
+  postaladdress_txmetasource,
   country_id,
   country_name,
   country_txmetachange,

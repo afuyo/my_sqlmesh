@@ -89,8 +89,6 @@ WITH productagreement_activity AS (
     productagreement_activity.insuranceagreementstatus_code = 'In Force'
     AND productagreement_activity.policyperiod_insuranceagreement_effectiveperiodstart < productagreement_activity.policyperiod_insuranceagreement_effectiveperiodend
     AND productagreement_activity.insuranceagreementstatus_name IN ('Policy Change')
-    AND productagreement_activity.covprem_premiumprovisionspecification_name = 'Risk Premium'
-    AND productagreement_activity.covprem_premium_amount >= 0
 ), premium_type AS (
   SELECT
     productagreement_activity.insuranceagreement_id,

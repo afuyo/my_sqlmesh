@@ -10,7 +10,7 @@ WITH sales_date AS (
     CONCAT('GWAFF.id:', ehs_gwaff_pc_policyperiod1.id::VARCHAR) AS id,
     FROM_UNIXTIME(ehs_gwaff_pc_policyperiod1.writtendate / 1000000)::TIMESTAMP(6) AS writtendate,
     ehs_gwaff_pc_paymentplansummary1.name,
-    ehs_gwaff_pc_policyperiod1.TotalCostRPT
+    ehs_gwaff_pc_policyperiod1.TotalCostRPT::VARCHAR
   FROM sdp.agreement.ehs_gwaff_pc_policyperiod1
   LEFT JOIN sdp.agreement.ehs_gwaff_pc_paymentplansummary1
     ON ehs_gwaff_pc_policyperiod1.id = ehs_gwaff_pc_paymentplansummary1.policyperiod

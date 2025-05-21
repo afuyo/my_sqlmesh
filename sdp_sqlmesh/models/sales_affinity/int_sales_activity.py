@@ -19,9 +19,9 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
     # select_inforce_stream = exp.select(*select_sales_activity_stream).from_(
     #    "sales_affinity.int_productagreement_inforce_stream"
     # )
-    # select_policychange_stream = exp.select(*select_sales_activity_stream).from_(
-    #    "sales_affinity.int_productagreement_policychange_stream"
-    # )
+    select_policychange_stream = exp.select(*select_sales_activity_stream).from_(
+        "sales_affinity.int_productagreement_policychange_stream"
+    )
     select_renewedsales_stream = exp.select(*select_sales_activity_stream).from_(
         "sales_affinity.int_productagreement_renewedsales_stream"
     )
@@ -33,7 +33,7 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
     union_all_statement = exp.union(
         select_newsales_stream,
         # select_inforce_stream,
-        # select_policychange_stream,
+        select_policychange_stream,
         select_renewedsales_stream,
         select_cancelled_stream,
         distinct=False,
