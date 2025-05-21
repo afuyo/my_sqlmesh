@@ -27,6 +27,7 @@ SELECT DISTINCT
   contactmethod_TxEmailAddress_EmailAddressId,
   contactmethod_party_preferringpartyid,
   contactmethod_txmetachange,
+  contactmethod_txmetasource,
   pria.meta_load_dts AS meta_load_dts,
   @generate_invocation_id(sales_affinity.party.enr_partyroleinagreement) AS invocation_id,
   @generate_invocation_ts()::TIMESTAMP(6) AS invocation_ts
@@ -38,5 +39,3 @@ LEFT JOIN sdp.party.enr_contactmethod AS cm
 WHERE
   partyroleinagreement_txmetasource = 'GWAFF'
   AND partyroleinagreement_txmetachange = 'UpsertReplace'
-  AND contactmethod_txmetachange = 'UpsertReplace'
-  AND contactmethod_txmetasource = 'GWAFF'

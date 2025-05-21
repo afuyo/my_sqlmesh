@@ -9,7 +9,7 @@ MODEL (
 WITH sales_date AS (
   SELECT
     CONCAT('GWAFF.id:', ehs_gwaff_pc_policyperiod1.id::VARCHAR) AS id,
-    FROM_UNIXTIME(ehs_gwaff_pc_policyperiod1.writtendate / 1000000)::VARCHAR::TIMESTAMP(3) AS policyperiod_insuranceagreement_salesdate,
+    FROM_UNIXTIME(ehs_gwaff_pc_policyperiod1.writtendate / 1000000)::VARCHAR::TIMESTAMP(6) AS policyperiod_insuranceagreement_salesdate,
     ehs_gwaff_pc_paymentplansummary1.name AS policyperiod_insuranceagreement_paymenttype,
     ehs_gwaff_pc_policyperiod1.TotalCostRPT::VARCHAR AS policyperiod_insuranceagreement_clientpremium
   FROM sdp.agreement.ehs_gwaff_pc_policyperiod1

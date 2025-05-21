@@ -81,6 +81,9 @@ def main():
                 ,payment_type
                 ,new_partner
                 ,new_product
+                ,client_premium
+                ,organization_partyname_id
+                ,organization_parentorg_partyname_id
         FROM sdp.sales_affinity.rpt_gwaff_sales
         """)
 
