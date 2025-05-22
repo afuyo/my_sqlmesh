@@ -42,7 +42,7 @@ MODEL (
   )
 );
 
-WITH staging1 AS (
+WITH staging1 /*  should be fixed now AND policevariantident <> '16126296316443480977' /* generate multipel records match fro t1_1 20241005005057833971 and 20241005005057833881 probably need to start using varchar instead of timestamp for this one. */ */ AS (
   SELECT
     afgangdato AS insurance_agreement__afgangdato,
     afgangselskabkode AS insurance_agreement__afgangselskabkode,
@@ -77,7 +77,6 @@ WITH staging1 AS (
   FROM agreement.ehs__tosca__deduped__policies
   WHERE
     1 = 1
-    AND policevariantident <> '16126296316443480977' /* generate multipel records match fro t1_1 20241005005057833971 and 20241005005057833881 probably need to start using varchar instead of timestamp for this one. */
 ), validity1 AS (
   SELECT
     *,

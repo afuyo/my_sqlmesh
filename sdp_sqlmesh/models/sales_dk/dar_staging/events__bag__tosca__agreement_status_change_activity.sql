@@ -57,7 +57,29 @@ WITH cte__bridge AS (
         OR pivot__events.event = 'BSTB'
         THEN 1
       END
-    ) AS event__bag__tosca__agreement_status_change_activity__quote_abandoned
+    ) AS event__bag__tosca__agreement_status_change_activity__quote_abandoned,
+    MAX(
+      CASE
+        WHEN pivot__events.event = 'TSUA'
+        OR pivot__events.event = 'TSFE'
+        OR pivot__events.event = 'TSKA'
+        OR pivot__events.event = 'TSMU'
+        OR pivot__events.event = 'TSAT'
+        OR pivot__events.event = 'TSKI'
+        OR pivot__events.event = 'TSVA'
+        OR pivot__events.event = 'TSÆN'
+        THEN 1
+      END
+    ) AS event__bag__tosca__agreement_status_change_activity__offer_cancelled,
+    MAX(
+      CASE
+        WHEN pivot__events.event = 'OPSI'
+        OR pivot__events.event = 'OPSW'
+        OR pivot__events.event = 'OPSM'
+        THEN 1
+      END
+    ) AS event__bag__tosca__agreement_status_change_activity__rejected, /* create rejected events OPSI,OPSW,OPSM */
+    MAX(CASE WHEN pivot__events.event = 'WINB' THEN 1 END) AS event__bag__tosca__agreement_status_change_activity__winback /* create winback events WINB */
   FROM agreement.bag__tosca__agreement_status_change_activity AS src
   CROSS JOIN LATERAL (
     VALUES
@@ -88,6 +110,9 @@ WITH cte__bridge AS (
     event__bag__tosca__agreement_status_change_activity__quoted,
     event__bag__tosca__agreement_status_change_activity__offered,
     event__bag__tosca__agreement_status_change_activity__quote_abandoned,
+    event__bag__tosca__agreement_status_change_activity__offer_cancelled,
+    event__bag__tosca__agreement_status_change_activity__rejected,
+    event__bag__tosca__agreement_status_change_activity__winback,
     CONCAT_WS('~', FROM_UTF8(_pit_hook__bridge), _hook__epoch__date::VARCHAR) AS _pit_hook__bridge
   FROM cte__bridge
   LEFT JOIN cte__events
@@ -103,6 +128,9 @@ SELECT
   event__bag__tosca__agreement_status_change_activity__quoted::INTEGER,
   event__bag__tosca__agreement_status_change_activity__offered::INTEGER,
   event__bag__tosca__agreement_status_change_activity__quote_abandoned::INTEGER,
+  event__bag__tosca__agreement_status_change_activity__offer_cancelled::INTEGER,
+  event__bag__tosca__agreement_status_change_activity__rejected::INTEGER,
+  event__bag__tosca__agreement_status_change_activity__winback::INTEGER,
   _pit_hook__bridge::VARBINARY,
   bridge__record_loaded_at::TIMESTAMP,
   bridge__record_updated_at::TIMESTAMP,
