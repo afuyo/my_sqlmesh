@@ -124,7 +124,7 @@ WITH staging AS (
     FROM_ISO8601_TIMESTAMP(usernav_lastmodified) AS employee__modified_date, /* modified_date AS employee__modified_date, */
     ROW_NUMBER() OVER (PARTITION BY usernav_username ORDER BY FROM_ISO8601_TIMESTAMP(usernav_lastmodified)::TIMESTAMP(6)) AS employee__record_version,
     FROM_UNIXTIME(kafka_timestamp / 1000.0)::TIMESTAMP(6) AS employee__record_loaded_at
-  FROM agreement.enr_sf_empjob_usernav
+  FROM agreement.ehs__sf__deduped__empjob_usernav
 ), _validity AS (
   SELECT
     *,
