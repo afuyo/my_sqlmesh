@@ -24,7 +24,6 @@ spec:
     function: CoerceUnsupportedFields
   topics:
     avro:
-    - name: raw.stribog.PRO_WINSURE.t01objekt # cleanup next time, winsure not in use
     - name: raw.stribog.PMS.SF_GTAM_SELTAB
     - name: raw.stribog.PMS.SF_GTAM_SNA6
     - name: raw.stribog.PMS.SF_TS_PIF_43JJ_PILA
