@@ -36,8 +36,8 @@ SELECT DISTINCT
   base.meta_load_dts,
   @generate_invocation_id(sales_affinity.int_seller2) AS invocation_id,
   @generate_invocation_ts()::TIMESTAMP(6) AS invocation_ts
-FROM sdp.sales_affinity__372_restructuring_for_clientdata_partyinfo_dependencies.int_partyroleinfo_base AS base
-LEFT JOIN sdp.sales_affinity__372_restructuring_for_clientdata_partyinfo_dependencies.int_postaladdress_country
+FROM sdp.sales_affinity.int_partyroleinfo_base AS base
+LEFT JOIN sdp.sales_affinity.int_postaladdress_country
   ON base.contactmethod_postaladdress_deliveryaddressid = int_postaladdress_country.postaladdress_id
 LEFT JOIN txemailaddress
   ON base.contactmethod_TxEmailAddress_EmailAddressId = txemailaddress.txemailaddress_id
