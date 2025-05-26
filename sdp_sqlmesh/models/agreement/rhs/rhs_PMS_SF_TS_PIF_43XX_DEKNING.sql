@@ -10,7 +10,7 @@ MODEL (
   partitioned_by DAY(meta_kafka_dts)
 );
 
-@DEF(kafka_topic, 'raw.forseti.PMS.SF_TS_PIF_43XX_DEKNING');
+@DEF(kafka_topic, 'raw.stribog.PMS.SF_TS_PIF_43XX_DEKNING');
 
 @DEF(payload, 'data');
 
@@ -25,13 +25,13 @@ WITH base AS (
     kafka_partition,
     kafka_timestamp,
     kafka_topic
-  FROM raw.dbo.raw_forseti_PMS_SF_TS_PIF_43XX_DEKNING
+  FROM raw.dbo.raw_stribog_PMS_SF_TS_PIF_43XX_DEKNING
   WHERE
     kafka_topic = @kafka_topic
 ), final AS (
   SELECT
     *,
-    @generate_invocation_id(raw.forseti.PMS.SF_TS_PIF_43XX_DEKNING) AS invocation_id,
+    @generate_invocation_id(raw.stribog.PMS.SF_TS_PIF_43XX_DEKNING) AS invocation_id,
     @generate_invocation_ts()::TIMESTAMP(6) AS invocation_ts,
     FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) AS meta_kafka_dts
   FROM base

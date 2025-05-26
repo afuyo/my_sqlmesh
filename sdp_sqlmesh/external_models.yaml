@@ -3403,17 +3403,6 @@
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
   gateway: trino_gateway
-- name: '"raw"."dbo"."raw_forseti_pms_sf_ts_pif_43rx_produkt"'
-  columns:
-    data: VARCHAR
-    beforedata: VARCHAR
-    headers: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-  gateway: trino_gateway
 - name: '"raw"."dbo"."raw_forseti_pms_sf_ts_pif_43ux_objekt_auto"'
   columns:
     data: VARCHAR
@@ -3437,17 +3426,6 @@
     kafka_topic: VARCHAR
   gateway: trino_gateway
 - name: '"raw"."dbo"."raw_forseti_pms_sf_ts_pif_43ux_objekt_transpor"'
-  columns:
-    data: VARCHAR
-    beforedata: VARCHAR
-    headers: VARCHAR
-    kafka_key: VARCHAR
-    kafka_offset: BIGINT
-    kafka_partition: INTEGER
-    kafka_timestamp: BIGINT
-    kafka_topic: VARCHAR
-  gateway: trino_gateway
-- name: '"raw"."dbo"."raw_forseti_pms_sf_ts_pif_43xx_dekning"'
   columns:
     data: VARCHAR
     beforedata: VARCHAR
@@ -3615,6 +3593,30 @@
     emplstatusnav: VARCHAR
     employmenttypenav: VARCHAR
     usernav: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+  gateway: trino_gateway
+- name: '"raw"."dbo"."raw_stribog_pms_sf_ts_pif_43rx_produkt"'
+  columns:
+    data: VARCHAR
+    beforedata: VARCHAR
+    headers: VARCHAR
+    t360_metadata: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+  gateway: trino_gateway
+- name: '"raw"."dbo"."raw_stribog_pms_sf_ts_pif_43xx_dekning"'
+  columns:
+    data: VARCHAR
+    beforedata: VARCHAR
+    headers: VARCHAR
+    t360_metadata: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
