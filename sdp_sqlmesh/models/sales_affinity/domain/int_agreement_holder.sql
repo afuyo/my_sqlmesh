@@ -13,10 +13,11 @@ WITH telephone AS (
     AND telephonenumber_txmetasource = 'GWAFF'
 )
 SELECT
+  partyname_id AS agrholder_partyname_id,
   telephonenumber_id AS agrholder_telephonenumber_id,
   telephonenumber_fullNumber AS agrholder_telephonenumber_fullNumber,
-  partyname_id AS agrholder_partyname_id,
   partyname_fullname AS agrholder_partyname_fullname,
+  partyroleinagreement_insuranceagreement_includingagreementbaseid AS agrholder_partyroleinagreement_insuranceagreement_includingagreementbaseid,
   base.meta_load_dts,
   @generate_invocation_id(sales_affinity.int_agreement_holder) AS invocation_id,
   @generate_invocation_ts()::TIMESTAMP(6) AS invocation_ts
