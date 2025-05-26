@@ -1,3 +1,11 @@
 tab_name,predicate,dedup,column,unique_key,batch_size,start
 category," txmetasource is not null",Y,"[id,kafka_partition]",,
 categorymembership," txmetasource is not null",Y,"[id,kafka_partition]",,
+categoryscheme," txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2023-01-01
+claim," txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2023-01-01
+claimcoverage," txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2023-01-01
+claimcoveragestatus," txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2023-01-01
+claimstatus," txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2023-01-01
+lossnotification," txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2023-01-01
+lossoccurrence," txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2023-01-01
+txclaimcoveragespecification," txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2023-01-01

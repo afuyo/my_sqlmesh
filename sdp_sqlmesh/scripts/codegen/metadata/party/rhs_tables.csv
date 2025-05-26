@@ -6,7 +6,7 @@ country,,Y,"[id,kafka_partition]",,
 jt_assignedidentifier_party,,Y,"[assignedidentifier,party]","assignedidentifier,party",
 organizationrelationship,,Y,"[id,kafka_partition]",,
 partyroleinagreement,"txmetasource in ('SUCCESSFACTOR','BISNODE','FKS','GWAFF','CVR','PMS') and txmetasource not in ('DUMMY')",Y,"[id,kafka_partition]",,,2023-01-01
-partyroleinclaim,"txmetasource in ('GWNO','GWDK','PMS')",Y,"[id,kafka_partition]",,
+partyroleinclaim,"txmetasource in ('GWAFF')",Y,"[id,kafka_partition]",,
 group,"id like 'SUCCESSFACTOR%'",Y,"[id,kafka_partition]",,
 groupmember,"txmetasource in ('SUCCESSFACTOR') ",Y,"[id,kafka_partition]",,
 parentorganization,,Y,"[id,kafka_partition]",,

@@ -3,3 +3,6 @@ financialprovision,"txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2022-01-0
 financialprovisionspecification,"txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2022-01-01
 premium,"txmetasource not in ('TOSCA','DUMMY')",Y,"[id,kafka_partition]",,5,2023-01-01
 premiumprovisionspecification," txmetasource not in ('TOSCA')",Y,"[id,kafka_partition]",,30,2022-07-01
+paidloss," txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2023-01-01
+reserve," txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2023-01-01
+claimdeductible," txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2023-01-01
