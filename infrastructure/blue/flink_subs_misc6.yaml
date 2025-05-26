@@ -1,7 +1,7 @@
 apiVersion: bi-factory.tryg.com/v2
 kind: Flink
 metadata:
-  name: sdp-mal-blue-subs-misc5
+  name: sdp-mal-blue-subs-misc6
   namespace: ws-sdp-nordic-group
 spec:
   config:
@@ -9,7 +9,7 @@ spec:
     maxReplicas: 5
     minReplicas: 1
     parallelism: 2
-    stateFolderPath: flink-subs-misc5
+    stateFolderPath: flink-subs-misc6
     taskMemory: 25Gi
   fromS3:
     credentials:
@@ -21,4 +21,4 @@ spec:
   tablesNamedByTopics: false
   topics:
     avro:
-   
+    - name: t360.ClaimDeductible.GWAFF-2.edhgwaffclaimdeductible.2509

@@ -14,7 +14,7 @@ MODEL (
   partitioned_by DAY(meta_load_dts)
 );
 
-@DEF(filter_, txmetasource IN ('GWNO', 'GWDK', 'PMS'));
+@DEF(filter_, txmetasource IN ('GWAFF'));
 
 @DEF(column_, ARRAY[id, kafka_partition]);
 
