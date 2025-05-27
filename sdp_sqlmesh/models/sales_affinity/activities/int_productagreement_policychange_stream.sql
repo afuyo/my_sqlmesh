@@ -4,7 +4,7 @@ MODEL (
 );
 
 WITH productagreement_activity AS (
-  SELECT
+  SELECT DISTINCT
     productagreement_activity.insuranceagreement_id,
     productagreement_activity.insuranceagreement_identifier,
     productagreement_activity.insuranceagreement_txmetasourcekey,
@@ -89,6 +89,7 @@ WITH productagreement_activity AS (
     productagreement_activity.insuranceagreementstatus_code = 'In Force'
     AND productagreement_activity.policyperiod_insuranceagreement_effectiveperiodstart < productagreement_activity.policyperiod_insuranceagreement_effectiveperiodend
     AND productagreement_activity.insuranceagreementstatus_name IN ('Policy Change')
+    AND productagreement_activity.covprem_premiumprovisionspecification_name = 'Risk Premium'
 ), premium_type AS (
   SELECT
     productagreement_activity.insuranceagreement_id,
