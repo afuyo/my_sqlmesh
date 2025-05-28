@@ -18,6 +18,12 @@ MODEL (
 
 WITH base AS (
   SELECT
+    *
+  FROM party.rhs_agentno
+  WHERE
+    DATE_PARSE(dato, '%d/%m/%y') > DATE_PARSE('08/04/25', '%d/%m/%y')
+), base_format AS (
+  SELECT
     selskapsnr,
     agentnr::INTEGER AS agentnr,
     dk::INTEGER AS dk,
@@ -37,7 +43,16 @@ WITH base AS (
     agentkategori,
     nlagentnr,
     memoid,
-    transdato,
+    dato AS transdato,
+    sluttetdato AS tilkndato,
+    tilkndato AS sluttetdato,
+    kontonr,
+    fadr1,
+    fadr2,
+    pnr,
+    valuta,
+    telefn,
+    emailid,
     kafka_key,
     kafka_offset,
     kafka_partition,
@@ -46,22 +61,14 @@ WITH base AS (
     invocation_id,
     invocation_ts,
     meta_kafka_dts,
-    FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) AS meta_load_dts
-  FROM party.rhs_agentno AS dedup_sub
+    FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) AS meta_load_dts,
+    ROW_NUMBER() OVER (PARTITION BY @EACH(@column_, x -> x) ORDER BY kafka_offset DESC) AS rn
+  FROM base
   WHERE
     FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
-    AND /* AND @filter_ */ dedup_sub.kafka_offset = (
-      SELECT
-        MAX(kafka_offset) AS kafka_offset
-      FROM party.rhs_agentno AS dedup_at
-      WHERE
-        FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
-        AND @generate_dedup_where_clause(@column_)
-      GROUP BY
-        @EACH(@column_, x -> x)
-    )
 )
 SELECT
-  base.*
-/* @generate_invocation_id(insuranceagreement) AS invocation_id, */ /* @generate_invocation_ts()::TIMESTAMP(6) AS invocation_ts */
-FROM base
+  *
+FROM base_format
+WHERE
+  rn = 1

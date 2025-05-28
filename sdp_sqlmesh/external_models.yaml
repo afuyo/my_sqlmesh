@@ -3436,10 +3436,37 @@
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
   gateway: trino_gateway
-- name: '"raw"."dbo"."raw_perun_ui_agent_deduplicated_prod"'
+- name: '"raw"."dbo"."raw_perun_ui_agent_deduplicated_prod_v2"'
   columns:
-    agent: VARCHAR
-    date: VARCHAR
+    selskapsnr: VARCHAR
+    agentnr: VARCHAR
+    dk: VARCHAR
+    assurandor: VARCHAR
+    status: VARCHAR
+    nyttagentnr: VARCHAR
+    agentnavn: VARCHAR
+    agenttype: VARCHAR
+    orgnr: VARCHAR
+    lojbonus: VARCHAR
+    afnr: VARCHAR
+    afkode: VARCHAR
+    oppdateringskode: VARCHAR
+    oppdateringsdato: VARCHAR
+    ansattaf: VARCHAR
+    hovedagentnr: VARCHAR
+    agentkategori: VARCHAR
+    nlagentnr: VARCHAR
+    memoid: VARCHAR
+    dato: VARCHAR
+    sluttetdato: VARCHAR
+    tilkndato: VARCHAR
+    kontonr: VARCHAR
+    fadr1: VARCHAR
+    fadr2: VARCHAR
+    pnr: VARCHAR
+    valuta: VARCHAR
+    telefn: VARCHAR
+    emailid: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
