@@ -51,3 +51,18 @@ dataObjectMappings:
       name: hovedagentnr
     targetDataItem:
       name: manager_party_identifier
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: tilkndato
+    targetDataItem:
+      name: employmentrelationship_effectiveperiodstart
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: sluttetdato
+    targetDataItem:
+      name: employmentrelationship_effectiveperiodend
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: emailid
+    targetDataItem:
+      name: txemailaddress_identifier
