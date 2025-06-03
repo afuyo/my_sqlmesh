@@ -1,6 +1,7 @@
 import time
 from generate_hook_bags import generate_hook_bags
 from generate_bridges import generate_bridges
+from generate_event_models import generate_event_models
 from pathlib import Path
 
 
@@ -23,11 +24,11 @@ def extract_schema_name(path):
 
 
 def main(
-    hook_dir="./models/agreementtest/ehs/",
-    bridge_dir="./models/sales_dktest/dar_staging/",
-    events_dir="./models/sales_dktest/dar_staging/",
-    bridge_union_dir="./models/sales_dktest/",
-    peripheral_dir="./models/sales_dktest/domain/",
+    hook_dir="./generatemodels/agreementtest/ehs/",
+    bridge_dir="./generatemodels/sales_dktest/dar_staging/",
+    events_dir="./generatemodels/sales_dktest/dar_staging/",
+    bridge_union_dir="./generatemodels/sales_dktest/",
+    peripheral_dir="./generatemodels/sales_dktest/domain/",
 ):
     """Generate all models for  with configurable output paths"""
     print("Starting model generation...")
@@ -36,8 +37,10 @@ def main(
 
     # Extract schema names from directories
     table_catalog = "sdp"
-    hook_schema = extract_schema_name(hook_dir)
-    bridge_schema = extract_schema_name(bridge_dir)
+    # hook_schema = extract_schema_name(hook_dir)
+    hook_schema = "agreement"
+    # bridge_schema = extract_schema_name(bridge_dir)
+    bridge_schema = "sales_dk"
     # events_schema = extract_schema_name(events_dir)
     # bridge_schema = extract_schema_name(bridge_union_dir)
 
@@ -60,6 +63,15 @@ def main(
     n_models += bridge_count
 
     # Step 3: Generate event models
+
+    print(f"\n=== Generating Event Models in {events_dir} ===")
+    step_start = time.time()
+    event_count = generate_event_models(
+        output_dir=events_dir, bridge_schema=bridge_schema, hook_schema=hook_schema
+    )
+    step_elapsed = time.time() - step_start
+    print(f"Runtime: {step_elapsed:.2f} seconds")
+    n_models += event_count
 
     # Step 4: Generate bridge union
 
