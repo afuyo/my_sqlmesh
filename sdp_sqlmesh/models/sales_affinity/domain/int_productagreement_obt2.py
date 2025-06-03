@@ -28,32 +28,32 @@ select_columns_int_insuredobject = get_select_columns(
 select_columns_int_insuredobject_no_dts = get_select_column_no_dts(
     "int_insuredobject", "sales_affinity", reduced=True
 )
-select_columns_int_seller = get_select_columns(
-    "int_seller", "sales_affinity", reduced=True
+select_columns_int_seller2 = get_select_columns(
+    "int_seller2", "sales_affinity", reduced=True
 )
-select_columns_int_seller_no_dts = get_select_column_no_dts(
-    "int_seller", "sales_affinity", reduced=True
+select_columns_int_seller2_no_dts = get_select_column_no_dts(
+    "int_seller2", "sales_affinity", reduced=True
 )
-select_columns_int_agreement_producer = get_select_columns(
-    "int_agreement_producer", "sales_affinity", reduced=True
+select_columns_int_agreement_producer2 = get_select_columns(
+    "int_agreement_producer2", "sales_affinity", reduced=True
 )
-select_columns_int_agreement_producer_no_dts = get_select_column_no_dts(
-    "int_agreement_producer", "sales_affinity", reduced=True
+select_columns_int_agreement_producer2_no_dts = get_select_column_no_dts(
+    "int_agreement_producer2", "sales_affinity", reduced=True
 )
-select_columns_int_agreement_servicer = get_select_columns(
-    "int_agreement_servicer", "sales_affinity", reduced=True
+select_columns_int_agreement_servicer2 = get_select_columns(
+    "int_agreement_servicer2", "sales_affinity", reduced=True
 )
-select_columns_int_agreement_servicer_no_dts = get_select_column_no_dts(
-    "int_agreement_servicer", "sales_affinity", reduced=True
+select_columns_int_agreement_servicer2_no_dts = get_select_column_no_dts(
+    "int_agreement_servicer2", "sales_affinity", reduced=True
 )
 select_columns_meta_load_dts = generate_greatest_meta_load_dts(
     [
         "int_productagreement3",
         "int_object",
         "int_insuredobject",
-        "int_seller",
-        "int_agreement_producer",
-        "int_agreement_servicer",
+        "int_seller2",
+        "int_agreement_producer2",
+        "int_agreement_servicer2",
     ],
     "sales_affinity",
 )
@@ -73,18 +73,18 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
     cte_int_insuredobject_query = get_cte_int_query(
         "int_insuredobject", select_columns_int_insuredobject, "sales_affinity", "1=1"
     )
-    cte_int_seller_query = get_cte_int_query(
-        "int_seller", select_columns_int_seller, "sales_affinity", "1=1"
+    cte_int_seller2_query = get_cte_int_query(
+        "int_seller2", select_columns_int_seller2, "sales_affinity", "1=1"
     )
-    cte_int_agreement_producer_query = get_cte_int_query(
-        "int_agreement_producer",
-        select_columns_int_agreement_producer,
+    cte_int_agreement_producer2_query = get_cte_int_query(
+        "int_agreement_producer2",
+        select_columns_int_agreement_producer2,
         "sales_affinity",
         "1=1",
     )
-    cte_int_agreement_servicer_query = get_cte_int_query(
-        "int_agreement_servicer",
-        select_columns_int_agreement_servicer,
+    cte_int_agreement_servicer2_query = get_cte_int_query(
+        "int_agreement_servicer2",
+        select_columns_int_agreement_servicer2,
         "sales_affinity",
         "1=1",
     )
@@ -93,15 +93,15 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
         .with_("int_productagreement3", cte_int_productagreement3_query)
         .with_("int_object", cte_int_object_query)
         .with_("int_insuredobject", cte_int_insuredobject_query)
-        .with_("int_seller", cte_int_seller_query)
-        .with_("int_agreement_producer", cte_int_agreement_producer_query)
-        .with_("int_agreement_servicer", cte_int_agreement_servicer_query)
+        .with_("int_seller2", cte_int_seller2_query)
+        .with_("int_agreement_producer2", cte_int_agreement_producer2_query)
+        .with_("int_agreement_servicer2", cte_int_agreement_servicer2_query)
         .select(*select_columns_int_productagreement3_no_dts)
         .select(*select_columns_int_object_no_dts)
         .select(*select_columns_int_insuredobject_no_dts)
-        .select(*select_columns_int_seller_no_dts)
-        .select(*select_columns_int_agreement_producer_no_dts)
-        .select(*select_columns_int_agreement_servicer_no_dts)
+        .select(*select_columns_int_seller2_no_dts)
+        .select(*select_columns_int_agreement_producer2_no_dts)
+        .select(*select_columns_int_agreement_servicer2_no_dts)
         .select(*select_columns_meta_load_dts)
         .from_("int_productagreement3")
         .join(
@@ -115,18 +115,18 @@ def entrypoint(evaluator: MacroEvaluator) -> Union[str, exp.Expression]:
             join_type="LEFT",
         )
         .join(
-            "int_seller",
-            on="int_productagreement3.policyperiod_insuranceagreement_id = int_seller.seller_partyroleinagreement_insuranceagreement_includingagreementbaseid",
+            "int_seller2",
+            on="int_productagreement3.policyperiod_insuranceagreement_id = int_seller2.seller_partyroleinagreement_insuranceagreement_includingagreementbaseid",
             join_type="LEFT",
         )
         .join(
-            "int_agreement_producer",
-            on="int_productagreement3.policyperiod_insuranceagreement_id = int_agreement_producer.organization_partyroleinagreement_insuranceagreement_includingagreementbaseid",
+            "int_agreement_producer2",
+            on="int_productagreement3.policyperiod_insuranceagreement_id = int_agreement_producer2.organization_partyroleinagreement_insuranceagreement_includingagreementbaseid",
             join_type="LEFT",
         )
         .join(
-            "int_agreement_servicer",
-            on="int_productagreement3.policyperiod_insuranceagreement_id = int_agreement_servicer.uwcompany_partyroleinagreement_insuranceagreement_includingagreementbaseid",
+            "int_agreement_servicer2",
+            on="int_productagreement3.policyperiod_insuranceagreement_id = int_agreement_servicer2.uwcompany_partyroleinagreement_insuranceagreement_includingagreementbaseid",
             join_type="LEFT",
         )
         .where("1=1")
