@@ -13,6 +13,12 @@ PROJECT_PATH = Path(__file__).parent.parent.parent.resolve()
 HOOK_PATH = PROJECT_PATH / "scripts" / "codegen" / "hook"
 assert (PROJECT_PATH / "config.yaml").exists()
 
+# a global dict to hold the SQL snippets for valid_from / valid_to
+temporal_sql_fragments = {
+    "record_valid_from": "",
+    "record_valid_to": "",
+}
+
 
 def visualize_dependencies(
     hook_graph, output_file=HOOK_PATH / "hook_dependency_graph.png"
@@ -40,7 +46,7 @@ def visualize_dependencies(
     plt.title("Bag Dependency Graph")
 
     # Save the plot to a file
-    plt.savefig(output_file)
+    # plt.savefig(output_file)
     print(f"Dependency graph saved to {output_file}")
     plt.close()
 
@@ -229,10 +235,19 @@ def generate_join_fragments(dependencies, all_bag_info, bridge_schema):
         dep_bridge = f"bridge__{dep['bag_name'].replace('bag__adventure_works__', '')}"
         dep_hook = dep["hook"]
 
+        # grab the pre-built valid_from snippet (already contains GREATEST(...) etc.)
+        bridge__record_valid_from = temporal_sql_fragments["record_valid_from"].rstrip()
+        bridge__record_valid_to = temporal_sql_fragments["record_valid_to"].rstrip()
+
         join_fragment = f"""  LEFT JOIN {bridge_schema}.{dep_bridge}
   ON cte__bridge.{dep_hook['name']} = {dep_bridge}.{dep_hook['name']}
-  AND  DATE_TRUNC('SECOND',cte__bridge.bridge__record_valid_from) >= DATE_TRUNC('SECOND',GREATEST(cte__bridge.bridge__record_valid_from,{dep_bridge}.bridge__record_valid_from)) /*bridge__record_valid_from */
-  AND DATE_TRUNC('SECOND',cte__bridge.bridge__record_valid_to) <= DATE_TRUNC('SECOND',GREATEST(cte__bridge.bridge__record_valid_to,{dep_bridge}.bridge__record_valid_to))/* bridge__record_valid_to */"""
+  AND
+    DATE_TRUNC('SECOND',{dep_bridge}.bridge__record_valid_from) <= DATE_TRUNC('SECOND',
+    {bridge__record_valid_from}
+        ) /*bridge__record_valid_from */
+  AND
+    DATE_TRUNC('SECOND',{dep_bridge}.bridge__record_valid_to) >= DATE_TRUNC('SECOND',
+    {bridge__record_valid_to}/* bridge__record_valid_to */"""
 
         join_fragments.append(
             {"sql": join_fragment, "bridge_name": dep_bridge, "hook": dep_hook}
@@ -276,8 +291,26 @@ def build_pit_hooks_list(bag_info, all_bag_info):
     return pit_hooks
 
 
+def rotated_coalesce(cols: list[str], indent: str = "    ") -> str:
+    """
+    Given a list of column expressions, return a newline-separated string
+    of COALESCE calls for each rotation of the list, each line prefixed
+    by `indent`.
+    """
+    n = len(cols)
+    calls = []
+    for i in range(n):
+        rot = cols[i:] + cols[:i]
+        calls.append(f"coalesce({', '.join(rot)})")
+    # prefix each call with indent
+    lines = [f"{indent}{call}" for call in calls]
+    return ",\n".join(lines) + "\n"
+
+
 def generate_temporal_calculations(dependencies, all_bag_info):
     """Generate SQL for temporal field calculations with dependencies"""
+    global temporal_sql_fragments
+
     sql = ""
 
     # Build list of bridge names for dependencies
@@ -285,46 +318,64 @@ def generate_temporal_calculations(dependencies, all_bag_info):
     for dep in dependencies:
         dep_bag_name = dep["bag_name"]
         if dep_bag_name in all_bag_info:
-            bridge_name = (
+            bridge_names.append(
                 f"bridge__{dep_bag_name.replace('bag__adventure_works__', '')}"
             )
-            bridge_names.append(bridge_name)
 
-    # Generate GREATEST for record_loaded_at
+    # record_loaded_at
     sql += "    GREATEST(\n"
-    sql += "        cte__bridge.bridge__record_loaded_at"
-    for bridge_name in bridge_names:
-        sql += f",\n        {bridge_name}.bridge__record_loaded_at"
-    sql += "\n    ) AS bridge__record_loaded_at,\n"
+    loaded_cols = ["cte__bridge.bridge__record_loaded_at"]
+    for b in bridge_names:
+        loaded_cols.append(f"{b}.bridge__record_loaded_at")
 
-    # Generate GREATEST for record_updated_at
+    sql += rotated_coalesce(loaded_cols, indent="          ")
+    sql += "\n    ) AS bridge__record_loaded_at,\n\n"
+
+    # record_updated_at
     sql += "    GREATEST(\n"
-    sql += "        cte__bridge.bridge__record_updated_at"
-    for bridge_name in bridge_names:
-        sql += f",\n        {bridge_name}.bridge__record_updated_at"
-    sql += "\n    ) AS bridge__record_updated_at,\n"
+    updated_cols = ["cte__bridge.bridge__record_updated_at"]
+    for b in bridge_names:
+        updated_cols.append(f"{b}.bridge__record_updated_at")
 
-    # Generate GREATEST for record_valid_from
-    sql += "    GREATEST(\n"
-    sql += "        cte__bridge.bridge__record_valid_from"
-    for bridge_name in bridge_names:
-        sql += f",\n        {bridge_name}.bridge__record_valid_from"
-    sql += "\n    ) AS bridge__record_valid_from,\n"
+    sql += rotated_coalesce(updated_cols, indent="          ")
+    sql += "\n    ) AS bridge__record_updated_at,\n\n"
 
-    # Generate LEAST for record_valid_to
-    sql += "    LEAST(\n"
-    sql += "        cte__bridge.bridge__record_valid_to"
-    for bridge_name in bridge_names:
-        sql += f",\n        {bridge_name}.bridge__record_valid_to"
-    sql += "\n    ) AS bridge__record_valid_to,\n"
+    # record_valid_from → capture fragment
+    valid_from_sql = "    GREATEST(\n"
+    valid_from_cols = ["cte__bridge.bridge__record_valid_from"]
+    for b in bridge_names:
+        valid_from_cols.append(f"{b}.bridge__record_valid_from")
 
-    # Generate is_current_record check
+    valid_from_sql += rotated_coalesce(valid_from_cols, indent="          ")
+    valid_from_sql += "\n    )"
+    temporal_sql_fragments["record_valid_from"] = valid_from_sql
+    sql += valid_from_sql
+    sql += "  AS bridge__record_valid_from,\n\n"
+
+    # record_valid_to → capture fragment
+    valid_to_sql = "    LEAST(\n"
+    valid_to_cols = ["cte__bridge.bridge__record_valid_to"]
+    for b in bridge_names:
+        valid_to_cols.append(f"{b}.bridge__record_valid_to")
+
+    valid_to_sql += rotated_coalesce(valid_to_cols, indent="          ")
+    valid_to_sql += "\n    )"
+    temporal_sql_fragments["record_valid_to"] = valid_to_sql
+    sql += valid_to_sql
+    sql += " AS bridge__record_valid_to,\n\n"
+
+    # is_current_record
     sql += "    ALL_MATCH(\n"
+    sql += "      FILTER(\n"
     sql += "        ARRAY[\n"
     sql += "          cte__bridge.bridge__is_current_record"
-    for bridge_name in bridge_names:
-        sql += f",\n          {bridge_name}.bridge__is_current_record"
-    sql += "\n        ],\n        x -> CONTAINS(ARRAY[TRUE], x) \n  ) AS bridge__is_current_record"
+    for b in bridge_names:
+        sql += f",\n          {b}.bridge__is_current_record"
+    sql += "\n        ],\n"
+    sql += "        x -> x IS NOT NULL\n"
+    sql += "      ),\n"
+    sql += "      x -> x\n"
+    sql += "    ) AS bridge__is_current_record"
 
     return sql
 
