@@ -1,5 +1,5 @@
 MODEL (
-  name sales_dk._bridge__as_of3,
+  name sales_dk._bridge__as_of,
   kind VIEW,
   tags unified_star_schema,
   grain (
@@ -25,8 +25,6 @@ MODEL (
     event__bag__tosca__agreement_status_change_activity__offered = 'Flag indicating a offered event for agreement_status_change_activity',
     event__bag__tosca__agreement_status_change_activity__quote_abandoned = 'Flag indicating a quote abandoned event for agreement_status_change_activity',
     event__bag__tosca__insurance_agreement_modified = 'Flag indicating a tosca event for bag',
-    event__bag__tosca__product_agreement_modified = 'Flag indicating a tosca event for bag',
-    event__sf__ehs_sales_person_modified = 'Flag indicating a ehs_sales_person_modified event for sf',
     bridge__record_loaded_at = 'Timestamp when this record was loaded',
     bridge__record_updated_at = 'Timestamp when this record was last updated',
     bridge__record_valid_from = 'Timestamp from which this record is valid',

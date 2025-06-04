@@ -1,4 +1,5 @@
 MODEL (
+  enabled TRUE,
   name sales_dk.bridge__bag__tosca__agreement_status_change_activity,
   kind INCREMENTAL_BY_UNIQUE_KEY (
     unique_key _pit_hook__bridge
@@ -52,64 +53,137 @@ WITH cte__bridge AS (
     bridge__bag__tosca__insurance_agreement._pit_hook__agreement__insurance_agreement,
     cte__bridge._hook__activity__agreement_status_change_activity,
     GREATEST(
-      cte__bridge.bridge__record_loaded_at,
-      bridge__bag__sf__employee.bridge__record_loaded_at,
-      bridge__bag__tosca__insurance_agreement.bridge__record_loaded_at
+      COALESCE(
+        cte__bridge.bridge__record_loaded_at,
+        bridge__bag__sf__employee.bridge__record_loaded_at,
+        bridge__bag__tosca__insurance_agreement.bridge__record_loaded_at
+      ),
+      COALESCE(
+        bridge__bag__sf__employee.bridge__record_loaded_at,
+        bridge__bag__tosca__insurance_agreement.bridge__record_loaded_at,
+        cte__bridge.bridge__record_loaded_at
+      ),
+      COALESCE(
+        bridge__bag__tosca__insurance_agreement.bridge__record_loaded_at,
+        cte__bridge.bridge__record_loaded_at,
+        bridge__bag__sf__employee.bridge__record_loaded_at
+      )
     ) AS bridge__record_loaded_at,
     GREATEST(
-      cte__bridge.bridge__record_updated_at,
-      bridge__bag__sf__employee.bridge__record_updated_at,
-      bridge__bag__tosca__insurance_agreement.bridge__record_updated_at
+      COALESCE(
+        cte__bridge.bridge__record_updated_at,
+        bridge__bag__sf__employee.bridge__record_updated_at,
+        bridge__bag__tosca__insurance_agreement.bridge__record_updated_at
+      ),
+      COALESCE(
+        bridge__bag__sf__employee.bridge__record_updated_at,
+        bridge__bag__tosca__insurance_agreement.bridge__record_updated_at,
+        cte__bridge.bridge__record_updated_at
+      ),
+      COALESCE(
+        bridge__bag__tosca__insurance_agreement.bridge__record_updated_at,
+        cte__bridge.bridge__record_updated_at,
+        bridge__bag__sf__employee.bridge__record_updated_at
+      )
     ) AS bridge__record_updated_at,
     GREATEST(
-      cte__bridge.bridge__record_valid_from,
-      bridge__bag__sf__employee.bridge__record_valid_from,
-      bridge__bag__tosca__insurance_agreement.bridge__record_valid_from
+      COALESCE(
+        cte__bridge.bridge__record_valid_from,
+        bridge__bag__sf__employee.bridge__record_valid_from,
+        bridge__bag__tosca__insurance_agreement.bridge__record_valid_from
+      ),
+      COALESCE(
+        bridge__bag__sf__employee.bridge__record_valid_from,
+        bridge__bag__tosca__insurance_agreement.bridge__record_valid_from,
+        cte__bridge.bridge__record_valid_from
+      ),
+      COALESCE(
+        bridge__bag__tosca__insurance_agreement.bridge__record_valid_from,
+        cte__bridge.bridge__record_valid_from,
+        bridge__bag__sf__employee.bridge__record_valid_from
+      )
     ) AS bridge__record_valid_from,
     LEAST(
-      cte__bridge.bridge__record_valid_to,
-      bridge__bag__sf__employee.bridge__record_valid_to,
-      bridge__bag__tosca__insurance_agreement.bridge__record_valid_to
+      COALESCE(
+        cte__bridge.bridge__record_valid_to,
+        bridge__bag__sf__employee.bridge__record_valid_to,
+        bridge__bag__tosca__insurance_agreement.bridge__record_valid_to
+      ),
+      COALESCE(
+        bridge__bag__sf__employee.bridge__record_valid_to,
+        bridge__bag__tosca__insurance_agreement.bridge__record_valid_to,
+        cte__bridge.bridge__record_valid_to
+      ),
+      COALESCE(
+        bridge__bag__tosca__insurance_agreement.bridge__record_valid_to,
+        cte__bridge.bridge__record_valid_to,
+        bridge__bag__sf__employee.bridge__record_valid_to
+      )
     ) AS bridge__record_valid_to,
     ALL_MATCH(
-      ARRAY[cte__bridge.bridge__is_current_record, bridge__bag__sf__employee.bridge__is_current_record, bridge__bag__tosca__insurance_agreement.bridge__is_current_record],
-      x -> CONTAINS(ARRAY[TRUE], x)
+      FILTER(
+        ARRAY[cte__bridge.bridge__is_current_record, bridge__bag__sf__employee.bridge__is_current_record, bridge__bag__tosca__insurance_agreement.bridge__is_current_record],
+        x -> NOT x IS NULL
+      ),
+      x -> x
     ) AS bridge__is_current_record
   FROM cte__bridge
   LEFT JOIN sales_dk.bridge__bag__sf__employee
     ON cte__bridge._hook__person__seller = bridge__bag__sf__employee._hook__person__seller
-    AND DATE_TRUNC('SECOND', "bridge__bag__sf__employee"."bridge__record_valid_from") <= DATE_TRUNC(
-      'SECOND',
-      LEAST(
-        "cte__bridge"."bridge__record_valid_to",
-        "bridge__bag__sf__employee"."bridge__record_valid_to"
-      )
-    ) /* "cte__bridge"."bridge__record_valid_to" */
-    AND DATE_TRUNC('SECOND', "bridge__bag__sf__employee"."bridge__record_valid_to") >= DATE_TRUNC(
+    AND DATE_TRUNC('SECOND', bridge__bag__sf__employee.bridge__record_valid_from) <= DATE_TRUNC(
       'SECOND',
       GREATEST(
-        "cte__bridge"."bridge__record_valid_from",
-        "bridge__bag__sf__employee"."bridge__record_valid_from"
+        COALESCE(
+          cte__bridge.bridge__record_valid_from,
+          bridge__bag__sf__employee.bridge__record_valid_from
+        ),
+        COALESCE(
+          bridge__bag__sf__employee.bridge__record_valid_from,
+          cte__bridge.bridge__record_valid_from
+        )
       )
-    ) /* "cte__bridge"."bridge__record_valid_from" */
+    ) /* bridge__record_valid_from */
+    AND DATE_TRUNC('SECOND', bridge__bag__sf__employee.bridge__record_valid_to) >= DATE_TRUNC(
+      'SECOND',
+      LEAST(
+        COALESCE(
+          cte__bridge.bridge__record_valid_to,
+          bridge__bag__sf__employee.bridge__record_valid_to
+        ),
+        COALESCE(
+          bridge__bag__sf__employee.bridge__record_valid_to,
+          cte__bridge.bridge__record_valid_to
+        )
+      )
+    ) /* bridge__record_valid_to */
   LEFT JOIN sales_dk.bridge__bag__tosca__insurance_agreement
     ON cte__bridge._hook__agreement__insurance_agreement = bridge__bag__tosca__insurance_agreement._hook__agreement__insurance_agreement
-    AND DATE_TRUNC('SECOND', "bridge__bag__tosca__insurance_agreement"."bridge__record_valid_from") <= DATE_TRUNC(
-      'SECOND',
-      LEAST(
-        "cte__bridge"."bridge__record_valid_to",
-        "bridge__bag__sf__employee"."bridge__record_valid_to",
-        "bridge__bag__tosca__insurance_agreement"."bridge__record_valid_to"
-      )
-    ) /* "cte__bridge"."bridge__record_valid_to" */
-    AND DATE_TRUNC('SECOND', "bridge__bag__tosca__insurance_agreement"."bridge__record_valid_to") >= DATE_TRUNC(
+    AND DATE_TRUNC('SECOND', bridge__bag__tosca__insurance_agreement.bridge__record_valid_from) <= DATE_TRUNC(
       'SECOND',
       GREATEST(
-        "cte__bridge"."bridge__record_valid_from",
-        "bridge__bag__sf__employee"."bridge__record_valid_from",
-        "bridge__bag__tosca__insurance_agreement"."bridge__record_valid_from"
+        COALESCE(
+          cte__bridge.bridge__record_valid_from,
+          bridge__bag__tosca__insurance_agreement.bridge__record_valid_from
+        ),
+        COALESCE(
+          bridge__bag__tosca__insurance_agreement.bridge__record_valid_from,
+          cte__bridge.bridge__record_valid_from
+        )
       )
-    ) /* "cte__bridge"."bridge__record_valid_from" */
+    ) /* bridge__record_valid_from */
+    AND DATE_TRUNC('SECOND', bridge__bag__tosca__insurance_agreement.bridge__record_valid_to) >= DATE_TRUNC(
+      'SECOND',
+      LEAST(
+        COALESCE(
+          cte__bridge.bridge__record_valid_to,
+          bridge__bag__tosca__insurance_agreement.bridge__record_valid_to
+        ),
+        COALESCE(
+          bridge__bag__tosca__insurance_agreement.bridge__record_valid_to,
+          cte__bridge.bridge__record_valid_to
+        )
+      ) /* bridge__record_valid_to */
+    )
 ), cte__bridge_pit_hook AS (
   SELECT
     *,
