@@ -1,7 +1,7 @@
 MODEL (
   name agreement.ehs__tosca__deduped__sagstyrakt,
   kind INCREMENTAL_BY_UNIQUE_KEY (
-    unique_key (aktivitetnr),
+    unique_key (aktivitetnr, t1_1),
     batch_size 30
   ),
   tags agreement_raw_ehs,
@@ -35,13 +35,14 @@ WITH activities AS (
     MAX(CASE WHEN soegenoegleid = 'VAID' THEN soegenoeglevaerdi END) AS vaid,
     MAX(CASE WHEN soegenoegleid = 'USKA' THEN soegenoeglevaerdi END) AS uska,
     MAX(CASE WHEN soegenoegleid = 'MFEN' THEN soegenoeglevaerdi END) AS mfen,
-    MAX(CASE WHEN soegenoegleid = 'FFNR' THEN soegenoeglevaerdi END) AS ffnr
+    MAX(CASE WHEN soegenoegleid = 'FFNR' THEN soegenoeglevaerdi END) AS ffnr,
+    MAX(CASE WHEN soegenoegleid = 'FLOW' THEN soegenoeglevaerdi END) AS flow
   FROM agreement.enr_sagstyrakt_bu
   WHERE
     1 = 1
-    AND soegenoegleid IN ('VAID', 'FORS', 'EDI', 'USKA', 'MFEN', 'FFNR')
+    AND soegenoegleid IN ('VAID', 'FORS', 'EDI', 'USKA', 'MFEN', 'FFNR', 'FLOW')
     AND NOT t1_1 IS NULL
-    AND aktivitettype IN ('BEDA', 'BSAÆ', 'BSAF', 'BSKA', 'BSTB', 'TIDA', 'DIGR', 'GRBA', 'BSFE', 'MIDO', 'MIDF', 'LØUX', 'LØRØ', 'LØGU', 'LØGR', 'LØIN', 'SAFO', 'BSVA', 'TAKS', 'TAKR', 'ÆBBR', 'BSKF', 'PMAF', 'PMTI', 'BSTI', 'SKFO', 'FTAK', 'EMMO', 'RGSL', 'EMAI', 'ADBE', 'OPSI', 'OPSM', 'OPSW', 'SKFV', 'TSUA', 'TSFE', 'TSAT', 'TSKA', 'TSKI', 'TSMU', 'TSVA', 'TSÆN', 'SAPT')
+    AND aktivitettype IN ('BEDA', 'BSAÆ', 'BSAF', 'BSKA', 'BSTB', 'TIDA', 'DIGR', 'GRBA', 'BSFE', 'MIDO', 'MIDF', 'LØUX', 'LØRØ', 'LØGU', 'LØGR', 'LØIN', 'SAFO', 'BSVA', 'TAKS', 'TAKR', 'ÆBBR', 'BSKF', 'PMAF', 'PMTI', 'BSTI', 'SKFO', 'FTAK', 'EMMO', 'RGSL', 'EMAI', 'ADBE', 'OPSI', 'OPSM', 'OPSW', 'SKFV', 'TSUA', 'TSFE', 'TSAT', 'TSKA', 'TSKI', 'TSMU', 'TSVA', 'TSÆN', 'SAPT', 'TIPR', 'TIAC', 'FUOP')
   GROUP BY
     1,
     2,

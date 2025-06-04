@@ -27,6 +27,7 @@ WITH base AS (
     opretdato,
     opretid,
     oprettid,
+    systemid,
     t1_1,
     t2,
     uska,

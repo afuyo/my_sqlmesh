@@ -62,7 +62,7 @@ def get_cast_statement(topic_name, column_name):
     if is_nested_map(topic_name, column_name):
         return """cast(json_parse(@unpack_json) as map(varchar,json)) as @unpack_json"""
     else:
-        return """ cast(json_parse(bj) as map(varchar,varchar)) as @column_as_map"""
+        return """ cast(json_parse(@unpack_json) as map(varchar,varchar)) as @column_as_map"""
 
 
 def get_macro_variables(column_name, business_key, topic_name):
