@@ -11,7 +11,7 @@ from parse_yaml import (
 
 PROJECT_PATH = Path(__file__).parent.parent.parent.resolve()
 HOOK_PATH = PROJECT_PATH / "scripts" / "codegen" / "hook"
-assert (PROJECT_PATH / "config.yaml").exists()
+# assert (PROJECT_PATH / "config.yaml").exists()
 
 # a global dict to hold the SQL snippets for valid_from / valid_to
 temporal_sql_fragments = {
@@ -236,8 +236,14 @@ def generate_join_fragments(dependencies, all_bag_info, bridge_schema):
         dep_hook = dep["hook"]
 
         # grab the pre-built valid_from snippet (already contains GREATEST(...) etc.)
-        bridge__record_valid_from = temporal_sql_fragments["record_valid_from"].rstrip()
-        bridge__record_valid_to = temporal_sql_fragments["record_valid_to"].rstrip()
+        # bridge__record_valid_from = temporal_sql_fragments["record_valid_from"].rstrip()
+        # bridge__record_valid_to = temporal_sql_fragments["record_valid_to"].rstrip()
+        bridge__record_valid_from = get_join_temporal_fragment(
+            dep_bridge, "valid_from"
+        ).rstrip()
+        bridge__record_valid_to = get_join_temporal_fragment(
+            dep_bridge, "valid_to"
+        ).rstrip()
 
         join_fragment = f"""  LEFT JOIN {bridge_schema}.{dep_bridge}
   ON cte__bridge.{dep_hook['name']} = {dep_bridge}.{dep_hook['name']}
@@ -247,13 +253,34 @@ def generate_join_fragments(dependencies, all_bag_info, bridge_schema):
         ) /*bridge__record_valid_from */
   AND
     DATE_TRUNC('SECOND',{dep_bridge}.bridge__record_valid_to) >= DATE_TRUNC('SECOND',
-    {bridge__record_valid_to}/* bridge__record_valid_to */"""
+    {bridge__record_valid_to}
+     ) /* bridge__record_valid_to */"""
 
         join_fragments.append(
             {"sql": join_fragment, "bridge_name": dep_bridge, "hook": dep_hook}
         )
 
     return join_fragments
+
+
+def get_join_temporal_fragment(bridge_name: str, which: str = "valid_from") -> str:
+    """
+    Generate the SQL snippet for GREATEST/LEAST(COALESCE(...)) for bridge__record_valid_from/to
+    for a given bridge_name.
+    which: "valid_from" (default, uses GREATEST) or "valid_to" (uses LEAST)
+    """
+    if which == "valid_to":
+        func = "LEAST"
+        col = "bridge__record_valid_to"
+    else:
+        func = "GREATEST"
+        col = "bridge__record_valid_from"
+
+    join_valid_sql = f"    {func}(\n"
+    join_valid_cols = [f"cte__bridge.{col}", f"{bridge_name}.{col}"]
+    join_valid_sql += rotated_coalesce(join_valid_cols, indent="          ")
+    join_valid_sql += "\n    )"
+    return join_valid_sql
 
 
 def build_pit_hooks_list(bag_info, all_bag_info):
