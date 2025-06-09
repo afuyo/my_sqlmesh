@@ -2,11 +2,13 @@ global_list:
 - category_id::VARCHAR as category_id
 - category_name::VARCHAR as category_name
 - category_txmetachange::VARCHAR as category_txmetachange
+- category_typeName::VARCHAR as category_typeName
+- category_description::VARCHAR as category_description
+- category_txTypeCode::VARCHAR as category_txTypeCode
+- category_txMetaSourceKey::VARCHAR as category_txMetaSourceKey
 - categorymembership_category_includingcategoryid::VARCHAR as categorymembership_category_includingcategoryid
-- categorymembership_creationdatetime::VARCHAR as categorymembership_creationdatetime
 - categorymembership_id::VARCHAR as categorymembership_id
 - categorymembership_productspecification_categorizedsubjectid::VARCHAR as categorymembership_productspecification_categorizedsubjectid
-- categorymembership_txmetachange::VARCHAR as categorymembership_txmetachange
 - product_productassociation_id::VARCHAR as product_productassociation_id
 - product_productassociation_productspecification_associatedproductspecificationbaseid::VARCHAR
   as product_productassociation_productspecification_associatedproductspecificationbaseid
