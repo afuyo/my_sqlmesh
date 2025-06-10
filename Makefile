@@ -57,7 +57,7 @@ docs:
 	poetry run sqlmesh -p $(PROJ_PATH) ui --mode docs
 
 create-external-models:
-	rm $(PROJ_PATH)/external_models.yaml
+	rm -f $(PROJ_PATH)/external_models.yaml
 	poetry run sqlmesh -p $(PROJ_PATH) create_external_models
 
 create-metadata-layer:

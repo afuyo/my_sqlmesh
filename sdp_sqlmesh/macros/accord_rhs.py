@@ -1,5 +1,6 @@
 from sqlmesh import macro
 import yaml
+import os
 
 
 def fetch_columns_by_name(yaml_file_path, table_name):
@@ -13,6 +14,8 @@ def fetch_columns_by_name(yaml_file_path, table_name):
     Returns:
         list: A list of column names for the specified table.
     """
+    if not os.path.exists(yaml_file_path):
+        return ["source.*"]
     with open(yaml_file_path, "r") as file:
         data = yaml.safe_load(file)
 
@@ -20,7 +23,7 @@ def fetch_columns_by_name(yaml_file_path, table_name):
         if table.get("name") == table_name:
             return list(table.get("columns", {}).keys())
 
-    return []
+    return ["source.*"]
 
 
 @macro()
@@ -34,4 +37,6 @@ def all_columns_of_external_model(evaluator, table_name: str) -> str:
         list: A list of all column names in the external model.
     """
     cols = fetch_columns_by_name("sdp_sqlmesh/external_models.yaml", table_name)
+    if "kafka_headers" in cols:
+        cols.remove("kafka_headers")
     return cols

@@ -5,12 +5,12 @@ contactmethod,,Y,"[id,kafka_partition]",,
 country,,Y,"[id,kafka_partition]",,
 jt_assignedidentifier_party,,Y,"[assignedidentifier,party]","assignedidentifier,party",
 organizationrelationship,,Y,"[id,kafka_partition]",,
-partyroleinagreement,"txmetasource in ('SUCCESSFACTOR','BISNODE','FKS','GWAFF','CVR','PMS') and txmetasource not in ('DUMMY')",Y,"[id,kafka_partition]",,,2023-01-01
+partyroleinagreement,"txmetasource in ('SUCCESSFACTOR','BISNODE','FKS','GWAFF','CVR','PMS')",Y,"[id,kafka_partition]",,,2023-01-01
 partyroleinclaim,"txmetasource in ('GWAFF')",Y,"[id,kafka_partition]",,
 group,"id like 'SUCCESSFACTOR%'",Y,"[id,kafka_partition]",,
 groupmember,"txmetasource in ('SUCCESSFACTOR') ",Y,"[id,kafka_partition]",,
 parentorganization,,Y,"[id,kafka_partition]",,
-partyname,"txmetasource in ('SUCCESSFACTOR','BISNODE','FKS','CVR', 'PMS', 'KN','GWAFF', 'GWNO', 'GWDK') and txmetasource not in ('DUMMY') and id not in ('CVR.Enhedsnummer:4006202323','CVR.Enhedsnummer:4000481588','CVR.Enhedsnummer:4003972035','CVR.Enhedsnummer:4003934505','CVR.Enhedsnummer:4006188261','CVR.Enhedsnummer:4006450744')",Y,"[id,kafka_partition]",,,2023-01-01
+partyname,"txmetasource in ('SUCCESSFACTOR','BISNODE','FKS','CVR', 'PMS', 'KN','GWAFF', 'GWNO', 'GWDK') and id not in ('CVR.Enhedsnummer:4006202323','CVR.Enhedsnummer:4000481588','CVR.Enhedsnummer:4003972035','CVR.Enhedsnummer:4003934505','CVR.Enhedsnummer:4006188261','CVR.Enhedsnummer:4006450744')",Y,"[id,kafka_partition]",,,2023-01-01
 party,"txmetasource in ('SUCCESSFACTOR','TOSCA','BISNODE','FKS','CVR', 'PMS', 'KN','GWAFF', 'GWNO', 'GWDK')  and id not in ('CVR.Enhedsnummer:4003799093','CVR.Enhedsnummer:4000506855','CVR.Enhedsnummer:4000667776','CVR.Enhedsnummer:4003989495') ",Y,"[id,kafka_partition]",,
 partyroleinactivity,,Y,"[id,kafka_partition]",,180
 postaladdress,,Y,"[id,kafka_partition]",,
