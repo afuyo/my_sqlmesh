@@ -49,6 +49,7 @@ for _, row in tab_names.iterrows():
     fileName = "rhs_" + tab_name + ".sql"
     modelName = "rhs_" + tab_name
     catalog = os.environ.get("catalog_kadl")
+    release_kadl = os.environ.get("release_kadl")
     schema = "dbo"
 
     if dedup == "Y":
@@ -60,7 +61,8 @@ MODEL (
   name {domain}.{modelName},
   kind INCREMENTAL_BY_UNIQUE_KEY (
     unique_key ARRAY[{unique_key}],
-    batch_size {batch_size}
+    batch_size {batch_size},
+    lookback 7
   ),
   start '{start}',
   cron '@daily',
@@ -79,18 +81,26 @@ MODEL (
 {macro_variables}
 WITH base AS (
   SELECT
-    *,
-    FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) AS meta_load_dts
-  FROM {catalog}.{schema}.{tab_name} AS dedup_sub
+    @all_columns_of_external_model('"shared_source_layer"."{release_kadl}"."{tab_name}"')
+  FROM shared_source_layer.{release_kadl}.{tab_name} AS source
   WHERE
-    FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
+    kafka_timestamp BETWEEN @start_dt AND @end_dt AND @filter_
+  GROUP BY
+    @all_columns_of_external_model('"shared_source_layer"."{release_kadl}"."{tab_name}"')
+), base_deduped AS (
+  SELECT
+    *,
+    kafka_timestamp AS meta_load_dts
+  FROM base AS dedup_sub
+  WHERE
+    kafka_timestamp BETWEEN @start_dt AND @end_dt
     AND @filter_
     AND dedup_sub.kafka_offset = (
       SELECT
         MAX(kafka_offset) AS kafka_offset
-      FROM {catalog}.{schema}.{tab_name} AS dedup_at
+      FROM base AS dedup_at
       WHERE
-        FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
+        kafka_timestamp BETWEEN @start_dt AND @end_dt
         AND @generate_dedup_where_clause(@column_)
         AND @filter_
       GROUP BY
@@ -98,10 +108,10 @@ WITH base AS (
     )
 )
 SELECT
-  base.*,
+  base_deduped.*,
   @generate_invocation_id({tab_name}) AS invocation_id,
   @generate_invocation_ts()::TIMESTAMP(6) AS invocation_ts
-FROM base
+FROM base_deduped
 """
 
         with rhs_model_file.open("w") as f:

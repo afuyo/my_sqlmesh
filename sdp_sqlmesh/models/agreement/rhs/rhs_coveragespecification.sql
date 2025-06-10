@@ -3,9 +3,10 @@ MODEL (
   name agreement.rhs_coveragespecification,
   kind INCREMENTAL_BY_UNIQUE_KEY (
     unique_key ARRAY[id],
-    batch_size 360
+    batch_size 360,
+    lookback 7
   ),
-  start '2022-01-01',
+  start '2023-01-01',
   cron '@daily',
   grain (
     id
@@ -20,18 +21,26 @@ MODEL (
 
 WITH base AS (
   SELECT
-    *,
-    FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) AS meta_load_dts
-  FROM blue.dbo.coveragespecification AS dedup_sub
+    @all_columns_of_external_model('"shared_source_layer"."t360_2519"."coveragespecification"')
+  FROM shared_source_layer.t360_2519.coveragespecification AS source
   WHERE
-    FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
+    kafka_timestamp BETWEEN @start_dt AND @end_dt AND @filter_
+  GROUP BY
+    @all_columns_of_external_model('"shared_source_layer"."t360_2519"."coveragespecification"')
+), base_deduped AS (
+  SELECT
+    *,
+    kafka_timestamp AS meta_load_dts
+  FROM base AS dedup_sub
+  WHERE
+    kafka_timestamp BETWEEN @start_dt AND @end_dt
     AND @filter_
     AND dedup_sub.kafka_offset = (
       SELECT
         MAX(kafka_offset) AS kafka_offset
-      FROM blue.dbo.coveragespecification AS dedup_at
+      FROM base AS dedup_at
       WHERE
-        FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
+        kafka_timestamp BETWEEN @start_dt AND @end_dt
         AND @generate_dedup_where_clause(@column_)
         AND @filter_
       GROUP BY
@@ -39,7 +48,7 @@ WITH base AS (
     )
 )
 SELECT
-  base.*,
+  base_deduped.*,
   @generate_invocation_id(coveragespecification) AS invocation_id,
   @generate_invocation_ts()::TIMESTAMP(6) AS invocation_ts
-FROM base
+FROM base_deduped
