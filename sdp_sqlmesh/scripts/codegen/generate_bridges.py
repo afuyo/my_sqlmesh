@@ -236,8 +236,6 @@ def generate_join_fragments(dependencies, all_bag_info, bridge_schema):
         dep_hook = dep["hook"]
 
         # grab the pre-built valid_from snippet (already contains GREATEST(...) etc.)
-        # bridge__record_valid_from = temporal_sql_fragments["record_valid_from"].rstrip()
-        # bridge__record_valid_to = temporal_sql_fragments["record_valid_to"].rstrip()
         bridge__record_valid_from = get_join_temporal_fragment(
             dep_bridge, "valid_from"
         ).rstrip()
