@@ -5,7 +5,6 @@ import json
 import trino
 import pandas as pd
 import paramiko
-import caval
 import argparse
 
 
@@ -20,49 +19,6 @@ def get_args():
 
 def get_env_var(var_name, default=None):
   return os.environ.get(var_name, default)
-
-
-def prepare_transaction_query(cols):
-  query = """
-  SELECT
-  concat(policy_nr, policy_version_modul_sqn) AS ORDERID,
-  concat(premium_txtypecode, cast(cast(stednr as int) as varchar), product_code, cast(cast(product_sequence as int) as varchar), cast(cast(object_nr as int) as varchar), coverage_nr) AS LINENUMBER,
-  replace(substr(premium_txmetasourceeventtime, 1, 10), '-', '') AS SUBLINENUMBER,
-  'SC-NO-001-001' AS EVENTTYPEID,
-  """ + cols + """
-  FROM commission.int_sales_commission_obt obt
-  JOIN (SELECT DISTINCT party_identifier FROM sdp.commission.int_agentno WHERE productgroup_lineofbusiness='18') agent
-  ON obt.product_agentnr1 = agent.party_identifier
-  WHERE
-  policy_startdate >= '2024-01-01'
-  AND product_code <> '599'
-  AND coverage_nr <> '020002'
-  AND product_tilgangskode IN ('2', '6')
-  AND NOT (product_code='542' and coverage_nr='758501' and premium_amount IS NULL)
-  AND NOT (product_code='300' and coverage_nr='518560' and premium_amount IS NULL)
-  AND NOT (policy_nr='3731206' and product_code='414' and coverage_nr='021725' and premium_amount IS NULL)
-  """
-  return query
-
-
-def prepare_participant_query(cols):
-  query = """
-  SELECT
-  """ + cols + """
-  FROM commission.int_agentno_participant
-  WHERE party_identifier = 40646 OR manager_party_identifier = 40646
-  """
-  return query
-
-
-def prepare_agent_query(cols):
-  query = """
-  SELECT
-  """ + cols + """
-  FROM commission.int_agentno_position
-  WHERE party_identifier = 40646 OR manager_party_identifier = 40646
-  """
-  return query
 
 
 def fetch_and_save(conn, query, csv_filename):
@@ -115,9 +71,9 @@ def notify(webhook_url, message):
     raise
 
 
-def export_data_to_sftp(query_func, cols, conn, csv_filename, sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url):
+def export_data_to_sftp(dataset, conn, csv_filename, sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url):
   try:
-    query = query_func(cols)
+    query = f"SELECT * FROM {dataset}"
     sftp_remote_file = os.path.join(sftp_path, csv_filename)
     fetch_and_save(conn, query, csv_filename)
     message = upload_to_sftp(csv_filename, sftp_remote_file, sftp_host, sftp_port, sftp_user, sftp_password)
@@ -154,10 +110,10 @@ def main():
 
   timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
 
-  export_data_to_sftp(prepare_transaction_query, caval.TXSTA_COLS, conn, f"{sap_env}_TXSTA_TST_{timestamp}_SCNO001001.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
-  export_data_to_sftp(prepare_transaction_query, caval.TXTA_COLS, conn, f"{sap_env}_TXTA_TST_{timestamp}_SCNO001001.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
-  export_data_to_sftp(prepare_agent_query, caval.OGPO_COLS, conn, f"{sap_env}_OGPO_TST_{timestamp}_SCNO003004.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
-  export_data_to_sftp(prepare_participant_query, caval.OGPT_COLS, conn, f"{sap_env}_OGPT_TST_{timestamp}_SCNO003001.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
+  export_data_to_sftp("commission.int_sales_commission_transactions_caval", conn, f"{sap_env}_TXSTA_TST_{timestamp}_SCNO001001.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
+  export_data_to_sftp("commission.int_sales_commission_agent_mapping_caval", conn, f"{sap_env}_TXTA_TST_{timestamp}_SCNO001001.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
+  export_data_to_sftp("commission.int_agentno_position_caval", conn, f"{sap_env}_OGPO_TST_{timestamp}_SCNO003004.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
+  export_data_to_sftp("commission.int_agentno_participant_caval", conn, f"{sap_env}_OGPT_TST_{timestamp}_SCNO003001.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
 
 
 if __name__ == "__main__":
