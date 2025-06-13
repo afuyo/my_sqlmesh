@@ -128,3 +128,8 @@ restate:
 	echo "Restating $(MODEL_NAME) in $(restate_env)"
 	poetry run sqlmesh -p $(PROJ_PATH) plan --include-unmodified --auto-apply $(restate_env)
 	poetry run sqlmesh -p $(PROJ_PATH) plan -v -r ${MODEL_NAME} --auto-apply $(restate_env)
+
+KADL_VERSION_OLD?=t360_2509
+KADL_VERSION_NEW?=t360_2519
+kadl-upgrade-compatibility-check:
+	poetry run python kadl_upgrade_compatibility_check.py --kadl-version-old $(KADL_VERSION_OLD) --kadl-version-new $(KADL_VERSION_NEW)
