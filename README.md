@@ -201,6 +201,26 @@ Only use in cases other than mentioned above
 4. `exit` to come back to default shell
 
 
+### kadl upgrade
+
+#### compatibility check
+
+Run below command to find differences comparing kadl version old and kadl version new. This command takes two input parameters :
+
+1. `KADL_VERSION_OLD` : old version (normally that would be the current one we are using)
+2. `KADL_VERSION_NEW` : new version (the new version we are comparing with)
+
+In the example below, that would be t360_2509 and t360_2519. However, any version can be compared with a different one.
+
+`make kadl-upgrade-compatibility-check KADL_VERSION_OLD=t360_2509 KADL_VERSION_NEW=t360_2519`
+
+Main things it will highlight are:
+
+1. different datatypes
+2. is nullable
+3. missing columns
+
+
 ## Create RHS layer
 Due to our sources being kafka-topics, there is a decently high chance that they contain duplicates.\
 This applies to sources coming from Tryg360\
