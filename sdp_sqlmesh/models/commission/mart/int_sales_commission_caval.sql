@@ -1,6 +1,29 @@
 MODEL (
   name commission.int_sales_commission_caval,
-  kind VIEW
+  kind VIEW,
+  audits (
+    UNIQUE_COMBINATION_OF_COLUMNS_NON_BLOCKING(columns := (ORDERID, LINENUMBER, SUBLINENUMBER, EVENTTYPEID)),
+    NOT_NULL_NON_BLOCKING(
+      columns := (
+        policy_nr,
+        policy_version_modul_sqn,
+        customer_name,
+        policy_startdate,
+        policy_enddate,
+        product_code,
+        product_sequence,
+        productspecification_name,
+        stednr,
+        object_nr,
+        coverage_nr,
+        premium_amount,
+        premium_txmetasourceeventtime,
+        premium_txtypecode,
+        product_agentnr1,
+        product_tilgangskode
+      )
+    )
+  )
 );
 
 SELECT
