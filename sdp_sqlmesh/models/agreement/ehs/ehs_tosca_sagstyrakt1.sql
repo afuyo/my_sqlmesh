@@ -16,6 +16,7 @@ WITH base AS (
     edi,
     ffnr,
     fors,
+    flow,
     kafka_key,
     kafka_offset,
     kafka_partition,

@@ -35,7 +35,7 @@ WITH productagreement_activity AS (
     USING (_pit_hook__agreement__product_agreement)
   INNER JOIN sales_dk.events__bag__tosca__agreement_status_change_activity AS b
     USING (_pit_hook__agreement__insurance_agreement)
-  INNER JOIN sales_dk.int__employee AS d
+  LEFT JOIN sales_dk.int__employee AS d
     USING (_pit_hook__person__employee)
   WHERE
     1 = 1 AND b.event__bag__tosca__agreement_status_change_activity__quoted = 1

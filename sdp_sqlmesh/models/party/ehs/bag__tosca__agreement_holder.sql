@@ -152,6 +152,7 @@ SELECT
   agreement_holder__ff_nr::VARCHAR,
   agreement_holder__produkt_noegleart::VARCHAR,
   agreement_holder__produkt_nr::VARCHAR,
+  agreement_holder__policevariantident::VARCHAR,
   agreement_holder__produkt_rolle_nr::VARCHAR,
   agreement_holder__produkt_rolle_lbnr::VARCHAR,
   agreement_holder__sikkerhed_gruppe1::VARCHAR,
