@@ -77,8 +77,8 @@ WITH staging AS (
     meta_source_dts AS agreement_status_change_activity__meta_source_dts,
     id AS agreement_status_change_activity__id,
     @parse_tosca_ts(t1_1, "agreement_status_change_activity__modified_date"),
-    ROW_NUMBER() OVER (PARTITION BY aktivitetnr ORDER BY FROM_UNIXTIME(kafka_timestamp / 1000.0)) AS agreement_status_change_activity__record_version, /* modified_date AS agreement_status_change_activity__modified_date, */
-    FROM_UNIXTIME(kafka_timestamp / 1000.0)::TIMESTAMP(6) AS agreement_status_change_activity__record_loaded_at
+    ROW_NUMBER() OVER (PARTITION BY fors, aktivitettype ORDER BY DATE_PARSE(t1_1, '%Y%m%d%H%i%s%f')) AS agreement_status_change_activity__record_version, /* modified_date AS agreement_status_change_activity__modified_date, */
+    @parse_tosca_date(t1_1)::TIMESTAMP(6) AS agreement_status_change_activity__record_loaded_at
   FROM agreement.ehs__tosca__deduped__sagstyrakt
 ), validity1 AS (
   SELECT
@@ -89,7 +89,7 @@ WITH staging AS (
       ELSE agreement_status_change_activity__record_loaded_at
     END AS agreement_status_change_activity__record_valid_from,
     COALESCE(
-      LEAD(agreement_status_change_activity__record_loaded_at) OVER (PARTITION BY agreement_status_change_activity__aktivitetnr ORDER BY agreement_status_change_activity__record_loaded_at),
+      LEAD(agreement_status_change_activity__record_loaded_at) OVER (PARTITION BY agreement_status_change_activity__fors, agreement_status_change_activity__aktivitettype ORDER BY agreement_status_change_activity__record_loaded_at),
       '9999-12-31 23:59:59'::TIMESTAMP
     ) AS agreement_status_change_activity__record_valid_to
   FROM staging
@@ -160,7 +160,9 @@ SELECT
   agreement_status_change_activity__record_version::VARCHAR,
   agreement_status_change_activity__record_valid_from::TIMESTAMP,
   agreement_status_change_activity__record_valid_to::TIMESTAMP,
-  agreement_status_change_activity__is_current_record::BOOLEAN
+  agreement_status_change_activity__is_current_record::BOOLEAN,
+  @generate_invocation_id(bag__tosca__agreement_status_change_activity) AS invocation_id,
+  @generate_invocation_ts()::TIMESTAMP(6) AS invocation_ts
 FROM hooks
 WHERE
   1 = 1

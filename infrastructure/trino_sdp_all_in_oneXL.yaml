@@ -27,7 +27,7 @@ spec:
       key: oracle.properties
     name: oracle
   config:
-    minMemory: 2999Gi
+    minMemory: 2001Gi
     nodePool: trino_auto
     querySpillSize: 500Gi
   scaleDown:

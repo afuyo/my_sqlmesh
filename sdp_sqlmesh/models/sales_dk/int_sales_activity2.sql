@@ -15,6 +15,24 @@ WITH sales_streams AS (
   FROM sales_dk.int__product_agreement__quoted__stream
   WHERE
     1 = 1
+  UNION ALL
+  SELECT
+    @STAR(sales_dk.int__product_agreement__quote_abandoned__stream)
+  FROM sales_dk.int__product_agreement__quote_abandoned__stream
+  WHERE
+    1 = 1
+  UNION ALL
+  SELECT
+    @STAR(sales_dk.int__product_agreement__renewed__stream)
+  FROM sales_dk.int__product_agreement__renewed__stream
+  WHERE
+    1 = 1
+  UNION ALL
+  SELECT
+    @STAR(sales_dk.int__product_agreement__inforce__stream)
+  FROM sales_dk.int__product_agreement__inforce__stream
+  WHERE
+    1 = 1
 ), final AS (
   SELECT
     *
