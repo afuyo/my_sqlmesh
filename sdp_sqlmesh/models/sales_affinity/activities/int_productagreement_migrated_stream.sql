@@ -3,7 +3,8 @@ MODEL (
   kind FULL
 );
 
-WITH productagreement_activity AS (
+/* -this model is not valid anymore because all of policyterm_premium+provspec has been excluded upstream. to continue this model its necessary to include them agian upstream */
+WITH productagreement_activity /* AND productagreement_activity.policyterm_premiumprovisionspecification_kindofelementname = 'Earned Premium' */ AS (
   SELECT
     productagreement_activity.insuranceagreement_id,
     productagreement_activity.insuranceagreement_identifier,
@@ -14,11 +15,6 @@ WITH productagreement_activity AS (
     productagreement_activity.policyterm_insuranceagreement_typename,
     productagreement_activity.policyterm_insuranceagreement_version,
     productagreement_activity.policyterm_insuranceagreement_txagreementidentifier_referencedassignedidentifierid,
-    productagreement_activity.policyterm_premium_amount,
-    productagreement_activity.policyterm_premium_amountcurrency,
-    productagreement_activity.policyterm_premium_creationdatetime,
-    productagreement_activity.policyterm_premium_description,
-    productagreement_activity.policyterm_premiumprovisionspecification_kindofelementname,
     productagreement_activity.policyperiod_insuranceagreement_creationdatetime,
     productagreement_activity.policyperiod_insuranceagreement_effectiveperiodend,
     productagreement_activity.policyperiod_insuranceagreement_effectiveperiodstart,
@@ -85,7 +81,6 @@ WITH productagreement_activity AS (
     productagreement_activity.insuranceagreementstatus_code = 'In Force'
     AND productagreement_activity.policyperiod_insuranceagreement_effectiveperiodstart < productagreement_activity.policyperiod_insuranceagreement_effectiveperiodend /* ska denna vara med? */
     AND NOT productagreement_activity.policyterm_insuranceagreement_txagreementidentifier_referencedassignedidentifierid IS NULL
-    AND productagreement_activity.policyterm_premiumprovisionspecification_kindofelementname = 'Earned Premium'
 ), premium_type AS (
   SELECT
     productagreement_activity.insuranceagreement_id,
@@ -97,11 +92,6 @@ WITH productagreement_activity AS (
     productagreement_activity.policyterm_insuranceagreement_typename,
     productagreement_activity.policyterm_insuranceagreement_version,
     productagreement_activity.policyterm_insuranceagreement_txagreementidentifier_referencedassignedidentifierid,
-    productagreement_activity.policyterm_premium_amount,
-    productagreement_activity.policyterm_premium_amountcurrency,
-    productagreement_activity.policyterm_premium_creationdatetime,
-    productagreement_activity.policyterm_premium_description,
-    productagreement_activity.policyterm_premiumprovisionspecification_kindofelementname,
     productagreement_activity.policyperiod_insuranceagreement_creationdatetime,
     productagreement_activity.policyperiod_insuranceagreement_effectiveperiodend,
     productagreement_activity.policyperiod_insuranceagreement_effectiveperiodstart,
@@ -174,11 +164,6 @@ WITH productagreement_activity AS (
     productagreement_activity.policyterm_insuranceagreement_typename,
     productagreement_activity.policyterm_insuranceagreement_version,
     productagreement_activity.policyterm_insuranceagreement_txagreementidentifier_referencedassignedidentifierid,
-    productagreement_activity.policyterm_premium_amount,
-    productagreement_activity.policyterm_premium_amountcurrency,
-    productagreement_activity.policyterm_premium_creationdatetime,
-    productagreement_activity.policyterm_premium_description,
-    productagreement_activity.policyterm_premiumprovisionspecification_kindofelementname,
     productagreement_activity.policyperiod_insuranceagreement_creationdatetime,
     productagreement_activity.policyperiod_insuranceagreement_effectiveperiodend,
     productagreement_activity.policyperiod_insuranceagreement_effectiveperiodstart,
@@ -246,11 +231,6 @@ WITH productagreement_activity AS (
     premium_type.policyterm_insuranceagreement_typename,
     premium_type.policyterm_insuranceagreement_version,
     premium_type.policyterm_insuranceagreement_txagreementidentifier_referencedassignedidentifierid,
-    premium_type.policyterm_premium_amount,
-    premium_type.policyterm_premium_amountcurrency,
-    premium_type.policyterm_premium_creationdatetime,
-    premium_type.policyterm_premium_description,
-    premium_type.policyterm_premiumprovisionspecification_kindofelementname,
     premium_type.policyperiod_insuranceagreement_creationdatetime,
     premium_type.policyperiod_insuranceagreement_effectiveperiodend,
     premium_type.policyperiod_insuranceagreement_effectiveperiodstart,
@@ -329,11 +309,6 @@ WITH productagreement_activity AS (
       'policyterm_insuranceagreement_typename': policyterm_insuranceagreement_typename,
       'policyterm_insuranceagreement_version': policyterm_insuranceagreement_version,
       'policyterm_insuranceagreement_txagreementidentifier_referencedassignedidentifierid': policyterm_insuranceagreement_txagreementidentifier_referencedassignedidentifierid,
-      'policyterm_premium_amount': policyterm_premium_amount,
-      'policyterm_premium_amountcurrency': policyterm_premium_amountcurrency,
-      'policyterm_premium_creationdatetime': policyterm_premium_creationdatetime,
-      'policyterm_premium_description': policyterm_premium_description,
-      'policyterm_premiumprovisionspecification_kindofelementname': policyterm_premiumprovisionspecification_kindofelementname,
       'policyperiod_insuranceagreement_creationdatetime': policyperiod_insuranceagreement_creationdatetime,
       'policyperiod_insuranceagreement_effectiveperiodend': policyperiod_insuranceagreement_effectiveperiodend,
       'policyperiod_insuranceagreement_effectiveperiodstart': policyperiod_insuranceagreement_effectiveperiodstart,

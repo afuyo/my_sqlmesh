@@ -34,9 +34,11 @@ WITH sales_date AS (
     insuranceagreement_version,
     insuranceagreement_insuranceagreement_includingagreementid,
     insuranceagreement_txagreementidentifier_referencedassignedidentifierid
-  FROM sdp.sales_affinity.int_insuranceagreement
+  FROM sdp.agreement.enr_insuranceagreement
   WHERE
     insuranceagreement_typename = 'Non-versioned Agreement'
+    AND insuranceagreement_txmetasource = 'GWAFF'
+    AND insuranceagreement_txmetachange = 'UpsertReplace'
 ), policyterm AS (
   SELECT
     insuranceagreement_id AS policyterm_insuranceagreement_id,
@@ -48,9 +50,11 @@ WITH sales_date AS (
     insuranceagreement_version AS policyterm_insuranceagreement_version,
     insuranceagreement_insuranceagreement_includingagreementid AS policyterm_insuranceagreement_insuranceagreement_includingagreementid,
     insuranceagreement_txagreementidentifier_referencedassignedidentifierid AS policyterm_insuranceagreement_txagreementidentifier_referencedassignedidentifierid
-  FROM sdp.sales_affinity.int_insuranceagreement
+  FROM sdp.agreement.enr_insuranceagreement
   WHERE
     insuranceagreement_typename = 'Policy Term Agreement'
+    AND insuranceagreement_txmetasource = 'GWAFF'
+    AND insuranceagreement_txmetachange = 'UpsertReplace'
 ), policyperiod AS (
   SELECT
     insuranceagreement_id AS policyperiod_insuranceagreement_id,
@@ -73,12 +77,14 @@ WITH sales_date AS (
     insuranceagreementstatus_txmetachange,
     insuranceagreementstatus_txmetasourceeventtime,
     insuranceagreementstatus_insuranceagreement_owningagreementbaseid,
-    int_insuranceagreement.meta_load_dts
-  FROM sdp.sales_affinity.int_insuranceagreement
+    enr_insuranceagreement.meta_load_dts
+  FROM sdp.agreement.enr_insuranceagreement
   LEFT JOIN sdp.agreement.enr_insuranceagreementstatus
-    ON int_insuranceagreement.insuranceagreement_id = enr_insuranceagreementstatus.insuranceagreementstatus_insuranceagreement_owningagreementbaseid
+    ON enr_insuranceagreement.insuranceagreement_id = enr_insuranceagreementstatus.insuranceagreementstatus_insuranceagreement_owningagreementbaseid
   WHERE
     insuranceagreement_typename = 'Policy Period Agreement'
+    AND insuranceagreement_txmetasource = 'GWAFF'
+    AND insuranceagreement_txmetachange = 'UpsertReplace'
     AND insuranceagreementstatus_txmetasource = 'GWAFF'
     AND insuranceagreementstatus_txmetachange = 'UpsertReplace'
 ), joined_period AS (
