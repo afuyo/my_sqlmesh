@@ -9,3 +9,4 @@ claimstatus," txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2023-01-01
 lossnotification," txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2023-01-01
 lossoccurrence," txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2023-01-01
 txclaimcoveragespecification," txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2023-01-01
+txclaimprovisionsummary," txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2023-01-01
