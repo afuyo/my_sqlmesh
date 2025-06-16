@@ -2,7 +2,7 @@
 MODEL (
   name agreement.ehs__tosca__deduped__policies,
   kind INCREMENTAL_BY_UNIQUE_KEY (
-    unique_key (_pit_hook__policy),
+    unique_key (policevariantident, systemid),
     batch_size 30
   ),
   tags agreement_raw_ehs,
@@ -36,7 +36,8 @@ WITH base AS (
     t1_1,
     t2,
     tilgangselskabkode,
-    tilgangtype
+    tilgangtype,
+    systemid
   FROM agreement.ehs__tosca__deduped__premiums
   WHERE
     1 = 1
@@ -62,7 +63,8 @@ WITH base AS (
     t1_1,
     t2,
     tilgangselskabkode,
-    tilgangtype
+    tilgangtype,
+    systemid
 ), dedup AS (
   SELECT
     *
@@ -78,8 +80,7 @@ WITH base AS (
         1 = 1
         AND DATE_TRUNC('SECOND', meta_kafka_dts) BETWEEN DATE_TRUNC('SECOND', @start_dt) AND DATE_TRUNC('SECOND', @end_dt)
         AND dedup_at.policevariantident = dedup_sub.policevariantident
-        AND dedup_at.insuranceagreement_typename = dedup_sub.insuranceagreement_typename
-        AND dedup_at.t1_1 = dedup_sub.t1_1
+        AND dedup_sub.systemid = dedup_at.systemid
     )
 ), final AS (
   SELECT
@@ -113,6 +114,7 @@ SELECT
   t2::VARCHAR,
   tilgangselskabkode::VARCHAR,
   tilgangtype::VARCHAR,
+  systemid::VARCHAR,
   @generate_invocation_id(agreement.ehs_tosca_policy_bag) AS invocation_id,
   @generate_invocation_ts()::TIMESTAMP(6) AS invocation_ts
 FROM final

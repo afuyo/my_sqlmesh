@@ -49,7 +49,7 @@ MODEL (
   )
 );
 
-WITH staging AS (
+WITH staging /* and aktivitetnr = '16021565606707753365' */ AS (
   SELECT
     aktivitetbeskrivelse AS agreement_status_change_activity__aktivitetbeskrivelse,
     aktivitetdato AS agreement_status_change_activity__aktivitetdato,
@@ -80,28 +80,19 @@ WITH staging AS (
     ROW_NUMBER() OVER (PARTITION BY fors, aktivitettype ORDER BY DATE_PARSE(t1_1, '%Y%m%d%H%i%s%f')) AS agreement_status_change_activity__record_version, /* modified_date AS agreement_status_change_activity__modified_date, */
     @parse_tosca_date(t1_1)::TIMESTAMP(6) AS agreement_status_change_activity__record_loaded_at
   FROM agreement.ehs__tosca__deduped__sagstyrakt
+  WHERE
+    1 = 1
 ), validity1 AS (
   SELECT
     *,
-    CASE
-      WHEN agreement_status_change_activity__record_version = 1
-      THEN '1970-01-01 00:00:00'::TIMESTAMP
-      ELSE agreement_status_change_activity__record_loaded_at
-    END AS agreement_status_change_activity__record_valid_from,
-    COALESCE(
-      LEAD(agreement_status_change_activity__record_loaded_at) OVER (PARTITION BY agreement_status_change_activity__fors, agreement_status_change_activity__aktivitettype ORDER BY agreement_status_change_activity__record_loaded_at),
-      '9999-12-31 23:59:59'::TIMESTAMP
-    ) AS agreement_status_change_activity__record_valid_to
+    agreement_status_change_activity__record_loaded_at AS agreement_status_change_activity__record_valid_from,
+    agreement_status_change_activity__record_loaded_at AS agreement_status_change_activity__record_valid_to
   FROM staging
 ), validity2 AS (
   SELECT
     *,
-    agreement_status_change_activity__record_valid_to = '9999-12-31 23:59:59'::TIMESTAMP AS agreement_status_change_activity__is_current_record,
-    CASE
-      WHEN agreement_status_change_activity__is_current_record
-      THEN agreement_status_change_activity__record_loaded_at
-      ELSE agreement_status_change_activity__record_valid_to
-    END AS agreement_status_change_activity__record_updated_at
+    1 /* agreement_status_change_activity__record_valid_to = '9999-12-31 23:59:59'::TIMESTAMP AS agreement_status_change_activity__is_current_record, */ = 1 AS agreement_status_change_activity__is_current_record,
+    agreement_status_change_activity__record_loaded_at AS agreement_status_change_activity__record_updated_at
   FROM validity1
 ), hooks AS (
   SELECT
@@ -166,4 +157,4 @@ SELECT
 FROM hooks
 WHERE
   1 = 1
-  AND agreement_status_change_activity__record_updated_at BETWEEN @start_dt AND @end_dt
+  AND agreement_status_change_activity__meta_kafka_dts BETWEEN @start_dt AND @end_dt

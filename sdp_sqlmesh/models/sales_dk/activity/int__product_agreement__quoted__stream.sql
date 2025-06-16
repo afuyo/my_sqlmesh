@@ -24,7 +24,7 @@ WITH productagreement_activity AS (
     a.product_agreement__policebruttobelob,
     a.product_agreement__policenettobelob,
     a.product_agreement__policedekningtype,
-    a.product_agreement__t1_1,
+    c.agreement_status_change_activity__t1_1, /* a.product_agreement__t1_1, */
     a.product_agreement__record_loaded_at,
     b.event__bag__tosca__agreement_status_change_activity__quoted,
     d.employee__usernav_displayname,
@@ -35,6 +35,8 @@ WITH productagreement_activity AS (
     USING (_pit_hook__agreement__product_agreement)
   INNER JOIN sales_dk.events__bag__tosca__agreement_status_change_activity AS b
     USING (_pit_hook__agreement__insurance_agreement)
+  INNER JOIN sales_dk.int__agreement_status_change_activity AS c
+    USING (_pit_hook__activity__agreement_status_change_activity)
   LEFT JOIN sales_dk.int__employee AS d
     USING (_pit_hook__person__employee)
   WHERE
@@ -47,7 +49,7 @@ WITH productagreement_activity AS (
     product_agreement__tilgangtype,
     produc_agreement__insurancea_agreement_kind,
     product_agreement__helarligialtprm,
-    product_agreement__t1_1,
+    agreement_status_change_activity__t1_1, /* product_agreement__t1_1, */
     event__bag__tosca__agreement_status_change_activity__quoted,
     employee__usernav_displayname,
     employee__usernav_username,
@@ -66,7 +68,7 @@ WITH productagreement_activity AS (
     product_agreement__tilgangtype,
     produc_agreement__insurancea_agreement_kind,
     product_agreement__helarligialtprm,
-    product_agreement__t1_1,
+    agreement_status_change_activity__t1_1, /* product_agreement__t1_1, */
     event__bag__tosca__agreement_status_change_activity__quoted,
     employee__usernav_displayname,
     employee__usernav_username,
@@ -80,7 +82,7 @@ WITH productagreement_activity AS (
     product_agreement__tilgangtype,
     produc_agreement__insurancea_agreement_kind,
     product_agreement__helarligialtprm,
-    product_agreement__t1_1,
+    agreement_status_change_activity__t1_1, /* product_agreement__t1_1, */
     event__bag__tosca__agreement_status_change_activity__quoted,
     employee__usernav_displayname,
     employee__usernav_username,
@@ -91,7 +93,7 @@ WITH productagreement_activity AS (
 ), activity_feature_json AS (
   SELECT
     UUID() AS activity_id,
-    product_agreement__t1_1 AS ts,
+    agreement_status_change_activity__t1_1 AS ts, /* product_agreement__t1_1 AS ts, */
     product_agreement__forsident AS product,
     'quoted' AS activity,
     product_agreement__policevariantident AS anonymous_product_id,
@@ -139,4 +141,4 @@ SELECT
   feature_json
 FROM final
 WHERE
-  meta_load_dts BETWEEN @start_dt AND @end_dt
+  1 = 1 /* AND  meta_load_dts BETWEEN @start_dt AND @end_dt */
