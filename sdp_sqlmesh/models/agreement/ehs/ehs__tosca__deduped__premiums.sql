@@ -13,5 +13,10 @@ WITH union_deduped_policies AS (
   FROM agreement.ehs__tosca__deduped__prep
 )
 SELECT
-  *
+  *,
+  CASE
+    WHEN insuranceagreement_typename IN ('POLICY', 'POLICY_H')
+    THEN 'POLI'
+    ELSE 'PREP'
+  END AS systemid
 FROM union_deduped_policies
