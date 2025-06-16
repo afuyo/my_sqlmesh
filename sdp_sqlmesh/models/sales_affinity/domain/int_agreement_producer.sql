@@ -1,19 +1,19 @@
 /* This file is manually added by Pernilla Irevång may 21st-25 */
 MODEL (
-  name sales_affinity.int_agreement_producer2,
+  name sales_affinity.int_agreement_producer,
   kind VIEW
 );
 
 SELECT
-  partyroleinagreement_id AS organization_partyroleinagreement_id,
-  partyroleinagreement_insuranceagreement_includingagreementbaseid AS organization_partyroleinagreement_insuranceagreement_includingagreementbaseid,
-  partyroleinagreement_partyroleinagreementkind AS organization_partyroleinagreement_partyroleinagreementkind,
-  partyroleinagreement_party_playingpartyid AS organization_partyroleinagreement_party_playingpartyid,
-  party_id AS organization_party_id,
-  party_txorganizationidentifier_referencedassignedidentifierid AS organization_party_txorganizationidentifier_referencedassignedidentifierid,
-  partyname_id AS organization_partyname_id,
-  partyname_fullname AS organization_partyname_fullname,
-  partyname_party_ownerid AS organization_partyname_party_ownerid,
+  pria_partyroleinagreement_id AS organization_partyroleinagreement_id,
+  pria_partyroleinagreement_insuranceagreement_includingagreementbaseid AS organization_partyroleinagreement_insuranceagreement_includingagreementbaseid,
+  pria_partyroleinagreement_partyroleinagreementkind AS organization_partyroleinagreement_partyroleinagreementkind,
+  pria_partyroleinagreement_party_playingpartyid AS organization_partyroleinagreement_party_playingpartyid,
+  pria_party_id AS organization_party_id,
+  pria_party_txorganizationidentifier_referencedassignedidentifierid AS organization_party_txorganizationidentifier_referencedassignedidentifierid,
+  pria_partyname_id AS organization_partyname_id,
+  pria_partyname_fullname AS organization_partyname_fullname,
+  pria_partyname_party_ownerid AS organization_partyname_party_ownerid,
   childorganization_txmetachange AS organization_childorganization_txmetachange,
   childorganization_txmetasource AS organization_childorganization_txmetasource,
   childorganization_party_playingpartyid AS organization_childorganization_party_playingpartyid,
@@ -31,11 +31,11 @@ SELECT
   parentorg_partyname_fullname AS organization_parentorg_partyname_fullname,
   parentorg_tier AS organization_parentorg_tier,
   parentorg_parentorganization_ext AS organization_parentorg_parentorganization_ext,
-  base.meta_load_dts,
-  @generate_invocation_id(sales_affinity.int_agreement_producer2) AS invocation_id,
+  pria.meta_load_dts,
+  @generate_invocation_id(sales_affinity.int_agreement_producer) AS invocation_id,
   @generate_invocation_ts()::TIMESTAMP(6) AS invocation_ts
-FROM sdp.sales_affinity.int_partyroleinfo_base AS base
+FROM sdp.sales_affinity.int_partyrole_agreement AS pria
 LEFT JOIN sdp.sales_affinity.int_parentorg AS parentorg
-  ON base.party_id = parentorg.childorganization_party_playingpartyid
+  ON pria.pria_party_id = parentorg.childorganization_party_playingpartyid
 WHERE
-  partyroleinagreement_partyroleinagreementkind = 'Agreement Producer'
+  pria_partyroleinagreement_partyroleinagreementkind = 'Agreement Producer'

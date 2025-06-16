@@ -75,7 +75,7 @@ WITH productagreement_activity AS (
     productagreement_activity.uwcompany_partyroleinagreement_partyroleinagreementkind,
     productagreement_activity.uwcompany_partyname_fullname,
     productagreement_activity.meta_load_dts
-  FROM sales_affinity.int_productagreement_obt2 AS productagreement_activity
+  FROM sales_affinity.int_productagreement_obt AS productagreement_activity
   WHERE
     productagreement_activity.insuranceagreementstatus_code = 'Cancelled'
 ), premium_type AS (

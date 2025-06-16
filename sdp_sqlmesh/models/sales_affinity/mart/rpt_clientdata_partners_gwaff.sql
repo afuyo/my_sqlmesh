@@ -10,7 +10,7 @@ WITH org AS (
     organization_parentorg_partyname_fullname AS parentorg,
     organization_parentorg_parentorganization_ext AS parentorganization_ext,
     organization_partyroleinagreement_insuranceagreement_includingagreementbaseid
-  FROM sdp.sales_affinity.int_agreement_producer2
+  FROM sdp.sales_affinity.int_agreement_producer
 ), txemailPolicynum AS (
   SELECT
     insured_txemailaddress_id,
