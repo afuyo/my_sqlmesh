@@ -3941,6 +3941,61 @@
     typename: VARCHAR
     version: VARCHAR
   gateway: trino_gateway
+- name: '"shared_source_layer"."t360_2519"."txclaimprovisionsummary"'
+  columns:
+    kafka_topic: VARCHAR
+    kafka_partition: INTEGER
+    kafka_offset: BIGINT
+    kafka_timestamp: TIMESTAMP(6)
+    kafka_key: VARCHAR
+    kafka_headers: MAP(VARCHAR, VARCHAR)
+    id: VARCHAR
+    basicdatacompletecode: VARCHAR
+    claimbasekey: VARCHAR
+    claimbasekind: VARCHAR
+    claimcomponentkind: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6)
+    effectiveperiodend: VARCHAR
+    effectiveperiodendlocal: TIMESTAMP(6)
+    effectiveperiodstart: VARCHAR
+    effectiveperiodstartlocal: TIMESTAMP(6)
+    identifier: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    txaccess: VARCHAR
+    txamount: DOUBLE
+    txamountcurrency: VARCHAR
+    txamountexcltax: DOUBLE
+    txamountexcltaxcurrency: VARCHAR
+    txapprovaldatetime: VARCHAR
+    txapprovaldatetimelocal: TIMESTAMP(6)
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
+    txmetaloadtime: TIMESTAMP(6)
+    txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6)
+    txprimarykey: VARCHAR
+    txtaxamount: DOUBLE
+    txtaxamountcurrency: VARCHAR
+    txtypecode: VARCHAR
+    typename: VARCHAR
+    claimcomponent_comprisedclaimcomponentid: VARCHAR
+    claimcoverage_comprisedclaimcomponentid: VARCHAR
+    claim_includingclaimid: VARCHAR
+    damageassessment_utilizedactivityid: VARCHAR
+    inspection_utilizedactivityid: VARCHAR
+    repair_utilizedactivityid: VARCHAR
+    salvageactivity_utilizedactivityid: VARCHAR
+    txclaimprovisionspecification_basedonid: VARCHAR
+  gateway: trino_gateway
 - name: '"shared_source_layer"."t360_2519"."txemailaddress"'
   columns:
     kafka_topic: VARCHAR
