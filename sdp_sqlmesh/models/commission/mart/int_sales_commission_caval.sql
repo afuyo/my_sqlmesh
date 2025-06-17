@@ -23,6 +23,9 @@ MODEL (
         product_tilgangskode
       )
     )
+  ),
+  column_descriptions (
+    initial_txtypecode = 'first transaction code (TK) of the unique key, so as to identify if transaction is in category of new sale or renewal, upsale, for example different rule applies in case of cancellations after new sale, renewal.'
   )
 );
 
@@ -38,7 +41,8 @@ SELECT
   ) AS LINENUMBER,
   REPLACE(SUBSTRING(premium_txmetasourceeventtime, 1, 10), '-', '') AS SUBLINENUMBER,
   'SC-NO-001-001' AS EVENTTYPEID,
-  *
+  *,
+  MIN(premium_txtypecode) OVER (PARTITION BY policy_nr, policy_version_modul_sqn, product_code, product_sequence, stednr, object_nr, coverage_nr) AS initial_txtypecode
 FROM commission.int_sales_commission_obt AS obt
 JOIN (
   SELECT DISTINCT
