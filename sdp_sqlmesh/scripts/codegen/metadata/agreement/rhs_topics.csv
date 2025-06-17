@@ -24,3 +24,4 @@ raw.stribog.PMS.SF_TS_PIF_43XX_DEKNING,PMS_SF_TS_PIF_43XX_DEKNING,,,"[avtalenr,m
 raw.stribog.PMS.SF_TS_PIF_43RX_PRODUKT,PMS_SF_TS_PIF_43RX_PRODUKT,,,"[avtalenr,modulnr,stednr,produktnr,produktsekvens]","[agentnr1,agentnr2,tilgangskode,avgangsaarsak]",2023-01-01,ehs
 raw.eir.tosca.v16.F235,F235,polktolin,,,,2021-01-01,enr
 raw.eir.tosca.v16.F235,F235,polktolin,AI,"[ZB,ZP,ZA,AK,ZS,ZT,ZC,AB,AG,ZI,ZJ,AD,AC,AE,AF,AH,AP,AQ,AR,AS,AT,AU,AV,T1,T2]","[ZB,ZP,ZA,AK,ZS,ZT,ZC,AB,AG,ZI,ZJ,AD,AC,AE,AF,AH,AP,AQ,AR,AS,AT,AU,AV,T1,T2]",2021-01-01,enr
+raw.eir.tosca.v16.F193,F193,provisiongrudlag,,,,2021-01-01,enr
