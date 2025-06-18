@@ -25,3 +25,5 @@ spec:
   topics:
     avro:
     - name: raw.eir.tosca.v16.F235
+    - name: raw.eir.tosca.v16.F193
+     

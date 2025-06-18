@@ -1,0 +1,198 @@
+dataObjectMappings:
+- name: F252_to_AKTIVITETSKADE
+  sourceDataObjects:
+  - dataObjectType: dataObject
+    name: F252
+  targetDataObject:
+    name: AKTIVITETSKADE
+  dataItemMappings:
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AK
+    targetDataItem:
+      name: ADVISMODTAGER
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AW
+    targetDataItem:
+      name: AGENTURNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZL
+    targetDataItem:
+      name: AKTIVITETDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AD
+    targetDataItem:
+      name: AKTIVITETDATOKOMPLEMENTAER
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AA
+    targetDataItem:
+      name: AKTIVITETSKADERECORD
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZM
+    targetDataItem:
+      name: AKTIVITETTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AV
+    targetDataItem:
+      name: ANERKENDELSE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BA
+    targetDataItem:
+      name: BEHANDLIDENT
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AJ
+    targetDataItem:
+      name: BETALINGLOEBENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BB
+    targetDataItem:
+      name: CPRNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AU
+    targetDataItem:
+      name: EJERSKIFTE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZQ
+    targetDataItem:
+      name: ERSTATNINGLOEBENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZB
+    targetDataItem:
+      name: FORSIDENT
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AH
+    targetDataItem:
+      name: IKKEUDFOERTAKTIVITET
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AM
+    targetDataItem:
+      name: INVOLVERETLOEBENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZA
+    targetDataItem:
+      name: NAVNENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AX
+    targetDataItem:
+      name: NOGLEENH
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AY
+    targetDataItem:
+      name: NOGLEID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AZ
+    targetDataItem:
+      name: NOGLEVAERDI
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BC
+    targetDataItem:
+      name: OBJEKTNOEGLE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AT
+    targetDataItem:
+      name: OPSIGELSESELSKABKODE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AS
+    targetDataItem:
+      name: OPSIGELSESELSKABNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AP
+    targetDataItem:
+      name: SAGAFSLUTTETDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AB
+    targetDataItem:
+      name: SAGBEHANDLERDATOKOMPLEMENTER
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AC
+    targetDataItem:
+      name: SAGBEHANDLERTIDKOMPLEMENTER
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AO
+    targetDataItem:
+      name: SAGOPRETTETDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZS
+    targetDataItem:
+      name: SAGSBEHANDLER
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZT
+    targetDataItem:
+      name: SAGSBEHANDLERDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZC
+    targetDataItem:
+      name: SAGSBEHANDLERTID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AE
+    targetDataItem:
+      name: SEKVENSNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZK
+    targetDataItem:
+      name: SKADEDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AR
+    targetDataItem:
+      name: STATISTIKID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AQ
+    targetDataItem:
+      name: STATUSTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AF
+    targetDataItem:
+      name: SYSTEM
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AI
+    targetDataItem:
+      name: TEKST
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AG
+    targetDataItem:
+      name: TEKSTNOEGLE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AN
+    targetDataItem:
+      name: TIMESTMP
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AL
+    targetDataItem:
+      name: UAFSLUTTETTRANSAKTION

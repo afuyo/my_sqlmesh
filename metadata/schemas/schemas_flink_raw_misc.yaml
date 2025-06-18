@@ -1,0 +1,1063 @@
+version: 2
+schemas:
+- name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_contact
+  records:
+  - record: root
+    columns:
+      id: BIGINT
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___operation: INTEGER
+      loadcommandid: BIGINT
+      obfuscatedinternal: BOOLEAN
+      preferred: BOOLEAN
+      vendortype: INTEGER
+      faxphonecountry: INTEGER
+      particle: VARCHAR
+      taxid: VARCHAR
+      pendingreindex: BOOLEAN
+      namedenorm: VARCHAR
+      name: VARCHAR
+      archivestate: INTEGER
+      archiveschemainfo: BIGINT
+      vendornumber: VARCHAR
+      state: INTEGER
+      prefix: INTEGER
+      score: INTEGER
+      preferredcurrency: INTEGER
+      donotdestroy: BOOLEAN
+      lastnamekanji: VARCHAR
+      taxfilingstatus: INTEGER
+      updatetime: BIGINT
+      accountholdercount: INTEGER
+      country: INTEGER
+      adjudicatorlicense: VARCHAR
+      website: VARCHAR
+      withholdingrate: DECIMAL(38, 1)
+      revenue_cur: INTEGER
+      lastnamedenorm: VARCHAR
+      excludereason: VARCHAR
+      middlename: VARCHAR
+      lastname: VARCHAR
+      createuserid: BIGINT
+      archivefailureid: BIGINT
+      numberofemployees: INTEGER
+      revenue_amt: DECIMAL(38, 2)
+      externalid: VARCHAR
+      beanversion: INTEGER
+      venuetype: INTEGER
+      retired: BIGINT
+      validationlevel: INTEGER
+      primaryphone: INTEGER
+      lastupdatetime: BIGINT
+      externalversion: INTEGER
+      updateuserid: BIGINT
+      homephoneextension: VARCHAR
+      archivedentitypurgedate: BIGINT
+      firstnamedenorm: VARCHAR
+      firstname: VARCHAR
+      firstnamekanji: VARCHAR
+      temporarylastupdatetime: BIGINT
+      gender: INTEGER
+      notes: VARCHAR
+      numdependentsu18: INTEGER
+      publicid: VARCHAR
+      homephonecountry: INTEGER
+      createtime: BIGINT
+      licensenumber: VARCHAR
+      cellphonecountry: INTEGER
+      autosync: INTEGER
+      occupation: VARCHAR
+      cellphone: VARCHAR
+      primaryaddressid: BIGINT
+      excludedfromarchive: BOOLEAN
+      suffix: INTEGER
+      addressbookuid: VARCHAR
+      archivefailuredetailsid: BIGINT
+      loadrelatedcontacts: BOOLEAN
+      emailaddress1: VARCHAR
+      numdependents: INTEGER
+      dateofbirth: BIGINT
+      primarylanguage: INTEGER
+      emailaddress2: VARCHAR
+      primarylocale: INTEGER
+      taxstatus: INTEGER
+      numdependentsu25: INTEGER
+      workphoneextension: VARCHAR
+      maritalstatus: INTEGER
+      archivepartition: BIGINT
+      citydenorm: VARCHAR
+      namekanji: VARCHAR
+      faxphoneextension: VARCHAR
+      homephone: VARCHAR
+      licensestate: INTEGER
+      archivedate: BIGINT
+      faxphone: VARCHAR
+      cellphoneextension: VARCHAR
+      postalcodedenorm: VARCHAR
+      employeenumber: VARCHAR
+      workphonecountry: INTEGER
+      subtype: INTEGER
+      preferredsettlementcurrency: INTEGER
+      formername: VARCHAR
+      workphone: VARCHAR
+      senderemail_ext: VARCHAR
+      attention_ext: VARCHAR
+      roleplayerid_ext: VARCHAR
+      authorizationid: VARCHAR
+      customercarewebsite_ext: VARCHAR
+      smssender_ext: VARCHAR
+      partneridentificationnumb_ext: VARCHAR
+      customercarephonenumber_ext: VARCHAR
+      sendername_ext: VARCHAR
+      haseaccept_ext: BOOLEAN
+      customercareemail_ext: VARCHAR
+      emailaddress1denorm: VARCHAR
+      emailaddress2denorm: VARCHAR
+      partnerreference_ext: VARCHAR
+      pronounaggregate: INTEGER
+      pronounsubjectivetext: VARCHAR
+      sexassignedatbirth: INTEGER
+      pronounpossessivetext: VARCHAR
+      pronounobjectivetext: VARCHAR
+      membershipnumber_ext: VARCHAR
+      gwcbi___lsn: BIGINT
+      gwcbi___tx_id: BIGINT
+      gwcbi___payload_ts_ms: BIGINT
+      gwcbi___connector_ts_ms: BIGINT
+      gwcbi___seqval: DECIMAL
+- name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_group
+  records:
+  - record: root
+    columns:
+      id: BIGINT
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___operation: INTEGER
+      supervisorid: BIGINT
+      publicid: VARCHAR
+      contactpublicid_ext: VARCHAR
+      securityzoneid: BIGINT
+      externalid_ext: VARCHAR
+      namedenorm: VARCHAR
+      createtime: BIGINT
+      name: VARCHAR
+      organizationid: BIGINT
+      storename_ext: VARCHAR
+      branchcode: VARCHAR
+      updatetime: BIGINT
+      storeid_ext: VARCHAR
+      worldvisible: BOOLEAN
+      createuserid: BIGINT
+      beanversion: INTEGER
+      retired: BIGINT
+      validationlevel: INTEGER
+      namekanji: VARCHAR
+      updateuserid: BIGINT
+      storeterminatedate_ext: BIGINT
+      storestartdate_ext: BIGINT
+      loadfactor: INTEGER
+      grouptype: INTEGER
+      contactid: BIGINT
+      description: VARCHAR
+      storetype_ext: INTEGER
+      gwcbi___lsn: BIGINT
+      gwcbi___tx_id: BIGINT
+      gwcbi___payload_ts_ms: BIGINT
+      gwcbi___connector_ts_ms: BIGINT
+      gwcbi___seqval: DECIMAL
+- name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_job
+  records:
+  - record: root
+    columns:
+      id: BIGINT
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___operation: INTEGER
+      jobnumberdenorm: VARCHAR
+      pendingreindex: BOOLEAN
+      nottakennotifdate: BIGINT
+      archivestate: INTEGER
+      archiveschemainfo: BIGINT
+      updatetime: BIGINT
+      salesdataerrormessage_ext: VARCHAR
+      notificationdate: BIGINT
+      source: INTEGER
+      excludereason: VARCHAR
+      nextpurgecheckdate: BIGINT
+      policyterm: BIGINT
+      createuserid: BIGINT
+      rejectreason: INTEGER
+      archivefailureid: BIGINT
+      closedate: BIGINT
+      beanversion: INTEGER
+      retired: BIGINT
+      cancelreasoncode: INTEGER
+      changepolicynumber: BOOLEAN
+      updateuserid: BIGINT
+      primaryinsurednamedenorm: VARCHAR
+      nonrenewalnotifdate: BIGINT
+      primaryinsuredname: VARCHAR
+      archivedentitypurgedate: BIGINT
+      quotetype: INTEGER
+      datequoteneeded: BIGINT
+      publicid: VARCHAR
+      sidebyside: BOOLEAN
+      jobnumber: VARCHAR
+      rewritetype: INTEGER
+      createtime: BIGINT
+      auditinformationid: BIGINT
+      policyid: BIGINT
+      excludedfromarchive: BOOLEAN
+      rejectreasontext: VARCHAR
+      archivefailuredetailsid: BIGINT
+      rescindnotificationdate: BIGINT
+      purgestatus: INTEGER
+      frozensetid: BIGINT
+      initialnotificationdate: BIGINT
+      lastnotifiedcancellationdate: BIGINT
+      jobgroup: BIGINT
+      cancelprocessdate: BIGINT
+      renewalcode: INTEGER
+      escalateafterholdreleased: BOOLEAN
+      renewalnotifdate: BIGINT
+      reinstatecode: INTEGER
+      paymentreceived: DECIMAL(38, 2)
+      quoteonstart: BOOLEAN
+      paymentreceived_cur: INTEGER
+      archivepartition: BIGINT
+      notificationackdate: BIGINT
+      archivedate: BIGINT
+      bindoption: INTEGER
+      nonrenewalcode: INTEGER
+      submissiondate: BIGINT
+      subtype: INTEGER
+      description: VARCHAR
+      ismigratedjob_ext: BOOLEAN
+      appeventsyncstatus: INTEGER
+      bpcpolicyrecord: BIGINT
+      disableautomaticissuance_ext: BOOLEAN
+      bcpayinstrumentpublicid_ext: VARCHAR
+      paymentinstrument_extid: BIGINT
+      runsynchronously_ext: BOOLEAN
+      startindraft_ext: BOOLEAN
+      redistributepayments: INTEGER
+      invoiceitemfiltertype: INTEGER
+      includedownpayments: BOOLEAN
+      jobeffectivenotiftime_ext: BIGINT
+      auditednumberofcardholders_ext: INTEGER
+      disbursetopartner_ext: BOOLEAN
+      gwcbi___lsn: BIGINT
+      gwcbi___tx_id: BIGINT
+      gwcbi___payload_ts_ms: BIGINT
+      gwcbi___connector_ts_ms: BIGINT
+      gwcbi___seqval: DECIMAL
+- name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_organization
+  records:
+  - record: root
+    columns:
+      id: BIGINT
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___operation: INTEGER
+      publicid: VARCHAR
+      producerstatus: INTEGER
+      namedenorm: VARCHAR
+      createtime: BIGINT
+      partnertermndate_ext: BIGINT
+      name: VARCHAR
+      orgnumber_ext: VARCHAR
+      isrenewalhandling_ext: BOOLEAN
+      updatetime: BIGINT
+      customersurvey_ext: BOOLEAN
+      partstartdate_ext: BIGINT
+      tier: INTEGER
+      createuserid: BIGINT
+      beanversion: INTEGER
+      retired: BIGINT
+      namekanji: VARCHAR
+      masteradmin: BOOLEAN
+      updateuserid: BIGINT
+      partneridentificationnumb_ext: VARCHAR
+      carrier: BOOLEAN
+      type: INTEGER
+      contactid: BIGINT
+      fscdflag_ext: BOOLEAN
+      uwcompany_ext: BIGINT
+      claimshandling_ext: BOOLEAN
+      cda_varchar_ext: VARCHAR
+      cda_integer_ext: INTEGER
+      cda_longtext_ext: VARCHAR
+      cda_shorttest_ext: VARCHAR
+      cda_decimal_ext: DECIMAL(38, 2)
+      cda_postalcode_ext: VARCHAR
+      cda_policynumber_ext: VARCHAR
+      cda_datetime_ext: BIGINT
+      ignorecustomeraddress_ext: BOOLEAN
+      cda_typekey_ext: INTEGER
+      brand_ext: INTEGER
+      cda_phone_ext: VARCHAR
+      cda_test_ext: BOOLEAN
+      cda_dateonly_ext: BIGINT
+      parentorganization_ext: VARCHAR
+      country_ext: INTEGER
+      gwcbi___lsn: BIGINT
+      gwcbi___tx_id: BIGINT
+      gwcbi___payload_ts_ms: BIGINT
+      gwcbi___connector_ts_ms: BIGINT
+      gwcbi___seqval: DECIMAL
+- name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_orggroup
+  records:
+  - record: root
+    columns:
+      id: BIGINT
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___operation: INTEGER
+      foreignentityid: BIGINT
+      publicid: VARCHAR
+      beanversion: INTEGER
+      ownerid: BIGINT
+      gwcbi___lsn: BIGINT
+      gwcbi___tx_id: BIGINT
+      gwcbi___payload_ts_ms: BIGINT
+      gwcbi___connector_ts_ms: BIGINT
+      gwcbi___seqval: DECIMAL
+- name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_paymentplansummary
+  records:
+  - record: root
+    columns:
+      id: BIGINT
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___operation: INTEGER
+      notes: VARCHAR
+      publicid: VARCHAR
+      total: DECIMAL(38, 2)
+      total_cur: INTEGER
+      fee: DECIMAL(38, 2)
+      fee_cur: INTEGER
+      createtime: BIGINT
+      name: VARCHAR
+      reportingpatterncode: VARCHAR
+      invoicefrequency: INTEGER
+      updatetime: BIGINT
+      billingid: VARCHAR
+      frozensetid: BIGINT
+      createuserid: BIGINT
+      downpayment: DECIMAL(38, 2)
+      downpayment_cur: INTEGER
+      beanversion: INTEGER
+      archivepartition: BIGINT
+      paymentplantype: INTEGER
+      retired: BIGINT
+      tax: DECIMAL(38, 2)
+      tax_cur: INTEGER
+      updateuserid: BIGINT
+      billdateorduedatebilling: INTEGER
+      totalfees: DECIMAL(38, 2)
+      totalfees_cur: INTEGER
+      policyperiod: BIGINT
+      installment: DECIMAL(38, 2)
+      installment_cur: INTEGER
+      downpaymenttax: DECIMAL(38, 2)
+      downpaymenttax_cur: INTEGER
+      installmenttax: DECIMAL(38, 2)
+      installmenttax_cur: INTEGER
+      firstinvoicedue: DECIMAL(38, 2)
+      firstinvoicedue_cur: INTEGER
+      secondinvoicedue: DECIMAL(38, 2)
+      secondinvoicedue_cur: INTEGER
+      totaltax: DECIMAL(38, 2)
+      totaltax_cur: INTEGER
+      downpaymentpremium: DECIMAL(38, 2)
+      downpaymentpremium_cur: INTEGER
+      installmentpremium: DECIMAL(38, 2)
+      installmentpremium_cur: INTEGER
+      gwcbi___lsn: BIGINT
+      gwcbi___tx_id: BIGINT
+      gwcbi___payload_ts_ms: BIGINT
+      gwcbi___connector_ts_ms: BIGINT
+      gwcbi___seqval: DECIMAL
+- name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_policyperiod
+  records:
+  - record: root
+    columns:
+      id: BIGINT
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___operation: INTEGER
+      pendingreindex: BOOLEAN
+      locked: BOOLEAN
+      invoicingmethod: INTEGER
+      editeffectivedate: BIGINT
+      archivestate: INTEGER
+      archiveschemainfo: BIGINT
+      locationautonumberseq: BIGINT
+      updatetime: BIGINT
+      singlecheckingpatterncode: VARCHAR
+      billingmethod: INTEGER
+      createuserid: BIGINT
+      quoteidentifier: VARCHAR
+      allowgapsbefore: BOOLEAN
+      quotehidden: BOOLEAN
+      orphaned: BOOLEAN
+      beanversion: INTEGER
+      branchname: VARCHAR
+      updateuserid: BIGINT
+      cancellationdate: BIGINT
+      segment: INTEGER
+      primaryinsuredname: VARCHAR
+      temporarybranch: BOOLEAN
+      archivedentitypurgedate: BIGINT
+      depositoverridepct: DECIMAL(38, 3)
+      policytermid: BIGINT
+      selectedtermtype: INTEGER
+      periodstart: BIGINT
+      publicid: VARCHAR
+      altbillingaccountnumber: VARCHAR
+      writtendate: BIGINT
+      totalcostrpt: DECIMAL(38, 2)
+      totalcostrpt_cur: INTEGER
+      mostrecentmodel: BOOLEAN
+      allocationofremainder: INTEGER
+      overridebillingallocation: BOOLEAN
+      archivefailuredetailsid: BIGINT
+      modeldate: BIGINT
+      invoicestreamcode: VARCHAR
+      taxsurchargesrpt_cur: INTEGER
+      frozensetid: BIGINT
+      tvlob_ext: VARCHAR
+      basestate: INTEGER
+      modelnumberindex: VARCHAR
+      mostrecentmodelindex: VARCHAR
+      archivepartition: BIGINT
+      brand_ext: INTEGER
+      failedooseevaluation: BOOLEAN
+      branchnumber: INTEGER
+      transactioncostrpt: DECIMAL(38, 2)
+      depositcollected: DECIMAL(38, 2)
+      transactioncostrpt_cur: INTEGER
+      depositcollected_cur: INTEGER
+      basedonid: BIGINT
+      archivedate: BIGINT
+      billimmediatelypercentage: DECIMAL(38, 1)
+      quotecloneoriginalperiod: VARCHAR
+      depositamount: DECIMAL(38, 2)
+      preferredcoveragecurrency: INTEGER
+      periodend: BIGINT
+      preferredsettlementcurrency: INTEGER
+      basedondate: BIGINT
+      totalpremiumrpt: DECIMAL(38, 2)
+      totalpremiumrpt_cur: INTEGER
+      validreinsurance: BOOLEAN
+      seriescheckingpatterncode: VARCHAR
+      pnicontactdenorm: BIGINT
+      donotdestroy: BOOLEAN
+      editlocked: BOOLEAN
+      quotematuritylevel: INTEGER
+      rateasofdate: BIGINT
+      jobid: BIGINT
+      uwcompany: BIGINT
+      estimatedpremium: DECIMAL(38, 2)
+      periodid: BIGINT
+      estimatedpremium_cur: INTEGER
+      assignedrisk: BOOLEAN
+      transactionpremiumrpt: DECIMAL(38, 2)
+      specialhandling: INTEGER
+      temporaryclonestatus: INTEGER
+      transactionpremiumrpt_cur: INTEGER
+      excludereason: VARCHAR
+      archivefailureid: BIGINT
+      failedoosevalidation: BOOLEAN
+      retired: BIGINT
+      preempted: BOOLEAN
+      futureperiods: BOOLEAN
+      primaryinsurednamedenorm: VARCHAR
+      modelnumber: INTEGER
+      termnumber: INTEGER
+      waivedepositchange: BOOLEAN
+      producercodeofrecordid: BIGINT
+      createtime: BIGINT
+      policyid: BIGINT
+      excludedfromarchive: BOOLEAN
+      withdrawpolicynumber_sp: VARCHAR
+      taxsurchargesrpt: DECIMAL(38, 2)
+      quoteclonesequencenumber: BIGINT
+      lockingcolumn: INTEGER
+      refundcalcmethod: INTEGER
+      status: INTEGER
+      depositamount_cur: INTEGER
+      policynumber: VARCHAR
+      worksetuid: VARCHAR
+      appeventsyncstatus: INTEGER
+      overridepricmsnrate: DECIMAL(38, 2)
+      tranpremiumincovcrncyrpt: DECIMAL(38, 2)
+      totpremiumincovcurrencyrpt_cur: INTEGER
+      trancostincovcurrencyrpt: DECIMAL(38, 2)
+      defaultpricmsnrate: DECIMAL(38, 2)
+      taxsurchargesincovcrncyrpt_cur: INTEGER
+      tranpremiumincovcrncyrpt_cur: INTEGER
+      totpremiumincovcurrencyrpt: DECIMAL(38, 2)
+      trancostincovcurrencyrpt_cur: INTEGER
+      taxsurchargesincovcrncyrpt: DECIMAL(38, 2)
+      totalcostincovcurrencyrpt: DECIMAL(38, 2)
+      totalcostincovcurrencyrpt_cur: INTEGER
+      issuancedate_ext: BIGINT
+      taxselectiondate_ext: BIGINT
+      productselectiondate_ext: BIGINT
+      ratingselectiondate_ext: BIGINT
+      deductibleproducercode_ext: BIGINT
+      campaign_ext: BIGINT
+      salespersonid_ext: VARCHAR
+      campaignend_ext: BIGINT
+      waitingperiodenddate_ext: BIGINT
+      gwcbi___lsn: BIGINT
+      gwcbi___tx_id: BIGINT
+      gwcbi___payload_ts_ms: BIGINT
+      gwcbi___connector_ts_ms: BIGINT
+      gwcbi___seqval: DECIMAL
+- name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_producercode
+  records:
+  - record: root
+    columns:
+      id: BIGINT
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___operation: INTEGER
+      attention_ext: VARCHAR
+      ob10ref_ext: VARCHAR
+      publicid: VARCHAR
+      producerstatus: INTEGER
+      preferredunderwriterid: BIGINT
+      contactpublicid_ext: VARCHAR
+      createtime: BIGINT
+      paymentmethod_ext: INTEGER
+      appointmentdate: BIGINT
+      edino_ext: VARCHAR
+      organizationid: BIGINT
+      taxno_ext: VARCHAR
+      addressid: BIGINT
+      bankclrno_ext: VARCHAR
+      accountno_ext: VARCHAR
+      updatetime: BIGINT
+      type_ext: INTEGER
+      createuserid: BIGINT
+      swiftcode_ext: VARCHAR
+      beanversion: INTEGER
+      retired: BIGINT
+      ibanno_ext: VARCHAR
+      codedenorm: VARCHAR
+      code: VARCHAR
+      name_ext: VARCHAR
+      updateuserid: BIGINT
+      terminationdate: BIGINT
+      startdate_ext: BIGINT
+      addresspublicid: VARCHAR
+      descriptiondenorm: VARCHAR
+      contactid: BIGINT
+      description: VARCHAR
+      branchid: BIGINT
+      autoassociategrouping_sp: BOOLEAN
+      aggregatespecificationfile_ext: BOOLEAN
+      disburseautomatically_ext: BOOLEAN
+      gwcbi___lsn: BIGINT
+      gwcbi___tx_id: BIGINT
+      gwcbi___payload_ts_ms: BIGINT
+      gwcbi___connector_ts_ms: BIGINT
+      gwcbi___seqval: DECIMAL
+- name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pc_user
+  records:
+  - record: root
+    columns:
+      id: BIGINT
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___operation: INTEGER
+      loadcommandid: BIGINT
+      obfuscatedinternal: BOOLEAN
+      publicid: VARCHAR
+      usertype: INTEGER
+      useproducercodesecurity: BOOLEAN
+      usersettingsid: BIGINT
+      createtime: BIGINT
+      sessiontimeoutsecs: INTEGER
+      organizationid: BIGINT
+      vacationstatus: INTEGER
+      department: VARCHAR
+      externaluser: BOOLEAN
+      updatetime: BIGINT
+      useorgaddress: BOOLEAN
+      language: INTEGER
+      experiencelevel: INTEGER
+      locale: INTEGER
+      createuserid: BIGINT
+      beanversion: INTEGER
+      defaultphonecountry: INTEGER
+      retired: BIGINT
+      validationlevel: INTEGER
+      updateuserid: BIGINT
+      credentialid: BIGINT
+      systemusertype: INTEGER
+      defaultcountry: INTEGER
+      timezone: INTEGER
+      contactid: BIGINT
+      jobtitle: VARCHAR
+      trygid_ext: VARCHAR
+      gwcbi___lsn: BIGINT
+      gwcbi___tx_id: BIGINT
+      gwcbi___payload_ts_ms: BIGINT
+      gwcbi___connector_ts_ms: BIGINT
+      gwcbi___seqval: DECIMAL
+- name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pctl_policylifecycle_ext
+  records:
+  - record: root
+    columns:
+      id: INTEGER
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___operation: INTEGER
+      l_en_us_edg: VARCHAR
+      name: VARCHAR
+      l_sv_fi: VARCHAR
+      l_en_us_edg_ph: VARCHAR
+      s_en_us_edg: INTEGER
+      s_sv_fi: INTEGER
+      l_nb_no: VARCHAR
+      l_sv_se: VARCHAR
+      s_nb_no: INTEGER
+      l_en_us: VARCHAR
+      s_sv_se: INTEGER
+      priority: INTEGER
+      s_en_us_edg_ph: INTEGER
+      typecode: VARCHAR
+      s_en_us: INTEGER
+      retired: BOOLEAN
+      l_fi_fi: VARCHAR
+      l_de_de: VARCHAR
+      s_fi_fi: INTEGER
+      s_de_de: INTEGER
+      l_da_dk: VARCHAR
+      description: VARCHAR
+      s_da_dk: INTEGER
+      gwcbi___lsn: BIGINT
+      gwcbi___tx_id: BIGINT
+      gwcbi___payload_ts_ms: BIGINT
+      gwcbi___connector_ts_ms: BIGINT
+      gwcbi___seqval: DECIMAL
+- name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pctl_policyperiodstatus
+  records:
+  - record: root
+    columns:
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___lsn: BIGINT
+      gwcbi___tx_id: BIGINT
+      gwcbi___seqval: DECIMAL
+      gwcbi___payload_ts_ms: BIGINT
+      gwcbi___connector_ts_ms: BIGINT
+      gwcbi___operation: INTEGER
+      l_en_us: VARCHAR
+      priority: INTEGER
+      s_en_us_edg_ph: INTEGER
+      typecode: VARCHAR
+      s_en_us: INTEGER
+      retired: BOOLEAN
+      l_en_us_edg: VARCHAR
+      name: VARCHAR
+      l_en_us_edg_ph: VARCHAR
+      s_en_us_edg: INTEGER
+      id: INTEGER
+      description: VARCHAR
+      l_sv_fi: VARCHAR
+      s_sv_fi: INTEGER
+      l_nb_no: VARCHAR
+      l_sv_se: VARCHAR
+      s_nb_no: INTEGER
+      s_sv_se: INTEGER
+      l_fi_fi: VARCHAR
+      l_de_de: VARCHAR
+      s_fi_fi: INTEGER
+      s_de_de: INTEGER
+      l_da_dk: VARCHAR
+      s_da_dk: INTEGER
+- name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pctl_producttype
+  records:
+  - record: root
+    columns:
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___lsn: BIGINT
+      gwcbi___tx_id: BIGINT
+      gwcbi___seqval: DECIMAL
+      gwcbi___payload_ts_ms: BIGINT
+      gwcbi___connector_ts_ms: BIGINT
+      gwcbi___operation: INTEGER
+      l_en_us: VARCHAR
+      priority: INTEGER
+      s_en_us_edg_ph: INTEGER
+      typecode: VARCHAR
+      s_en_us: INTEGER
+      retired: BOOLEAN
+      l_en_us_edg: VARCHAR
+      name: VARCHAR
+      l_en_us_edg_ph: VARCHAR
+      s_en_us_edg: INTEGER
+      id: INTEGER
+      description: VARCHAR
+      l_sv_fi: VARCHAR
+      s_sv_fi: INTEGER
+      l_nb_no: VARCHAR
+      l_sv_se: VARCHAR
+      s_nb_no: INTEGER
+      s_sv_se: INTEGER
+      l_fi_fi: VARCHAR
+      l_de_de: VARCHAR
+      s_fi_fi: INTEGER
+      s_de_de: INTEGER
+      l_da_dk: VARCHAR
+      s_da_dk: INTEGER
+- name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pctl_producttype_ext
+  records:
+  - record: root
+    columns:
+      id: INTEGER
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___operation: INTEGER
+      l_en_us_edg: VARCHAR
+      name: VARCHAR
+      l_sv_fi: VARCHAR
+      l_en_us_edg_ph: VARCHAR
+      s_en_us_edg: INTEGER
+      s_sv_fi: INTEGER
+      l_nb_no: VARCHAR
+      l_sv_se: VARCHAR
+      s_nb_no: INTEGER
+      l_en_us: VARCHAR
+      s_sv_se: INTEGER
+      priority: INTEGER
+      s_en_us_edg_ph: INTEGER
+      typecode: VARCHAR
+      s_en_us: INTEGER
+      retired: BOOLEAN
+      l_fi_fi: VARCHAR
+      l_de_de: VARCHAR
+      s_fi_fi: INTEGER
+      s_de_de: INTEGER
+      l_da_dk: VARCHAR
+      description: VARCHAR
+      s_da_dk: INTEGER
+      gwcbi___lsn: BIGINT
+      gwcbi___tx_id: BIGINT
+      gwcbi___payload_ts_ms: BIGINT
+      gwcbi___connector_ts_ms: BIGINT
+      gwcbi___seqval: DECIMAL
+- name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pctl_saleschannel_ext
+  records:
+  - record: root
+    columns:
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___lsn: BIGINT
+      gwcbi___tx_id: BIGINT
+      gwcbi___seqval: DECIMAL
+      gwcbi___payload_ts_ms: BIGINT
+      gwcbi___connector_ts_ms: BIGINT
+      gwcbi___operation: INTEGER
+      l_en_us: VARCHAR
+      priority: INTEGER
+      s_en_us_edg_ph: INTEGER
+      typecode: VARCHAR
+      s_en_us: INTEGER
+      retired: BOOLEAN
+      l_en_us_edg: VARCHAR
+      name: VARCHAR
+      l_en_us_edg_ph: VARCHAR
+      s_en_us_edg: INTEGER
+      id: INTEGER
+      description: VARCHAR
+      l_sv_fi: VARCHAR
+      s_sv_fi: INTEGER
+      l_nb_no: VARCHAR
+      l_sv_se: VARCHAR
+      s_nb_no: INTEGER
+      s_sv_se: INTEGER
+      l_fi_fi: VARCHAR
+      l_de_de: VARCHAR
+      s_fi_fi: INTEGER
+      s_de_de: INTEGER
+      l_da_dk: VARCHAR
+      s_da_dk: INTEGER
+- name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pcx_afbpartnerproduct_ext
+  records:
+  - record: root
+    columns:
+      id: BIGINT
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___operation: INTEGER
+      loadcommandid: BIGINT
+      publicid: VARCHAR
+      createtime: BIGINT
+      name: VARCHAR
+      isfixedpremium: BOOLEAN
+      isriskpremiumbeforetax: BOOLEAN
+      currency: INTEGER
+      effectivedate: BIGINT
+      verificationtype: VARCHAR
+      country: INTEGER
+      updatetime: BIGINT
+      productcode: VARCHAR
+      expirationdate: BIGINT
+      createuserid: BIGINT
+      termtype: INTEGER
+      policyline: VARCHAR
+      beanversion: INTEGER
+      retired: BIGINT
+      code: VARCHAR
+      updateuserid: BIGINT
+      renewalpricingmethod: INTEGER
+      productgroup: VARCHAR
+      status: INTEGER
+      description: VARCHAR
+      maxpolicylength: INTEGER
+      isrenewable: BOOLEAN
+      itemstatus: INTEGER
+      locked: BOOLEAN
+      ancestoritemidentifier: VARCHAR
+      versionnumber: INTEGER
+      termcondition: VARCHAR
+      itemidentifierinternal: VARCHAR
+      regretperiod: INTEGER
+      insurancetype: INTEGER
+      sender: BIGINT
+      tvlob: BIGINT
+      renewalrefreshprodversionmode: INTEGER
+      idtheft: INTEGER
+      planid: VARCHAR
+      defentry: INTEGER
+      terminatedate: BIGINT
+      isdeductibleamount: BOOLEAN
+      renewalstartdate: INTEGER
+      iscancelenabledafterrp: BOOLEAN
+      deductiblepayer: INTEGER
+      deductiblebase: INTEGER
+      isdeductibleavailable: BOOLEAN
+      paymentplan: VARCHAR
+      startdatedelay: INTEGER
+      policylifecycle: INTEGER
+      renewalofferdays: INTEGER
+      customersurvey_ext: BOOLEAN
+      producttype: INTEGER
+      maxmemberscount_ext: VARCHAR
+      renewalhandlingparty: INTEGER
+      expirationdateshift: INTEGER
+      customerpremiumoverride: BOOLEAN
+      sourcesenabledcancinregper: INTEGER
+      claimhandling: INTEGER
+      partnerformat: BIGINT
+      sourcesenabledcancafterregper: INTEGER
+      contracttype: INTEGER
+      waitingperiod: INTEGER
+      submissionbillingmethod: INTEGER
+      accountpaymentmethod: INTEGER
+      ismandatory: BOOLEAN
+      gwcbi___lsn: BIGINT
+      gwcbi___tx_id: BIGINT
+      gwcbi___payload_ts_ms: BIGINT
+      gwcbi___connector_ts_ms: BIGINT
+      gwcbi___seqval: DECIMAL
+- name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pcx_partnerproductcatg_ext
+  records:
+  - record: root
+    columns:
+      id: BIGINT
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___operation: INTEGER
+      loadcommandid: BIGINT
+      createuserid: BIGINT
+      afbpartnerproduct: BIGINT
+      publicid: VARCHAR
+      beanversion: INTEGER
+      retired: BIGINT
+      createtime: BIGINT
+      productcategory: BIGINT
+      updateuserid: BIGINT
+      updatetime: BIGINT
+      coveragegroup: BIGINT
+      claimhandlingfee: DECIMAL(38, 15)
+      policylength: INTEGER
+      maxpolicylength: INTEGER
+      gwcbi___lsn: BIGINT
+      gwcbi___tx_id: BIGINT
+      gwcbi___payload_ts_ms: BIGINT
+      gwcbi___connector_ts_ms: BIGINT
+      gwcbi___seqval: DECIMAL
+- name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pcx_saleschannel_ext
+  records:
+  - record: root
+    columns:
+      id: BIGINT
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___operation: INTEGER
+      loadcommandid: BIGINT
+      createuserid: BIGINT
+      organization: BIGINT
+      publicid: VARCHAR
+      updatetime: BIGINT
+      saleschannel: INTEGER
+      beanversion: INTEGER
+      createtime: BIGINT
+      retired: BIGINT
+      updateuserid: BIGINT
+      gwcbi___lsn: BIGINT
+      gwcbi___tx_id: BIGINT
+      gwcbi___payload_ts_ms: BIGINT
+      gwcbi___connector_ts_ms: BIGINT
+      gwcbi___seqval: DECIMAL
+- name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pcx_tafcost
+  records:
+  - record: root
+    columns:
+      id: BIGINT
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___operation: INTEGER
+      taftafconsumeritemcov: BIGINT
+      fxrateconversionused: BOOLEAN
+      standardamountbilling: DECIMAL(38, 2)
+      standardamountbilling_cur: INTEGER
+      fixedid: BIGINT
+      overridetermamount: DECIMAL(38, 2)
+      overridereason: VARCHAR
+      overridetermamount_cur: INTEGER
+      prorationmethod: INTEGER
+      overridable: BOOLEAN
+      basisscalable: BOOLEAN
+      updatetime: BIGINT
+      standardtermamountbilling: DECIMAL(38, 2)
+      standardtermamountbilling_cur: INTEGER
+      createuserid: BIGINT
+      overrideamount: DECIMAL(38, 2)
+      overrideamount_cur: INTEGER
+      tafconsumergoods: BIGINT
+      beanversion: INTEGER
+      standardadjrate: DECIMAL(38, 10)
+      raterid: VARCHAR
+      updateuserid: BIGINT
+      roundingmode: INTEGER
+      costcode_extid: BIGINT
+      actualadjrate: DECIMAL(38, 10)
+      billgroup_ext: VARCHAR
+      overrideadjrate: DECIMAL(38, 10)
+      branchid: BIGINT
+      basis: DECIMAL(38, 2)
+      actualbaserate: DECIMAL(38, 10)
+      standardtermamount: DECIMAL(38, 2)
+      standardtermamount_cur: INTEGER
+      publicid: VARCHAR
+      createtime: BIGINT
+      ratebook: BIGINT
+      chargegroup: VARCHAR
+      actualtermamount: DECIMAL(38, 2)
+      actualtermamount_cur: INTEGER
+      effectivedate: BIGINT
+      actualamountbilling: DECIMAL(38, 2)
+      standardamount: DECIMAL(38, 2)
+      actualamountbilling_cur: INTEGER
+      standardamount_cur: INTEGER
+      overrideamountbilling: DECIMAL(38, 2)
+      overrideamountbilling_cur: INTEGER
+      chargepattern: INTEGER
+      frozensetid: BIGINT
+      expirationdate: BIGINT
+      policyfxrate: BIGINT
+      rateroutine: VARCHAR
+      actualamount: DECIMAL(38, 2)
+      subjecttoreporting: BOOLEAN
+      overridesource: INTEGER
+      actualamount_cur: INTEGER
+      archivepartition: BIGINT
+      taftafconsumeritem: BIGINT
+      actualtermamountbilling: DECIMAL(38, 2)
+      changetype: INTEGER
+      actualtermamountbilling_cur: INTEGER
+      overridetermamountbilling: DECIMAL(38, 2)
+      overridetermamountbilling_cur: INTEGER
+      basedonid: BIGINT
+      numdaysinratedterm: INTEGER
+      standardbaserate: DECIMAL(38, 10)
+      roundinglevel: INTEGER
+      rateamounttype: INTEGER
+      subtype: INTEGER
+      overridebaserate: DECIMAL(38, 10)
+      annualamount_ext_cur: INTEGER
+      annualamount_ext_amt: DECIMAL(38, 2)
+      sectiontype: INTEGER
+      preferredcoveragecurrency: INTEGER
+      preferredsettlementcurrency: INTEGER
+      ratebook_ext: BIGINT
+      gwcbi___lsn: BIGINT
+      gwcbi___tx_id: BIGINT
+      gwcbi___payload_ts_ms: BIGINT
+      gwcbi___connector_ts_ms: BIGINT
+      gwcbi___seqval: DECIMAL
+- name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-pc-pcx_taftransaction
+  records:
+  - record: root
+    columns:
+      id: BIGINT
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___operation: INTEGER
+      publicid: VARCHAR
+      writtendate: BIGINT
+      createtime: BIGINT
+      expdate: BIGINT
+      cost: BIGINT
+      fixedid: BIGINT
+      effdate: BIGINT
+      effectivedate: BIGINT
+      updatetime: BIGINT
+      written: BOOLEAN
+      amount: DECIMAL(38, 2)
+      amount_cur: INTEGER
+      frozensetid: BIGINT
+      expirationdate: BIGINT
+      createuserid: BIGINT
+      amountbilling: DECIMAL(38, 2)
+      policyfxrate: BIGINT
+      amountbilling_cur: INTEGER
+      tobeaccrued: BOOLEAN
+      archivepartition: BIGINT
+      beanversion: INTEGER
+      changetype: INTEGER
+      posteddate: BIGINT
+      basedonid: BIGINT
+      updateuserid: BIGINT
+      charged: BOOLEAN
+      branchid: BIGINT
+      gwcbi___lsn: BIGINT
+      gwcbi___tx_id: BIGINT
+      gwcbi___payload_ts_ms: BIGINT
+      gwcbi___connector_ts_ms: BIGINT
+      gwcbi___seqval: DECIMAL
+- name: raw.mokosh.ui-guidewire-cda-deduplicated-topics-affinity-bc-bctl_periodicity
+  records:
+  - record: root
+    columns:
+      id: INTEGER
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___operation: INTEGER
+      l_en_us: VARCHAR
+      priority: INTEGER
+      s_en_us_edg_ph: INTEGER
+      typecode: VARCHAR
+      s_en_us: INTEGER
+      retired: BOOLEAN
+      l_en_us_edg: VARCHAR
+      name: VARCHAR
+      l_en_us_edg_ph: VARCHAR
+      s_en_us_edg: INTEGER
+      description: VARCHAR
+      l_sv_fi: VARCHAR
+      s_sv_fi: INTEGER
+      l_nb_no: VARCHAR
+      l_sv_se: VARCHAR
+      s_nb_no: INTEGER
+      s_sv_se: INTEGER
+      l_fi_fi: VARCHAR
+      l_de_de: VARCHAR
+      s_fi_fi: INTEGER
+      s_de_de: INTEGER
+      l_da_dk: VARCHAR
+      s_da_dk: INTEGER
+      gwcbi___lsn: BIGINT
+      gwcbi___tx_id: BIGINT
+      gwcbi___payload_ts_ms: BIGINT
+      gwcbi___connector_ts_ms: BIGINT
+      gwcbi___seqval: DECIMAL
