@@ -1,0 +1,374 @@
+version: 2
+schemas:
+- name: raw.sun.DB2N.TNKU001
+  records:
+  - record: data
+    columns:
+      ADR_NR: VARCHAR
+      GADENAVN: VARCHAR
+      HUSNR: VARCHAR
+      HUSNR_BOGSTAV: VARCHAR
+      HUSNR_TIL: VARCHAR
+      HUSNR_TIL_BOGSTAV: VARCHAR
+      ETAGE: VARCHAR
+      SIDE_DOER: VARCHAR
+      POSTNR: VARCHAR
+      BYNAVN: VARCHAR
+      LANDE_KODE: VARCHAR
+      STEDNAVN: VARCHAR
+      SOEG_GADENAVN: VARCHAR
+      OPRET_SBH: VARCHAR
+      OPRET_TIMESTAMP: VARCHAR
+      LOKALITET: VARCHAR
+      POSTNR_UDLAND: VARCHAR
+  - record: headers
+    columns:
+      operation: VARCHAR
+      changeSequence: VARCHAR
+      timestamp: VARCHAR
+      streamPosition: VARCHAR
+      transactionId: VARCHAR
+      changeMask: VARCHAR
+      columnMask: VARCHAR
+      externalSchemaId: VARCHAR
+      transactionEventCounter: BIGINT
+      transactionLastEvent: BOOLEAN
+- name: raw.sun.DB2N.TNKU010
+  records:
+  - record: data
+    columns:
+      FF_NR1: VARCHAR
+      FF_NR2: VARCHAR
+      FF_REL_TYPE: VARCHAR
+      SUPL_REL_TYPE: VARCHAR
+      OPRET_SBH: VARCHAR
+      OPRET_TIMESTAMP: VARCHAR
+      RET_SBH: VARCHAR
+      RET_TIMESTAMP: VARCHAR
+  - record: headers
+    columns:
+      operation: VARCHAR
+      changeSequence: VARCHAR
+      timestamp: VARCHAR
+      streamPosition: VARCHAR
+      transactionId: VARCHAR
+      changeMask: VARCHAR
+      columnMask: VARCHAR
+      externalSchemaId: VARCHAR
+      transactionEventCounter: BIGINT
+      transactionLastEvent: BOOLEAN
+- name: raw.sun.DB2N.TNKU013
+  records:
+  - record: data
+    columns:
+      FF_NR: VARCHAR
+      FIRMA_PRODENH_TYPE: VARCHAR
+      FIRMA_NAVN1: VARCHAR
+      FIRMA_NAVN2: VARCHAR
+      SE_NR: VARCHAR
+      KONCERN_NR: VARCHAR
+      FIRMA_STATUS_DATO: VARCHAR
+      FIRMA_STATUS: VARCHAR
+      FIRMA_TYPE: VARCHAR
+      ANTAL_ANSAT_DATO: VARCHAR
+      ANTAL_ANSAT: VARCHAR
+      ANTAL_ANSAT_KILDE: VARCHAR
+      FIRMA_STIFTET_DATO: VARCHAR
+      AS_REGISTER_NR: VARCHAR
+      MOMS_REGISTRERET: VARCHAR
+      FAGLIG_FORENING: VARCHAR
+      HEKTAR: VARCHAR
+      RET_SBH: VARCHAR
+      RET_TIMESTAMP: VARCHAR
+      SUPL_FIRMA_NAVN: VARCHAR
+      CVR_NR: VARCHAR
+      P_NR: VARCHAR
+  - record: headers
+    columns:
+      operation: VARCHAR
+      changeSequence: VARCHAR
+      timestamp: VARCHAR
+      streamPosition: VARCHAR
+      transactionId: VARCHAR
+      changeMask: VARCHAR
+      columnMask: VARCHAR
+      externalSchemaId: VARCHAR
+      transactionEventCounter: BIGINT
+      transactionLastEvent: BOOLEAN
+- name: raw.sun.DB2N.TNKU015
+  records:
+  - record: data
+    columns:
+      PRODUKT_NR: VARCHAR
+      PRODUKT_NOEGLEART: VARCHAR
+      FORS_STED_LBNR: VARCHAR
+      ADR_NR: VARCHAR
+      ADR_KVALITET: VARCHAR
+      ADR_KVALITET_ARSAG: VARCHAR
+      SIKKERHED_GRUPPE1: VARCHAR
+      SIKKERHED_GRUPPE2: VARCHAR
+      SIKKERHED_GRUPPE3: VARCHAR
+      KOMMUNE_KODE: VARCHAR
+      EJERLAV: VARCHAR
+      MATRIKEL_NR: VARCHAR
+      RET_SBH: VARCHAR
+      RET_TIMESTAMP: VARCHAR
+      RET_PROGRAM: VARCHAR
+      RET_PROGRAM_BIB: VARCHAR
+      SUPL_FORS_STED_OPL: VARCHAR
+      POSTBOKS: VARCHAR
+  - record: headers
+    columns:
+      operation: VARCHAR
+      changeSequence: VARCHAR
+      timestamp: VARCHAR
+      streamPosition: VARCHAR
+      transactionId: VARCHAR
+      changeMask: VARCHAR
+      columnMask: VARCHAR
+      externalSchemaId: VARCHAR
+      transactionEventCounter: BIGINT
+      transactionLastEvent: BOOLEAN
+- name: raw.sun.DB2N.TNKU016
+  records:
+  - record: data
+    columns:
+      MFE_NR1: VARCHAR
+      MFE_NR2: VARCHAR
+      MFE_REL_TYPE: VARCHAR
+      OPRET_SBH: VARCHAR
+      OPRET_TIMESTAMP: VARCHAR
+      RET_SBH: VARCHAR
+      RET_TIMESTAMP: VARCHAR
+  - record: headers
+    columns:
+      operation: VARCHAR
+      changeSequence: VARCHAR
+      timestamp: VARCHAR
+      streamPosition: VARCHAR
+      transactionId: VARCHAR
+      changeMask: VARCHAR
+      columnMask: VARCHAR
+      externalSchemaId: VARCHAR
+      transactionEventCounter: BIGINT
+      transactionLastEvent: BOOLEAN
+- name: raw.sun.DB2N.TNKU017
+  records:
+  - record: data
+    columns:
+      MFE_NR: VARCHAR
+      MFE_TYPE: VARCHAR
+      TEKST_MARK: VARCHAR
+      RET_SBH: VARCHAR
+      RET_TIMESTAMP: VARCHAR
+  - record: headers
+    columns:
+      operation: VARCHAR
+      changeSequence: VARCHAR
+      timestamp: VARCHAR
+      streamPosition: VARCHAR
+      transactionId: VARCHAR
+      changeMask: VARCHAR
+      columnMask: VARCHAR
+      externalSchemaId: VARCHAR
+      transactionEventCounter: BIGINT
+      transactionLastEvent: BOOLEAN
+- name: raw.sun.DB2N.TNKU019
+  records:
+  - record: data
+    columns:
+      FF_NR1: VARCHAR
+      FF_NAVN_NR: VARCHAR
+      FF_NAVN_TYPE: VARCHAR
+      NOEGLEPERSON_TYPE: VARCHAR
+      BRUGES_AF: VARCHAR
+      RET_SBH: VARCHAR
+      RET_TIMESTAMP: VARCHAR
+      TITEL: VARCHAR
+      OPRET_SBH: VARCHAR
+      OPRET_TIMESTAMP: VARCHAR
+  - record: headers
+    columns:
+      operation: VARCHAR
+      changeSequence: VARCHAR
+      timestamp: VARCHAR
+      streamPosition: VARCHAR
+      transactionId: VARCHAR
+      changeMask: VARCHAR
+      columnMask: VARCHAR
+      externalSchemaId: VARCHAR
+      transactionEventCounter: BIGINT
+      transactionLastEvent: BOOLEAN
+- name: raw.sun.DB2N.TNKU020
+  records:
+  - record: data
+    columns:
+      FF_NR: VARCHAR
+      FORNAVN: VARCHAR
+      EFTERNAVN: VARCHAR
+      CPR_NR: VARCHAR
+      M_K_KODE: VARCHAR
+      FOEDSELSDATO: VARCHAR
+      FOEDSDAT_AENDR_DOK: VARCHAR
+      PERSON_STATUS_DATO: VARCHAR
+      PERSON_STATUS: VARCHAR
+      PERSON_STATUS_DOK: VARCHAR
+      CPR_DATA_FORSKEL: VARCHAR
+      CPR_ADR_OPD: VARCHAR
+      CPR_FORNAVN_OPD: VARCHAR
+      CPR_EFTERNAVN_OPD: VARCHAR
+      CPR_NR_OPLYST_KODE: VARCHAR
+      CPR_NR_AENDR_DOK: VARCHAR
+      KALDE_FORNAVN_MRK: VARCHAR
+      TJM_KODE: VARCHAR
+      STILLING_DATO: VARCHAR
+      RET_SBH: VARCHAR
+      RET_TIMESTAMP: VARCHAR
+      STILLING: VARCHAR
+  - record: headers
+    columns:
+      operation: VARCHAR
+      changeSequence: VARCHAR
+      timestamp: VARCHAR
+      streamPosition: VARCHAR
+      transactionId: VARCHAR
+      changeMask: VARCHAR
+      columnMask: VARCHAR
+      externalSchemaId: VARCHAR
+      transactionEventCounter: BIGINT
+      transactionLastEvent: BOOLEAN
+- name: raw.sun.DB2N.TNKU021
+  records:
+  - record: data
+    columns:
+      FF_NR: VARCHAR
+      PRODUKT_NOEGLEART: VARCHAR
+      PRODUKT_NR: VARCHAR
+      PRODUKT_ROLLE_NR: VARCHAR
+      PRODUKT_ROLLE_LBNR: VARCHAR
+      SIKKERHED_GRUPPE1: VARCHAR
+      SIKKERHED_GRUPPE2: VARCHAR
+      SIKKERHED_GRUPPE3: VARCHAR
+      SUPL_BETAL_TYPE: VARCHAR
+      RET_SBH: VARCHAR
+      RET_TIMESTAMP: VARCHAR
+      OPRET_SBH: VARCHAR
+      OPRET_TIMESTAMP: VARCHAR
+      OPRET_PROGRAM: VARCHAR
+      OPRET_PROGRAM_BIB: VARCHAR
+      SUPL_BETAL_NR: VARCHAR
+  - record: headers
+    columns:
+      operation: VARCHAR
+      changeSequence: VARCHAR
+      timestamp: VARCHAR
+      streamPosition: VARCHAR
+      transactionId: VARCHAR
+      changeMask: VARCHAR
+      columnMask: VARCHAR
+      externalSchemaId: VARCHAR
+      transactionEventCounter: BIGINT
+      transactionLastEvent: BOOLEAN
+- name: raw.sun.DB2N.TNKU079
+  records:
+  - record: data
+    columns:
+      KVHX: VARCHAR
+      ADR_NR: VARCHAR
+      OPRET_SBH: VARCHAR
+      OPRET_TIMESTAMP: VARCHAR
+      RET_SBH: VARCHAR
+      RET_TIMESTAMP: VARCHAR
+      KILDE: VARCHAR
+  - record: headers
+    columns:
+      operation: VARCHAR
+      changeSequence: VARCHAR
+      timestamp: VARCHAR
+      streamPosition: VARCHAR
+      transactionId: VARCHAR
+      changeMask: VARCHAR
+      columnMask: VARCHAR
+      externalSchemaId: VARCHAR
+      transactionEventCounter: BIGINT
+      transactionLastEvent: BOOLEAN
+- name: raw.sun.DB2N.TNKU085
+  records:
+  - record: data
+    columns:
+      GP_ID: VARCHAR
+      GP_ID_MASTER: VARCHAR
+      FF_NR: VARCHAR
+      RET_SBH: VARCHAR
+      RET_TIMESTAMP: VARCHAR
+      OPRET_SBH: VARCHAR
+      OPRET_TIMESTAMP: VARCHAR
+  - record: headers
+    columns:
+      operation: VARCHAR
+      changeSequence: VARCHAR
+      timestamp: VARCHAR
+      streamPosition: VARCHAR
+      transactionId: VARCHAR
+      changeMask: VARCHAR
+      columnMask: VARCHAR
+      externalSchemaId: VARCHAR
+- name: raw.sun.DB2N.TNBJ001
+  records:
+  - record: data
+    columns:
+      BE_NR: VARCHAR
+      ANSVAR_NOEGLEART: VARCHAR
+      ANSVAR_NOEGLE: VARCHAR
+      ANSVAR: VARCHAR
+      PRODUKTBEN_TYPE: VARCHAR
+      ANSVAR_PRIMAER: VARCHAR
+      FRA_DATO: VARCHAR
+      TIL_DATO: VARCHAR
+      SIKKERHED_GRUPPE1: VARCHAR
+      SIKKERHED_GRUPPE2: VARCHAR
+      SIKKERHED_GRUPPE3: VARCHAR
+      OPRET_SBH: VARCHAR
+      OPRET_TIMESTAMP: VARCHAR
+      RET_SBH: VARCHAR
+      RET_TIMESTAMP: VARCHAR
+  - record: headers
+    columns:
+      operation: VARCHAR
+      changeSequence: VARCHAR
+      timestamp: VARCHAR
+      streamPosition: VARCHAR
+      transactionId: VARCHAR
+      changeMask: VARCHAR
+      columnMask: VARCHAR
+      externalSchemaId: VARCHAR
+      transactionEventCounter: BIGINT
+      transactionLastEvent: BOOLEAN
+- name: raw.sun.DB2N.TNBJ002
+  records:
+  - record: data
+    columns:
+      BE_NR: VARCHAR
+      BE_NAVN: VARCHAR
+      BE_NAVN_KORT: VARCHAR
+      BE_TYPE: VARCHAR
+      FRA_DATO: VARCHAR
+      TIL_DATO: VARCHAR
+      BS_NR: VARCHAR
+      BE_AGENTUR_NR: VARCHAR
+      BE_PASNING_NR: VARCHAR
+      OPRET_TIMESTAMP: VARCHAR
+      RET_TIMESTAMP: VARCHAR
+      TEAM: VARCHAR
+  - record: headers
+    columns:
+      operation: VARCHAR
+      changeSequence: VARCHAR
+      timestamp: VARCHAR
+      streamPosition: VARCHAR
+      transactionId: VARCHAR
+      changeMask: VARCHAR
+      columnMask: VARCHAR
+      externalSchemaId: VARCHAR
+      transactionEventCounter: BIGINT
+      transactionLastEvent: BOOLEAN

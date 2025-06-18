@@ -1,0 +1,168 @@
+dataObjectMappings:
+- name: F235_to_POLKTOLIN
+  sourceDataObjects:
+  - dataObjectType: dataObject
+    name: F235
+  targetDataObject:
+    name: POLKTOLIN
+  dataItemMappings:
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AA
+    targetDataItem:
+      name: POLICEKONTOLINIERRECORD
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZB
+    targetDataItem:
+      name: FORSIDENT
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZP
+    targetDataItem:
+      name: GRUPPENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZA
+    targetDataItem:
+      name: NAVNENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AK
+    targetDataItem:
+      name: NAVNENRREF
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZS
+    targetDataItem:
+      name: SAGSBEHANDLER
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZT
+    targetDataItem:
+      name: SAGSBEHANDLERDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZC
+    targetDataItem:
+      name: SAGSBEHANDLERTID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AG
+    targetDataItem:
+      name: SAGBEHANDLERKOMPLEMENTAERTID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AB
+    targetDataItem:
+      name: SAGBEHANDLERKOMPLEMENTAER_DT
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZI
+    targetDataItem:
+      name: FRADATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZJ
+    targetDataItem:
+      name: TILDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AT
+    targetDataItem:
+      name: BOGFOERINGDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AD
+    targetDataItem:
+      name: BETALINGFORMTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AC
+    targetDataItem:
+      name: OPRETMANUEL
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AE
+    targetDataItem:
+      name: OPRETTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AQ
+    targetDataItem:
+      name: SKYLDIGSALDO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AR
+    targetDataItem:
+      name: BETALSENESTDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AF
+    targetDataItem:
+      name: KONTOLINIEIALTBELOEB
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AP
+    targetDataItem:
+      name: TRYGBETALTSTEMPEL_BELOEB
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AH
+    targetDataItem:
+      name: PROVISION
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AS
+    targetDataItem:
+      name: DATOFORINDBETALT
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AI
+    targetDataItem:
+      name: KTOLINSPEC_ENH
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZU
+    targetDataItem:
+      name: BELOEB
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AJ
+    targetDataItem:
+      name: BELOEBTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZG
+    targetDataItem:
+      name: DAEKNINGTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AL
+    targetDataItem:
+      name: KATEGORITYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AM
+    targetDataItem:
+      name: TEKSTENHED
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AN
+    targetDataItem:
+      name: TEKSTTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AO
+    targetDataItem:
+      name: TEKSTNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AU
+    targetDataItem:
+      name: BEHANDLIDENT
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AV
+    targetDataItem:
+      name: SKATINDBERETTETAAR

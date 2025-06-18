@@ -1,0 +1,3028 @@
+version: 2
+schemas:
+- name: raw.eir.tosca.v16.F028
+  records:
+  - record: data
+    columns:
+      AB: VARCHAR
+      AC: VARCHAR
+      AE: VARCHAR
+      AF: VARCHAR
+      AG: VARCHAR
+      AI: VARCHAR
+      AK: VARCHAR
+      AL: VARCHAR
+      AM: VARCHAR
+      AN: VARCHAR
+      AO: VARCHAR
+      AP: VARCHAR
+      AQ: VARCHAR
+      AR: VARCHAR
+      AS: VARCHAR
+      AT: VARCHAR
+      AU: VARCHAR
+      AV: VARCHAR
+      AW: VARCHAR
+      AX: VARCHAR
+      AY: VARCHAR
+      AZ: VARCHAR
+      BA:
+        type: MAP
+        columns:
+          value: VARCHAR
+      BC: VARCHAR
+      BD: VARCHAR
+      BE: VARCHAR
+      BF: VARCHAR
+      BG: VARCHAR
+      BH: VARCHAR
+      BI: VARCHAR
+      BJ: VARCHAR
+      BK: VARCHAR
+      BL: VARCHAR
+      BM: VARCHAR
+      BN: VARCHAR
+      BO: VARCHAR
+      BP: VARCHAR
+      BQ: VARCHAR
+      T1_1: VARCHAR
+      T2: VARCHAR
+      BR:
+        type: MAP
+        columns:
+          BS: VARCHAR
+          BT: VARCHAR
+      BU:
+        type: MAP
+        columns:
+          BV: VARCHAR
+          BW: VARCHAR
+          BX: VARCHAR
+      BY:
+        type: MAP
+        columns:
+          BZ: VARCHAR
+          CA: VARCHAR
+  - record: headers
+    columns:
+      operation: VARCHAR
+      FNR: VARCHAR
+      ISN: VARCHAR
+      File: VARCHAR
+      TransactionId: VARCHAR
+      TransactionKey: VARCHAR
+      TransactionSeq: VARCHAR
+      Committed: VARCHAR
+      Sent: VARCHAR
+- name: raw.eir.tosca.v16.F036
+  records:
+  - record: data
+    columns:
+      ZB: VARCHAR
+      AB: VARCHAR
+      ZH: VARCHAR
+      AC: VARCHAR
+      ZS: VARCHAR
+      ZT: VARCHAR
+      AD: VARCHAR
+      AE: VARCHAR
+      AF: VARCHAR
+      AG:
+        type: MAP
+        columns:
+          value: VARCHAR
+      CL: VARCHAR
+      CM: VARCHAR
+      A6: VARCHAR
+      ZN: VARCHAR
+      A7: VARCHAR
+      AH: VARCHAR
+      AI: VARCHAR
+      ZP: VARCHAR
+      AJ: VARCHAR
+      CO:
+        type: MAP
+        columns:
+          value: VARCHAR
+      AK: VARCHAR
+      AL: VARCHAR
+      AM: VARCHAR
+      AN: VARCHAR
+      AO: VARCHAR
+      AP: VARCHAR
+      AQ: VARCHAR
+      CQ: VARCHAR
+      CR: VARCHAR
+      AS: VARCHAR
+      AT: VARCHAR
+      BD: VARCHAR
+      AU: VARCHAR
+      CK: VARCHAR
+      BI: VARCHAR
+      A8: VARCHAR
+      A2: VARCHAR
+      CP: VARCHAR
+      AV: VARCHAR
+      AW: VARCHAR
+      B0: VARCHAR
+      BK: VARCHAR
+      B6: VARCHAR
+      B2: VARCHAR
+      BL: VARCHAR
+      BM: VARCHAR
+      BN: VARCHAR
+      BO: VARCHAR
+      BP: VARCHAR
+      BQ: VARCHAR
+      BR: VARCHAR
+      BS: VARCHAR
+      BT: VARCHAR
+      AX: VARCHAR
+      AY: VARCHAR
+      BU: VARCHAR
+      A0: VARCHAR
+      ZR:
+        type: MAP
+        columns:
+          value: VARCHAR
+      A9: VARCHAR
+      CC:
+        type: MAP
+        columns:
+          value: VARCHAR
+      CD:
+        type: MAP
+        columns:
+          value: VARCHAR
+      ZO: VARCHAR
+      BB: VARCHAR
+      BC: VARCHAR
+      CB: VARCHAR
+      B3: VARCHAR
+      A3: VARCHAR
+      BJ:
+        type: MAP
+        columns:
+          value: VARCHAR
+      BV: VARCHAR
+      BW: VARCHAR
+      BX: VARCHAR
+      BY: VARCHAR
+      BZ: VARCHAR
+      B4: VARCHAR
+      B7: VARCHAR
+      CA: VARCHAR
+      CN: VARCHAR
+      C6: VARCHAR
+      DA: VARCHAR
+      DB: VARCHAR
+      DC: VARCHAR
+      B8: VARCHAR
+      C7: VARCHAR
+      C8: VARCHAR
+      C9: VARCHAR
+      DD: VARCHAR
+      DJ: VARCHAR
+      DK:
+        type: MAP
+        columns:
+          value: VARCHAR
+      DL: VARCHAR
+      DM: VARCHAR
+      DN:
+        type: MAP
+        columns:
+          value: VARCHAR
+      DO: VARCHAR
+      DP:
+        type: MAP
+        columns:
+          value: VARCHAR
+      DQ: VARCHAR
+      EA: VARCHAR
+      EB: VARCHAR
+      EC: VARCHAR
+      ED: VARCHAR
+      EE: VARCHAR
+      EF: VARCHAR
+      EG:
+        type: MAP
+        columns:
+          value: VARCHAR
+      EH: VARCHAR
+      EI: VARCHAR
+      EJ: VARCHAR
+      EK: VARCHAR
+      EN: VARCHAR
+      EO: VARCHAR
+      EP: VARCHAR
+      EQ:
+        type: MAP
+        columns:
+          value: VARCHAR
+      ER: VARCHAR
+      ES: VARCHAR
+      ET: VARCHAR
+      EU: VARCHAR
+      EV: VARCHAR
+      EW: VARCHAR
+      EX:
+        type: MAP
+        columns:
+          value: VARCHAR
+      EY:
+        type: MAP
+        columns:
+          value: VARCHAR
+      EZ: VARCHAR
+      FA: VARCHAR
+      FB: VARCHAR
+      FD: VARCHAR
+      FE: VARCHAR
+      FF: VARCHAR
+      FG: VARCHAR
+      FH: VARCHAR
+      FI:
+        type: MAP
+        columns:
+          value: VARCHAR
+      FJ: VARCHAR
+      FK: VARCHAR
+      FL: VARCHAR
+      FM:
+        type: MAP
+        columns:
+          value: VARCHAR
+      FN: VARCHAR
+      FO: VARCHAR
+      FP: VARCHAR
+      FQ: VARCHAR
+      FR: VARCHAR
+      FS: VARCHAR
+      FT: VARCHAR
+      FX: VARCHAR
+      FY: VARCHAR
+      GG: VARCHAR
+      GH: VARCHAR
+      GI: VARCHAR
+      GO: VARCHAR
+      GP: VARCHAR
+      GQ: VARCHAR
+      GR: VARCHAR
+      GS: VARCHAR
+      GT: VARCHAR
+      GU: VARCHAR
+      GV: VARCHAR
+      HC: VARCHAR
+      HE: VARCHAR
+      HF: VARCHAR
+      HG: VARCHAR
+      HH: VARCHAR
+      HI: VARCHAR
+      HJ: VARCHAR
+      HK: VARCHAR
+      HL: VARCHAR
+      HM: VARCHAR
+      HO: VARCHAR
+      HP: VARCHAR
+      HQ: VARCHAR
+      HR: VARCHAR
+      HS: VARCHAR
+      HT: VARCHAR
+      HU: VARCHAR
+      HV: VARCHAR
+      HW: VARCHAR
+      HX: VARCHAR
+      IC:
+        type: MAP
+        columns:
+          value: VARCHAR
+      ID: VARCHAR
+      IE: VARCHAR
+      IH: VARCHAR
+      II: VARCHAR
+      IJ: VARCHAR
+      IK: VARCHAR
+      IL: VARCHAR
+      IM: VARCHAR
+      IN: VARCHAR
+      IO: VARCHAR
+      T1: VARCHAR
+      T2: VARCHAR
+      DE:
+        type: MAP
+        columns:
+          DF: VARCHAR
+          DG: VARCHAR
+          DH: VARCHAR
+          DI: VARCHAR
+      CE:
+        type: MAP
+        columns:
+          CF: VARCHAR
+          CG: VARCHAR
+          CH: VARCHAR
+          CI: VARCHAR
+          CJ: VARCHAR
+          A1: VARCHAR
+          B5: VARCHAR
+      BE:
+        type: MAP
+        columns:
+          BF: VARCHAR
+          BG: VARCHAR
+          BH: VARCHAR
+      GJ:
+        type: MAP
+        columns:
+          GK: VARCHAR
+      GL:
+        type: MAP
+        columns:
+          GM: VARCHAR
+          GN: VARCHAR
+      EL:
+        type: MAP
+        columns:
+          EM: VARCHAR
+      IP:
+        type: MAP
+        columns:
+          IQ: VARCHAR
+      IR:
+        type: MAP
+        columns:
+          IS: VARCHAR
+          IT: VARCHAR
+      IU:
+        type: MAP
+        columns:
+          IV: VARCHAR
+          IW: VARCHAR
+          IX: VARCHAR
+      C0:
+        type: MAP
+        columns:
+          C1: VARCHAR
+          C2: VARCHAR
+          C3: VARCHAR
+          C4: VARCHAR
+          C5: VARCHAR
+      DR:
+        type: MAP
+        columns:
+          DS: VARCHAR
+          DT: VARCHAR
+          DU: VARCHAR
+          DV: VARCHAR
+          DW: VARCHAR
+          DX: VARCHAR
+          DY: VARCHAR
+          DZ: VARCHAR
+          D0: VARCHAR
+          D1: VARCHAR
+          D2: VARCHAR
+          D3: VARCHAR
+          D4: VARCHAR
+          D5: VARCHAR
+          D6: VARCHAR
+          D7: VARCHAR
+          D8: VARCHAR
+          D9: VARCHAR
+      FU:
+        type: MAP
+        columns:
+          FV: VARCHAR
+          FW: VARCHAR
+      CS:
+        type: MAP
+        columns:
+          CT: VARCHAR
+          CU: VARCHAR
+          CV: VARCHAR
+          CW: VARCHAR
+          CX: VARCHAR
+          CY: VARCHAR
+          CZ: VARCHAR
+      GW:
+        type: MAP
+        columns:
+          GX: VARCHAR
+          GY: VARCHAR
+      IY:
+        type: MAP
+        columns:
+          IZ: VARCHAR
+          JA: VARCHAR
+      HY:
+        type: MAP
+        columns:
+          HZ: VARCHAR
+          IA: VARCHAR
+          IB: VARCHAR
+      GZ:
+        type: MAP
+        columns:
+          HA: VARCHAR
+          HB: VARCHAR
+      FZ:
+        type: MAP
+        columns:
+          GA: VARCHAR
+          GB: VARCHAR
+      JB:
+        type: MAP
+        columns:
+          JC: VARCHAR
+          JD: VARCHAR
+      AZ:
+        type: MAP
+        columns:
+          Z6: VARCHAR
+          Z5: VARCHAR
+          B1: VARCHAR
+          A4: VARCHAR
+          A5: VARCHAR
+          B9: VARCHAR
+      GC:
+        type: MAP
+        columns:
+          GD: VARCHAR
+          GE: VARCHAR
+      IF:
+        type: MAP
+        columns:
+          IG: VARCHAR
+  - record: headers
+    columns:
+      operation: VARCHAR
+      FNR: VARCHAR
+      ISN: VARCHAR
+      File: VARCHAR
+      TransactionId: VARCHAR
+      TransactionKey: VARCHAR
+      TransactionSeq: VARCHAR
+      Committed: VARCHAR
+      Sent: VARCHAR
+- name: raw.eir.tosca.v16.F037
+  records:
+  - record: data
+    columns:
+      ZB: VARCHAR
+      DA: VARCHAR
+      ZD: VARCHAR
+      AB: VARCHAR
+      AC: VARCHAR
+      A7: VARCHAR
+      ZN: VARCHAR
+      ZT: VARCHAR
+      AD: VARCHAR
+      A8: VARCHAR
+      AF: VARCHAR
+      AH: VARCHAR
+      B3: VARCHAR
+      B5:
+        type: MAP
+        columns:
+          value: VARCHAR
+      AJ: VARCHAR
+      AK: VARCHAR
+      AL: VARCHAR
+      AM: VARCHAR
+      AN: VARCHAR
+      AO: VARCHAR
+      AP: VARCHAR
+      AQ: VARCHAR
+      AR:
+        type: MAP
+        columns:
+          value: VARCHAR
+      AS: VARCHAR
+      AT: VARCHAR
+      AU: VARCHAR
+      AV: VARCHAR
+      AW: VARCHAR
+      AZ: VARCHAR
+      BA: VARCHAR
+      BB: VARCHAR
+      BC: VARCHAR
+      B6: VARCHAR
+      ZR:
+        type: MAP
+        columns:
+          value: VARCHAR
+      BI: VARCHAR
+      BJ: VARCHAR
+      BL: VARCHAR
+      BM: VARCHAR
+      BR: VARCHAR
+      BS: VARCHAR
+      BT: VARCHAR
+      BU: VARCHAR
+      BV: VARCHAR
+      BW:
+        type: MAP
+        columns:
+          value: VARCHAR
+      BX: VARCHAR
+      BY: VARCHAR
+      BZ: VARCHAR
+      CA: VARCHAR
+      CB: VARCHAR
+      CC: VARCHAR
+      CD: VARCHAR
+      CE: VARCHAR
+      CF: VARCHAR
+      A0: VARCHAR
+      CH: VARCHAR
+      CI: VARCHAR
+      A9: VARCHAR
+      CJ: VARCHAR
+      CK: VARCHAR
+      CX: VARCHAR
+      CY: VARCHAR
+      DB: VARCHAR
+      DC: VARCHAR
+      DD: VARCHAR
+      DE: VARCHAR
+      DF: VARCHAR
+      DG: VARCHAR
+      DH: VARCHAR
+      DI: VARCHAR
+      DJ: VARCHAR
+      DK: VARCHAR
+      DL: VARCHAR
+      DM: VARCHAR
+      DN: VARCHAR
+      DO: VARCHAR
+      DP: VARCHAR
+      DQ: VARCHAR
+      DR: VARCHAR
+      DS: VARCHAR
+      DT: VARCHAR
+      DU: VARCHAR
+      DV: VARCHAR
+      DW: VARCHAR
+      B0: VARCHAR
+      B1: VARCHAR
+      B2: VARCHAR
+      DX:
+        type: MAP
+        columns:
+          value: VARCHAR
+      DY: VARCHAR
+      DZ: VARCHAR
+      EA: VARCHAR
+      EB: VARCHAR
+      B4: VARCHAR
+      EK: VARCHAR
+      EN: VARCHAR
+      EO: VARCHAR
+      AI: VARCHAR
+      BD: VARCHAR
+      B7: VARCHAR
+      B8: VARCHAR
+      B9: VARCHAR
+      CG: VARCHAR
+      C0: VARCHAR
+      C5: VARCHAR
+      C6: VARCHAR
+      C7: VARCHAR
+      C8: VARCHAR
+      C9: VARCHAR
+      D0: VARCHAR
+      D1: VARCHAR
+      D2: VARCHAR
+      D3: VARCHAR
+      D4: VARCHAR
+      D5: VARCHAR
+      D6: VARCHAR
+      D7: VARCHAR
+      D9: VARCHAR
+      EL: VARCHAR
+      EM: VARCHAR
+      EP: VARCHAR
+      EQ: VARCHAR
+      ER: VARCHAR
+      ES: VARCHAR
+      ET: VARCHAR
+      EU: VARCHAR
+      EV: VARCHAR
+      EW: VARCHAR
+      EX: VARCHAR
+      EY: VARCHAR
+      EZ: VARCHAR
+      FA: VARCHAR
+      FB: VARCHAR
+      FC: VARCHAR
+      FD: VARCHAR
+      FE: VARCHAR
+      FF: VARCHAR
+      FG: VARCHAR
+      FH: VARCHAR
+      FI: VARCHAR
+      FJ: VARCHAR
+      FK: VARCHAR
+      FL: VARCHAR
+      FM: VARCHAR
+      FN: VARCHAR
+      FO: VARCHAR
+      FV: VARCHAR
+      FW: VARCHAR
+      FX: VARCHAR
+      FY: VARCHAR
+      FZ: VARCHAR
+      F0: VARCHAR
+      F1: VARCHAR
+      F2: VARCHAR
+      F3: VARCHAR
+      F4: VARCHAR
+      GA: VARCHAR
+      GB: VARCHAR
+      GC: VARCHAR
+      GG: VARCHAR
+      GH: VARCHAR
+      GI: VARCHAR
+      GJ:
+        type: MAP
+        columns:
+          value: VARCHAR
+      GK: VARCHAR
+      GL: VARCHAR
+      GM: VARCHAR
+      GN: VARCHAR
+      GO: VARCHAR
+      GP: VARCHAR
+      GQ: VARCHAR
+      GR: VARCHAR
+      GS: VARCHAR
+      GT: VARCHAR
+      GU: VARCHAR
+      GV: VARCHAR
+      GW: VARCHAR
+      GX: VARCHAR
+      GY: VARCHAR
+      GZ: VARCHAR
+      HA: VARCHAR
+      HB:
+        type: MAP
+        columns:
+          value: VARCHAR
+      HC: VARCHAR
+      HD:
+        type: MAP
+        columns:
+          value: VARCHAR
+      HH: VARCHAR
+      HI: VARCHAR
+      HJ: VARCHAR
+      HK: VARCHAR
+      HL: VARCHAR
+      HM: VARCHAR
+      HN: VARCHAR
+      HO: VARCHAR
+      HP: VARCHAR
+      HQ: VARCHAR
+      HR: VARCHAR
+      HS: VARCHAR
+      HT: VARCHAR
+      HU: VARCHAR
+      HV: VARCHAR
+      HW: VARCHAR
+      HX: VARCHAR
+      HY: VARCHAR
+      HZ: VARCHAR
+      IA: VARCHAR
+      IB: VARCHAR
+      IC: VARCHAR
+      ID: VARCHAR
+      IF: VARCHAR
+      IG: VARCHAR
+      IH: VARCHAR
+      IJ: VARCHAR
+      IK: VARCHAR
+      IL: VARCHAR
+      IM:
+        type: MAP
+        columns:
+          value: VARCHAR
+      IU: VARCHAR
+      IV: VARCHAR
+      IW: VARCHAR
+      IX: VARCHAR
+      IY: VARCHAR
+      IZ: VARCHAR
+      JA: VARCHAR
+      JB: VARCHAR
+      JC: VARCHAR
+      JD: VARCHAR
+      JE: VARCHAR
+      JF: VARCHAR
+      JG: VARCHAR
+      JH: VARCHAR
+      JI: VARCHAR
+      JJ: VARCHAR
+      JK: VARCHAR
+      JL: VARCHAR
+      JM: VARCHAR
+      JN: VARCHAR
+      JO: VARCHAR
+      JP: VARCHAR
+      JQ: VARCHAR
+      JR: VARCHAR
+      JS: VARCHAR
+      JT: VARCHAR
+      JU: VARCHAR
+      JV: VARCHAR
+      JX: VARCHAR
+      JY: VARCHAR
+      JZ: VARCHAR
+      KA: VARCHAR
+      KB: VARCHAR
+      KC: VARCHAR
+      KQ: VARCHAR
+      KZ: VARCHAR
+      LA: VARCHAR
+      LB: VARCHAR
+      LC: VARCHAR
+      LE: VARCHAR
+      LF: VARCHAR
+      LG: VARCHAR
+      LH: VARCHAR
+      LI: VARCHAR
+      LJ: VARCHAR
+      LK: VARCHAR
+      LM: VARCHAR
+      LN: VARCHAR
+      LO: VARCHAR
+      LP: VARCHAR
+      LQ: VARCHAR
+      LR: VARCHAR
+      MA: VARCHAR
+      MC: VARCHAR
+      MD: VARCHAR
+      ME: VARCHAR
+      MF: VARCHAR
+      MG: VARCHAR
+      MH: VARCHAR
+      MI: VARCHAR
+      MJ: VARCHAR
+      MO: VARCHAR
+      MP:
+        type: MAP
+        columns:
+          value: VARCHAR
+      MQ: VARCHAR
+      MZ: VARCHAR
+      NA: VARCHAR
+      T1_1: VARCHAR
+      T2: VARCHAR
+      KK:
+        type: MAP
+        columns:
+          KL: VARCHAR
+          KM: VARCHAR
+      EG:
+        type: MAP
+        columns:
+          EH: VARCHAR
+          EI: VARCHAR
+      BE:
+        type: MAP
+        columns:
+          BF: VARCHAR
+          BG: VARCHAR
+      KN:
+        type: MAP
+        columns:
+          KO: VARCHAR
+          KP: VARCHAR
+      AE:
+        type: MAP
+        columns:
+          A6: VARCHAR
+          A1: VARCHAR
+          A2: VARCHAR
+          A3: VARCHAR
+          A4: VARCHAR
+      IN:
+        type: MAP
+        columns:
+          IO: VARCHAR
+          IP: VARCHAR
+          IQ: VARCHAR
+          IR: VARCHAR
+          IS: VARCHAR
+      MR:
+        type: MAP
+        columns:
+          MS: VARCHAR
+          MT: VARCHAR
+          MU: VARCHAR
+          MV: VARCHAR
+          MW: VARCHAR
+          MX: VARCHAR
+          MY: VARCHAR
+      AG:
+        type: MAP
+        columns:
+          AX: VARCHAR
+          AY: VARCHAR
+      KR:
+        type: MAP
+        columns:
+          KS: VARCHAR
+          KT: VARCHAR
+          KU: VARCHAR
+      LS:
+        type: MAP
+        columns:
+          LT: VARCHAR
+          LU: VARCHAR
+      CL:
+        type: MAP
+        columns:
+          CM: VARCHAR
+          CN: VARCHAR
+      FP:
+        type: MAP
+        columns:
+          FQ: VARCHAR
+          FR: VARCHAR
+          FS: VARCHAR
+          FT: VARCHAR
+          FU: VARCHAR
+      LV:
+        type: MAP
+        columns:
+          LW: VARCHAR
+          LX: VARCHAR
+          LY: VARCHAR
+          LZ: VARCHAR
+      KV:
+        type: MAP
+        columns:
+          KW: VARCHAR
+          KX: VARCHAR
+          KY: VARCHAR
+      BN:
+        type: MAP
+        columns:
+          BO: VARCHAR
+          BP: VARCHAR
+      CO:
+        type: MAP
+        columns:
+          CP: VARCHAR
+          CQ: VARCHAR
+          CR: VARCHAR
+          CS: VARCHAR
+          CT: VARCHAR
+          CU: VARCHAR
+          CV: VARCHAR
+      C1:
+        type: MAP
+        columns:
+          Z6: VARCHAR
+          Z5: VARCHAR
+          C2: VARCHAR
+          C3: VARCHAR
+      A5:
+        type: MAP
+        columns:
+          Z0: VARCHAR
+          Z1: VARCHAR
+          Z2: VARCHAR
+          Z3: VARCHAR
+          Z4: VARCHAR
+      KD:
+        type: MAP
+        columns:
+          KE: VARCHAR
+          KF: VARCHAR
+      KG:
+        type: MAP
+        columns:
+          KH: VARCHAR
+          KI: VARCHAR
+          KJ: VARCHAR
+      GD:
+        type: MAP
+        columns:
+          GE: VARCHAR
+          GF: VARCHAR
+      HE:
+        type: MAP
+        columns:
+          HF: VARCHAR
+          HG: VARCHAR
+      EC:
+        type: MAP
+        columns:
+          ED: VARCHAR
+          EE: VARCHAR
+          EF: VARCHAR
+  - record: headers
+    columns:
+      operation: VARCHAR
+      FNR: VARCHAR
+      ISN: VARCHAR
+      File: VARCHAR
+      TransactionId: VARCHAR
+      TransactionKey: VARCHAR
+      TransactionSeq: VARCHAR
+      Committed: VARCHAR
+      Sent: VARCHAR
+- name: raw.eir.tosca.v16.F038
+  records:
+  - record: data
+    columns:
+      ZB: VARCHAR
+      ZD: VARCHAR
+      ZF: VARCHAR
+      ZG: VARCHAR
+      A1: VARCHAR
+      AC: VARCHAR
+      AE: VARCHAR
+      AG: VARCHAR
+      AH: VARCHAR
+      AM: VARCHAR
+      AN: VARCHAR
+      AO: VARCHAR
+      AP: VARCHAR
+      AQ: VARCHAR
+      AR: VARCHAR
+      AS: VARCHAR
+      AT: VARCHAR
+      AU: VARCHAR
+      AV: VARCHAR
+      BA: VARCHAR
+      BB: VARCHAR
+      BC: VARCHAR
+      BD: VARCHAR
+      EN:
+        type: MAP
+        columns:
+          value: VARCHAR
+      EM: VARCHAR
+      EO: VARCHAR
+      CB: VARCHAR
+      CC: VARCHAR
+      CD: VARCHAR
+      CE: VARCHAR
+      CF: VARCHAR
+      ZR:
+        type: MAP
+        columns:
+          value: VARCHAR
+      CX:
+        type: MAP
+        columns:
+          value: VARCHAR
+      A6: VARCHAR
+      A7: VARCHAR
+      BE: VARCHAR
+      BJ: VARCHAR
+      BK: VARCHAR
+      BL: VARCHAR
+      BM: VARCHAR
+      BN: VARCHAR
+      BO: VARCHAR
+      BP: VARCHAR
+      CJ: VARCHAR
+      CP: VARCHAR
+      CQ: VARCHAR
+      CR: VARCHAR
+      CS: VARCHAR
+      CT: VARCHAR
+      CU: VARCHAR
+      CV:
+        type: MAP
+        columns:
+          value: VARCHAR
+      CW: VARCHAR
+      CY: VARCHAR
+      CZ: VARCHAR
+      DA: VARCHAR
+      DB: VARCHAR
+      DC:
+        type: MAP
+        columns:
+          value: VARCHAR
+      DD: VARCHAR
+      DE: VARCHAR
+      DF: VARCHAR
+      DG: VARCHAR
+      DH: VARCHAR
+      DI: VARCHAR
+      DJ: VARCHAR
+      DK: VARCHAR
+      DL: VARCHAR
+      DM: VARCHAR
+      DN: VARCHAR
+      DO: VARCHAR
+      DS: VARCHAR
+      DT: VARCHAR
+      DU: VARCHAR
+      EK: VARCHAR
+      EL: VARCHAR
+      EP: VARCHAR
+      EQ: VARCHAR
+      ER: VARCHAR
+      ES: VARCHAR
+      ET: VARCHAR
+      EU: VARCHAR
+      FK: VARCHAR
+      T1: VARCHAR
+      T2: VARCHAR
+      XA: VARCHAR
+      XB: VARCHAR
+      XC: VARCHAR
+      AB:
+        type: MAP
+        columns:
+          AD: VARCHAR
+          AF: VARCHAR
+          AW: VARCHAR
+          A0: VARCHAR
+      EG:
+        type: MAP
+        columns:
+          EH: VARCHAR
+          EI: VARCHAR
+      BF:
+        type: MAP
+        columns:
+          BG: VARCHAR
+          BH: VARCHAR
+          BI: VARCHAR
+      CG:
+        type: MAP
+        columns:
+          CH: VARCHAR
+          CI: VARCHAR
+      FL:
+        type: MAP
+        columns:
+          FM: VARCHAR
+          FN: VARCHAR
+          FO: VARCHAR
+      CK:
+        type: MAP
+        columns:
+          Z0: VARCHAR
+          Z1: VARCHAR
+          Z2: VARCHAR
+          Z3: VARCHAR
+          Z4: VARCHAR
+      AI:
+        type: MAP
+        columns:
+          AJ: VARCHAR
+          AK: VARCHAR
+          AL: VARCHAR
+          AX: VARCHAR
+          AY: VARCHAR
+          AZ: VARCHAR
+          A2: VARCHAR
+          A3: VARCHAR
+          A4: VARCHAR
+          A5: VARCHAR
+      CL:
+        type: MAP
+        columns:
+          CM: VARCHAR
+          CN: VARCHAR
+          CO: VARCHAR
+      FP:
+        type: MAP
+        columns:
+          FQ: VARCHAR
+          FR: VARCHAR
+      DP:
+        type: MAP
+        columns:
+          DQ: VARCHAR
+          DR: VARCHAR
+      FS:
+        type: MAP
+        columns:
+          FT: VARCHAR
+          FU: VARCHAR
+      BQ:
+        type: MAP
+        columns:
+          BR: VARCHAR
+          BS: VARCHAR
+          BT: VARCHAR
+          BU: VARCHAR
+          BV: VARCHAR
+      EV:
+        type: MAP
+        columns:
+          EW: VARCHAR
+          EX: VARCHAR
+          EY: VARCHAR
+          EZ: VARCHAR
+          FA: VARCHAR
+          FB: VARCHAR
+          FC: VARCHAR
+          FD: VARCHAR
+          FE: VARCHAR
+          FF: VARCHAR
+          FG: VARCHAR
+          FH: VARCHAR
+          FI: VARCHAR
+          FJ: VARCHAR
+      DV:
+        type: MAP
+        columns:
+          DW: VARCHAR
+          DX: VARCHAR
+          DY: VARCHAR
+          DZ: VARCHAR
+      BW:
+        type: MAP
+        columns:
+          BX: VARCHAR
+          BY: VARCHAR
+          BZ: VARCHAR
+      A8:
+        type: MAP
+        columns:
+          A9: VARCHAR
+      EA:
+        type: MAP
+        columns:
+          EB: VARCHAR
+          EC: VARCHAR
+          ED: VARCHAR
+          EE: VARCHAR
+          EF: VARCHAR
+  - record: headers
+    columns:
+      operation: VARCHAR
+      FNR: VARCHAR
+      ISN: VARCHAR
+      File: VARCHAR
+      TransactionId: VARCHAR
+      TransactionKey: VARCHAR
+      TransactionSeq: VARCHAR
+      Committed: VARCHAR
+      Sent: VARCHAR
+- name: raw.eir.tosca.v16.F230
+  records:
+  - record: data
+    columns:
+      ZB: VARCHAR
+      DA: VARCHAR
+      ZD: VARCHAR
+      AB: VARCHAR
+      AC: VARCHAR
+      A7: VARCHAR
+      ZN: VARCHAR
+      ZT: VARCHAR
+      AD: VARCHAR
+      A8: VARCHAR
+      AF: VARCHAR
+      AH: VARCHAR
+      B3: VARCHAR
+      B5:
+        type: MAP
+        columns:
+          value: VARCHAR
+      AJ: VARCHAR
+      AK: VARCHAR
+      AL: VARCHAR
+      AM: VARCHAR
+      AN: VARCHAR
+      AO: VARCHAR
+      AP: VARCHAR
+      AQ: VARCHAR
+      AR:
+        type: MAP
+        columns:
+          value: VARCHAR
+      AS: VARCHAR
+      AT: VARCHAR
+      AU: VARCHAR
+      AV: VARCHAR
+      AW: VARCHAR
+      AZ: VARCHAR
+      BA: VARCHAR
+      BB: VARCHAR
+      BC: VARCHAR
+      B6: VARCHAR
+      ZR:
+        type: MAP
+        columns:
+          value: VARCHAR
+      BI: VARCHAR
+      BJ: VARCHAR
+      BL: VARCHAR
+      BM: VARCHAR
+      BR: VARCHAR
+      BS: VARCHAR
+      BT: VARCHAR
+      BU: VARCHAR
+      BV: VARCHAR
+      BW:
+        type: MAP
+        columns:
+          value: VARCHAR
+      BX: VARCHAR
+      BY: VARCHAR
+      BZ: VARCHAR
+      CA: VARCHAR
+      CB: VARCHAR
+      CC: VARCHAR
+      CD: VARCHAR
+      CE: VARCHAR
+      CF: VARCHAR
+      A0: VARCHAR
+      CH: VARCHAR
+      CI: VARCHAR
+      A9: VARCHAR
+      CJ: VARCHAR
+      CK: VARCHAR
+      CX: VARCHAR
+      CY: VARCHAR
+      DB: VARCHAR
+      DC: VARCHAR
+      DD: VARCHAR
+      DE: VARCHAR
+      DF: VARCHAR
+      DG: VARCHAR
+      DH: VARCHAR
+      DI: VARCHAR
+      DJ: VARCHAR
+      DK: VARCHAR
+      DL: VARCHAR
+      DM: VARCHAR
+      DN: VARCHAR
+      DO: VARCHAR
+      DP: VARCHAR
+      DQ: VARCHAR
+      DR: VARCHAR
+      DS: VARCHAR
+      DT: VARCHAR
+      DU: VARCHAR
+      DV: VARCHAR
+      DW: VARCHAR
+      B0: VARCHAR
+      B1: VARCHAR
+      B2: VARCHAR
+      DX:
+        type: MAP
+        columns:
+          value: VARCHAR
+      DY: VARCHAR
+      DZ: VARCHAR
+      EA: VARCHAR
+      EB: VARCHAR
+      B4: VARCHAR
+      EK: VARCHAR
+      EN: VARCHAR
+      EO: VARCHAR
+      AI: VARCHAR
+      BD: VARCHAR
+      B7: VARCHAR
+      B8: VARCHAR
+      B9: VARCHAR
+      CG: VARCHAR
+      C0: VARCHAR
+      C5: VARCHAR
+      C6: VARCHAR
+      C7: VARCHAR
+      C8: VARCHAR
+      C9: VARCHAR
+      D0: VARCHAR
+      D1: VARCHAR
+      D2: VARCHAR
+      D3: VARCHAR
+      D4: VARCHAR
+      D5: VARCHAR
+      D6: VARCHAR
+      D7: VARCHAR
+      D9: VARCHAR
+      EL: VARCHAR
+      EM: VARCHAR
+      EP: VARCHAR
+      EQ: VARCHAR
+      ER: VARCHAR
+      ES: VARCHAR
+      ET: VARCHAR
+      EU: VARCHAR
+      EV: VARCHAR
+      EW: VARCHAR
+      EX: VARCHAR
+      EY: VARCHAR
+      EZ: VARCHAR
+      FA: VARCHAR
+      FB: VARCHAR
+      FC: VARCHAR
+      FD: VARCHAR
+      FE: VARCHAR
+      FF: VARCHAR
+      FG: VARCHAR
+      FH: VARCHAR
+      FI: VARCHAR
+      FJ: VARCHAR
+      FK: VARCHAR
+      FL: VARCHAR
+      FM: VARCHAR
+      FN: VARCHAR
+      FO: VARCHAR
+      FV: VARCHAR
+      FW: VARCHAR
+      FX: VARCHAR
+      FY: VARCHAR
+      FZ: VARCHAR
+      F0: VARCHAR
+      F1: VARCHAR
+      F2: VARCHAR
+      F3: VARCHAR
+      F4: VARCHAR
+      GA: VARCHAR
+      GB: VARCHAR
+      GC: VARCHAR
+      GG: VARCHAR
+      GH: VARCHAR
+      GI: VARCHAR
+      GJ:
+        type: MAP
+        columns:
+          value: VARCHAR
+      GK: VARCHAR
+      GL: VARCHAR
+      GM: VARCHAR
+      GN: VARCHAR
+      GO: VARCHAR
+      GP: VARCHAR
+      GQ: VARCHAR
+      GR: VARCHAR
+      GS: VARCHAR
+      GT: VARCHAR
+      GU: VARCHAR
+      GV: VARCHAR
+      GW: VARCHAR
+      GX: VARCHAR
+      GY: VARCHAR
+      GZ: VARCHAR
+      HA: VARCHAR
+      HB:
+        type: MAP
+        columns:
+          value: VARCHAR
+      HC: VARCHAR
+      HD:
+        type: MAP
+        columns:
+          value: VARCHAR
+      HH: VARCHAR
+      HI: VARCHAR
+      HJ: VARCHAR
+      HK: VARCHAR
+      HL: VARCHAR
+      HM: VARCHAR
+      HN: VARCHAR
+      HO: VARCHAR
+      HP: VARCHAR
+      HQ: VARCHAR
+      HR: VARCHAR
+      HS: VARCHAR
+      HT: VARCHAR
+      HU: VARCHAR
+      HV: VARCHAR
+      HW: VARCHAR
+      HX: VARCHAR
+      HY: VARCHAR
+      HZ: VARCHAR
+      IA: VARCHAR
+      IB: VARCHAR
+      IC: VARCHAR
+      ID: VARCHAR
+      IF: VARCHAR
+      IG: VARCHAR
+      IH: VARCHAR
+      IJ: VARCHAR
+      IK: VARCHAR
+      IL: VARCHAR
+      IM:
+        type: MAP
+        columns:
+          value: VARCHAR
+      IU: VARCHAR
+      IV: VARCHAR
+      IW: VARCHAR
+      IX: VARCHAR
+      IY: VARCHAR
+      IZ: VARCHAR
+      JA: VARCHAR
+      JB: VARCHAR
+      JC: VARCHAR
+      JD: VARCHAR
+      JE: VARCHAR
+      JF: VARCHAR
+      JG: VARCHAR
+      JH: VARCHAR
+      JI: VARCHAR
+      JJ: VARCHAR
+      JK: VARCHAR
+      JL: VARCHAR
+      JM: VARCHAR
+      JN: VARCHAR
+      JO: VARCHAR
+      JP: VARCHAR
+      JQ: VARCHAR
+      JR: VARCHAR
+      JS: VARCHAR
+      JT: VARCHAR
+      JU: VARCHAR
+      JV: VARCHAR
+      JX: VARCHAR
+      JY: VARCHAR
+      JZ: VARCHAR
+      KA: VARCHAR
+      KB: VARCHAR
+      KC: VARCHAR
+      KQ: VARCHAR
+      KZ: VARCHAR
+      LA: VARCHAR
+      LB: VARCHAR
+      LC: VARCHAR
+      LE: VARCHAR
+      LF: VARCHAR
+      LG: VARCHAR
+      LH: VARCHAR
+      LI: VARCHAR
+      LJ: VARCHAR
+      LK: VARCHAR
+      LM: VARCHAR
+      LN: VARCHAR
+      LO: VARCHAR
+      LP: VARCHAR
+      LQ: VARCHAR
+      LR: VARCHAR
+      MA: VARCHAR
+      MC: VARCHAR
+      MD: VARCHAR
+      ME: VARCHAR
+      MF: VARCHAR
+      MG: VARCHAR
+      MH: VARCHAR
+      MI: VARCHAR
+      MJ: VARCHAR
+      MO: VARCHAR
+      MP:
+        type: MAP
+        columns:
+          value: VARCHAR
+      MQ: VARCHAR
+      MZ: VARCHAR
+      NA: VARCHAR
+      T1_1: VARCHAR
+      T2: VARCHAR
+      KK:
+        type: MAP
+        columns:
+          KL: VARCHAR
+          KM: VARCHAR
+      EG:
+        type: MAP
+        columns:
+          EH: VARCHAR
+          EI: VARCHAR
+      BE:
+        type: MAP
+        columns:
+          BF: VARCHAR
+          BG: VARCHAR
+      KN:
+        type: MAP
+        columns:
+          KO: VARCHAR
+          KP: VARCHAR
+      AE:
+        type: MAP
+        columns:
+          A6: VARCHAR
+          A1: VARCHAR
+          A2: VARCHAR
+          A3: VARCHAR
+          A4: VARCHAR
+      IN:
+        type: MAP
+        columns:
+          IO: VARCHAR
+          IP: VARCHAR
+          IQ: VARCHAR
+          IR: VARCHAR
+          IS: VARCHAR
+      MR:
+        type: MAP
+        columns:
+          MS: VARCHAR
+          MT: VARCHAR
+          MU: VARCHAR
+          MV: VARCHAR
+          MW: VARCHAR
+          MX: VARCHAR
+          MY: VARCHAR
+      AG:
+        type: MAP
+        columns:
+          AX: VARCHAR
+          AY: VARCHAR
+      KR:
+        type: MAP
+        columns:
+          KS: VARCHAR
+          KT: VARCHAR
+          KU: VARCHAR
+      LS:
+        type: MAP
+        columns:
+          LT: VARCHAR
+          LU: VARCHAR
+      CL:
+        type: MAP
+        columns:
+          CM: VARCHAR
+          CN: VARCHAR
+      FP:
+        type: MAP
+        columns:
+          FQ: VARCHAR
+          FR: VARCHAR
+          FS: VARCHAR
+          FT: VARCHAR
+          FU: VARCHAR
+      LV:
+        type: MAP
+        columns:
+          LW: VARCHAR
+          LX: VARCHAR
+          LY: VARCHAR
+          LZ: VARCHAR
+      KV:
+        type: MAP
+        columns:
+          KW: VARCHAR
+          KX: VARCHAR
+          KY: VARCHAR
+      BN:
+        type: MAP
+        columns:
+          BO: VARCHAR
+          BP: VARCHAR
+      CO:
+        type: MAP
+        columns:
+          CP: VARCHAR
+          CQ: VARCHAR
+          CR: VARCHAR
+          CS: VARCHAR
+          CT: VARCHAR
+          CU: VARCHAR
+          CV: VARCHAR
+      C1:
+        type: MAP
+        columns:
+          Z6: VARCHAR
+          Z5: VARCHAR
+          C2: VARCHAR
+          C3: VARCHAR
+      A5:
+        type: MAP
+        columns:
+          Z0: VARCHAR
+          Z1: VARCHAR
+          Z2: VARCHAR
+          Z3: VARCHAR
+          Z4: VARCHAR
+      KD:
+        type: MAP
+        columns:
+          KE: VARCHAR
+          KF: VARCHAR
+      KG:
+        type: MAP
+        columns:
+          KH: VARCHAR
+          KI: VARCHAR
+          KJ: VARCHAR
+      GD:
+        type: MAP
+        columns:
+          GE: VARCHAR
+          GF: VARCHAR
+      HE:
+        type: MAP
+        columns:
+          HF: VARCHAR
+          HG: VARCHAR
+      EC:
+        type: MAP
+        columns:
+          ED: VARCHAR
+          EE: VARCHAR
+          EF: VARCHAR
+  - record: headers
+    columns:
+      operation: VARCHAR
+      FNR: VARCHAR
+      ISN: VARCHAR
+      File: VARCHAR
+      TransactionId: VARCHAR
+      TransactionKey: VARCHAR
+      TransactionSeq: VARCHAR
+      Committed: VARCHAR
+      Sent: VARCHAR
+- name: raw.eir.tosca.v16.F231
+  records:
+  - record: data
+    columns:
+      ZB: VARCHAR
+      ZD: VARCHAR
+      ZF: VARCHAR
+      ZG: VARCHAR
+      A1: VARCHAR
+      AC: VARCHAR
+      AE: VARCHAR
+      AG: VARCHAR
+      AH: VARCHAR
+      AM: VARCHAR
+      AN: VARCHAR
+      AO: VARCHAR
+      AP: VARCHAR
+      AQ: VARCHAR
+      AR: VARCHAR
+      AS: VARCHAR
+      AT: VARCHAR
+      AU: VARCHAR
+      AV: VARCHAR
+      BA: VARCHAR
+      BB: VARCHAR
+      BC: VARCHAR
+      BD: VARCHAR
+      EN:
+        type: MAP
+        columns:
+          value: VARCHAR
+      EM: VARCHAR
+      EO: VARCHAR
+      CB: VARCHAR
+      CC: VARCHAR
+      CD: VARCHAR
+      CE: VARCHAR
+      CF: VARCHAR
+      ZR:
+        type: MAP
+        columns:
+          value: VARCHAR
+      CX:
+        type: MAP
+        columns:
+          value: VARCHAR
+      A6: VARCHAR
+      A7: VARCHAR
+      BE: VARCHAR
+      BJ: VARCHAR
+      BK: VARCHAR
+      BL: VARCHAR
+      BM: VARCHAR
+      BN: VARCHAR
+      BO: VARCHAR
+      BP: VARCHAR
+      CJ: VARCHAR
+      CP: VARCHAR
+      CQ: VARCHAR
+      CR: VARCHAR
+      CS: VARCHAR
+      CT: VARCHAR
+      CU: VARCHAR
+      CV:
+        type: MAP
+        columns:
+          value: VARCHAR
+      CW: VARCHAR
+      CY: VARCHAR
+      CZ: VARCHAR
+      DA: VARCHAR
+      DB: VARCHAR
+      DC:
+        type: MAP
+        columns:
+          value: VARCHAR
+      DD: VARCHAR
+      DE: VARCHAR
+      DF: VARCHAR
+      DG: VARCHAR
+      DH: VARCHAR
+      DI: VARCHAR
+      DJ: VARCHAR
+      DK: VARCHAR
+      DL: VARCHAR
+      DM: VARCHAR
+      DN: VARCHAR
+      DO: VARCHAR
+      DS: VARCHAR
+      DT: VARCHAR
+      DU: VARCHAR
+      EK: VARCHAR
+      EL: VARCHAR
+      EP: VARCHAR
+      EQ: VARCHAR
+      ER: VARCHAR
+      ES: VARCHAR
+      ET: VARCHAR
+      EU: VARCHAR
+      FK: VARCHAR
+      T1: VARCHAR
+      T2: VARCHAR
+      AB:
+        type: MAP
+        columns:
+          AD: VARCHAR
+          AF: VARCHAR
+          AW: VARCHAR
+          A0: VARCHAR
+      EG:
+        type: MAP
+        columns:
+          EH: VARCHAR
+          EI: VARCHAR
+      BF:
+        type: MAP
+        columns:
+          BG: VARCHAR
+          BH: VARCHAR
+          BI: VARCHAR
+      CG:
+        type: MAP
+        columns:
+          CH: VARCHAR
+          CI: VARCHAR
+      FL:
+        type: MAP
+        columns:
+          FM: VARCHAR
+          FN: VARCHAR
+          FO: VARCHAR
+      CK:
+        type: MAP
+        columns:
+          Z0: VARCHAR
+          Z1: VARCHAR
+          Z2: VARCHAR
+          Z3: VARCHAR
+          Z4: VARCHAR
+      AI:
+        type: MAP
+        columns:
+          AJ: VARCHAR
+          AK: VARCHAR
+          AL: VARCHAR
+          AX: VARCHAR
+          AY: VARCHAR
+          AZ: VARCHAR
+          A2: VARCHAR
+          A3: VARCHAR
+          A4: VARCHAR
+          A5: VARCHAR
+      CL:
+        type: MAP
+        columns:
+          CM: VARCHAR
+          CN: VARCHAR
+          CO: VARCHAR
+      FP:
+        type: MAP
+        columns:
+          FQ: VARCHAR
+          FR: VARCHAR
+      DP:
+        type: MAP
+        columns:
+          DQ: VARCHAR
+          DR: VARCHAR
+      FS:
+        type: MAP
+        columns:
+          FT: VARCHAR
+          FU: VARCHAR
+      BQ:
+        type: MAP
+        columns:
+          BR: VARCHAR
+          BS: VARCHAR
+          BT: VARCHAR
+          BU: VARCHAR
+          BV: VARCHAR
+      EV:
+        type: MAP
+        columns:
+          EW: VARCHAR
+          EX: VARCHAR
+          EY: VARCHAR
+          EZ: VARCHAR
+          FA: VARCHAR
+          FB: VARCHAR
+          FC: VARCHAR
+          FD: VARCHAR
+          FE: VARCHAR
+          FF: VARCHAR
+          FG: VARCHAR
+          FH: VARCHAR
+          FI: VARCHAR
+          FJ: VARCHAR
+      DV:
+        type: MAP
+        columns:
+          DW: VARCHAR
+          DX: VARCHAR
+          DY: VARCHAR
+          DZ: VARCHAR
+      BW:
+        type: MAP
+        columns:
+          BX: VARCHAR
+          BY: VARCHAR
+          BZ: VARCHAR
+      A8:
+        type: MAP
+        columns:
+          A9: VARCHAR
+      EA:
+        type: MAP
+        columns:
+          EB: VARCHAR
+          EC: VARCHAR
+          ED: VARCHAR
+          EE: VARCHAR
+          EF: VARCHAR
+  - record: headers
+    columns:
+      operation: VARCHAR
+      FNR: VARCHAR
+      ISN: VARCHAR
+      File: VARCHAR
+      TransactionId: VARCHAR
+      TransactionKey: VARCHAR
+      TransactionSeq: VARCHAR
+      Committed: VARCHAR
+      Sent: VARCHAR
+- name: raw.eir.tosca.v16.F241
+  records:
+  - record: data
+    columns:
+      ZB: VARCHAR
+      AB: VARCHAR
+      ZH: VARCHAR
+      AC: VARCHAR
+      ZS: VARCHAR
+      ZT: VARCHAR
+      AD: VARCHAR
+      AE: VARCHAR
+      AF: VARCHAR
+      AG:
+        type: MAP
+        columns:
+          value: VARCHAR
+      CL: VARCHAR
+      CM: VARCHAR
+      A6: VARCHAR
+      ZN: VARCHAR
+      A7: VARCHAR
+      AH: VARCHAR
+      AI: VARCHAR
+      ZP: VARCHAR
+      AJ: VARCHAR
+      CO:
+        type: MAP
+        columns:
+          value: VARCHAR
+      AK: VARCHAR
+      AL: VARCHAR
+      AM: VARCHAR
+      AN: VARCHAR
+      AO: VARCHAR
+      AP: VARCHAR
+      AQ: VARCHAR
+      CQ: VARCHAR
+      CR: VARCHAR
+      AS: VARCHAR
+      AT: VARCHAR
+      BD: VARCHAR
+      AU: VARCHAR
+      CK: VARCHAR
+      BI: VARCHAR
+      A8: VARCHAR
+      A2: VARCHAR
+      CP: VARCHAR
+      AV: VARCHAR
+      AW: VARCHAR
+      B0: VARCHAR
+      BK: VARCHAR
+      B6: VARCHAR
+      B2: VARCHAR
+      BL: VARCHAR
+      BM: VARCHAR
+      BN: VARCHAR
+      BO: VARCHAR
+      BP: VARCHAR
+      BQ: VARCHAR
+      BR: VARCHAR
+      BS: VARCHAR
+      BT: VARCHAR
+      AX: VARCHAR
+      AY: VARCHAR
+      BU: VARCHAR
+      A0: VARCHAR
+      ZR:
+        type: MAP
+        columns:
+          value: VARCHAR
+      A9: VARCHAR
+      CC:
+        type: MAP
+        columns:
+          value: VARCHAR
+      CD:
+        type: MAP
+        columns:
+          value: VARCHAR
+      ZO: VARCHAR
+      BB: VARCHAR
+      BC: VARCHAR
+      CB: VARCHAR
+      B3: VARCHAR
+      A3: VARCHAR
+      BJ:
+        type: MAP
+        columns:
+          value: VARCHAR
+      BV: VARCHAR
+      BW: VARCHAR
+      BX: VARCHAR
+      BY: VARCHAR
+      BZ: VARCHAR
+      B4: VARCHAR
+      B7: VARCHAR
+      CA: VARCHAR
+      CN: VARCHAR
+      C6: VARCHAR
+      DA: VARCHAR
+      DB: VARCHAR
+      DC: VARCHAR
+      B8: VARCHAR
+      C7: VARCHAR
+      C8: VARCHAR
+      C9: VARCHAR
+      DD: VARCHAR
+      DJ: VARCHAR
+      DK:
+        type: MAP
+        columns:
+          value: VARCHAR
+      DL: VARCHAR
+      DM: VARCHAR
+      DN:
+        type: MAP
+        columns:
+          value: VARCHAR
+      DO: VARCHAR
+      DP:
+        type: MAP
+        columns:
+          value: VARCHAR
+      DQ: VARCHAR
+      EA: VARCHAR
+      EB: VARCHAR
+      EC: VARCHAR
+      ED: VARCHAR
+      EE: VARCHAR
+      EF: VARCHAR
+      EG:
+        type: MAP
+        columns:
+          value: VARCHAR
+      EH: VARCHAR
+      EI: VARCHAR
+      EJ: VARCHAR
+      EK: VARCHAR
+      EN: VARCHAR
+      EO: VARCHAR
+      EP: VARCHAR
+      EQ:
+        type: MAP
+        columns:
+          value: VARCHAR
+      ER: VARCHAR
+      ES: VARCHAR
+      ET: VARCHAR
+      EU: VARCHAR
+      EV: VARCHAR
+      EW: VARCHAR
+      EX:
+        type: MAP
+        columns:
+          value: VARCHAR
+      EY:
+        type: MAP
+        columns:
+          value: VARCHAR
+      EZ: VARCHAR
+      FA: VARCHAR
+      FB: VARCHAR
+      FD: VARCHAR
+      FE: VARCHAR
+      FF: VARCHAR
+      FG: VARCHAR
+      FH: VARCHAR
+      FI:
+        type: MAP
+        columns:
+          value: VARCHAR
+      FJ: VARCHAR
+      FK: VARCHAR
+      FL: VARCHAR
+      FM:
+        type: MAP
+        columns:
+          value: VARCHAR
+      FN: VARCHAR
+      FO: VARCHAR
+      FP: VARCHAR
+      FQ: VARCHAR
+      FR: VARCHAR
+      FS: VARCHAR
+      FT: VARCHAR
+      FX: VARCHAR
+      FY: VARCHAR
+      GG: VARCHAR
+      GH: VARCHAR
+      GI: VARCHAR
+      GO: VARCHAR
+      GP: VARCHAR
+      GQ: VARCHAR
+      GR: VARCHAR
+      GS: VARCHAR
+      GT: VARCHAR
+      GU: VARCHAR
+      GV: VARCHAR
+      HC: VARCHAR
+      HE: VARCHAR
+      HF: VARCHAR
+      HG: VARCHAR
+      HH: VARCHAR
+      HI: VARCHAR
+      HJ: VARCHAR
+      HK: VARCHAR
+      HL: VARCHAR
+      HM: VARCHAR
+      HO: VARCHAR
+      HP: VARCHAR
+      HQ: VARCHAR
+      HR: VARCHAR
+      HS: VARCHAR
+      HT: VARCHAR
+      HU: VARCHAR
+      HV: VARCHAR
+      HW: VARCHAR
+      HX: VARCHAR
+      IC:
+        type: MAP
+        columns:
+          value: VARCHAR
+      ID: VARCHAR
+      IE: VARCHAR
+      IH: VARCHAR
+      II: VARCHAR
+      IJ: VARCHAR
+      IK: VARCHAR
+      IL: VARCHAR
+      IM: VARCHAR
+      IN: VARCHAR
+      IO: VARCHAR
+      T1_1: VARCHAR
+      T2: VARCHAR
+      DE:
+        type: MAP
+        columns:
+          DF: VARCHAR
+          DG: VARCHAR
+          DH: VARCHAR
+          DI: VARCHAR
+      CE:
+        type: MAP
+        columns:
+          CF: VARCHAR
+          CG: VARCHAR
+          CH: VARCHAR
+          CI: VARCHAR
+          CJ: VARCHAR
+          A1: VARCHAR
+          B5: VARCHAR
+      BE:
+        type: MAP
+        columns:
+          BF: VARCHAR
+          BG: VARCHAR
+          BH: VARCHAR
+      GJ:
+        type: MAP
+        columns:
+          GK: VARCHAR
+      GL:
+        type: MAP
+        columns:
+          GM: VARCHAR
+          GN: VARCHAR
+      EL:
+        type: MAP
+        columns:
+          EM: VARCHAR
+      IP:
+        type: MAP
+        columns:
+          IQ: VARCHAR
+      IR:
+        type: MAP
+        columns:
+          IS: VARCHAR
+          IT: VARCHAR
+      IU:
+        type: MAP
+        columns:
+          IV: VARCHAR
+          IW: VARCHAR
+          IX: VARCHAR
+      C0:
+        type: MAP
+        columns:
+          C1: VARCHAR
+          C2: VARCHAR
+          C3: VARCHAR
+          C4: VARCHAR
+          C5: VARCHAR
+      DR:
+        type: MAP
+        columns:
+          DS: VARCHAR
+          DT: VARCHAR
+          DU: VARCHAR
+          DV: VARCHAR
+          DW: VARCHAR
+          DX: VARCHAR
+          DY: VARCHAR
+          DZ: VARCHAR
+          D0: VARCHAR
+          D1: VARCHAR
+          D2: VARCHAR
+          D3: VARCHAR
+          D4: VARCHAR
+          D5: VARCHAR
+          D6: VARCHAR
+          D7: VARCHAR
+          D8: VARCHAR
+          D9: VARCHAR
+      FU:
+        type: MAP
+        columns:
+          FV: VARCHAR
+          FW: VARCHAR
+      CS:
+        type: MAP
+        columns:
+          CT: VARCHAR
+          CU: VARCHAR
+          CV: VARCHAR
+          CW: VARCHAR
+          CX: VARCHAR
+          CY: VARCHAR
+          CZ: VARCHAR
+      GW:
+        type: MAP
+        columns:
+          GX: VARCHAR
+          GY: VARCHAR
+      IY:
+        type: MAP
+        columns:
+          IZ: VARCHAR
+          JA: VARCHAR
+      HY:
+        type: MAP
+        columns:
+          HZ: VARCHAR
+          IA: VARCHAR
+          IB: VARCHAR
+      GZ:
+        type: MAP
+        columns:
+          HA: VARCHAR
+          HB: VARCHAR
+      FZ:
+        type: MAP
+        columns:
+          GA: VARCHAR
+          GB: VARCHAR
+      JB:
+        type: MAP
+        columns:
+          JC: VARCHAR
+          JD: VARCHAR
+      AZ:
+        type: MAP
+        columns:
+          Z6: VARCHAR
+          Z5: VARCHAR
+          B1: VARCHAR
+          A4: VARCHAR
+          A5: VARCHAR
+          B9: VARCHAR
+      GC:
+        type: MAP
+        columns:
+          GD: VARCHAR
+          GE: VARCHAR
+      IF:
+        type: MAP
+        columns:
+          IG: VARCHAR
+  - record: headers
+    columns:
+      operation: VARCHAR
+      FNR: VARCHAR
+      ISN: VARCHAR
+      File: VARCHAR
+      TransactionId: VARCHAR
+      TransactionKey: VARCHAR
+      TransactionSeq: VARCHAR
+      Committed: VARCHAR
+      Sent: VARCHAR
+- name: raw.eir.tosca.v16.F242
+  records:
+  - record: data
+    columns:
+      ZB: VARCHAR
+      DA: VARCHAR
+      ZD: VARCHAR
+      AB: VARCHAR
+      AC: VARCHAR
+      A7: VARCHAR
+      ZN: VARCHAR
+      ZT: VARCHAR
+      AD: VARCHAR
+      A8: VARCHAR
+      AF: VARCHAR
+      AH: VARCHAR
+      B3: VARCHAR
+      B5:
+        type: MAP
+        columns:
+          value: VARCHAR
+      AJ: VARCHAR
+      AK: VARCHAR
+      AL: VARCHAR
+      AM: VARCHAR
+      AN: VARCHAR
+      AO: VARCHAR
+      AP: VARCHAR
+      AQ: VARCHAR
+      AR:
+        type: MAP
+        columns:
+          value: VARCHAR
+      AS: VARCHAR
+      AT: VARCHAR
+      AU: VARCHAR
+      AV: VARCHAR
+      AW: VARCHAR
+      AZ: VARCHAR
+      BA: VARCHAR
+      BB: VARCHAR
+      BC: VARCHAR
+      B6: VARCHAR
+      ZR:
+        type: MAP
+        columns:
+          value: VARCHAR
+      BI: VARCHAR
+      BJ: VARCHAR
+      BL: VARCHAR
+      BM: VARCHAR
+      BR: VARCHAR
+      BS: VARCHAR
+      BT: VARCHAR
+      BU: VARCHAR
+      BV: VARCHAR
+      BW:
+        type: MAP
+        columns:
+          value: VARCHAR
+      BX: VARCHAR
+      BY: VARCHAR
+      BZ: VARCHAR
+      CA: VARCHAR
+      CB: VARCHAR
+      CC: VARCHAR
+      CD: VARCHAR
+      CE: VARCHAR
+      CF: VARCHAR
+      A0: VARCHAR
+      CH: VARCHAR
+      CI: VARCHAR
+      A9: VARCHAR
+      CJ: VARCHAR
+      CK: VARCHAR
+      CX: VARCHAR
+      CY: VARCHAR
+      DB: VARCHAR
+      DC: VARCHAR
+      DD: VARCHAR
+      DE: VARCHAR
+      DF: VARCHAR
+      DG: VARCHAR
+      DH: VARCHAR
+      DI: VARCHAR
+      DJ: VARCHAR
+      DK: VARCHAR
+      DL: VARCHAR
+      DM: VARCHAR
+      DN: VARCHAR
+      DO: VARCHAR
+      DP: VARCHAR
+      DQ: VARCHAR
+      DR: VARCHAR
+      DS: VARCHAR
+      DT: VARCHAR
+      DU: VARCHAR
+      DV: VARCHAR
+      DW: VARCHAR
+      B0: VARCHAR
+      B1: VARCHAR
+      B2: VARCHAR
+      DX:
+        type: MAP
+        columns:
+          value: VARCHAR
+      DY: VARCHAR
+      DZ: VARCHAR
+      EA: VARCHAR
+      EB: VARCHAR
+      B4: VARCHAR
+      EK: VARCHAR
+      EN: VARCHAR
+      EO: VARCHAR
+      AI: VARCHAR
+      BD: VARCHAR
+      B7: VARCHAR
+      B8: VARCHAR
+      B9: VARCHAR
+      CG: VARCHAR
+      C0: VARCHAR
+      C5: VARCHAR
+      C6: VARCHAR
+      C7: VARCHAR
+      C8: VARCHAR
+      C9: VARCHAR
+      D0: VARCHAR
+      D1: VARCHAR
+      D2: VARCHAR
+      D3: VARCHAR
+      D4: VARCHAR
+      D5: VARCHAR
+      D6: VARCHAR
+      D7: VARCHAR
+      D9: VARCHAR
+      EL: VARCHAR
+      EM: VARCHAR
+      EP: VARCHAR
+      EQ: VARCHAR
+      ER: VARCHAR
+      ES: VARCHAR
+      ET: VARCHAR
+      EU: VARCHAR
+      EV: VARCHAR
+      EW: VARCHAR
+      EX: VARCHAR
+      EY: VARCHAR
+      EZ: VARCHAR
+      FA: VARCHAR
+      FB: VARCHAR
+      FC: VARCHAR
+      FD: VARCHAR
+      FE: VARCHAR
+      FF: VARCHAR
+      FG: VARCHAR
+      FH: VARCHAR
+      FI: VARCHAR
+      FJ: VARCHAR
+      FK: VARCHAR
+      FL: VARCHAR
+      FM: VARCHAR
+      FN: VARCHAR
+      FO: VARCHAR
+      FV: VARCHAR
+      FW: VARCHAR
+      FX: VARCHAR
+      FY: VARCHAR
+      FZ: VARCHAR
+      F0: VARCHAR
+      F1: VARCHAR
+      F2: VARCHAR
+      F3: VARCHAR
+      F4: VARCHAR
+      GA: VARCHAR
+      GB: VARCHAR
+      GC: VARCHAR
+      GG: VARCHAR
+      GH: VARCHAR
+      GI: VARCHAR
+      GJ:
+        type: MAP
+        columns:
+          value: VARCHAR
+      GK: VARCHAR
+      GL: VARCHAR
+      GM: VARCHAR
+      GN: VARCHAR
+      GO: VARCHAR
+      GP: VARCHAR
+      GQ: VARCHAR
+      GR: VARCHAR
+      GS: VARCHAR
+      GT: VARCHAR
+      GU: VARCHAR
+      GV: VARCHAR
+      GW: VARCHAR
+      GX: VARCHAR
+      GY: VARCHAR
+      GZ: VARCHAR
+      HA: VARCHAR
+      HB:
+        type: MAP
+        columns:
+          value: VARCHAR
+      HC: VARCHAR
+      HD:
+        type: MAP
+        columns:
+          value: VARCHAR
+      HH: VARCHAR
+      HI: VARCHAR
+      HJ: VARCHAR
+      HK: VARCHAR
+      HL: VARCHAR
+      HM: VARCHAR
+      HN: VARCHAR
+      HO: VARCHAR
+      HP: VARCHAR
+      HQ: VARCHAR
+      HR: VARCHAR
+      HS: VARCHAR
+      HT: VARCHAR
+      HU: VARCHAR
+      HV: VARCHAR
+      HW: VARCHAR
+      HX: VARCHAR
+      HY: VARCHAR
+      HZ: VARCHAR
+      IA: VARCHAR
+      IB: VARCHAR
+      IC: VARCHAR
+      ID: VARCHAR
+      IF: VARCHAR
+      IG: VARCHAR
+      IH: VARCHAR
+      IJ: VARCHAR
+      IK: VARCHAR
+      IL: VARCHAR
+      IM:
+        type: MAP
+        columns:
+          value: VARCHAR
+      IU: VARCHAR
+      IV: VARCHAR
+      IW: VARCHAR
+      IX: VARCHAR
+      IY: VARCHAR
+      IZ: VARCHAR
+      JA: VARCHAR
+      JB: VARCHAR
+      JC: VARCHAR
+      JD: VARCHAR
+      JE: VARCHAR
+      JF: VARCHAR
+      JG: VARCHAR
+      JH: VARCHAR
+      JI: VARCHAR
+      JJ: VARCHAR
+      JK: VARCHAR
+      JL: VARCHAR
+      JM: VARCHAR
+      JN: VARCHAR
+      JO: VARCHAR
+      JP: VARCHAR
+      JQ: VARCHAR
+      JR: VARCHAR
+      JS: VARCHAR
+      JT: VARCHAR
+      JU: VARCHAR
+      JV: VARCHAR
+      JX: VARCHAR
+      JY: VARCHAR
+      JZ: VARCHAR
+      KA: VARCHAR
+      KB: VARCHAR
+      KC: VARCHAR
+      KQ: VARCHAR
+      KZ: VARCHAR
+      LA: VARCHAR
+      LB: VARCHAR
+      LC: VARCHAR
+      LE: VARCHAR
+      LF: VARCHAR
+      LG: VARCHAR
+      LH: VARCHAR
+      LI: VARCHAR
+      LJ: VARCHAR
+      LK: VARCHAR
+      LM: VARCHAR
+      LN: VARCHAR
+      LO: VARCHAR
+      LP: VARCHAR
+      LQ: VARCHAR
+      LR: VARCHAR
+      MA: VARCHAR
+      MC: VARCHAR
+      MD: VARCHAR
+      ME: VARCHAR
+      MF: VARCHAR
+      MG: VARCHAR
+      MH: VARCHAR
+      MI: VARCHAR
+      MJ: VARCHAR
+      MO: VARCHAR
+      MP:
+        type: MAP
+        columns:
+          value: VARCHAR
+      MQ: VARCHAR
+      MZ: VARCHAR
+      NA: VARCHAR
+      T1_1: VARCHAR
+      T2: VARCHAR
+      KK:
+        type: MAP
+        columns:
+          KL: VARCHAR
+          KM: VARCHAR
+      EG:
+        type: MAP
+        columns:
+          EH: VARCHAR
+          EI: VARCHAR
+      BE:
+        type: MAP
+        columns:
+          BF: VARCHAR
+          BG: VARCHAR
+      KN:
+        type: MAP
+        columns:
+          KO: VARCHAR
+          KP: VARCHAR
+      AE:
+        type: MAP
+        columns:
+          A6: VARCHAR
+          A1: VARCHAR
+          A2: VARCHAR
+          A3: VARCHAR
+          A4: VARCHAR
+      IN:
+        type: MAP
+        columns:
+          IO: VARCHAR
+          IP: VARCHAR
+          IQ: VARCHAR
+          IR: VARCHAR
+          IS: VARCHAR
+      MR:
+        type: MAP
+        columns:
+          MS: VARCHAR
+          MT: VARCHAR
+          MU: VARCHAR
+          MV: VARCHAR
+          MW: VARCHAR
+          MX: VARCHAR
+          MY: VARCHAR
+      AG:
+        type: MAP
+        columns:
+          AX: VARCHAR
+          AY: VARCHAR
+      KR:
+        type: MAP
+        columns:
+          KS: VARCHAR
+          KT: VARCHAR
+          KU: VARCHAR
+      LS:
+        type: MAP
+        columns:
+          LT: VARCHAR
+          LU: VARCHAR
+      CL:
+        type: MAP
+        columns:
+          CM: VARCHAR
+          CN: VARCHAR
+      FP:
+        type: MAP
+        columns:
+          FQ: VARCHAR
+          FR: VARCHAR
+          FS: VARCHAR
+          FT: VARCHAR
+          FU: VARCHAR
+      LV:
+        type: MAP
+        columns:
+          LW: VARCHAR
+          LX: VARCHAR
+          LY: VARCHAR
+          LZ: VARCHAR
+      KV:
+        type: MAP
+        columns:
+          KW: VARCHAR
+          KX: VARCHAR
+          KY: VARCHAR
+      BN:
+        type: MAP
+        columns:
+          BO: VARCHAR
+          BP: VARCHAR
+      CO:
+        type: MAP
+        columns:
+          CP: VARCHAR
+          CQ: VARCHAR
+          CR: VARCHAR
+          CS: VARCHAR
+          CT: VARCHAR
+          CU: VARCHAR
+          CV: VARCHAR
+      C1:
+        type: MAP
+        columns:
+          Z6: VARCHAR
+          Z5: VARCHAR
+          C2: VARCHAR
+          C3: VARCHAR
+      A5:
+        type: MAP
+        columns:
+          Z0: VARCHAR
+          Z1: VARCHAR
+          Z2: VARCHAR
+          Z3: VARCHAR
+          Z4: VARCHAR
+      KD:
+        type: MAP
+        columns:
+          KE: VARCHAR
+          KF: VARCHAR
+      KG:
+        type: MAP
+        columns:
+          KH: VARCHAR
+          KI: VARCHAR
+          KJ: VARCHAR
+      GD:
+        type: MAP
+        columns:
+          GE: VARCHAR
+          GF: VARCHAR
+      HE:
+        type: MAP
+        columns:
+          HF: VARCHAR
+          HG: VARCHAR
+      EC:
+        type: MAP
+        columns:
+          ED: VARCHAR
+          EE: VARCHAR
+          EF: VARCHAR
+  - record: headers
+    columns:
+      operation: VARCHAR
+      FNR: VARCHAR
+      ISN: VARCHAR
+      File: VARCHAR
+      TransactionId: VARCHAR
+      TransactionKey: VARCHAR
+      TransactionSeq: VARCHAR
+      Committed: VARCHAR
+      Sent: VARCHAR
+- name: raw.eir.tosca.v16.F243
+  records:
+  - record: data
+    columns:
+      ZB: VARCHAR
+      ZD: VARCHAR
+      ZF: VARCHAR
+      ZG: VARCHAR
+      A1: VARCHAR
+      AC: VARCHAR
+      AE: VARCHAR
+      AG: VARCHAR
+      AH: VARCHAR
+      AM: VARCHAR
+      AN: VARCHAR
+      AO: VARCHAR
+      AP: VARCHAR
+      AQ: VARCHAR
+      AR: VARCHAR
+      AS: VARCHAR
+      AT: VARCHAR
+      AU: VARCHAR
+      AV: VARCHAR
+      BA: VARCHAR
+      BB: VARCHAR
+      BC: VARCHAR
+      BD: VARCHAR
+      EN:
+        type: MAP
+        columns:
+          value: VARCHAR
+      EM: VARCHAR
+      EO: VARCHAR
+      CB: VARCHAR
+      CC: VARCHAR
+      CD: VARCHAR
+      CE: VARCHAR
+      CF: VARCHAR
+      ZR:
+        type: MAP
+        columns:
+          value: VARCHAR
+      CX:
+        type: MAP
+        columns:
+          value: VARCHAR
+      A6: VARCHAR
+      A7: VARCHAR
+      BE: VARCHAR
+      BJ: VARCHAR
+      BK: VARCHAR
+      BL: VARCHAR
+      BM: VARCHAR
+      BN: VARCHAR
+      BO: VARCHAR
+      BP: VARCHAR
+      CJ: VARCHAR
+      CP: VARCHAR
+      CQ: VARCHAR
+      CR: VARCHAR
+      CS: VARCHAR
+      CT: VARCHAR
+      CU: VARCHAR
+      CV:
+        type: MAP
+        columns:
+          value: VARCHAR
+      CW: VARCHAR
+      CY: VARCHAR
+      CZ: VARCHAR
+      DA: VARCHAR
+      DB: VARCHAR
+      DC:
+        type: MAP
+        columns:
+          value: VARCHAR
+      DD: VARCHAR
+      DE: VARCHAR
+      DF: VARCHAR
+      DG: VARCHAR
+      DH: VARCHAR
+      DI: VARCHAR
+      DJ: VARCHAR
+      DK: VARCHAR
+      DL: VARCHAR
+      DM: VARCHAR
+      DN: VARCHAR
+      DO: VARCHAR
+      DS: VARCHAR
+      DT: VARCHAR
+      DU: VARCHAR
+      EK: VARCHAR
+      EL: VARCHAR
+      EP: VARCHAR
+      EQ: VARCHAR
+      ER: VARCHAR
+      ES: VARCHAR
+      ET: VARCHAR
+      EU: VARCHAR
+      FK: VARCHAR
+      T1_1: VARCHAR
+      T2: VARCHAR
+      AB:
+        type: MAP
+        columns:
+          AD: VARCHAR
+          AF: VARCHAR
+          AW: VARCHAR
+          A0: VARCHAR
+      EG:
+        type: MAP
+        columns:
+          EH: VARCHAR
+          EI: VARCHAR
+      BF:
+        type: MAP
+        columns:
+          BG: VARCHAR
+          BH: VARCHAR
+          BI: VARCHAR
+      CG:
+        type: MAP
+        columns:
+          CH: VARCHAR
+          CI: VARCHAR
+      FL:
+        type: MAP
+        columns:
+          FM: VARCHAR
+          FN: VARCHAR
+          FO: VARCHAR
+      CK:
+        type: MAP
+        columns:
+          Z0: VARCHAR
+          Z1: VARCHAR
+          Z2: VARCHAR
+          Z3: VARCHAR
+          Z4: VARCHAR
+      AI:
+        type: MAP
+        columns:
+          AJ: VARCHAR
+          AK: VARCHAR
+          AL: VARCHAR
+          AX: VARCHAR
+          AY: VARCHAR
+          AZ: VARCHAR
+          A2: VARCHAR
+          A3: VARCHAR
+          A4: VARCHAR
+          A5: VARCHAR
+      CL:
+        type: MAP
+        columns:
+          CM: VARCHAR
+          CN: VARCHAR
+          CO: VARCHAR
+      FP:
+        type: MAP
+        columns:
+          FQ: VARCHAR
+          FR: VARCHAR
+      DP:
+        type: MAP
+        columns:
+          DQ: VARCHAR
+          DR: VARCHAR
+      FS:
+        type: MAP
+        columns:
+          FT: VARCHAR
+          FU: VARCHAR
+      BQ:
+        type: MAP
+        columns:
+          BR: VARCHAR
+          BS: VARCHAR
+          BT: VARCHAR
+          BU: VARCHAR
+          BV: VARCHAR
+      EV:
+        type: MAP
+        columns:
+          EW: VARCHAR
+          EX: VARCHAR
+          EY: VARCHAR
+          EZ: VARCHAR
+          FA: VARCHAR
+          FB: VARCHAR
+          FC: VARCHAR
+          FD: VARCHAR
+          FE: VARCHAR
+          FF: VARCHAR
+          FG: VARCHAR
+          FH: VARCHAR
+          FI: VARCHAR
+          FJ: VARCHAR
+      DV:
+        type: MAP
+        columns:
+          DW: VARCHAR
+          DX: VARCHAR
+          DY: VARCHAR
+          DZ: VARCHAR
+      BW:
+        type: MAP
+        columns:
+          BX: VARCHAR
+          BY: VARCHAR
+          BZ: VARCHAR
+      A8:
+        type: MAP
+        columns:
+          A9: VARCHAR
+      EA:
+        type: MAP
+        columns:
+          EB: VARCHAR
+          EC: VARCHAR
+          ED: VARCHAR
+          EE: VARCHAR
+          EF: VARCHAR
+  - record: headers
+    columns:
+      operation: VARCHAR
+      FNR: VARCHAR
+      ISN: VARCHAR
+      File: VARCHAR
+      TransactionId: VARCHAR
+      TransactionKey: VARCHAR
+      TransactionSeq: VARCHAR
+      Committed: VARCHAR
+      Sent: VARCHAR
+- name: raw.eir.tosca.v16.F252
+  records:
+  - record: data
+    columns:
+      ZB: VARCHAR
+      ZK: VARCHAR
+      ZQ: VARCHAR
+      ZS: VARCHAR
+      ZT: VARCHAR
+      ZC: VARCHAR
+      ZL: VARCHAR
+      ZM: VARCHAR
+      AE:
+        type: MAP
+        columns:
+          value: VARCHAR
+      AF: VARCHAR
+      AG: VARCHAR
+      ZH: VARCHAR
+      AH: VARCHAR
+      AI:
+        type: MAP
+        columns:
+          value: VARCHAR
+      AJ: VARCHAR
+      AK: VARCHAR
+      AL: VARCHAR
+      AM: VARCHAR
+      AN: VARCHAR
+      AO: VARCHAR
+      AP: VARCHAR
+      AQ: VARCHAR
+      AR: VARCHAR
+      AS: VARCHAR
+      AT: VARCHAR
+      AU: VARCHAR
+      AV: VARCHAR
+      AW: VARCHAR
+      ZA: VARCHAR
+      BA: VARCHAR
+      BB: VARCHAR
+      BC: VARCHAR
+      T1: VARCHAR
+      T2: VARCHAR
+      AX:
+        type: MAP
+        columns:
+          AY: VARCHAR
+          AZ: VARCHAR
+  - record: headers
+    columns:
+      operation: VARCHAR
+      FNR: VARCHAR
+      ISN: VARCHAR
+      File: VARCHAR
+      TransactionId: VARCHAR
+      TransactionKey: VARCHAR
+      TransactionSeq: VARCHAR
+      Committed: VARCHAR
+      Sent: VARCHAR

@@ -1,0 +1,1428 @@
+dataObjectMappings:
+- name: F229_to_POL
+  sourceDataObjects:
+  - dataObjectType: dataObject
+    name: F229
+  targetDataObject:
+    name: POL
+  dataItemMappings:
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: HR
+    targetDataItem:
+      name: KONTOINDEHAVERSENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: HS
+    targetDataItem:
+      name: BEHANDLINGSYSTEM
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: HT
+    targetDataItem:
+      name: MOMSREGISTRERET
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: HU
+    targetDataItem:
+      name: MOMSSATS
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: HV
+    targetDataItem:
+      name: KRYDSULYKKE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: HW
+    targetDataItem:
+      name: DRIFTSFORMTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: HX
+    targetDataItem:
+      name: STEMPELFORFRA
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: HY
+    targetDataItem:
+      name: SAMMENBYGENHED
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: HZ
+    targetDataItem:
+      name: SAMMENBYGNR1
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: IA
+    targetDataItem:
+      name: SAMMENBYGNR2
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: IB
+    targetDataItem:
+      name: SAMMENBYGTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: IC
+    targetDataItem:
+      name: STEMPELPRINCIPSUM
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ID
+    targetDataItem:
+      name: SUPPLERENDEAGENTUR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: IE
+    targetDataItem:
+      name: LLOYDSPOLICENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: IH
+    targetDataItem:
+      name: KUNDESTEMPELIALTBELOBDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: II
+    targetDataItem:
+      name: TRYGSTEMPELIALTBELOBDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: IJ
+    targetDataItem:
+      name: POLICESTEMPELIALTNU
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: IL
+    targetDataItem:
+      name: OVERBLIKNIVEAU
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: IM
+    targetDataItem:
+      name: OVERBLIKTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: IN
+    targetDataItem:
+      name: GARANTIBIDRAGAR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: IO
+    targetDataItem:
+      name: KORTOPSIGELSEVARSEL
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: IP
+    targetDataItem:
+      name: PANTHAVERENH_TILFOJ2
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: IQ
+    targetDataItem:
+      name: WEBPANTHAVERNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: IR
+    targetDataItem:
+      name: ANTALENHEDUDVIDET
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: IS
+    targetDataItem:
+      name: ANTALIDUDVIDET
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: IT
+    targetDataItem:
+      name: ANTALUDVIDET
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: IU
+    targetDataItem:
+      name: TYPEENHED
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: IV
+    targetDataItem:
+      name: TYPEID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: IW
+    targetDataItem:
+      name: TYPEVERDI
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: IX
+    targetDataItem:
+      name: TYPETEKST
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: IY
+    targetDataItem:
+      name: LOGISKENHED
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: IZ
+    targetDataItem:
+      name: LOGISKID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: JA
+    targetDataItem:
+      name: LOGISKVERDI
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: JB
+    targetDataItem:
+      name: DATOENHED
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: JC
+    targetDataItem:
+      name: DATOID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: JD
+    targetDataItem:
+      name: DATOVERDI
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: JE
+    targetDataItem:
+      name: SKADEFORSAFGIFTTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CD
+    targetDataItem:
+      name: POLICETEKSTOP
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BA
+    targetDataItem:
+      name: AFGANG
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZO
+    targetDataItem:
+      name: AFGANGDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BB
+    targetDataItem:
+      name: AFGANGTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BC
+    targetDataItem:
+      name: AFGANGSELSKABKODE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CN
+    targetDataItem:
+      name: NYFORSIDENT
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CB
+    targetDataItem:
+      name: BELOBGELDERFRADATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DC
+    targetDataItem:
+      name: TVANGSOMTEGNINGTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: B8
+    targetDataItem:
+      name: COASSURANCETYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: EN
+    targetDataItem:
+      name: HISTORIEOPRETTETDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: EO
+    targetDataItem:
+      name: HISTORIEOPRETTETTID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: EP
+    targetDataItem:
+      name: BRANDSUMIALT
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: EQ
+    targetDataItem:
+      name: BETINGELSERNRERHVERV
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: IK
+    targetDataItem:
+      name: JURIDISKENHEDTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: FZ
+    targetDataItem:
+      name: SERORDNINGTYPEENHED
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: GA
+    targetDataItem:
+      name: SERORDNINGID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: GB
+    targetDataItem:
+      name: SERORDNINGVERDI
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AZ
+    targetDataItem:
+      name: TEKSTENHED
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: Z6
+    targetDataItem:
+      name: TEKSTTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: Z5
+    targetDataItem:
+      name: TEKSTNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: B1
+    targetDataItem:
+      name: SEKVENSNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: A4
+    targetDataItem:
+      name: OBJEKTTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: A5
+    targetDataItem:
+      name: DEKNINGTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: B9
+    targetDataItem:
+      name: TEKSTVARIABEL
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: EM
+    targetDataItem:
+      name: TEKSTREFERENCETYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BE
+    targetDataItem:
+      name: STEMPELBEREGNINGENH
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BF
+    targetDataItem:
+      name: STEMPELKATEGORITYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BG
+    targetDataItem:
+      name: STEMPELGRUNDLAGPRM
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BH
+    targetDataItem:
+      name: STEMPELGRUNDLAGMODULANTAL
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CE
+    targetDataItem:
+      name: RABATTILLEGENHED
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CF
+    targetDataItem:
+      name: RABATTILLEGTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CG
+    targetDataItem:
+      name: RABATPCT
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CH
+    targetDataItem:
+      name: RABATKR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CI
+    targetDataItem:
+      name: TILLEGPCT
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CJ
+    targetDataItem:
+      name: TILLEGKR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: A1
+    targetDataItem:
+      name: RABATTILLEGDEKNINGTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: B5
+    targetDataItem:
+      name: RABATTILLEGKATEGORITYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: B3
+    targetDataItem:
+      name: UUDLOSTPROVISION
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: C7
+    targetDataItem:
+      name: STORKUNDE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CS
+    targetDataItem:
+      name: POLICEBELOB_ENHED
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CT
+    targetDataItem:
+      name: POLICEBRUTTOBELOB
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CU
+    targetDataItem:
+      name: POLICENETTOBELOB
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CV
+    targetDataItem:
+      name: POLICEBELOBTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CW
+    targetDataItem:
+      name: POLICEDEKNINGTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CX
+    targetDataItem:
+      name: POLICEKATEGORITYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CY
+    targetDataItem:
+      name: BRUTTODAEKNINGIALTBELOEB
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CZ
+    targetDataItem:
+      name: MINIMUMPRM
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: C0
+    targetDataItem:
+      name: PANTHAVERENHED
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: C1
+    targetDataItem:
+      name: PANTHAVERNAVNENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: C2
+    targetDataItem:
+      name: PANTHAVERTEKST
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: C3
+    targetDataItem:
+      name: PANTHAVERREF
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: C4
+    targetDataItem:
+      name: PANTHAVERTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: C5
+    targetDataItem:
+      name: PANTHAVERPRIORITETNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DS
+    targetDataItem:
+      name: PANTHAVERPOLICENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DT
+    targetDataItem:
+      name: PANTHAVERDEKNINGTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DU
+    targetDataItem:
+      name: PANTHAVERARGANG
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DV
+    targetDataItem:
+      name: PANTHAVERDEKLARATIONTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DW
+    targetDataItem:
+      name: PANTHAVERRESTGELD
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DX
+    targetDataItem:
+      name: PANTHAVERAFVIKLINGTEKST
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DY
+    targetDataItem:
+      name: PANTHAVERKONTRAKTDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DZ
+    targetDataItem:
+      name: PANTHAVERMODTAGETDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: D0
+    targetDataItem:
+      name: PANTHAVERUNDERSKRIFTDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: D1
+    targetDataItem:
+      name: PANTHAVERNOTERETDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: D2
+    targetDataItem:
+      name: PANTHAVERAFMELDINGDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: D3
+    targetDataItem:
+      name: PANTHAVERAFMELDINGTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: D4
+    targetDataItem:
+      name: PANTHAVERDEBITORNAVNENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: D5
+    targetDataItem:
+      name: PANTHAVERSIKKERHEDTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: D6
+    targetDataItem:
+      name: PANTHAVERBANKREGNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: D7
+    targetDataItem:
+      name: PANTHAVERREGISTRERINGNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: D8
+    targetDataItem:
+      name: PANTHAVERSTELNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: D9
+    targetDataItem:
+      name: PANTHAVERTIMESTMP
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: C9
+    targetDataItem:
+      name: IXUDVIDETLOVLIGGORELSEPRM
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DD
+    targetDataItem:
+      name: IXEDBFORSPRM
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: FN
+    targetDataItem:
+      name: IXMINIMUMPRMGENEREL
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DE
+    targetDataItem:
+      name: IXPOLICEBELOEB_ENHED
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DF
+    targetDataItem:
+      name: IXPOLICEBRUTTOBELOB
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DG
+    targetDataItem:
+      name: IXPOLICENETTOBELOB
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DH
+    targetDataItem:
+      name: IXBRUTTODEKNINGIALTBELOB
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DI
+    targetDataItem:
+      name: IXMINIMUMPRM
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ED
+    targetDataItem:
+      name: VIRKSOMHEDTEKST
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: EE
+    targetDataItem:
+      name: FAGNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: EF
+    targetDataItem:
+      name: TARIFFAGNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: EG
+    targetDataItem:
+      name: FAGNRTILLEG
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ES
+    targetDataItem:
+      name: PRODUKTBETEGNELSETYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ET
+    targetDataItem:
+      name: MINIMUMPRMGENEREL
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: EU
+    targetDataItem:
+      name: HELKUNDEKODEGRUNDLAG
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: EV
+    targetDataItem:
+      name: BRANDDRIFTTABPCT
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: FH
+    targetDataItem:
+      name: DB93FAGNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: FI
+    targetDataItem:
+      name: DB93VIRKSOMHEDTEKST
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: FJ
+    targetDataItem:
+      name: RETROAKTIVDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: FK
+    targetDataItem:
+      name: FFEFORSIDENT
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: FL
+    targetDataItem:
+      name: SKEMAMODTAGERNAVNENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: FM
+    targetDataItem:
+      name: SELVRISIKOANSVARTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: FP
+    targetDataItem:
+      name: FORRIGEREGULERINGDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: FQ
+    targetDataItem:
+      name: SENESTEREGULERINGDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: FR
+    targetDataItem:
+      name: NESTEREGULERINGDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: FS
+    targetDataItem:
+      name: TERMINTILLEGKR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: FT
+    targetDataItem:
+      name: ADMINISTRATIONOMRADETYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: GF
+    targetDataItem:
+      name: SAMLERGRUPPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: GG
+    targetDataItem:
+      name: SAMLERIDENT
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: GH
+    targetDataItem:
+      name: SAMLERTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: GI
+    targetDataItem:
+      name: SAMLERSTATUS
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: FU
+    targetDataItem:
+      name: GEBYRENHED
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: FV
+    targetDataItem:
+      name: GEBYRTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: FW
+    targetDataItem:
+      name: GEBYRBELOB
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: GK
+    targetDataItem:
+      name: GEBYROPKREVETTILDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: FX
+    targetDataItem:
+      name: GARANTIRAMMEID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: FY
+    targetDataItem:
+      name: GARANTIREKVIRENTLBNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: GC
+    targetDataItem:
+      name: OPRINDELSEENHED
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: GD
+    targetDataItem:
+      name: OPRINDELSEART
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: GE
+    targetDataItem:
+      name: OPRINDELSETYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: GL
+    targetDataItem:
+      name: KONTOENHED
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: GM
+    targetDataItem:
+      name: KONTOTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: GN
+    targetDataItem:
+      name: KONTONR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: GO
+    targetDataItem:
+      name: STANDARDKLAUSULER
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: GP
+    targetDataItem:
+      name: HENDELSELOBENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: GQ
+    targetDataItem:
+      name: STEMPELARSAGTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: GR
+    targetDataItem:
+      name: STEMPELMANUELBELOB
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: GS
+    targetDataItem:
+      name: AFGIFTARSAGTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: GT
+    targetDataItem:
+      name: AFGIFTBELOBTILDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: GU
+    targetDataItem:
+      name: AFGIFTBELOB
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: GV
+    targetDataItem:
+      name: STORMFLODARSAGTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: GW
+    targetDataItem:
+      name: VERSIONERINGENHED
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: GX
+    targetDataItem:
+      name: VERSIONTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: GY
+    targetDataItem:
+      name: VERSIONVERDI
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: GZ
+    targetDataItem:
+      name: STEMPELPRINCIPENHED
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: HA
+    targetDataItem:
+      name: STEMPELOBJEKTTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: HB
+    targetDataItem:
+      name: STEMPELOBJEKTPRINCIP
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: IG
+    targetDataItem:
+      name: STEMPELOBJEKTNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: HC
+    targetDataItem:
+      name: POLICEVARIANTIDENT
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: HD
+    targetDataItem:
+      name: ADMINISTRATION
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: HE
+    targetDataItem:
+      name: BEHANDLIDENTOPRET
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: HF
+    targetDataItem:
+      name: BEHANDLIDENTSLUT
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: HG
+    targetDataItem:
+      name: OPRETTIMESTAMP
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: HH
+    targetDataItem:
+      name: SLUTTIMESTAMP
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: HI
+    targetDataItem:
+      name: SLUTARSAGKODE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: HJ
+    targetDataItem:
+      name: STARTDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: HK
+    targetDataItem:
+      name: SLUTDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: HL
+    targetDataItem:
+      name: ANTALPOLICEKOPIER
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: HM
+    targetDataItem:
+      name: KABPOLICENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: HN
+    targetDataItem:
+      name: PBS
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: HO
+    targetDataItem:
+      name: BANKREGISTERINGNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: HP
+    targetDataItem:
+      name: BANKKONTONR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: HQ
+    targetDataItem:
+      name: KONTOINDEHAVERCPRNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AA
+    targetDataItem:
+      name: POLICERECORD
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZB
+    targetDataItem:
+      name: FORSIDENT
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AB
+    targetDataItem:
+      name: OBJEKTTELLER
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZH
+    targetDataItem:
+      name: KUNDENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AC
+    targetDataItem:
+      name: IKRAFTDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: C6
+    targetDataItem:
+      name: TARIFNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZS
+    targetDataItem:
+      name: SAGSBEHANDLER
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZT
+    targetDataItem:
+      name: SAGSBEHANDLERDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AD
+    targetDataItem:
+      name: SAGSBEHANDLERTID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AE
+    targetDataItem:
+      name: OPKREVNINGTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AF
+    targetDataItem:
+      name: AFSENDELSETYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AG
+    targetDataItem:
+      name: GLFORSIDENT
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CL
+    targetDataItem:
+      name: GLANTAL
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CM
+    targetDataItem:
+      name: GLTELLENDEPRM
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BX
+    targetDataItem:
+      name: GLSTEMPELBELOB
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: EK
+    targetDataItem:
+      name: GLTELLENDEPROVISION
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: A6
+    targetDataItem:
+      name: KOMPLEMENTERLOBENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZN
+    targetDataItem:
+      name: GELDERFRADATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: A7
+    targetDataItem:
+      name: TEGNINGASSURANDORNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AH
+    targetDataItem:
+      name: TILGANGTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AI
+    targetDataItem:
+      name: TILGANGSELSKABKODE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DJ
+    targetDataItem:
+      name: TILGANGSELSKABNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZP
+    targetDataItem:
+      name: GRUPPENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AJ
+    targetDataItem:
+      name: FORSTAGERNAVNENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DK
+    targetDataItem:
+      name: ANDEN_FORSTAG_NAVNNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CO
+    targetDataItem:
+      name: FORSSTEDNAVNENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AK
+    targetDataItem:
+      name: OPKREVNINGNAVNENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DN
+    targetDataItem:
+      name: EJERNAVNENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DO
+    targetDataItem:
+      name: FLEREEJERE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DP
+    targetDataItem:
+      name: BRUGERNAVNENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DQ
+    targetDataItem:
+      name: FLEREBRUGERE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: EW
+    targetDataItem:
+      name: MEDFORSIKRETNAVNENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: EX
+    targetDataItem:
+      name: BORNENAVNENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: EY
+    targetDataItem:
+      name: BEGUNSTIGETNAVNENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: EZ
+    targetDataItem:
+      name: FOERSTEAFKORTNINGDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AL
+    targetDataItem:
+      name: UOPSIGELIGTIL
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: EC
+    targetDataItem:
+      name: UOPSIGELIGTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AM
+    targetDataItem:
+      name: HOVEDFORFALDMANED
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AN
+    targetDataItem:
+      name: HOVEDFORFALDDAG
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BJ
+    targetDataItem:
+      name: FORFALD
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AO
+    targetDataItem:
+      name: TERMINANTAL
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AP
+    targetDataItem:
+      name: TERMINTILLEGPCT
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AQ
+    targetDataItem:
+      name: TERMINTILLEG
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DL
+    targetDataItem:
+      name: TARIFOMRADE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DM
+    targetDataItem:
+      name: TARIFPOSTNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: EH
+    targetDataItem:
+      name: PREMIEKLASSEREGULERING
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: EA
+    targetDataItem:
+      name: PREMIEKLASSEAKTUEL
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: EB
+    targetDataItem:
+      name: PREMIEKLASSEPRNESTEHOVEDFF
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CQ
+    targetDataItem:
+      name: KONSULENTNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CR
+    targetDataItem:
+      name: BESIGTIGELSETYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AS
+    targetDataItem:
+      name: KUNDESTEMPELIALTBELOEB
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AT
+    targetDataItem:
+      name: TRYGSTEMPELIALTBELOEB
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BD
+    targetDataItem:
+      name: STEMPELTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AU
+    targetDataItem:
+      name: SKYLDIGSALDO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: C8
+    targetDataItem:
+      name: SKYLDIGSALDOIKKEFORFALDEN
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CK
+    targetDataItem:
+      name: FORSTEKONTOLINIEOPRETDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BZ
+    targetDataItem:
+      name: FORSTEKONTOLINIEOPRETTID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BV
+    targetDataItem:
+      name: OPKREVETPORTO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BW
+    targetDataItem:
+      name: OPKREVETPBSGEBYR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BI
+    targetDataItem:
+      name: SKYLDIGRYKKERGEBYR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: A8
+    targetDataItem:
+      name: NESTERYKKERDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: A2
+    targetDataItem:
+      name: RYKKERTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CP
+    targetDataItem:
+      name: RYKUDSATTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AV
+    targetDataItem:
+      name: AFSKREVETSALDO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: FA
+    targetDataItem:
+      name: STORMFLODAFGIFTAR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: FB
+    targetDataItem:
+      name: STORMFLODAFGIFTDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AW
+    targetDataItem:
+      name: STATUS
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: B0
+    targetDataItem:
+      name: VIRKSOMHEDTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ER
+    targetDataItem:
+      name: BONUSKANGIVESMANUEL
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: FO
+    targetDataItem:
+      name: OVERSKUDDELINGTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: FC
+    targetDataItem:
+      name: TJENESTEMEND
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: EJ
+    targetDataItem:
+      name: TJMNUMMER
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: FD
+    targetDataItem:
+      name: AFKORTTILDATOBELOB
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: FE
+    targetDataItem:
+      name: AFKORTBELOBDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: FF
+    targetDataItem:
+      name: AFKORTTILDATOBELOEB1MDR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: FG
+    targetDataItem:
+      name: AFKORTBELOBDATO1MDR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AR
+    targetDataItem:
+      name: LANDBRUG
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BK
+    targetDataItem:
+      name: UDVIDETLOVLIGGORELSESSUM
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DA
+    targetDataItem:
+      name: UDVIDETLOVLIGGORELSE_PRM
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: B7
+    targetDataItem:
+      name: UDVIDETLOVLIGGOERELSE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CA
+    targetDataItem:
+      name: EDBFORSSUM
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DB
+    targetDataItem:
+      name: EDBFORSPRM
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: B6
+    targetDataItem:
+      name: OBLIGATORISKDRIFTSTAB
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: A3
+    targetDataItem:
+      name: MAXDRIFTSTAB
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: B2
+    targetDataItem:
+      name: BEBOELSEIALTBEBYGGETAREAL
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BL
+    targetDataItem:
+      name: DRIFTIALTBEBYGGETAREAL
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: B4
+    targetDataItem:
+      name: UDENDORSANLEGIALTM3
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BY
+    targetDataItem:
+      name: HEKTARIALT
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BM
+    targetDataItem:
+      name: PRMSUMINDEKSREGULERES
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BN
+    targetDataItem:
+      name: STARTSUMSVARERTILARSTAL
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BO
+    targetDataItem:
+      name: STARTPRMSVARERTILARSTAL
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BP
+    targetDataItem:
+      name: SUMSVARERTILARSTAL
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BQ
+    targetDataItem:
+      name: PRMSVARERTILARSTAL
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BR
+    targetDataItem:
+      name: SELVRISKBELOBINDEKSREGULERES
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BS
+    targetDataItem:
+      name: STARTSELVRISIKOSVARERTILAR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BT
+    targetDataItem:
+      name: SELVRISIKOSVARERTILARSTAL
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AX
+    targetDataItem:
+      name: PAPIRSAG
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AY
+    targetDataItem:
+      name: POLICEFORSIDE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BU
+    targetDataItem:
+      name: PRMOPKREVETTILDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: A0
+    targetDataItem:
+      name: HELARLIGIALTPRM
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: ZR
+    targetDataItem:
+      name: ANMERKNING
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: A9
+    targetDataItem:
+      name: BETINGELSERNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CC
+    targetDataItem:
+      name: POLICETEKSTNED

@@ -1,0 +1,338 @@
+dataObjectMappings:
+- name: F193_to_PROVISIONGRUNDLAG
+  sourceDataObjects:
+  - dataObjectType: dataObject
+    name: F193
+  targetDataObject:
+    name: PROVISIONGRUNDLAG
+  dataItemMappings:
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CA
+    targetDataItem:
+      name: ADMINISTRATIONOMRADETYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AG
+    targetDataItem:
+      name: AFGANGSDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CC
+    targetDataItem:
+      name: AFGANGTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BY
+    targetDataItem:
+      name: AFTALTTRAPPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AU
+    targetDataItem:
+      name: ASSURANDORTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: XA
+    targetDataItem:
+      name: DATOSAGSBEHANDLER
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AV
+    targetDataItem:
+      name: DEKNINGTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AN
+    targetDataItem:
+      name: FASTSATS
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CE
+    targetDataItem:
+      name: FINR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CD
+    targetDataItem:
+      name: FIORDNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BZ
+    targetDataItem:
+      name: FORRETNINGSOMRADETYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BU
+    targetDataItem:
+      name: FORSIKRINGBETINGELSE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BS
+    targetDataItem:
+      name: FORSIKRINGGRUPPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BI
+    targetDataItem:
+      name: FORSTAGERCPRNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BL
+    targetDataItem:
+      name: FORSTAGEREFTERNAVN
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BK
+    targetDataItem:
+      name: FORSTAGERFORNAVN
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BJ
+    targetDataItem:
+      name: FORSTAGERSENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AE
+    targetDataItem:
+      name: FRADATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CK
+    targetDataItem:
+      name: GLPOLICENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CJ
+    targetDataItem:
+      name: GLTARIFNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CH
+    targetDataItem:
+      name: GLTARIFOMRADE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AM
+    targetDataItem:
+      name: GLTELLENDEPREMIE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BA
+    targetDataItem:
+      name: HENVISNINGTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AP
+    targetDataItem:
+      name: INDLOSTDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AQ
+    targetDataItem:
+      name: INDLOSTTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AT
+    targetDataItem:
+      name: INDSKUDGRUNDLAG
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CG
+    targetDataItem:
+      name: KAPITALPRODUKT
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AZ
+    targetDataItem:
+      name: KUNDENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BD
+    targetDataItem:
+      name: MANUELBEHANDLING
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CT
+    targetDataItem:
+      name: MD_8_FAKT_BELOB
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BB
+    targetDataItem:
+      name: MEGLERASSURANDORNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AO
+    targetDataItem:
+      name: MEGLERGEBYR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AW
+    targetDataItem:
+      name: OBJEKTTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BG
+    targetDataItem:
+      name: OBLIGATORISKORDNING
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AC
+    targetDataItem:
+      name: POLICENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AR
+    targetDataItem:
+      name: PREMIEGRUNDLAGGL
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AS
+    targetDataItem:
+      name: PREMIEGRUNDLAGNY
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BQ
+    targetDataItem:
+      name: PREMIEOPHORDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BT
+    targetDataItem:
+      name: PRODUKTNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AK
+    targetDataItem:
+      name: PROVISIONBELOB
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AA
+    targetDataItem:
+      name: PROVISIONGRUNDLAGRECORD
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AI
+    targetDataItem:
+      name: PROVISIONMANUEL
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AB
+    targetDataItem:
+      name: PROVISIONRECORDTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AJ
+    targetDataItem:
+      name: PROVISIONSATS
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AH
+    targetDataItem:
+      name: PROVISIONTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CM
+    targetDataItem:
+      name: RABATPCTGL
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CN
+    targetDataItem:
+      name: RABATPCTNY
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BH
+    targetDataItem:
+      name: REGULERETFORSIKRING
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BM
+    targetDataItem:
+      name: SAGSBEHANDLER
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BN
+    targetDataItem:
+      name: SAGSBEHANDLERDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BO
+    targetDataItem:
+      name: SAGSBEHANDLERTID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BF
+    targetDataItem:
+      name: SELSKABSKODE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CB
+    targetDataItem:
+      name: SERVICEAGENTURNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BX
+    targetDataItem:
+      name: SPARPENSION
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BR
+    targetDataItem:
+      name: STATISTIKGRUPPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CI
+    targetDataItem:
+      name: TARIFNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CF
+    targetDataItem:
+      name: TARIFOMRADE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AD
+    targetDataItem:
+      name: TEGNINGASSURANDORNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AL
+    targetDataItem:
+      name: TELLENDEPREMIE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AF
+    targetDataItem:
+      name: TILDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CL
+    targetDataItem:
+      name: TILGANGSELSKABKODE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AY
+    targetDataItem:
+      name: TILGANGTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BP
+    targetDataItem:
+      name: TIMESTMP
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BC
+    targetDataItem:
+      name: UNDERAGENT
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AX
+    targetDataItem:
+      name: UOPSIGELIGTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BV
+    targetDataItem:
+      name: UOPSIGELIGTYPEDATO

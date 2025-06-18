@@ -1,0 +1,41 @@
+version: 2
+schemas:
+- name: raw.perun.ui-agent-deduplicated-prod
+  records:
+  - record: root
+    columns:
+      Agent: VARCHAR
+      Date: VARCHAR
+- name: raw.perun.ui-agent-deduplicated-prod-v2
+  records:
+  - record: root
+    columns:
+      SELSKAPSNR: VARCHAR
+      AGENTNR: VARCHAR
+      DK: VARCHAR
+      ASSURANDOR: VARCHAR
+      STATUS: VARCHAR
+      NYTTAGENTNR: VARCHAR
+      AGENTNAVN: VARCHAR
+      AGENTTYPE: VARCHAR
+      ORGNR: VARCHAR
+      LOJBONUS: VARCHAR
+      AFNR: VARCHAR
+      AFKODE: VARCHAR
+      OPPDATERINGSKODE: VARCHAR
+      OPPDATERINGSDATO: VARCHAR
+      ANSATTAF: VARCHAR
+      HOVEDAGENTNR: VARCHAR
+      AGENTKATEGORI: VARCHAR
+      NLAGENTNR: VARCHAR
+      MEMOID: VARCHAR
+      DATO: VARCHAR
+      SLUTTETDATO: VARCHAR
+      TILKNDATO: VARCHAR
+      KONTONR: VARCHAR
+      FADR1: VARCHAR
+      FADR2: VARCHAR
+      PNR: VARCHAR
+      VALUTA: VARCHAR
+      TELEFN: VARCHAR
+      EMAILID: VARCHAR

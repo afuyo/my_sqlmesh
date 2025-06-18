@@ -5,6 +5,7 @@ SCHEMA_REGISTRY_YAML = "schema_registry.yaml"
 DATAOBJECTMAPPINGS = parse_yaml_file("sdp_sqlmesh/tosca_metadata.yaml")
 
 
+# DEPRECATED: Use getSchemaRegistryColumns2 instead
 @macro()
 def rename_simple_types(evaluator, column_name, kafka_topic) -> str:
     """
@@ -16,6 +17,35 @@ def rename_simple_types(evaluator, column_name, kafka_topic) -> str:
     )
 
     return get_simple_type_column_statements(raw_columns_with_types, str(kafka_topic))
+
+
+@macro()
+def rename_simple_types2(
+    evaluator,
+    column_name,
+    kafka_topic,
+    schema_registry_yaml="schema_registry.yaml",
+    mappings_file="sdp_sqlmesh/tosca_metadata.yaml",
+) -> str:
+    """
+    This macro is used to rename the raw columns based on the metadata file DATAOBJECTMAPPINGS
+    It handles scalars and simple MAP types
+    """
+    schema_registry_yaml = (
+        schema_registry_yaml.this
+        if not isinstance(schema_registry_yaml, str)
+        else schema_registry_yaml
+    )  # Ensure yaml_file is a string
+    mappings_file = (
+        mappings_file.this if not isinstance(mappings_file, str) else mappings_file
+    )
+    raw_columns_with_types = getSchemaRegistryColumns2(
+        str(column_name), str(kafka_topic), str(schema_registry_yaml)
+    )
+
+    return get_simple_type_column_statements2(
+        raw_columns_with_types, str(kafka_topic), mappings_file
+    )
 
 
 @macro()
@@ -58,6 +88,7 @@ def gen_surrogate_key(evaluator, column_list: list):
     return f"from_big_endian_64(xxhash64(cast(CONCAT_WS('||',{columns_expr})as VARBINARY)))"
 
 
+# DEPRECATED: Use unpack_raw_record2 instead
 def get_simple_type_column_statements(columns_dict, kafka_topic):
     # Extract the single key-value pair from the dictionary
 
@@ -75,6 +106,27 @@ def get_simple_type_column_statements(columns_dict, kafka_topic):
     else:
         # Simple type
         select_statement = f"{col_name}::{col_types[0]} AS {get_column_data_object_mappings(col_name,kafka_topic)}"
+
+    return select_statement
+
+
+def get_simple_type_column_statements2(columns_dict, kafka_topic, mappings_file):
+    # Extract the single key-value pair from the dictionary
+
+    col_name, col_types = next(iter(columns_dict.items()))
+
+    if col_types[0] == "MAP":
+        nested_columns = col_types[1:]
+        if len(nested_columns) == 1 and isinstance(nested_columns[0], str):
+            # Simple MAP type
+            nested_col_type = nested_columns[0]
+            select_statement = f"element_at({col_name}_map,index)::{nested_col_type} as {get_column_data_object_mappings2(col_name,kafka_topic,mappings_file)}"
+        else:
+            # Complex MAP type - raise an exception
+            raise Exception(f"Nested columns are not supported: {nested_columns}")
+    else:
+        # Simple type
+        select_statement = f"{col_name}::{col_types[0]} AS {get_column_data_object_mappings2(col_name,kafka_topic,mappings_file)}"
 
     return select_statement
 
@@ -114,10 +166,23 @@ def get_complex_type_column_statements(columns_dict, kafka_topic):
     return select_statements
 
 
+# DEPRECATED: Use get_column_data_object_mappings2 instead
 def get_column_data_object_mappings(column_name, kafka_topic):
     file_name = extract_file_name(kafka_topic)
 
     mappings = process_data_object_mappings(DATAOBJECTMAPPINGS, file_name)
+
+    for key, value in mappings.items():
+        if column_name in value:
+            return value[column_name]
+        else:
+            return column_name
+
+
+def get_column_data_object_mappings2(column_name, kafka_topic, mappings_file):
+    file_name = extract_file_name(kafka_topic)
+    dataObjectMappings = parse_yaml_file(mappings_file)
+    mappings = process_data_object_mappings(dataObjectMappings, file_name)
 
     for key, value in mappings.items():
         if column_name in value:
@@ -157,9 +222,23 @@ def process_data_object_mappings(yaml_data, source_name):
     return result
 
 
+# DEPRECATED: Use getSchemaRegistryColumns2 instead
 def getSchemaRegistryColumns(column_name, kafka_topic):
     record = "data"  # sqlglot.expressions.Literal to str
     schema_yaml_data = parse_yaml_file(SCHEMA_REGISTRY_YAML)
+    columns = _tuple_to_dict(extract_columns(schema_yaml_data, kafka_topic, record))[
+        kafka_topic
+    ]
+
+    # Find and return the dictionary for the specified column name
+    for column in columns:
+        if column_name in column:
+            return {column_name: column[column_name]}
+
+
+def getSchemaRegistryColumns2(column_name, kafka_topic, schema_registry_yaml):
+    record = "data"  # sqlglot.expressions.Literal to str
+    schema_yaml_data = parse_yaml_file(schema_registry_yaml)
     columns = _tuple_to_dict(extract_columns(schema_yaml_data, kafka_topic, record))[
         kafka_topic
     ]

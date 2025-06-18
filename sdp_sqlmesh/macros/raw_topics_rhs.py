@@ -69,6 +69,7 @@ def parse_tosca_date(evaluator, time_column):
     return f"date_parse({time_column}, '%Y%m%d%H%i%s%f')"
 
 
+# DEPRECATED: Use unpack_raw_record2 with a yaml_file argument instead.
 @macro()
 def unpack_raw_record(evaluator, kafka_topic, record) -> str:
     """
@@ -85,6 +86,58 @@ def unpack_raw_record(evaluator, kafka_topic, record) -> str:
 
     yaml_file = "schema_registry.yaml"
     record = record.this  # sqlglot.expressions.Literal to str
+    kafka_topic = kafka_topic.this  # sqlglot.expressions.Literal to str
+    schema_yaml_data = parse_yaml_file(yaml_file)
+    columns = _tuple_to_dict(extract_columns(schema_yaml_data, kafka_topic, record))[
+        kafka_topic
+    ]
+
+    select_statements = []
+
+    for column in columns:
+        for col_name, col_types in column.items():
+            if col_types[0] == "MAP":
+                if isinstance(col_types[1], str):
+                    # Simple MAP type
+                    select_statements.append(
+                        f"json_query({record}, 'lax $.{col_name}')::{col_types[1]} AS {col_name}"
+                    )
+
+                else:
+                    # Complex MAP type
+                    select_statements.append(
+                        f"json_query({record}, 'lax $.{col_name}') AS {col_name}"
+                    )
+
+            else:
+                # Generate SQL expression for simple types
+                select_statements.append(
+                    f"json_extract_scalar({record}, '$.{col_name}')::{col_types[0]} AS {col_name}"
+                )
+
+    return select_statements
+
+
+@macro()
+def unpack_raw_record2(
+    evaluator, kafka_topic, record, yaml_file="schema_registry.yaml"
+) -> str:
+    """
+    Unpack raw record from a Kafka topic and generate SQL select statements.
+
+    Args:
+        evaluator: The SQLMesh evaluator.
+        kafka_topic: The Kafka topic name.
+        record: The record to unpack.
+
+    Returns:
+        str: A list of SQL select statements.
+    """
+
+    record = record.this  # sqlglot.expressions.Literal to str
+    yaml_file = (
+        yaml_file.this if not isinstance(yaml_file, str) else yaml_file
+    )  # Ensure yaml_file is a string
     kafka_topic = kafka_topic.this  # sqlglot.expressions.Literal to str
     schema_yaml_data = parse_yaml_file(yaml_file)
     columns = _tuple_to_dict(extract_columns(schema_yaml_data, kafka_topic, record))[

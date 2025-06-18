@@ -1,0 +1,136 @@
+version: 2
+schemas:
+- name: raw.eir.tosca.v16.F235
+  records:
+  - record: data
+    columns:
+      ZB: VARCHAR
+      ZP: VARCHAR
+      ZA: VARCHAR
+      AK: VARCHAR
+      ZS: VARCHAR
+      ZT: VARCHAR
+      ZC: VARCHAR
+      AB: VARCHAR
+      AG: VARCHAR
+      ZI: VARCHAR
+      ZJ: VARCHAR
+      AD: VARCHAR
+      AC: VARCHAR
+      AE: VARCHAR
+      AF: VARCHAR
+      AH: VARCHAR
+      AP: VARCHAR
+      AQ: VARCHAR
+      AR: VARCHAR
+      AS: VARCHAR
+      AT: VARCHAR
+      AU: VARCHAR
+      AV: VARCHAR
+      T1: VARCHAR
+      T2: VARCHAR
+      AI:
+        type: MAP
+        columns:
+          ZU: VARCHAR
+          AJ: VARCHAR
+          ZG: VARCHAR
+          AL: VARCHAR
+      AM:
+        type: MAP
+        columns:
+          AN: VARCHAR
+          AO: VARCHAR
+  - record: headers
+    columns:
+      operation: VARCHAR
+      FNR: VARCHAR
+      ISN: VARCHAR
+      File: VARCHAR
+      TransactionId: VARCHAR
+      TransactionKey: VARCHAR
+      TransactionSeq: VARCHAR
+      Committed: VARCHAR
+      Sent: VARCHAR
+- name: raw.eir.tosca.v16.F193
+  records:
+  - record: data
+    columns:
+      AB: VARCHAR
+      AC: VARCHAR
+      AD: VARCHAR
+      AE: VARCHAR
+      AF: VARCHAR
+      AG: VARCHAR
+      AH: VARCHAR
+      AI: VARCHAR
+      AJ: VARCHAR
+      AK: VARCHAR
+      AL: VARCHAR
+      AM: VARCHAR
+      AN: VARCHAR
+      AO: VARCHAR
+      AP: VARCHAR
+      AQ: VARCHAR
+      AR: VARCHAR
+      AS: VARCHAR
+      AT: VARCHAR
+      AU: VARCHAR
+      AV: VARCHAR
+      AW: VARCHAR
+      AX: VARCHAR
+      AY: VARCHAR
+      AZ: VARCHAR
+      BA: VARCHAR
+      BB: VARCHAR
+      BC: VARCHAR
+      BD: VARCHAR
+      BE: VARCHAR
+      BF: VARCHAR
+      BG: VARCHAR
+      BH: VARCHAR
+      BI: VARCHAR
+      BJ: VARCHAR
+      BK: VARCHAR
+      BL: VARCHAR
+      BM: VARCHAR
+      BN: VARCHAR
+      BO: VARCHAR
+      BP: VARCHAR
+      BQ: VARCHAR
+      BR: VARCHAR
+      BS: VARCHAR
+      BT: VARCHAR
+      BU: VARCHAR
+      BV: VARCHAR
+      BW: VARCHAR
+      BX: VARCHAR
+      BY: VARCHAR
+      BZ: VARCHAR
+      CA: VARCHAR
+      CB: VARCHAR
+      CC: VARCHAR
+      CD: VARCHAR
+      CE: VARCHAR
+      CF: VARCHAR
+      CG: VARCHAR
+      CH: VARCHAR
+      CI: VARCHAR
+      CJ: VARCHAR
+      CK: VARCHAR
+      CL: VARCHAR
+      CM: VARCHAR
+      CN: VARCHAR
+      T1_1: VARCHAR
+      T2: VARCHAR
+  - record: headers
+    columns:
+      operation: VARCHAR
+      FNR: VARCHAR
+      ISN: VARCHAR
+      File: VARCHAR
+      TransactionId: VARCHAR
+      TransactionKey: VARCHAR
+      TransactionSeq: VARCHAR
+      Committed: VARCHAR
+      Sent: VARCHAR

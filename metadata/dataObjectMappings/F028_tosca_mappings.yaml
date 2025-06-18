@@ -1,0 +1,273 @@
+dataObjectMappings:
+- name: F028_to_SAGSTYRAKT
+  sourceDataObjects:
+  - dataObjectType: dataObject
+    name: F028
+  targetDataObject:
+    name: SAGSTYRAKT
+  dataItemMappings:
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AA
+    targetDataItem:
+      name: SAGSTYRAKTIVITETRECORD
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AB
+    targetDataItem:
+      name: HAENDELSENR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AC
+    targetDataItem:
+      name: AKTIVITETNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AD
+    targetDataItem:
+      name: AKTIVITETNRKOMP
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AE
+    targetDataItem:
+      name: SYSTEMID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AF
+    targetDataItem:
+      name: AKTIVITETTYPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AG
+    targetDataItem:
+      name: AKTIVITETDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AH
+    targetDataItem:
+      name: AKTIVITETDATOKOMP
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AI
+    targetDataItem:
+      name: PRODUKTSORTERINGNOEGLE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AJ
+    targetDataItem:
+      name: PRODUKTSORTERINGNOEGLEKOMP
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AK
+    targetDataItem:
+      name: AKTIVITETSTATUS
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AL
+    targetDataItem:
+      name: VISENIVEAU
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AM
+    targetDataItem:
+      name: OPRETDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AN
+    targetDataItem:
+      name: OPRETTID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AO
+    targetDataItem:
+      name: OPRETKODE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AP
+    targetDataItem:
+      name: OPRETID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AQ
+    targetDataItem:
+      name: OPRETBIBLIOTEK
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AR
+    targetDataItem:
+      name: OPRETPOSTKODE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AS
+    targetDataItem:
+      name: AFSLUTDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AT
+    targetDataItem:
+      name: AFSLUTTID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AU
+    targetDataItem:
+      name: AFSLUTKODE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AV
+    targetDataItem:
+      name: AFSLUTID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AW
+    targetDataItem:
+      name: AFSLUTBIBLIOTEK
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AX
+    targetDataItem:
+      name: LAASTEKSTKODE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AY
+    targetDataItem:
+      name: AKTIVITETBESKRIVELSE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AZ
+    targetDataItem:
+      name: AKTIVITETTEKSTMARKERING
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BA
+    targetDataItem:
+      name: SIKKERHE_GR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BB
+    targetDataItem:
+      name: INDBAKKEGRUPPE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BC
+    targetDataItem:
+      name: INDBAKKEOPRETDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BD
+    targetDataItem:
+      name: INDBAKKEOPRETTID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BE
+    targetDataItem:
+      name: INDBAKKEOPRETKODE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BF
+    targetDataItem:
+      name: INDBAKKEOPRETID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BG
+    targetDataItem:
+      name: INDBAKKEOPRETBIBLIOTEK
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BH
+    targetDataItem:
+      name: INDBAKKEMODTAGERKODE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BI
+    targetDataItem:
+      name: INDBAKKEMODTAGERID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BJ
+    targetDataItem:
+      name: INDBAKKEBEHANDLERDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BK
+    targetDataItem:
+      name: INDBAKKEBEHANDLERTID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BL
+    targetDataItem:
+      name: INDBAKKEBEHANDLERKODE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BM
+    targetDataItem:
+      name: INDBAKKEBEHANDLERID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BN
+    targetDataItem:
+      name: INDBAKKEBEHANDLERBIBLIOTEK
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BO
+    targetDataItem:
+      name: INDBAKKERYKKERDATO
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BP
+    targetDataItem:
+      name: INDBAKKESTATUS
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BQ
+    targetDataItem:
+      name: INDBAKKESEKVENSNR
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BR
+    targetDataItem:
+      name: INDBAKKTXTENH
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BS
+    targetDataItem:
+      name: INDBAKKETEKSTSTYRETEGN
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BT
+    targetDataItem:
+      name: INDBAKKETEKSTLINIE
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BU
+    targetDataItem:
+      name: SOGENOGLEENH
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BV
+    targetDataItem:
+      name: SOEGENOEGLEID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BW
+    targetDataItem:
+      name: SOEGENOEGLEVAERDI
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BX
+    targetDataItem:
+      name: SOEGENOEGLEPRIORITET
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BY
+    targetDataItem:
+      name: SYST_SKIFTENH
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: BZ
+    targetDataItem:
+      name: SKIFTNOEGLEID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: CA
+    targetDataItem:
+      name: SKIFTNOEGLEVAERDI
