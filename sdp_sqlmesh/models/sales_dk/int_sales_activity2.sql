@@ -11,6 +11,12 @@ WITH sales_streams AS (
     1 = 1
   UNION ALL
   SELECT
+    @STAR(sales_dk.int__product_agreement__offer_cancelled__stream)
+  FROM sales_dk.int__product_agreement__offer_cancelled__stream
+  WHERE
+    1 = 1
+  UNION ALL
+  SELECT
     @STAR(sales_dk.int__product_agreement__quoted__stream)
   FROM sales_dk.int__product_agreement__quoted__stream
   WHERE
@@ -23,6 +29,12 @@ WITH sales_streams AS (
     1 = 1
   UNION ALL
   SELECT
+    @STAR(sales_dk.int__product_agreement__rejected__stream)
+  FROM sales_dk.int__product_agreement__rejected__stream
+  WHERE
+    1 = 1
+  UNION ALL
+  SELECT
     @STAR(sales_dk.int__product_agreement__renewed__stream)
   FROM sales_dk.int__product_agreement__renewed__stream
   WHERE
@@ -31,6 +43,12 @@ WITH sales_streams AS (
   SELECT
     @STAR(sales_dk.int__product_agreement__inforce__stream)
   FROM sales_dk.int__product_agreement__inforce__stream
+  WHERE
+    1 = 1
+  UNION ALL
+  SELECT
+    @STAR(sales_dk.int__product_agreement__winback__stream)
+  FROM sales_dk.int__product_agreement__winback__stream
   WHERE
     1 = 1
 ), final AS (
