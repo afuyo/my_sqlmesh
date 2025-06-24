@@ -1,15 +1,15 @@
 MODEL (
   name sales_dk.int__product_agreement__quoted__stream,
   kind INCREMENTAL_BY_TIME_RANGE (
-    time_column meta_load_dts,
+    time_column activity_ts,
     batch_size 360
   ),
   audits (
     UNIQUE_COMBINATION_OF_COLUMNS_NON_BLOCKING(columns := (ts, product, activity))
   ),
-  start '2021-01-01',
+  start '2024-01-01',
   cron '@daily',
-  partitioned_by DAY(meta_load_dts)
+  partitioned_by DAY(activity_ts)
 );
 
 WITH productagreement_activity AS (
@@ -115,19 +115,19 @@ WITH productagreement_activity AS (
       'employee_agency': employee__tegningsagentur,
       'premium': feature_json
     ) AS feature_json,
-    product_agreement__record_loaded_at AS meta_load_dts
+    DATE_PARSE(agreement_status_change_activity__t1_1, '%Y%m%d%H%i%s%f') AS activity_ts
   FROM premium_detail
 ), final AS (
   SELECT
     activity_id,
     ts,
-    meta_load_dts,
+    activity_ts,
     product,
     activity,
     anonymous_product_id,
     link,
     revenue_impact,
-    ROW_NUMBER() OVER (PARTITION BY activity, product ORDER BY meta_load_dts ASC) AS activity_occurrence,
+    ROW_NUMBER() OVER (PARTITION BY activity, product ORDER BY activity_ts ASC) AS activity_occurrence,
     LEAD(ts) OVER (PARTITION BY product ORDER BY ts) AS activity_repeated_at,
     feature_json
   FROM activity_feature_json
@@ -135,7 +135,7 @@ WITH productagreement_activity AS (
 SELECT
   activity_id,
   ts,
-  meta_load_dts,
+  activity_ts,
   product,
   activity,
   anonymous_product_id,
@@ -146,4 +146,4 @@ SELECT
   feature_json
 FROM final
 WHERE
-  1 = 1 /* AND  meta_load_dts BETWEEN @start_dt AND @end_dt */
+  1 = 1 AND activity_ts BETWEEN @start_dt AND @end_dt
