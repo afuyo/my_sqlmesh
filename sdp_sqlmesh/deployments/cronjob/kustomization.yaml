@@ -6,6 +6,7 @@ resources:
 - pn-upload-to-sftp-cron-test.yaml
 - pn-upload-to-sftp-cron-preprod.yaml
 - pn-upload-to-sftp-cron-prod.yaml
+- gwaff-load-to-swl-cron.yaml
 
 generatorOptions:
   disableNameSuffixHash: true
@@ -20,6 +21,7 @@ patchesStrategicMerge:
 - overlays/ENV/pn-upload-to-sftp-cron-patch-test.yaml
 - overlays/ENV/pn-upload-to-sftp-cron-patch-preprod.yaml
 - overlays/ENV/pn-upload-to-sftp-cron-patch-prod.yaml
+- overlays/ENV/gwaff-load-to-swl-cron-patch.yaml
 
 images:
 - name: IMAGENAME

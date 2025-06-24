@@ -1,7 +1,13 @@
 /* This file is manually added by Pernilla Irevång June 13th-25 */
 MODEL (
   name sales_affinity.int_productagreement_obt,
-  kind VIEW
+  kind INCREMENTAL_BY_TIME_RANGE (
+    time_column meta_load_dts,
+    batch_size 360
+  ),
+  start '2023-01-01',
+  cron '@daily',
+  partitioned_by DAY(meta_load_dts)
 );
 
 SELECT DISTINCT
@@ -48,7 +54,7 @@ SELECT DISTINCT
   insuranceagreementstatus_name,
   insuranceagreementstatus_reason,
   insuranceagreementstatus_txmetachange,
-  insuranceagreementstatus_txmetasourceeventtime,
+  FROM_ISO8601_TIMESTAMP(insuranceagreementstatus_txmetasourceeventtime)::TIMESTAMP(3)::VARCHAR AS insuranceagreementstatus_txmetasourceeventtime,
   insuranceagreementstatus_insuranceagreement_owningagreementbaseid,
   structuralcomponent_id,
   structuralcomponent_identifier,
@@ -182,3 +188,12 @@ LEFT JOIN sdp.sales_affinity.int_agreement_producer AS ap
   ON pa.policyperiod_insuranceagreement_id = ap.organization_partyroleinagreement_insuranceagreement_includingagreementbaseid
 LEFT JOIN sdp.sales_affinity.int_agreement_servicer AS ags
   ON pa.policyperiod_insuranceagreement_id = ags.uwcompany_partyroleinagreement_insuranceagreement_includingagreementbaseid
+WHERE
+  GREATEST(
+    COALESCE(pa.meta_load_dts, '1900-01-01 00:00:00.000'::TIMESTAMP(6)),
+    COALESCE(o.meta_load_dts, '1900-01-01 00:00:00.000'::TIMESTAMP(6)),
+    COALESCE(iob.meta_load_dts, '1900-01-01 00:00:00.000'::TIMESTAMP(6)),
+    COALESCE(s.meta_load_dts, '1900-01-01 00:00:00.000'::TIMESTAMP(6)),
+    COALESCE(ap.meta_load_dts, '1900-01-01 00:00:00.000'::TIMESTAMP(6)),
+    COALESCE(ags.meta_load_dts, '1900-01-01 00:00:00.000'::TIMESTAMP(6))
+  ) BETWEEN @start_dt AND @end_dt

@@ -1,7 +1,10 @@
 /* This file is manually added by Pernilla Irevång june-25 */
 MODEL (
   name sales_affinity.int_contactmethods,
-  kind VIEW
+  kind FULL,
+  start '2023-01-01',
+  cron '@daily',
+  partitioned_by DAY(meta_load_dts)
 );
 
 WITH contactmethod AS (
@@ -13,7 +16,7 @@ WITH contactmethod AS (
     contactmethod_party_preferringpartyid,
     contactmethod_txmetachange,
     contactmethod_txmetasource,
-    meta_load_dts AS meta_load_dts
+    meta_load_dts
   FROM sdp.party.enr_contactmethod
   WHERE
     contactmethod_txmetachange = 'UpsertReplace'
@@ -21,7 +24,8 @@ WITH contactmethod AS (
 ), telephone AS (
   SELECT DISTINCT
     telephonenumber_id,
-    telephonenumber_fullNumber
+    telephonenumber_fullNumber,
+    meta_load_dts
   FROM sdp.party.enr_telephonenumber
   WHERE
     telephonenumber_txmetachange = 'UpsertReplace'
@@ -30,7 +34,8 @@ WITH contactmethod AS (
   SELECT DISTINCT
     txemailaddress_id,
     txemailaddress_identifier,
-    txemailaddress_txmetasource
+    txemailaddress_txmetasource,
+    meta_load_dts
   FROM sdp.party.enr_txemailaddress
   WHERE
     txemailaddress_txmetasource = 'GWAFF'
@@ -44,7 +49,8 @@ WITH contactmethod AS (
     postaladdress_txmetasource,
     country_id,
     country_name,
-    country_txmetachange
+    country_txmetachange,
+    meta_load_dts
   FROM sdp.sales_affinity.int_postaladdress_country
 )
 SELECT
@@ -68,8 +74,13 @@ SELECT
   country_id,
   country_name,
   country_txmetachange,
-  meta_load_dts,
-  @generate_invocation_id(sales_affinity.party.enr_contactmethod) AS invocation_id,
+  GREATEST(
+    COALESCE(cm.meta_load_dts, '1900-01-01 00:00:00.000'::TIMESTAMP(6)),
+    COALESCE(t.meta_load_dts, '1900-01-01 00:00:00.000'::TIMESTAMP(6)),
+    COALESCE(txemailaddress.meta_load_dts, '1900-01-01 00:00:00.000'::TIMESTAMP(6)),
+    COALESCE(postaladdress_country.meta_load_dts, '1900-01-01 00:00:00.000'::TIMESTAMP(6))
+  ) AS meta_load_dts,
+  @generate_invocation_id(sdp.party.enr_contactmethod) AS invocation_id,
   @generate_invocation_ts()::TIMESTAMP(6) AS invocation_ts
 FROM contactmethod AS cm
 LEFT JOIN telephone AS t

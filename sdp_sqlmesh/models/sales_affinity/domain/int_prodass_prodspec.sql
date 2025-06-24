@@ -1,7 +1,10 @@
 /* This file is manually added by Pernilla Irevång JUne 12th-25 */
 MODEL (
   name sales_affinity.int_prodass_prodspec,
-  kind VIEW
+  kind FULL,
+  start '2023-01-01',
+  cron '@daily',
+  partitioned_by DAY(meta_load_dts)
 );
 
 SELECT

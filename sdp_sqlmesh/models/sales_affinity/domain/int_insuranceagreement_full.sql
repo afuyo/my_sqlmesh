@@ -1,7 +1,10 @@
 /* This file is manually added by Pernilla Irevång may-25 */
 MODEL (
   name sales_affinity.int_insuranceagreement_full,
-  kind VIEW
+  kind FULL,
+  start '2023-01-01',
+  cron '@daily',
+  partitioned_by DAY(meta_load_dts)
 );
 
 /* This model contains Guidewire affinity hierarchical insuranceagreement, policyterm and policy period. As well as insruanceagrementstatus,
@@ -9,7 +12,7 @@ MODEL (
 WITH sales_date AS (
   SELECT
     CONCAT('GWAFF.id:', ehs_gwaff_pc_policyperiod1.id::VARCHAR) AS id,
-    FROM_UNIXTIME(ehs_gwaff_pc_policyperiod1.writtendate / 1000000)::VARCHAR::TIMESTAMP(6) AS policyperiod_insuranceagreement_salesdate,
+    FROM_UNIXTIME(ehs_gwaff_pc_policyperiod1.writtendate / 1000000)::VARCHAR::TIMESTAMP(3)::VARCHAR AS policyperiod_insuranceagreement_salesdate,
     ehs_gwaff_pc_paymentplansummary1.name AS policyperiod_insuranceagreement_paymenttype,
     ehs_gwaff_pc_policyperiod1.TotalCostRPT::VARCHAR AS policyperiod_insuranceagreement_clientpremium
   FROM sdp.agreement.ehs_gwaff_pc_policyperiod1

@@ -1,0 +1,8 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: gwaff-load-to-swl-cron
+  namespace: ws-sdp-nordic-group
+spec:
+  schedule: 0 8 * * *
+  suspend: false
