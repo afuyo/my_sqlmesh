@@ -63,10 +63,10 @@ spec:
             resources:
               limits:
                 cpu: "2"
-                memory: 4Gi
+                memory: 24Gi
               requests:
                 cpu: "2"
-                memory: 4Gi
+                memory: 24Gi
             terminationMessagePath: /dev/termination-log
             terminationMessagePolicy: File
           dnsPolicy: ClusterFirst
