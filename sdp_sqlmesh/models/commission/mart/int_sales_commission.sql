@@ -1,5 +1,5 @@
 MODEL (
-  name commission.int_sales_commission_caval,
+  name commission.int_sales_commission,
   kind VIEW,
   audits (
     UNIQUE_COMBINATION_OF_COLUMNS_NON_BLOCKING(columns := (ORDERID, LINENUMBER, SUBLINENUMBER, EVENTTYPEID)),
@@ -48,8 +48,6 @@ JOIN (
   SELECT DISTINCT
     party_identifier
   FROM sdp.commission.int_agentno
-  WHERE
-    productgroup_lineofbusiness = '18'
 ) AS agent
   ON obt.product_agentnr1 = agent.party_identifier
 WHERE

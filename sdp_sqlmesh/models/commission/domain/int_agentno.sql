@@ -22,3 +22,20 @@ MODEL (
 SELECT
   @rename_ehs_to_acord(@mapping_name, @mapping_file)
 FROM party.ehs_agentno_type2
+WHERE
+  (
+    agenttype = '18'
+    AND agentkategori IN ('01', '05')
+    AND (
+      agentnr = 40646 OR hovedagentnr = 40646
+    )
+  ) /* Agentur Caval */
+  OR (
+    agenttype = '19' AND agentkategori IN ('21', '22')
+  ) /* Franchise Standard */
+  OR (
+    agenttype = '19' AND agentkategori IN ('25', '26')
+  ) /* Franchise Oslo */
+  OR (
+    agenttype = '72' AND agentkategori IN ('01', '05')
+  ) /* Franchise TM */

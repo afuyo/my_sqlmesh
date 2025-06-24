@@ -118,20 +118,60 @@ WITH base AS (
 )
 SELECT
   CASE
-    WHEN party_identifier = 40646 OR manager_party_identifier = 40646
+    WHEN productgroup_lineofbusiness = '18' AND (
+      rolecategory_name IN ('01', '05')
+    )
     THEN CONCAT('AGENTUR-CAVAL-', TO_BASE(party_identifier * 78, 16)::VARCHAR)
+    WHEN productgroup_lineofbusiness = '19' AND (
+      rolecategory_name IN ('21', '22')
+    )
+    THEN CONCAT('FRANCHISE-STANDARD-', TO_BASE(party_identifier * 78, 16)::VARCHAR)
+    WHEN productgroup_lineofbusiness = '19' AND (
+      rolecategory_name IN ('25', '26')
+    )
+    THEN CONCAT('FRANCHISE-OSLO-', TO_BASE(party_identifier * 78, 16)::VARCHAR)
+    WHEN productgroup_lineofbusiness = '72' AND (
+      rolecategory_name IN ('01', '05')
+    )
+    THEN CONCAT('FRANCHISE-TM-', TO_BASE(party_identifier * 78, 16)::VARCHAR)
     ELSE NULL
   END AS position_name,
   CASE
-    WHEN manager_party_identifier = 40646
+    WHEN productgroup_lineofbusiness = '18' AND (
+      rolecategory_name IN ('01', '05')
+    )
     THEN CONCAT('AGENTUR-CAVAL-', TO_BASE(manager_party_identifier * 78, 16)::VARCHAR)
+    WHEN productgroup_lineofbusiness = '19' AND (
+      rolecategory_name IN ('21', '22')
+    )
+    THEN CONCAT('FRANCHISE-STANDARD-', TO_BASE(manager_party_identifier * 78, 16)::VARCHAR)
+    WHEN productgroup_lineofbusiness = '19' AND (
+      rolecategory_name IN ('25', '26')
+    )
+    THEN CONCAT('FRANCHISE-OSLO-', TO_BASE(manager_party_identifier * 78, 16)::VARCHAR)
+    WHEN productgroup_lineofbusiness = '72' AND (
+      rolecategory_name IN ('01', '05')
+    )
+    THEN CONCAT('FRANCHISE-TM-', TO_BASE(manager_party_identifier * 78, 16)::VARCHAR)
     ELSE NULL
   END AS manager_position_name,
   CASE
-    WHEN manager_party_identifier = 40646
+    WHEN productgroup_lineofbusiness = '18' AND rolecategory_name = '01'
     THEN 'Caval Agent'
-    WHEN party_identifier = 40646
+    WHEN productgroup_lineofbusiness = '18' AND rolecategory_name = '05'
     THEN 'Caval Forsikring'
+    WHEN productgroup_lineofbusiness = '19' AND rolecategory_name = '21'
+    THEN 'Franchise Standard Agent'
+    WHEN productgroup_lineofbusiness = '19' AND rolecategory_name = '22'
+    THEN 'Franchise Standard'
+    WHEN productgroup_lineofbusiness = '19' AND rolecategory_name = '25'
+    THEN 'Franchise Oslo Agent'
+    WHEN productgroup_lineofbusiness = '19' AND rolecategory_name = '26'
+    THEN 'Franchise Oslo'
+    WHEN productgroup_lineofbusiness = '72' AND rolecategory_name = '01'
+    THEN 'Franchise TM Agent'
+    WHEN productgroup_lineofbusiness = '72' AND rolecategory_name = '05'
+    THEN 'Franchise TM'
     ELSE NULL
   END AS title_name,
   FORMAT_DATETIME(groupmember_roleplayerperiodstart::TIMESTAMP, 'yyyy-MM-dd''T''HH:mm:ss.SSS')::VARCHAR AS creditstartdate,
