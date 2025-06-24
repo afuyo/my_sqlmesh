@@ -51,6 +51,12 @@ WITH sales_streams AS (
   FROM sales_dk.int__product_agreement__winback__stream
   WHERE
     1 = 1
+  UNION ALL
+  SELECT
+    @STAR(sales_dk.int__product_agreement__churned__stream)
+  FROM sales_dk.int__product_agreement__churned__stream
+  WHERE
+    1 = 1
 ), final AS (
   SELECT
     *

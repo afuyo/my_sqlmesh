@@ -1,15 +1,17 @@
 MODEL (
   name sales_dk.int__product_agreement__renewed__stream,
   kind INCREMENTAL_BY_TIME_RANGE (
-    time_column meta_load_dts,
-    batch_size 360
+    time_column activity_ts,
+    batch_size 360,
+    lookback 7
   ),
   audits (
-    UNIQUE_COMBINATION_OF_COLUMNS_NON_BLOCKING(columns := (ts, product, activity))
+    UNIQUE_COMBINATION_OF_COLUMNS_NON_BLOCKING(columns := (ts, product, activity)),
+    UNIQUE_COMBINATION_OF_COLUMNS_NON_BLOCKING(columns := (activity_repeated_at, product, activity))
   ),
-  start '2021-01-01',
+  start '2024-01-01',
   cron '@daily',
-  partitioned_by DAY(meta_load_dts)
+  partitioned_by DAY(activity_ts)
 );
 
 WITH productagreement_activity AS (
@@ -27,13 +29,12 @@ WITH productagreement_activity AS (
     a.product_agreement__policedekningtype,
     a.product_agreement__t1_1,
     a.product_agreement__record_loaded_at,
-    NULL AS employee__usernav_displayname, /* b.event__bag__tosca__agreement_status_change_activity__quoted, */
+    NULL AS employee__usernav_displayname,
     NULL AS employee__usernav_username,
     NULL AS employee__tegningsagentur
   FROM sales_dk.int__product_agreement AS a
   INNER JOIN sales_dk.bridge__bag__tosca__product_agreement
     USING (_pit_hook__agreement__product_agreement)
-  /* INNER JOIN sales_dk.events__bag__tosca__agreement_status_change_activity AS b there will not be an event for this activity */ /* USING (_pit_hook__agreement__product_agreement) */ /* USING (_pit_hook__agreement__insurance_agreement) */ /* LEFT JOIN sales_dk.int__employee AS d there will notbe an employee for this activity */ /* USING (_pit_hook__person__employee) */
   WHERE
     1 = 1
     AND a.product_agreement__komplementerlobenr <> '999'
@@ -51,7 +52,7 @@ WITH productagreement_activity AS (
     produc_agreement__insurancea_agreement_kind,
     product_agreement__helarligialtprm,
     product_agreement__t1_1,
-    employee__usernav_displayname, /* event__bag__tosca__agreement_status_change_activity__quoted, */
+    employee__usernav_displayname,
     employee__usernav_username,
     employee__tegningsagentur,
     product_agreement__record_loaded_at,
@@ -70,7 +71,7 @@ WITH productagreement_activity AS (
     produc_agreement__insurancea_agreement_kind,
     product_agreement__helarligialtprm,
     product_agreement__t1_1,
-    employee__usernav_displayname, /* event__bag__tosca__agreement_status_change_activity__quoted, */
+    employee__usernav_displayname,
     employee__usernav_username,
     employee__tegningsagentur,
     product_agreement__record_loaded_at
@@ -84,7 +85,7 @@ WITH productagreement_activity AS (
     produc_agreement__insurancea_agreement_kind,
     product_agreement__helarligialtprm,
     product_agreement__t1_1,
-    employee__usernav_displayname, /* event__bag__tosca__agreement_status_change_activity__quoted, */
+    employee__usernav_displayname,
     employee__usernav_username,
     employee__tegningsagentur,
     product_agreement__record_loaded_at,
@@ -111,19 +112,19 @@ WITH productagreement_activity AS (
       'employee_agency': employee__tegningsagentur,
       'premium': feature_json
     ) AS feature_json,
-    product_agreement__record_loaded_at AS meta_load_dts
+    DATE_PARSE(product_agreement__t1_1, '%Y%m%d%H%i%s%f') AS activity_ts
   FROM premium_detail
 ), final AS (
   SELECT
     activity_id,
     ts,
-    meta_load_dts,
+    activity_ts,
     product,
     activity,
     anonymous_product_id,
     link,
     revenue_impact,
-    ROW_NUMBER() OVER (PARTITION BY activity, product ORDER BY meta_load_dts ASC) AS activity_occurrence,
+    ROW_NUMBER() OVER (PARTITION BY activity, product ORDER BY activity_ts ASC) AS activity_occurrence,
     LEAD(ts) OVER (PARTITION BY product ORDER BY ts) AS activity_repeated_at,
     feature_json
   FROM activity_feature_json
@@ -131,7 +132,7 @@ WITH productagreement_activity AS (
 SELECT
   activity_id,
   ts,
-  meta_load_dts,
+  activity_ts,
   product,
   activity,
   anonymous_product_id,
@@ -142,4 +143,4 @@ SELECT
   feature_json
 FROM final
 WHERE
-  meta_load_dts BETWEEN @start_dt AND @end_dt
+  activity_ts BETWEEN @start_dt AND @end_dt
