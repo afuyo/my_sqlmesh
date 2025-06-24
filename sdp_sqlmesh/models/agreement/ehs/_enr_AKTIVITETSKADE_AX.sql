@@ -15,6 +15,10 @@ MODEL (
 
 @DEF(unpack_json, AX);
 
+@DEF(schema_file, 'metadata/schemas/schemas_flink_raw_tosca.yaml');
+
+@DEF(mappings_file, 'metadata/dataObjectMappings/F252_tosca_mappings.yaml');
+
 @DEF(kafka_topic, raw.eir.tosca.v16.F252);
 
 @DEF(column_as_map, AX_map);
@@ -25,6 +29,7 @@ WITH base AS (
   SELECT
     @EACH(@bk, x -> x AS x),
     COALESCE(JSON_PARSE(@unpack_json)::MAP(VARCHAR, JSON), @default_map) AS @unpack_json,
+    ai AS ai,
     operation AS operation,
     kafka_key,
     kafka_offset,
@@ -35,6 +40,7 @@ WITH base AS (
 ), unnested_map AS (
   SELECT
     @EACH(@bk, x -> x AS x),
+    ai AS ai,
     @unpack_json,
     key AS index,
     value::MAP(VARCHAR, VARCHAR) AS @column_as_map,
@@ -48,7 +54,8 @@ WITH base AS (
   CROSS JOIN UNNEST(@unpack_json) AS t(key, value)
 ), renamed AS (
   SELECT
-    @EACH(@bk, x -> @rename_simple_types(@x, @kafka_topic)),
+    @EACH(@bk, x -> @rename_simple_types2(@x, @kafka_topic, @schema_file, @mappings_file)),
+    ai::VARCHAR AS tekst,
     @rename_complex_types(@unpack_json, @kafka_topic),
     operation,
     kafka_key,
