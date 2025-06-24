@@ -1,7 +1,10 @@
 /* This file is manually added by Pernilla Irevång march-25 */
 MODEL (
   name sales_affinity.int_party_parentorg,
-  kind VIEW
+  kind FULL,
+  start '2023-01-01',
+  cron '@daily',
+  partitioned_by DAY(meta_load_dts)
 );
 
 WITH tierandparentorg AS (

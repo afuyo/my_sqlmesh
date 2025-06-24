@@ -38,7 +38,7 @@ def main():
                 ,activity
                 ,anonymous_product_id
                 ,revenue_impact
-                ,activity_occurrence
+                ,cast(activity_occurrence as varchar)
                 ,activity_repeated_at
                 ,policy_number
                 ,sales_date
