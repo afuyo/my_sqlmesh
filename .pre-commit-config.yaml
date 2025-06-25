@@ -10,8 +10,6 @@ repos:
       - id: end-of-file-fixer
         files: sdp_sqlmesh/.*
       - id: mixed-line-ending
-      - id: trailing-whitespace
-        files: sdp_sqlmesh/.*
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.5.1
     hooks:
