@@ -11,7 +11,7 @@ gateways:
             http_scheme: https
             port: 443
             verify: true
-            concurrent_tasks: 2
+            concurrent_tasks: 4
         state_connection:
             type: postgres
             host: {{ env_var('postgres_service') }}
