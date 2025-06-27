@@ -110,10 +110,10 @@ def main():
 
   timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
 
-  export_data_to_sftp("commission.int_sales_commission_transactions", conn, f"{sap_env}_TXSTA_TST_{timestamp}_SCNO001001.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
-  export_data_to_sftp("commission.int_sales_commission_agent_mapping_transactions", conn, f"{sap_env}_TXTA_TST_{timestamp}_SCNO001001.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
-  export_data_to_sftp("commission.int_agentno_position_transactions", conn, f"{sap_env}_OGPO_TST_{timestamp}_SCNO003004.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
-  export_data_to_sftp("commission.int_agentno_participant_transactions", conn, f"{sap_env}_OGPT_TST_{timestamp}_SCNO003001.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
+  export_data_to_sftp("commission.int_sales_commission_transactions_caval", conn, f"{sap_env}_TXSTA_TST_{timestamp}_SCNO001001.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
+  export_data_to_sftp("commission.int_sales_commission_agent_mapping_transactions_caval", conn, f"{sap_env}_TXTA_TST_{timestamp}_SCNO001001.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
+  export_data_to_sftp("commission.int_agentno_position_transactions_caval", conn, f"{sap_env}_OGPO_TST_{timestamp}_SCNO003004.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
+  export_data_to_sftp("commission.int_agentno_participant_transactions_caval", conn, f"{sap_env}_OGPT_TST_{timestamp}_SCNO003001.txt", sftp_path, sftp_host, sftp_port, sftp_user, sftp_password, webhook_url)
 
 
 if __name__ == "__main__":
