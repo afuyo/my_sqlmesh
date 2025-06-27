@@ -37,6 +37,6 @@ def all_columns_of_external_model(evaluator, table_name: str) -> str:
         list: A list of all column names in the external model.
     """
     cols = fetch_columns_by_name("sdp_sqlmesh/external_models.yaml", table_name)
-    if "kafka_headers" in cols:
-        cols.remove("kafka_headers")
+    exclude = {"kafka_headers", "iceberg_timestamp"}
+    cols = [col for col in cols if col not in exclude]
     return cols
