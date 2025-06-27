@@ -1924,52 +1924,140 @@
     ratingselectiondate_ext: BIGINT
     deductibleproducercode_ext: BIGINT
   gateway: trino_gateway
+- name: '"sdp"."sqlmesh__agreement"."agreement__rhs_f193__731703021"'
+  columns:
+    ab: VARCHAR
+    ac: VARCHAR
+    ad: VARCHAR
+    ae: VARCHAR
+    af: VARCHAR
+    ag: VARCHAR
+    ah: VARCHAR
+    ai: VARCHAR
+    aj: VARCHAR
+    ak: VARCHAR
+    al: VARCHAR
+    am: VARCHAR
+    an: VARCHAR
+    ao: VARCHAR
+    ap: VARCHAR
+    aq: VARCHAR
+    ar: VARCHAR
+    as: VARCHAR
+    at: VARCHAR
+    au: VARCHAR
+    av: VARCHAR
+    aw: VARCHAR
+    ax: VARCHAR
+    ay: VARCHAR
+    az: VARCHAR
+    ba: VARCHAR
+    bb: VARCHAR
+    bc: VARCHAR
+    bd: VARCHAR
+    be: VARCHAR
+    bf: VARCHAR
+    bg: VARCHAR
+    bh: VARCHAR
+    bi: VARCHAR
+    bj: VARCHAR
+    bk: VARCHAR
+    bl: VARCHAR
+    bm: VARCHAR
+    bn: VARCHAR
+    bo: VARCHAR
+    bp: VARCHAR
+    bq: VARCHAR
+    br: VARCHAR
+    bs: VARCHAR
+    bt: VARCHAR
+    bu: VARCHAR
+    bv: VARCHAR
+    bw: VARCHAR
+    bx: VARCHAR
+    by: VARCHAR
+    bz: VARCHAR
+    ca: VARCHAR
+    cb: VARCHAR
+    cc: VARCHAR
+    cd: VARCHAR
+    ce: VARCHAR
+    cf: VARCHAR
+    cg: VARCHAR
+    ch: VARCHAR
+    ci: VARCHAR
+    cj: VARCHAR
+    ck: VARCHAR
+    cl: VARCHAR
+    cm: VARCHAR
+    cn: VARCHAR
+    t1_1: VARCHAR
+    t2: VARCHAR
+    operation: VARCHAR
+    fnr: VARCHAR
+    isn: VARCHAR
+    file: VARCHAR
+    transactionid: VARCHAR
+    transactionkey: VARCHAR
+    transactionseq: VARCHAR
+    committed: VARCHAR
+    sent: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+    invocation_id: VARCHAR
+    invocation_ts: TIMESTAMP(6)
+    meta_kafka_dts: TIMESTAMP(6)
+  gateway: trino_gateway
 - name: '"shared_source_layer"."t360_2519"."category"'
   columns:
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     availableperiodend: VARCHAR
-    availableperiodendlocal: TIMESTAMP(6)
+    availableperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
     availableperiodstart: VARCHAR
-    availableperiodstartlocal: TIMESTAMP(6)
+    availableperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
     basicdatacompletecode: VARCHAR
     categorykey: VARCHAR
     categorykind: VARCHAR
     claimgroupcostamount: DOUBLE
     claimgroupcostamountcurrency: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     description: VARCHAR
     informationmodelobjectkind: VARCHAR
     lineofbusiness: VARCHAR
     maximumcount: DOUBLE
     name: VARCHAR
     officialdeclarationdatetime: VARCHAR
-    officialdeclarationdatetimelocal: TIMESTAMP(6)
+    officialdeclarationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     officialdeclarationsource: VARCHAR
     officialdeclaredindicator: BOOLEAN
     populationnature: VARCHAR
     refreshdatetime: VARCHAR
-    refreshdatetimelocal: TIMESTAMP(6)
+    refreshdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txaccess: VARCHAR
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -1982,33 +2070,34 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     basicdatacompletecode: VARCHAR
     categorymembershipkey: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     effectiveperiodend: VARCHAR
-    effectiveperiodendlocal: TIMESTAMP(6)
+    effectiveperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
     effectiveperiodstart: VARCHAR
-    effectiveperiodstartlocal: TIMESTAMP(6)
+    effectiveperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
     informationmodelobjectkind: VARCHAR
     txaccess: VARCHAR
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -2073,14 +2162,15 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     basicdatacompletecode: VARCHAR
     categoryschemekey: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     description: VARCHAR
     exhaustiveindicator: BOOLEAN
     informationmodelobjectkind: VARCHAR
@@ -2090,16 +2180,16 @@
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -2110,13 +2200,14 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     basicdatacompletecode: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     description: VARCHAR
     informationmodelobjectkind: VARCHAR
     partyroleinrelationshipkind: VARCHAR
@@ -2124,23 +2215,23 @@
     rolekey: VARCHAR
     rolekind: VARCHAR
     roleplayerperiodend: VARCHAR
-    roleplayerperiodendlocal: TIMESTAMP(6)
+    roleplayerperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
     roleplayerperiodstart: VARCHAR
-    roleplayerperiodstartlocal: TIMESTAMP(6)
+    roleplayerperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
     txaccess: VARCHAR
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -2153,9 +2244,10 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     basicdatacompletecode: VARCHAR
     claimbasekey: VARCHAR
@@ -2163,12 +2255,12 @@
     claimkind: VARCHAR
     coveragepercentage: DOUBLE
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     decisionreasondescription: VARCHAR
     effectiveperiodend: VARCHAR
-    effectiveperiodendlocal: TIMESTAMP(6)
+    effectiveperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
     effectiveperiodstart: VARCHAR
-    effectiveperiodstartlocal: TIMESTAMP(6)
+    effectiveperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
     identifier: VARCHAR
     informationmodelobjectkind: VARCHAR
     txaccess: VARCHAR
@@ -2176,16 +2268,16 @@
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txstplevel: VARCHAR
     txtypecode: VARCHAR
@@ -2249,9 +2341,10 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     basicdatacompletecode: VARCHAR
     claimbasekey: VARCHAR
@@ -2259,13 +2352,13 @@
     claimcomponentkind: VARCHAR
     coinsuranceapplicableindicator: BOOLEAN
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     decisionreasondescription: VARCHAR
     decisiontypecode: VARCHAR
     effectiveperiodend: VARCHAR
-    effectiveperiodendlocal: TIMESTAMP(6)
+    effectiveperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
     effectiveperiodstart: VARCHAR
-    effectiveperiodstartlocal: TIMESTAMP(6)
+    effectiveperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
     identifier: VARCHAR
     informationmodelobjectkind: VARCHAR
     reinsuranceapplicableindicator: BOOLEAN
@@ -2273,16 +2366,16 @@
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -2309,16 +2402,17 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     basicdatacompletecode: VARCHAR
     code: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     effectivedatetime: VARCHAR
-    effectivedatetimelocal: TIMESTAMP(6)
+    effectivedatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     informationmodelobjectkind: VARCHAR
     name: VARCHAR
     reason: VARCHAR
@@ -2328,16 +2422,16 @@
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -2349,16 +2443,17 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     basicdatacompletecode: VARCHAR
     code: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     effectivedatetime: VARCHAR
-    effectivedatetimelocal: TIMESTAMP(6)
+    effectivedatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     informationmodelobjectkind: VARCHAR
     name: VARCHAR
     reason: VARCHAR
@@ -2368,16 +2463,16 @@
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -2388,26 +2483,27 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     answerback: VARCHAR
     attentionline: VARCHAR
     availableperiodend: VARCHAR
-    availableperiodendlocal: TIMESTAMP(6)
+    availableperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
     availableperiodstart: VARCHAR
-    availableperiodstartlocal: TIMESTAMP(6)
+    availableperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
     basicdatacompletecode: VARCHAR
     contactinstructions: VARCHAR
     contactmethodkey: VARCHAR
     contactmethodkind: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     electroniccontactkind: VARCHAR
     informationmodelobjectkind: VARCHAR
     lastvalidateddatetime: VARCHAR
-    lastvalidateddatetimelocal: TIMESTAMP(6)
+    lastvalidateddatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     messagingcontactkind: VARCHAR
     networktypecode: VARCHAR
     prioritylevel: INTEGER
@@ -2419,16 +2515,16 @@
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txrestrictedaddressindicator: BOOLEAN
     txtypecode: VARCHAR
@@ -2472,19 +2568,20 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     abbreviation: VARCHAR
     alphaisocode: VARCHAR
     availableperiodend: VARCHAR
-    availableperiodendlocal: TIMESTAMP(6)
+    availableperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
     availableperiodstart: VARCHAR
-    availableperiodstartlocal: TIMESTAMP(6)
+    availableperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
     basicdatacompletecode: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     description: VARCHAR
     extendedisocode: VARCHAR
     informationmodelobjectkind: VARCHAR
@@ -2498,16 +2595,16 @@
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -2527,9 +2624,10 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     agreementbasekey: VARCHAR
     agreementbasekind: VARCHAR
@@ -2540,37 +2638,37 @@
     coinsurancepercent: DOUBLE
     coveragekind: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     deathbenefitoptiontypecode: VARCHAR
     deathbenefitpaymentoptioncode: VARCHAR
     description: VARCHAR
     durationunitcode: VARCHAR
     durationvalue: DOUBLE
     effectiveperiodend: VARCHAR
-    effectiveperiodendlocal: TIMESTAMP(6)
+    effectiveperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
     effectiveperiodstart: VARCHAR
-    effectiveperiodstartlocal: TIMESTAMP(6)
+    effectiveperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
     eligibilitydurationunitcode: VARCHAR
     eligibilitydurationvalue: DOUBLE
     exercisedatetime: VARCHAR
-    exercisedatetimelocal: TIMESTAMP(6)
+    exercisedatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     extendedreportingdurationunitcode: VARCHAR
     extendedreportingdurationvalue: DOUBLE
     identifier: VARCHAR
     indexpercent: DOUBLE
     informationmodelobjectkind: VARCHAR
     issuedatetime: VARCHAR
-    issuedatetimelocal: TIMESTAMP(6)
+    issuedatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     lifetimequalificationage: INTEGER
     livescount: INTEGER
     livestypecode: VARCHAR
     name: VARCHAR
     originalinceptiondatetime: VARCHAR
-    originalinceptiondatetimelocal: TIMESTAMP(6)
+    originalinceptiondatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     paidtodatetime: VARCHAR
-    paidtodatetimelocal: TIMESTAMP(6)
+    paidtodatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     paidupdatetime: VARCHAR
-    paidupdatetimelocal: TIMESTAMP(6)
+    paidupdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     paymentfrequencycode: VARCHAR
     periodtypecode: VARCHAR
     premiumpaymentdurationunitcode: VARCHAR
@@ -2580,7 +2678,7 @@
     purposecode: VARCHAR
     qualifiedplantypecode: VARCHAR
     retroactivestartdatetime: VARCHAR
-    retroactivestartdatetimelocal: TIMESTAMP(6)
+    retroactivestartdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     structurecode: VARCHAR
     taxqualificationcode: VARCHAR
     toage: INTEGER
@@ -2588,16 +2686,16 @@
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -2634,9 +2732,10 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     agedateusecode: VARCHAR
     basicdatacompletecode: VARCHAR
@@ -2647,7 +2746,7 @@
     coveragespecificationkind: VARCHAR
     coveredriskoccurrencecount: DOUBLE
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     currencycode: VARCHAR
     description: VARCHAR
     filedformnumber: VARCHAR
@@ -2657,9 +2756,9 @@
     lineofbusinesscode: VARCHAR
     marketableindicator: BOOLEAN
     marketableperiodend: VARCHAR
-    marketableperiodendlocal: TIMESTAMP(6)
+    marketableperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
     marketableperiodstart: VARCHAR
-    marketableperiodstartlocal: TIMESTAMP(6)
+    marketableperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
     marketingname: VARCHAR
     name: VARCHAR
     productcode: VARCHAR
@@ -2674,16 +2773,16 @@
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typecode: VARCHAR
@@ -2696,9 +2795,10 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     accountfrequencycode: VARCHAR
     agreementbasekey: VARCHAR
@@ -2715,14 +2815,14 @@
     commissionrate: DOUBLE
     cosubscriptionindicator: BOOLEAN
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     description: VARCHAR
     durationunitcode: VARCHAR
     durationvalue: DOUBLE
     effectiveperiodend: VARCHAR
-    effectiveperiodendlocal: TIMESTAMP(6)
+    effectiveperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
     effectiveperiodstart: VARCHAR
-    effectiveperiodstartlocal: TIMESTAMP(6)
+    effectiveperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
     facultativereinsuranceagreementkind: VARCHAR
     finalretentionamount: DOUBLE
     finalretentionamountcurrency: VARCHAR
@@ -2735,13 +2835,13 @@
     informationmodelobjectkind: VARCHAR
     insuranceagreementkind: VARCHAR
     issuedatetime: VARCHAR
-    issuedatetimelocal: TIMESTAMP(6)
+    issuedatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     losscoveragebasiscode: VARCHAR
     losstypecode: VARCHAR
     name: VARCHAR
     nonproportionaltreatyagreementkind: VARCHAR
     originalinceptiondatetime: VARCHAR
-    originalinceptiondatetimelocal: TIMESTAMP(6)
+    originalinceptiondatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     overridingcommissionrate: DOUBLE
     profitcommissioncalculationmode: VARCHAR
     profitcommissionrate: DOUBLE
@@ -2767,16 +2867,16 @@
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -2817,17 +2917,18 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     agreementbasestatuskind: VARCHAR
     basicdatacompletecode: VARCHAR
     code: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     effectivedatetime: VARCHAR
-    effectivedatetimelocal: TIMESTAMP(6)
+    effectivedatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     informationmodelobjectkind: VARCHAR
     name: VARCHAR
     reason: VARCHAR
@@ -2838,16 +2939,16 @@
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -2861,13 +2962,14 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     basicdatacompletecode: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     description: VARCHAR
     informationmodelobjectkind: VARCHAR
     insuredpercentage: DOUBLE
@@ -2876,23 +2978,23 @@
     rolekey: VARCHAR
     rolekind: VARCHAR
     roleplayerperiodend: VARCHAR
-    roleplayerperiodendlocal: TIMESTAMP(6)
+    roleplayerperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
     roleplayerperiodstart: VARCHAR
-    roleplayerperiodstartlocal: TIMESTAMP(6)
+    roleplayerperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
     txaccess: VARCHAR
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -2937,37 +3039,38 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     activitykey: VARCHAR
     activitykind: VARCHAR
     activityperiodend: VARCHAR
-    activityperiodendlocal: TIMESTAMP(6)
+    activityperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
     activityperiodstart: VARCHAR
-    activityperiodstartlocal: TIMESTAMP(6)
+    activityperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
     actualcostamount: DOUBLE
     actualcostamountcurrency: VARCHAR
     actualtimeperiodend: VARCHAR
-    actualtimeperiodendlocal: TIMESTAMP(6)
+    actualtimeperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
     actualtimeperiodstart: VARCHAR
-    actualtimeperiodstartlocal: TIMESTAMP(6)
+    actualtimeperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
     basicdatacompletecode: VARCHAR
     claimactivitykind: VARCHAR
     completeddatetime: VARCHAR
-    completeddatetimelocal: TIMESTAMP(6)
+    completeddatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     declarationdatetime: VARCHAR
-    declarationdatetimelocal: TIMESTAMP(6)
+    declarationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     description: VARCHAR
     effectivedatetime: VARCHAR
-    effectivedatetimelocal: TIMESTAMP(6)
+    effectivedatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     estimationamount: DOUBLE
     estimationamountcurrency: VARCHAR
     followupdatetime: VARCHAR
-    followupdatetimelocal: TIMESTAMP(6)
+    followupdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     frequencycode: VARCHAR
     identifier: VARCHAR
     informationmodelobjectkind: VARCHAR
@@ -2975,29 +3078,29 @@
     method: VARCHAR
     name: VARCHAR
     plannedperiodend: VARCHAR
-    plannedperiodendlocal: TIMESTAMP(6)
+    plannedperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
     plannedperiodstart: VARCHAR
-    plannedperiodstartlocal: TIMESTAMP(6)
+    plannedperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
     priority: VARCHAR
     reasonforendingcode: VARCHAR
     receptiondatetime: VARCHAR
-    receptiondatetimelocal: TIMESTAMP(6)
+    receptiondatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     requestdatetime: VARCHAR
-    requestdatetimelocal: TIMESTAMP(6)
+    requestdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txaccess: VARCHAR
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -3010,16 +3113,17 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     accidentindicator: BOOLEAN
     basicdatacompletecode: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     datetime: VARCHAR
-    datetimelocal: TIMESTAMP(6)
+    datetimelocal: TIMESTAMP(6) WITH TIME ZONE
     description: VARCHAR
     informationmodelobjectkind: VARCHAR
     lossoccurrencekey: VARCHAR
@@ -3031,18 +3135,18 @@
     txidentifier: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txoriginaldatetime: VARCHAR
-    txoriginaldatetimelocal: TIMESTAMP(6)
+    txoriginaldatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -3058,20 +3162,21 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     basicdatacompletecode: VARCHAR
     brandname: VARCHAR
     colourcode: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     description: VARCHAR
     identifier: VARCHAR
     informationmodelobjectkind: VARCHAR
     manufactureddatetime: VARCHAR
-    manufactureddatetimelocal: TIMESTAMP(6)
+    manufactureddatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     manufactureditemkind: VARCHAR
     name: VARCHAR
     physicalobjectkey: VARCHAR
@@ -3080,16 +3185,16 @@
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -3101,18 +3206,19 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     basicdatacompletecode: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     description: VARCHAR
     effectiveperiodend: VARCHAR
-    effectiveperiodendlocal: TIMESTAMP(6)
+    effectiveperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
     effectiveperiodstart: VARCHAR
-    effectiveperiodstartlocal: TIMESTAMP(6)
+    effectiveperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
     informationmodelobjectkind: VARCHAR
     partyrolerelationshipkey: VARCHAR
     partyrolerelationshipkind: VARCHAR
@@ -3120,16 +3226,16 @@
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -3141,13 +3247,14 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     basicdatacompletecode: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     description: VARCHAR
     informationmodelobjectkind: VARCHAR
     partyroleinrelationshipkind: VARCHAR
@@ -3155,23 +3262,23 @@
     rolekey: VARCHAR
     rolekind: VARCHAR
     roleplayerperiodend: VARCHAR
-    roleplayerperiodendlocal: TIMESTAMP(6)
+    roleplayerperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
     roleplayerperiodstart: VARCHAR
-    roleplayerperiodstartlocal: TIMESTAMP(6)
+    roleplayerperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
     txaccess: VARCHAR
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -3184,13 +3291,14 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     basicdatacompletecode: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     informationmodelobjectkind: VARCHAR
     partykey: VARCHAR
     partykind: VARCHAR
@@ -3198,16 +3306,16 @@
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -3230,19 +3338,20 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     basicdatacompletecode: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     defaultindicator: BOOLEAN
     description: VARCHAR
     effectiveperiodend: VARCHAR
-    effectiveperiodendlocal: TIMESTAMP(6)
+    effectiveperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
     effectiveperiodstart: VARCHAR
-    effectiveperiodstartlocal: TIMESTAMP(6)
+    effectiveperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
     fullname: VARCHAR
     givenname: VARCHAR
     informationmodelobjectkind: VARCHAR
@@ -3256,16 +3365,16 @@
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -3285,9 +3394,10 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     acceptedindicator: BOOLEAN
     agreementservicerkind: VARCHAR
@@ -3301,7 +3411,7 @@
     capacitydescription: VARCHAR
     claimcount: DOUBLE
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     currentvehicleinsurancereductionrate: DOUBLE
     daystoepostcount: DOUBLE
     declaredaccidentcount: DOUBLE
@@ -3361,12 +3471,12 @@
     rolekey: VARCHAR
     rolekind: VARCHAR
     roleplayerperiodend: VARCHAR
-    roleplayerperiodendlocal: TIMESTAMP(6)
+    roleplayerperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
     roleplayerperiodstart: VARCHAR
-    roleplayerperiodstartlocal: TIMESTAMP(6)
+    roleplayerperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
     sharepercentage: DOUBLE
     signaturedatetime: VARCHAR
-    signaturedatetimelocal: TIMESTAMP(6)
+    signaturedatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     signedlinepercentage: DOUBLE
     timesinceagreementtermination: VARCHAR
     totalflightdurationunitcode: VARCHAR
@@ -3381,16 +3491,16 @@
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typecode: VARCHAR
@@ -3424,18 +3534,19 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     agreementnumber: VARCHAR
     basicdatacompletecode: VARCHAR
     claimexpertkind: VARCHAR
     confirmationdatetime: VARCHAR
-    confirmationdatetimelocal: TIMESTAMP(6)
+    confirmationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     confirmationindicator: BOOLEAN
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     description: VARCHAR
     homeboundindicator: BOOLEAN
     identifier: VARCHAR
@@ -3451,23 +3562,23 @@
     rolekey: VARCHAR
     rolekind: VARCHAR
     roleplayerperiodend: VARCHAR
-    roleplayerperiodendlocal: TIMESTAMP(6)
+    roleplayerperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
     roleplayerperiodstart: VARCHAR
-    roleplayerperiodstartlocal: TIMESTAMP(6)
+    roleplayerperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
     txaccess: VARCHAR
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -3495,9 +3606,10 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     addresskey: VARCHAR
     addresskind: VARCHAR
@@ -3506,7 +3618,7 @@
     buildingname: VARCHAR
     carrierroute: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     floornumber: VARCHAR
     informationmodelobjectkind: VARCHAR
     placeaddresskind: VARCHAR
@@ -3517,16 +3629,16 @@
     txkvhx: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -3555,9 +3667,10 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     amount: DOUBLE
     amountcurrency: VARCHAR
@@ -3566,12 +3679,12 @@
     calculationbasisamountcurrency: VARCHAR
     calculationmethodcode: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     description: VARCHAR
     effectiveperiodend: VARCHAR
-    effectiveperiodendlocal: TIMESTAMP(6)
+    effectiveperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
     effectiveperiodstart: VARCHAR
-    effectiveperiodstartlocal: TIMESTAMP(6)
+    effectiveperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
     estimateindicator: BOOLEAN
     financialprovisionkey: VARCHAR
     financialprovisionkind: VARCHAR
@@ -3581,21 +3694,21 @@
     txaccess: VARCHAR
     txaccountingmonth: VARCHAR
     txchangedatetime: VARCHAR
-    txchangedatetimelocal: TIMESTAMP(6)
+    txchangedatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txglobaltypename: VARCHAR
     txidentifier: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txreasonforchange: VARCHAR
     txtypecode: VARCHAR
@@ -3628,15 +3741,16 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     basicdatacompletecode: VARCHAR
     broadlineofbusinesscode: VARCHAR
     claimbasiscode: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     currencycode: VARCHAR
     description: VARCHAR
     exposurebase: VARCHAR
@@ -3648,9 +3762,9 @@
     lineofbusinesscode: VARCHAR
     marketableindicator: BOOLEAN
     marketableperiodend: VARCHAR
-    marketableperiodendlocal: TIMESTAMP(6)
+    marketableperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
     marketableperiodstart: VARCHAR
-    marketableperiodstartlocal: TIMESTAMP(6)
+    marketableperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
     marketingname: VARCHAR
     name: VARCHAR
     productcode: VARCHAR
@@ -3664,16 +3778,16 @@
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typecode: VARCHAR
@@ -3685,17 +3799,18 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     basicdatacompletecode: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     effectiveperiodend: VARCHAR
-    effectiveperiodendlocal: TIMESTAMP(6)
+    effectiveperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
     effectiveperiodstart: VARCHAR
-    effectiveperiodstartlocal: TIMESTAMP(6)
+    effectiveperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
     informationmodelobjectkind: VARCHAR
     maximumcomponentcount: DOUBLE
     minimumcomponentcount: DOUBLE
@@ -3705,16 +3820,16 @@
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -3750,15 +3865,16 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     basicdatacompletecode: VARCHAR
     broadlineofbusinesscode: VARCHAR
     claimbasiscode: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     currencycode: VARCHAR
     description: VARCHAR
     filedformnumber: VARCHAR
@@ -3768,9 +3884,9 @@
     lineofbusinesscode: VARCHAR
     marketableindicator: BOOLEAN
     marketableperiodend: VARCHAR
-    marketableperiodendlocal: TIMESTAMP(6)
+    marketableperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
     marketableperiodstart: VARCHAR
-    marketableperiodstartlocal: TIMESTAMP(6)
+    marketableperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
     marketingname: VARCHAR
     name: VARCHAR
     productcode: VARCHAR
@@ -3783,16 +3899,16 @@
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -3804,9 +3920,10 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     agreementbasekey: VARCHAR
     agreementbasekind: VARCHAR
@@ -3814,37 +3931,37 @@
     applicabilitytypecode: VARCHAR
     basicdatacompletecode: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     description: VARCHAR
     durationunitcode: VARCHAR
     durationvalue: DOUBLE
     effectiveperiodend: VARCHAR
-    effectiveperiodendlocal: TIMESTAMP(6)
+    effectiveperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
     effectiveperiodstart: VARCHAR
-    effectiveperiodstartlocal: TIMESTAMP(6)
+    effectiveperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
     identifier: VARCHAR
     informationmodelobjectkind: VARCHAR
     issuedatetime: VARCHAR
-    issuedatetimelocal: TIMESTAMP(6)
+    issuedatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     name: VARCHAR
     originalinceptiondatetime: VARCHAR
-    originalinceptiondatetimelocal: TIMESTAMP(6)
+    originalinceptiondatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     purposecode: VARCHAR
     taxqualificationcode: VARCHAR
     txaccess: VARCHAR
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -3874,9 +3991,10 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     addresskey: VARCHAR
     addresskind: VARCHAR
@@ -3884,7 +4002,7 @@
     basicdatacompletecode: VARCHAR
     countrycode: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     extension: VARCHAR
     fullnumber: VARCHAR
     identifier: VARCHAR
@@ -3897,16 +4015,16 @@
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -3919,13 +4037,14 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     basicdatacompletecode: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     description: VARCHAR
     informationmodelobjectkind: VARCHAR
     kindofelementname: VARCHAR
@@ -3937,16 +4056,16 @@
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
@@ -3957,20 +4076,21 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     basicdatacompletecode: VARCHAR
     claimbasekey: VARCHAR
     claimbasekind: VARCHAR
     claimcomponentkind: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     effectiveperiodend: VARCHAR
-    effectiveperiodendlocal: TIMESTAMP(6)
+    effectiveperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
     effectiveperiodstart: VARCHAR
-    effectiveperiodstartlocal: TIMESTAMP(6)
+    effectiveperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
     identifier: VARCHAR
     informationmodelobjectkind: VARCHAR
     txaccess: VARCHAR
@@ -3979,20 +4099,20 @@
     txamountexcltax: DOUBLE
     txamountexcltaxcurrency: VARCHAR
     txapprovaldatetime: VARCHAR
-    txapprovaldatetimelocal: TIMESTAMP(6)
+    txapprovaldatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtaxamount: DOUBLE
     txtaxamountcurrency: VARCHAR
@@ -4012,15 +4132,16 @@
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
     kafka_offset: BIGINT
-    kafka_timestamp: TIMESTAMP(6)
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
     kafka_key: VARCHAR
     kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
     id: VARCHAR
     addresskey: VARCHAR
     addresskind: VARCHAR
     basicdatacompletecode: VARCHAR
     creationdatetime: VARCHAR
-    creationdatetimelocal: TIMESTAMP(6)
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
     identifier: VARCHAR
     informationmodelobjectkind: VARCHAR
     networkaddresskind: VARCHAR
@@ -4028,16 +4149,16 @@
     txglobaltypename: VARCHAR
     txmetaaccessfilter: VARCHAR
     txmetacapturetime: VARCHAR
-    txmetacapturetimelocal: TIMESTAMP(6)
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetachange: VARCHAR
     txmetacorrection: VARCHAR
-    txmetaloadtime: TIMESTAMP(6)
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
     txmetasource: VARCHAR
     txmetasourceeventtime: VARCHAR
-    txmetasourceeventtimelocal: TIMESTAMP(6)
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txmetasourcekey: VARCHAR
     txmetastarteventtime: VARCHAR
-    txmetastarteventtimelocal: TIMESTAMP(6)
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
     txprimarykey: VARCHAR
     txtypecode: VARCHAR
     typename: VARCHAR
