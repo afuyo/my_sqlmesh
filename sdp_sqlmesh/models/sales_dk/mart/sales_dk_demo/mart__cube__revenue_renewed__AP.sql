@@ -1,5 +1,5 @@
 MODEL (
-  name sales_dk.mart__cube__product__churned_MRR,
+  name sales_dk.mart__cube__revenue_renewed__AP,
   kind FULL,
   start '2024-01-01'
 );
@@ -10,12 +10,11 @@ WITH cte_prep AS (
     m.activity_ts AS activity_ts,
     m.revenue_impact::DOUBLE AS revenue_impact,
     m.activity,
-    JSON_EXTRACT_SCALAR(feature_json, '$.employee_agency') AS channel,
-    JSON_EXTRACT_SCALAR(feature_json, '$.produktbetegnelsetype') AS segment
-  FROM sdp.sales_dk.int_sales_activity2 AS m
+    employee_agency AS channel,
+    produktbetegnelsetype AS segment
+  FROM sales_dk.mart__inforce AS m
   WHERE
-    m.activity = 'churned'
-    AND m.activity_ts BETWEEN '2024-01-01'::DATE AND CURRENT_DATE + INTERVAL '30' DAY
+    1 = 1
 ), cte_grouping_sets_prep AS (
   SELECT
     DATE_TRUNC('MONTH', activity_ts) AS metric_month,

@@ -1,31 +1,28 @@
 MODEL (
-  name sales_dk.mart__cube__last_before__offered__prodcut_churned,
+  name sales_dk.mart__cube__product_inforce,
   kind FULL,
   start '2024-01-01'
 );
 
 WITH cte_prep AS (
   SELECT
+    activity,
     product AS product_id,
-    m.activity_ts AS activity_ts,
-    m.revenue_impact::DOUBLE AS revenue_impact,
-    m.last_before_revenue_impact::DOUBLE AS last_before_revenue_impact,
-    m.activity,
-    m.tilgangtype AS channel,
-    m.produktbegnelsetype AS segment
-  FROM sdp.sales_dk.mart__last_before__quoted__product_churned AS m
+    activity_ts,
+    activity_occurrence,
+    revenue_impact::DOUBLE AS revenue_impact,
+    produktbetegnelsetype AS segment,
+    employee_agency AS channel
+  FROM sales_dk.mart__inforce
   WHERE
-    m.activity = 'churned'
-    AND m.last_before_activity = 'offered'
-    AND m.activity_ts BETWEEN '2024-01-01'::DATE AND CURRENT_DATE + INTERVAL '30' DAY
+    1 = 1 AND activity = 'inforce'
 ), cte_grouping_sets_prep AS (
   SELECT
     DATE_TRUNC('MONTH', activity_ts) AS metric_month,
     'Total' AS total_object,
     CONCAT('{"dim_name": "segment", "dim_value": "', segment, '"}') AS combination_1,
     CONCAT('{"dim_name": "channel", "dim_value": "', channel, '"}') AS combination_2,
-    revenue_impact,
-    last_before_revenue_impact
+    revenue_impact
   FROM cte_prep
   WHERE
     activity_ts::TIMESTAMP(6) BETWEEN '2024-01-01'::DATE AND CURRENT_DATE + INTERVAL '30' DAY
@@ -38,8 +35,7 @@ WITH cte_prep AS (
     GROUPING(combination_1) AS combination_1_bit,
     GROUPING(combination_2) AS combination_2_bit,
     GROUPING(total_object) AS total_bit,
-    SUM(revenue_impact) AS metric_value1,
-    SUM(last_before_revenue_impact) AS metric_value2
+    COUNT(1) AS metric_value
   FROM cte_grouping_sets_prep
   GROUP BY
     GROUPING SETS (
@@ -49,8 +45,8 @@ WITH cte_prep AS (
     )
 ), cte_final AS (
   SELECT
-    'mart__cube__product_renewed' AS metric_model,
-    'activity_ts' AS anchor_date,
+    'mart__cube__product_offered' AS metric_model,
+    'activity_ts' AS anchor_date, /* False as is_snapshot_reliant_metric, */
     'month' AS date_grain,
     metric_month AS metric_date,
     CASE
@@ -69,9 +65,8 @@ WITH cte_prep AS (
       WHEN total_bit = 0
       THEN 'Total'
     END AS slice_value,
-    'sum(revenue_impact)' AS metric_calculation,
-    metric_value1 AS metric_value1,
-    metric_value2 AS metric_value2
+    'count()' AS metric_calculation,
+    metric_value
   FROM cte_grouping_sets
 )
 SELECT

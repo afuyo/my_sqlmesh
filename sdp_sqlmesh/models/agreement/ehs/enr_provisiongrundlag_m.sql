@@ -30,7 +30,7 @@ WITH "base" AS (
     "rhs_f193"."ap" AS "ap",
     "rhs_f193"."aq" AS "aq",
     "rhs_f193"."ar" AS "ar",
-    "rhs_f193"."ar" AS "as",
+    "rhs_f193"."as" AS "as",
     "rhs_f193"."at" AS "at",
     "rhs_f193"."au" AS "au",
     "rhs_f193"."av" AS "av",

@@ -54,6 +54,7 @@ WITH cte__bridge AS (
         OR pivot__events.event = 'BSKA'
         OR pivot__events.event = 'BSKF'
         OR pivot__events.event = 'BSTB'
+        OR pivot__events.event = 'BSTI'
         THEN 1
       END
     ) AS event__bag__tosca__agreement_status_change_activity__quote_abandoned,
