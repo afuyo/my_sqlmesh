@@ -7,7 +7,7 @@ MODEL (
   tags agreement_raw_ehs,
   start '2021-01-01',
   cron '@daily',
-  depends_on ARRAY[agreement.ehs__tosca__deduped__aktivitetskade_ax],
+  depends_on ARRAY[agreement.ehs__tosca__deduped__aktivitetskade_nogleenh],
   description "Deduped Tosca aktivitetskade. We use the latest kafka offset to deduplicate records based on forsident, system, aktivitettype, and either t1 or the concatenation of sagsbehandlerdato and sagsbehandlertid."
 );
 

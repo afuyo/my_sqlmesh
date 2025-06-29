@@ -1,0 +1,11 @@
+Category        , Activity                                , Actor   , Action           , Object                       , Base Metrics
+Sales Activities, Customer sings InsuranceAgreement       , Customer, Changes Status to, AgreementStatusChangeActivity, NewRevenueAP
+Sales Activities, Customer expands on InsuranceAgreement  , Customer, Expands          , AnnualPremium                , ExpRevenueAP
+Sales Activities, Customer contracts on InsuranceAgreement, Customer, Contracts        , AnnualPremium                , ContRevenueAP
+Sales Activities, Customer resurects on InsuranceAgreement, Customer, Resurects        , InsuranceAgreement           , ResRevenueAP
+Sales Activities, Customer renewes on InsuranceAgreement  , Customer, Renews           , InsuranceAgreement           , RenewedRevenueAP
+Sales Activities, Customer churns on InsuranceAgreement   , Customer, Cancel           , CancelationActivity          , ChurnedRevenueAP
+Sales Activities, Customer accepts Quote                  , Customer, Accepts          , AgreementStatusChangeActivity, QuotedRevenueAP
+Sales Activities, Customer expands on Quote               , Customer, Expands          , AnnualPremium                , ExpQuoteRevenueAP
+Sales Activities, Customer contracts on Quote             , Customer, Contracts        , AnnualPremium                , ConQuoteRevenueAP
+Sales Activities, Customer abandonds Quote                , Customer, Abandones        , AgreementStatusChangeActivity, AbanQuoteRevenueAP
