@@ -38,6 +38,8 @@ def main():
                 ,activity
                 ,anonymous_product_id
                 ,revenue_impact
+                ,revenue_currency
+                ,revenue_type
                 ,cast(activity_occurrence as varchar)
                 ,activity_repeated_at
                 ,policy_number
@@ -84,7 +86,7 @@ def main():
                 ,client_premium
                 ,SPLIT_PART(organization_partyname_id, ':', 2) AS organization_partyname_id
                 ,SPLIT_PART(organization_parentorg_partyname_id, ':', 2) as organization_parentorg_partyname_id
-        FROM sdp.sales_affinity.rpt_gwaff_sales
+        FROM sdp.sales_affinit.rpt_gwaff_sales
         """)
 
       #  cur.execute("COMMIT")
