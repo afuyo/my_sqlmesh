@@ -96,9 +96,9 @@ WITH sales_commission AS (
       ';',
       object_nr,
       ';',
-      coverage_nr, 
+      coverage_nr,
       ';',
-      premium_txtypecode, 
+      premium_txtypecode,
       ';',
       premium_txmetasourceeventtime
     ) AS COMMENTS,

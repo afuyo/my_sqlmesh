@@ -1,0 +1,146 @@
+MODEL (
+  name claims_affinity.int_claimcoverage,
+  kind FULL,
+  start '2023-01-01',
+  cron '@daily',
+  partitioned_by DAY(meta_load_dts)
+);
+
+WITH claimcoveragebase AS (
+  SELECT *
+  FROM claims_affinity.int_claimcoveragebase_obt
+  WHERE claim_txmetasource = 'GWAFF'
+),
+
+claimcoveragelevelamounts AS (
+  SELECT *
+  FROM claims_affinity.int_claimcoveragelevelamounts
+),
+
+claimrole_assignedgroup AS (
+  SELECT *
+  FROM claims_affinity.int_claimrole_assignedgroup
+),
+
+claimrole_assigneduser AS (
+  SELECT *
+  FROM claims_affinity.int_claimrole_assigneduser
+),
+
+claimrole_createuser AS (
+  SELECT *
+  FROM claims_affinity.int_claimrole_createuser
+),
+
+lossoccurrencecategories AS (
+  SELECT *
+  FROM claims_affinity.int_lossoccurrencecategories
+),
+
+coveragetoinsuranceagreement AS (
+  SELECT *
+  FROM claims_affinity.int_coveragetoinsuranceagreement
+),
+
+tripgenexpensetypelist AS (
+  SELECT *
+  FROM claims_affinity.int_gwdk_tripgenericexpensetype
+),
+
+tripproviderlist AS (
+  SELECT *
+  FROM claims_affinity.int_gwdk_tripprovider
+),
+
+int_gwdk_claim_raw_attributes AS (
+  SELECT *
+  FROM claims_affinity.int_gwdk_claim_raw_attributes
+),
+
+final AS (
+  SELECT
+    claimcoveragebase.claimcoverage_id,
+    claimcoveragebase.claimcoverage_identifier,
+    claimcoveragebase.claimcoverage_txtypecode,
+    claimcoveragebase.claimcoverage_typename,
+    claimcoveragebase.txclaimcoveragespecification_txtypecode,
+    claimcoveragebase.txclaimcoveragespecification_typename,
+    claimcoveragebase.claim_decisionreasondescription,
+    claimcoveragebase.claim_creationdatetime,
+    claimcoveragebase.claim_effectiveperiodstart,
+    claimcoveragebase.claim_effectiveperiodend,
+    claimcoveragebase.claim_id,
+    claimcoveragebase.claim_identifier,
+    claimcoveragebase.claim_txmetasource,
+    claimcoveragebase.claim_txstplevel,
+    claimcoveragebase.claim_txtypecode,
+    claimcoveragebase.claim_typename,
+    claimcoveragebase.claimstatus_code,
+    claimcoveragebase.claimstatus_name,
+    claimcoveragebase.claimstatus_txtypecode,
+    claimcoveragebase.claimstatus_typename,
+    claimcoveragebase.lossnotification_method,
+    claimcoveragebase.lossnotification_receptiondatetime,
+    claimcoveragebase.lossoccurrence_datetime,
+    claimcoveragelevelamounts.subrogation_reserve,
+    claimcoveragelevelamounts.subrogation_payment,
+    claimcoveragelevelamounts.claim_reserve,
+    claimcoveragelevelamounts.claim_payment,
+    claimcoveragelevelamounts.expense_reserve,
+    claimcoveragelevelamounts.total_amount_balance,
+    claimrole_assignedgroup.partyname_fullname AS claim_assigned_group,
+    claimrole_assigneduser.partyname_fullname AS claim_assigned_user_fullname,
+    claimrole_assigneduser.assignedidentifier_identifier AS claim_assigned_user_username,
+    claimrole_createuser.partyname_fullname AS claim_create_user_fullname,
+    claimrole_createuser.assignedidentifier_identifier AS claim_create_user_username,
+    '{' || lossoccurrencecategories.category_json || '}' AS feature_json,
+    coveragetoinsuranceagreement.coverage_id,
+    coveragetoinsuranceagreement.coverage_identifier,
+    coveragetoinsuranceagreement.coverage_version,
+    coveragetoinsuranceagreement.coverage_effectiveperiodstart,
+    coveragetoinsuranceagreement.coverage_effectiveperiodend,
+    coveragetoinsuranceagreement.coveragespecification_productcode,
+    coveragetoinsuranceagreement.coveragespecification_name,
+    coveragetoinsuranceagreement.object_structuralcomponent_identifier,
+    coveragetoinsuranceagreement.product_productspecification_productcode AS productspecification_productcode,
+    coveragetoinsuranceagreement.product_productspecification_name AS productspecification_name,
+    coveragetoinsuranceagreement.productgroup_productspecification_productcode AS productgroupspecification_productcode,
+    coveragetoinsuranceagreement.productgroup_productspecification_name AS productgroupspecification_name,
+    coveragetoinsuranceagreement.productagreement_insuranceagreement_id,
+    coveragetoinsuranceagreement.productagreement_insuranceagreement_version,
+    coveragetoinsuranceagreement.productagreementlocation_structuralcomponent_identifier,
+    coveragetoinsuranceagreement.versionedagreement_insuranceagreement_id,
+    coveragetoinsuranceagreement.versionedagreement_insuranceagreement_identifier,
+    coveragetoinsuranceagreement.versionedagreement_insuranceagreement_version,
+    coveragetoinsuranceagreement.versionedagreement_insuranceagreement_effectiveperiodstart,
+    coveragetoinsuranceagreement.versionedagreement_insuranceagreement_effectiveperiodend,
+    coveragetoinsuranceagreement.partyroleinagreement_partyroleinagreementkind,
+    coveragetoinsuranceagreement.partyname_givenname,
+    coveragetoinsuranceagreement.partyname_surname,
+    coveragetoinsuranceagreement.partyname_fullname,
+    coveragetoinsuranceagreement.assignedidentifier_identifier,
+    tripgenexpensetypelist.tripgenexpensetypelist,
+    tripproviderlist.tripprovidernamelist,
+    tripproviderlist.departuredate,
+    int_gwdk_claim_raw_attributes.falckclaimnumber_tco,
+    GREATEST(
+      COALESCE(claimcoveragebase.meta_load_dts, '1900-01-01'),
+      COALESCE(claimcoveragelevelamounts.meta_load_dts, '1900-01-01'),
+      COALESCE(claimrole_assignedgroup.meta_load_dts, '1900-01-01'),
+      COALESCE(claimrole_assigneduser.meta_load_dts, '1900-01-01'),
+      COALESCE(claimrole_createuser.meta_load_dts, '1900-01-01'),
+      COALESCE(lossoccurrencecategories.meta_load_dts, '1900-01-01'),
+      COALESCE(coveragetoinsuranceagreement.meta_load_dts, '1900-01-01'),
+      COALESCE(tripgenexpensetypelist.meta_load_dts, '1900-01-01'),
+      COALESCE(tripproviderlist.meta_load_dts, '1900-01-01'),
+      COALESCE(int_gwdk_claim_raw_attributes.meta_load_dts, '1900-01-01')
+    ) AS meta_load_dts,
+    @generate_invocation_id(claims_affinity.int_claim_coverage_fact) AS invocation_id,
+    @generate_invocation_ts()::TIMESTAMP(6) AS invocation_ts
+  FROM claimcoveragebase
+  LEFT JOIN claimcoveragelevelamounts ON claimcoveragebase.claimcoverage_id = claimcoveragelevelamounts.txclaimprovisionsummary_claimcoverage_comprisedclaimcomponentid
+  LEFT JOIN claimrole_assignedgroup ON claimcoveragebase.claim_id = claimrole_assignedgroup.claim_id
+  LEFT JOIN claimrole_assigneduser ON claimcoveragebase.claim_id = claimrole_assigneduser.claim_id
+  LEFT JOIN claimrole_createuser ON claimcoveragebase.claim_id = claimrole_createuser.claim_id
+  LEFT JOIN lossoccurrencecategories ON claimcoveragebase.lossoccurrence_id = lossoccurrencecategories.lossoccurrence_id
+  LEFT JOIN coveragetoinsuranceagreement ON claimcoveragebase.claimcoverage
