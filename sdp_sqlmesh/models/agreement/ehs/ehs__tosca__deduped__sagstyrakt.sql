@@ -42,7 +42,7 @@ WITH activities AS (
     1 = 1
     AND soegenoegleid IN ('VAID', 'FORS', 'EDI', 'USKA', 'MFEN', 'FFNR', 'FLOW')
     AND NOT t1_1 IS NULL
-    AND aktivitettype IN ('BEDA', 'BSAÆ', 'BSAF', 'BSKA', 'BSTB', 'TIDA', 'DIGR', 'GRBA', 'BSFE', 'MIDO', 'MIDF', 'LØUX', 'LØRØ', 'LØGU', 'LØGR', 'LØIN', 'SAFO', 'BSVA', 'TAKS', 'TAKR', 'ÆBBR', 'BSKF', 'PMAF', 'PMTI', 'BSTI', 'SKFO', 'FTAK', 'EMMO', 'RGSL', 'EMAI', 'ADBE', 'OPSI', 'OPSM', 'OPSW', 'SKFV', 'TSUA', 'TSFE', 'TSAT', 'TSKA', 'TSKI', 'TSMU', 'TSVA', 'TSÆN', 'SAPT', 'TIPR', 'TIAC', 'FUOP')
+    AND aktivitettype IN ('BEDA', 'BSAÆ', 'BSAF', 'BSKA', 'BSTB', 'TIDA', 'DIGR', 'GRBA', 'BSFE', 'MIDO', 'MIDF', 'LØUX', 'LØRØ', 'LØGU', 'LØGR', 'LØIN', 'SAFO', 'BSVA', 'TAKS', 'TAKR', 'ÆBBR', 'BSKF', 'PMAF', 'PMTI', 'BSTI', 'SKFO', 'FTAK', 'EMMO', 'RGSL', 'EMAI', 'ADBE', 'OPSI', 'OPSM', 'OPSW', 'SKFV', 'TSUA', 'TSFE', 'TSAT', 'TSKA', 'TSKI', 'TSMU', 'TSVA', 'TSÆN', 'SAPT', 'TIPR', 'TIAC', 'FUOP','WINB')
   GROUP BY
     1,
     2,
