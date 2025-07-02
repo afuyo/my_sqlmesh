@@ -12,7 +12,7 @@ MODEL (
   partitioned_by DAY(meta_load_dts)
 );
 
-WITH productagreement_activity /* AND productagreement_activity.covprem_premium_amount >= 0 */ AS (
+WITH productagreement_activity AS (
   SELECT
     productagreement_activity.insuranceagreement_id,
     productagreement_activity.insuranceagreement_identifier,
@@ -102,8 +102,9 @@ WITH productagreement_activity /* AND productagreement_activity.covprem_premium_
     'Policy Change' AS activity,
     premium_detail.insuranceagreement_id AS anonymous_product_id,
     'null' AS link,
-    0 AS activity_occurence,
+    0::INTEGER AS activity_occurence,
     CURRENT_TIMESTAMP AS activity_repeated_at,
+    premium_detail.covprem_premium_amount AS revenue_impact,
     JSON_OBJECT(
       'insuranceagreement_id': insuranceagreement_id,
       'insuranceagreement_identifier': insuranceagreement_identifier,
@@ -184,13 +185,11 @@ WITH productagreement_activity /* AND productagreement_activity.covprem_premium_
     activity,
     anonymous_product_id,
     feature_json,
-    productagreement_activity.covprem_premium_amount AS revenue_impact,
+    COALESCE(revenue_impact, 0) AS revenue_impact,
     link,
     ROW_NUMBER() OVER (PARTITION BY activity, product ORDER BY ts ASC) AS activity_occurrence,
     LEAD(ts) OVER (PARTITION BY product ORDER BY ts) AS activity_repeated_at
   FROM activity_feature_json
-  LEFT JOIN productagreement_activity
-    ON activity_feature_json.activity_id = productagreement_activity.policyperiod_insuranceagreement_id
 )
 SELECT
   *
