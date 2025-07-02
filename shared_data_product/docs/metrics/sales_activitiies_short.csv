@@ -1,0 +1,11 @@
+Activity                                , Base Metrics
+Customer sings InsuranceAgreement       , NewRevenueAP
+Customer expands on InsuranceAgreement  , ExpRevenueAP
+Customer contracts on InsuranceAgreement, ContRevenueAP
+Customer resurects on InsuranceAgreement, ResRevenueAP
+Customer renewes on InsuranceAgreement  , RenewedRevenueAP
+Customer churns on InsuranceAgreement   , ChurnedRevenueAP
+Customer accepts Quote                  , QuotedRevenueAP
+Customer expands on Quote               , ExpQuoteRevenueAP
+Customer contracts on Quote             , ConQuoteRevenueAP
+Customer abandonds Quote                , AbanQuoteRevenueAP
