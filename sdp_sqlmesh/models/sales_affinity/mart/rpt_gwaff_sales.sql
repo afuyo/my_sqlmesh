@@ -4,7 +4,7 @@ MODEL (
 );
 
 WITH base /* where product in ('W100000005423', 'W100000106628') */ AS (
-  SELECT
+  SELECT DISTINCT
     activity_id,
     ts,
     product AS Product,
@@ -40,8 +40,7 @@ WITH base /* where product in ('W100000005423', 'W100000106628') */ AS (
     JSON_EXTRACT_SCALAR(feature_json, '$.structuralcomponent_name') AS Item_Description,
     JSON_EXTRACT_SCALAR(feature_json, '$.structuralcomponent_txtypecode') AS Item_Code,
     JSON_EXTRACT_SCALAR(feature_json, '$.coverage_txmetasourceeventtime') AS coverage_txmetasourceeventtime,
-    JSON_EXTRACT_SCALAR(feature_json, '$.coverage_txtypecode') AS Item_Coverage,
-    JSON_EXTRACT_SCALAR(feature_json, '$.covprem_premiumprovisionspecification_name') AS premiumprovspec_name,
+    JSON_EXTRACT_SCALAR(feature_json, '$.covprem_premiumprovisionspecification_name') AS premiumprovspec_name, /* JSON_EXTRACT_SCALAR(feature_json, '$.coverage_txtypecode') AS Item_Coverage, */
     JSON_EXTRACT_SCALAR(feature_json, '$.product_productspecification_name') AS Product_Name,
     JSON_EXTRACT_SCALAR(feature_json, '$.product_productspecification_version') AS Product_Version,
     JSON_EXTRACT_SCALAR(feature_json, '$.productgroup_productspecification_name') AS Line_Of_Business,
@@ -69,7 +68,11 @@ WITH base /* where product in ('W100000005423', 'W100000106628') */ AS (
     Anonymous_Product_Id,
     Revenue_Impact,
     Revenue_Currency,
-    COALESCE(Revenue_Type, 'Missing Premium') AS Revenue_Type,
+    CASE
+      WHEN Parent_Organization = 'Dahl Medical AB' AND Revenue_Type <> 'Risk Premium'
+      THEN 'Bug in Partner data'
+      ELSE COALESCE(Revenue_Type, 'Missing Premium')
+    END AS Revenue_Type,
     Activity_Occurrence::VARCHAR AS Activity_Occurrence,
     Activity_Repeated_At,
     Policy_Number,
@@ -99,7 +102,7 @@ WITH base /* where product in ('W100000005423', 'W100000106628') */ AS (
     Item_Description,
     Item_Code,
     coverage_txmetasourceeventtime,
-    Item_Coverage,
+    'Item_Coverage' AS Item_Coverage,
     Product_Name,
     Product_Version,
     Line_Of_Business,
