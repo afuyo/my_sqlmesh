@@ -66,3 +66,23 @@ dataObjectMappings:
       name: emailid
     targetDataItem:
       name: txemailaddress_identifier
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: fadr1
+    targetDataItem:
+      name: streetaddress_name1
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: fadr2
+    targetDataItem:
+      name: streetaddress_name2
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: pnr
+    targetDataItem:
+      name: postcode_assignedcode
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: telefn
+    targetDataItem:
+      name: telephonenumber_fullnumber

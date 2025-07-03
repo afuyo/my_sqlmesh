@@ -20,7 +20,8 @@ MODEL (
 @DEF(mapping_file, "sdp_sqlmesh/models/commission/pms_agentno.yaml");
 
 SELECT
-  @rename_ehs_to_acord(@mapping_name, @mapping_file)
+  @rename_ehs_to_acord(@mapping_name, @mapping_file),
+  is_current
 FROM party.ehs_agentno_type2
 WHERE
   (
