@@ -5,6 +5,7 @@ MODEL (
     time_column meta_kafka_dts,
     batch_size 30
   ),
+  enabled FALSE,
   tags agreement_raw_ehs,
   start '2021-01-01',
   cron '@daily',

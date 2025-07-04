@@ -1,9 +1,6 @@
 MODEL (
   name agreement.bag__tosca__insurance_agreement,
-  kind INCREMENTAL_BY_UNIQUE_KEY (
-    unique_key _pit_hook__agreement__insurance_agreement,
-    lookback 93
-  ),
+  kind VIEW,
   interval_unit 'day',
   tags hook,
   grain (_pit_hook__agreement__insurance_agreement, _hook__agreement__insurance_agreement),
@@ -158,4 +155,4 @@ SELECT
   @generate_invocation_ts()::TIMESTAMP(6) AS invocation_ts
 FROM hooks
 WHERE
-  1 = 1 AND insurance_agreement__record_updated_at BETWEEN @start_dt AND @end_dt
+  1 = 1 /* AND insurance_agreement__record_updated_at BETWEEN @start_dt AND @end_dt */
