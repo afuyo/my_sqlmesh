@@ -3,7 +3,8 @@ MODEL (
   name agreement.rhs_PMS_SF_TS_PIF_43RX_PRODUKT,
   kind INCREMENTAL_BY_TIME_RANGE (
     time_column meta_kafka_dts,
-    batch_size 10
+    batch_size 10,
+    lookback 7
   ),
   start '2023-01-01',
   cron '@daily',
