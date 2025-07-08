@@ -47,7 +47,8 @@ MODEL (
   name {domain}.{modelName},
   kind INCREMENTAL_BY_TIME_RANGE(
     time_column meta_kafka_dts,
-    batch_size 10
+    batch_size 10,
+    lookback 7
   ),
 
   start '{start}',
