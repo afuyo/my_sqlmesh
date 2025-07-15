@@ -1,0 +1,98 @@
+dataObjectMappings:
+- name: int_employee_dk
+  sourceDataObjects:
+  - dataObjectType: dataObject
+    name: ehs_employee_dk
+  targetDataObject:
+    name: int_employee_dk
+  dataItemMappings:
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: userid
+    targetDataItem:
+      name: party_identifier
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: usernav_username
+    targetDataItem:
+      name: party_fullname
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: company
+    targetDataItem:
+      name: assignedidentifier_identifier_company
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: contracttype
+    targetDataItem:
+      name: contracttype
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: businessunit
+    targetDataItem:
+      name: assignedidentifier_identifier_businessunit
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: businessunit_name
+    targetDataItem:
+      name: party_fullname_businessunit
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: costcenter
+    targetDataItem:
+      name: assignedidentifier_identifier_costcenter
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: costcenter_name
+    targetDataItem:
+      name: party_fullname_costcenter
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: department
+    targetDataItem:
+      name: assignedidentifier_identifier_department
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: department_name
+    targetDataItem:
+      name: party_fullname_department
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: division
+    targetDataItem:
+      name: assignedidentifier_identifier_division
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: division_name
+    targetDataItem:
+      name: party_fullname_division
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: emplstatus
+    targetDataItem:
+      name: employmentrelationship_description
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: startdate
+    targetDataItem:
+      name: employmentrelationship_effectiveperiodstart
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: enddate
+    targetDataItem:
+      name: employmentrelationship_effectiveperiodend
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: bagentur
+    targetDataItem:
+      name: assignedidentifier_identifier_bagentur
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: tegningsagentur
+    targetDataItem:
+      name: assignedidentifier_identifier_tagentur
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: customstring37
+    targetDataItem:
+      name: customstring37
