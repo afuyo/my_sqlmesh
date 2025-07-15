@@ -1451,6 +1451,20 @@
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
   gateway: trino_gateway
+- name: '"raw"."dbo"."raw_perun_ui_successfactors_deduplicated_empemployment"'
+  columns:
+    enddate: VARCHAR
+    personidexternal: VARCHAR
+    startdate: VARCHAR
+    userid: VARCHAR
+    jobinfonav: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+    customdate18: VARCHAR
+  gateway: trino_gateway
 - name: '"raw"."dbo"."raw_perun_ui_successfactors_deduplicated_empjob"'
   columns:
     businessunit: VARCHAR
@@ -1598,6 +1612,124 @@
     emplstatusnav: VARCHAR
     employmenttypenav: VARCHAR
     usernav: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+  gateway: trino_gateway
+- name: '"raw"."dbo"."raw_perun_ui_successfactors_deduplicated_fobusinessunit"'
+  columns:
+    createdby: VARCHAR
+    createddatetime: VARCHAR
+    createdon: VARCHAR
+    cust_leprop: VARCHAR
+    enddate: VARCHAR
+    entityuuid: VARCHAR
+    externalcode: VARCHAR
+    headofunit: VARCHAR
+    lastmodifiedby: VARCHAR
+    lastmodifieddatetime: VARCHAR
+    lastmodifiedon: VARCHAR
+    mdfsystemrecordid: VARCHAR
+    name: VARCHAR
+    name_da_dk: VARCHAR
+    name_defaultvalue: VARCHAR
+    name_en_debug: VARCHAR
+    name_en_gb: VARCHAR
+    name_en_us: VARCHAR
+    name_localized: VARCHAR
+    name_nb_no: VARCHAR
+    name_sv_se: VARCHAR
+    startdate: VARCHAR
+    status: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+  gateway: trino_gateway
+- name: '"raw"."dbo"."raw_perun_ui_successfactors_deduplicated_focostcenter"'
+  columns:
+    createdby: VARCHAR
+    createddatetime: VARCHAR
+    createdon: VARCHAR
+    cust_departmentprop: VARCHAR
+    description: VARCHAR
+    description_da_dk: VARCHAR
+    description_defaultvalue: VARCHAR
+    description_en_debug: VARCHAR
+    description_en_gb: VARCHAR
+    description_en_us: VARCHAR
+    description_localized: VARCHAR
+    description_nb_no: VARCHAR
+    description_sv_se: VARCHAR
+    enddate: VARCHAR
+    entityoid: VARCHAR
+    entityuuid: VARCHAR
+    externalcode: VARCHAR
+    lastmodifiedby: VARCHAR
+    lastmodifieddatetime: VARCHAR
+    lastmodifiedon: VARCHAR
+    mdfsystemrecordid: VARCHAR
+    name: VARCHAR
+    name_da_dk: VARCHAR
+    name_defaultvalue: VARCHAR
+    name_en_debug: VARCHAR
+    name_en_gb: VARCHAR
+    name_en_us: VARCHAR
+    name_localized: VARCHAR
+    name_nb_no: VARCHAR
+    name_sv_se: VARCHAR
+    startdate: VARCHAR
+    status: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+  gateway: trino_gateway
+- name: '"raw"."dbo"."raw_perun_ui_successfactors_deduplicated_fodepartment"'
+  columns:
+    externalcode: VARCHAR
+    headofunit: VARCHAR
+    name: VARCHAR
+    parent: VARCHAR
+    startdate: VARCHAR
+    status: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+    enddate: VARCHAR
+    lastmodifiedon: VARCHAR
+  gateway: trino_gateway
+- name: '"raw"."dbo"."raw_perun_ui_successfactors_deduplicated_fodivision"'
+  columns:
+    createdby: VARCHAR
+    createddatetime: VARCHAR
+    createdon: VARCHAR
+    cust_tobusinessunitprop: VARCHAR
+    enddate: VARCHAR
+    entityuuid: VARCHAR
+    externalcode: VARCHAR
+    headofunit: VARCHAR
+    lastmodifiedby: VARCHAR
+    lastmodifieddatetime: VARCHAR
+    lastmodifiedon: VARCHAR
+    mdfsystemrecordid: VARCHAR
+    name: VARCHAR
+    name_da_dk: VARCHAR
+    name_defaultvalue: VARCHAR
+    name_en_debug: VARCHAR
+    name_en_gb: VARCHAR
+    name_en_us: VARCHAR
+    name_localized: VARCHAR
+    name_nb_no: VARCHAR
+    name_sv_se: VARCHAR
+    startdate: VARCHAR
+    status: VARCHAR
     kafka_key: VARCHAR
     kafka_offset: BIGINT
     kafka_partition: INTEGER
@@ -4033,6 +4165,45 @@
     txwebpagetracking_referencingcommunicationcontentid: VARCHAR
   gateway: trino_gateway
 - name: '"shared_source_layer"."t360_2519"."txclaimcoveragespecification"'
+  columns:
+    kafka_topic: VARCHAR
+    kafka_partition: INTEGER
+    kafka_offset: BIGINT
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
+    kafka_key: VARCHAR
+    kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
+    id: VARCHAR
+    basicdatacompletecode: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
+    description: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    kindofelementname: VARCHAR
+    name: VARCHAR
+    shortname: VARCHAR
+    specificationkey: VARCHAR
+    specificationkind: VARCHAR
+    txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
+    txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
+    txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
+    txprimarykey: VARCHAR
+    txtypecode: VARCHAR
+    typename: VARCHAR
+    version: VARCHAR
+  gateway: trino_gateway
+- name: '"shared_source_layer"."t360_2519"."txclaimprovisionspecification"'
   columns:
     kafka_topic: VARCHAR
     kafka_partition: INTEGER
