@@ -143,3 +143,4 @@ SELECT
   ) AS groupmember_roleplayerperiodend,
   is_current
 FROM agent_final
+where employmentrelationship_effectiveperiodend>='2025-01-01T00:00:00.000'
