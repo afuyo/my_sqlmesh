@@ -35,4 +35,5 @@ spec:
     - name: raw.stribog.SN.DO_PRODUCT_A   
     - name: raw.stribog.SN.PROPERTY_OBJECT
     - name: raw.stribog.SN.PROPERTY_TYPE
-    - name: raw.stribog.SN.PROPERTY_TYPE_REF  
+    - name: raw.stribog.SN.PROPERTY_TYPE_REF 
+    - name: raw.dola.SNSAMPLE.PROPERTY_OBJECT_1_SAMPLE
