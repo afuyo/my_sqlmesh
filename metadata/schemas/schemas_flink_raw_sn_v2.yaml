@@ -738,6 +738,7 @@ schemas:
       NOTDW: VARCHAR
       UNIONCODE: VARCHAR
       HIDE_CHANGES_MOB: VARCHAR
+      TEXTFROMSTARTDATE: VARCHAR
   - record: headers
     columns:
       operation: VARCHAR

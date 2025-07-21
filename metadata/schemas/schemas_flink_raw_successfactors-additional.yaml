@@ -1,0 +1,83 @@
+version: 2
+schemas:
+- name: raw.perun.ui-successfactors-deduplicated-fodivision
+  records:
+  - record: root
+    columns:
+      externalCode: VARCHAR
+      headOfUnit: VARCHAR
+      name: VARCHAR
+      startDate: VARCHAR
+      status: VARCHAR
+- name: raw.perun.ui-successfactors-deduplicated-fodepartment
+  records:
+  - record: root
+    columns:
+      externalCode: VARCHAR
+      headOfUnit: VARCHAR
+      name: VARCHAR
+      parent: VARCHAR
+      startDate: VARCHAR
+      status: VARCHAR
+- name: raw.perun.ui-successfactors-deduplicated-fobusinessunit
+  records:
+  - record: root
+    columns:
+      externalCode: VARCHAR
+      headOfUnit: VARCHAR
+      name: VARCHAR
+      startDate: VARCHAR
+      status: VARCHAR
+- name: raw.perun.ui-successfactors-deduplicated-focostcenter
+  records:
+  - record: root
+    columns:
+      externalCode: VARCHAR
+      name: VARCHAR
+      startDate: VARCHAR
+      status: VARCHAR
+- name: raw.perun.ui-successfactors-deduplicated-empemployment
+  records:
+  - record: root
+    columns:
+      endDate: VARCHAR
+      personIdExternal: VARCHAR
+      startDate: VARCHAR
+      userId: VARCHAR
+      jobInfoNav: VARCHAR
+- name: raw.perun.ui-successfactors-deduplicated-custbetjeneruser
+  records:
+  - record: root
+    columns:
+      cust_BankAccount: VARCHAR
+      cust_BankKey: VARCHAR
+      cust_Jobcode: VARCHAR
+      cust_Kontrakt: VARCHAR
+      cust_Lastname: VARCHAR
+      cust_SSN: VARCHAR
+      cust_address1: VARCHAR
+      cust_bagent: VARCHAR
+      cust_bu: VARCHAR
+      cust_category: VARCHAR
+      cust_city: VARCHAR
+      cust_company: VARCHAR
+      cust_costcenter: VARCHAR
+      cust_country: VARCHAR
+      cust_department: VARCHAR
+      cust_div: VARCHAR
+      cust_email: VARCHAR
+      cust_endda: VARCHAR
+      cust_hiredate: VARCHAR
+      cust_phonenumber: VARCHAR
+      cust_position: VARCHAR
+      cust_tagent: VARCHAR
+      cust_username: VARCHAR
+      cust_zipcode: VARCHAR
+      effectiveStartDate: VARCHAR
+      externalCode: VARCHAR
+      externalName: VARCHAR
+      mdfSystemStatus: VARCHAR
+      cust_PayoutNav: VARCHAR
+      cust_buNav: VARCHAR
+      cust_departmentNav: VARCHAR
+      cust_divNav: VARCHAR

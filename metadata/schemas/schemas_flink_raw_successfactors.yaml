@@ -5,147 +5,21 @@ schemas:
   - record: root
     columns:
       businessUnit: VARCHAR
-      company: VARCHAR
-      contractEndDate: VARCHAR
       contractType: VARCHAR
       costCenter: VARCHAR
-      countryOfCompany: VARCHAR
-      createdBy: VARCHAR
       createdDateTime: VARCHAR
-      createdOn: VARCHAR
-      customDate1: VARCHAR
-      customDouble1: DOUBLE
-      customDouble20: DOUBLE
-      customDouble5: DOUBLE
-      customLong15: BIGINT
       customString10: VARCHAR
-      customString101: VARCHAR
-      customString102: VARCHAR
-      customString103: VARCHAR
-      customString104: VARCHAR
-      customString105: VARCHAR
-      customString108: VARCHAR
-      customString11: VARCHAR
-      customString121: VARCHAR
-      customString123: VARCHAR
-      customString126: VARCHAR
-      customString13: VARCHAR
-      customString130: VARCHAR
-      customString132: VARCHAR
-      customString134: VARCHAR
-      customString14: VARCHAR
-      customString141: VARCHAR
-      customString142: VARCHAR
-      customString143: VARCHAR
-      customString15: VARCHAR
-      customString150: VARCHAR
-      customString151: VARCHAR
-      customString152: VARCHAR
-      customString153: VARCHAR
-      customString154: VARCHAR
-      customString155: VARCHAR
-      customString156: VARCHAR
-      customString157: VARCHAR
-      customString16: VARCHAR
-      customString17: VARCHAR
-      customString18: VARCHAR
-      customString19: VARCHAR
-      customString20: VARCHAR
-      customString21: VARCHAR
-      customString22: VARCHAR
-      customString23: VARCHAR
       customString24: VARCHAR
       customString25: VARCHAR
-      customString27: VARCHAR
-      customString28: VARCHAR
-      customString29: VARCHAR
-      customString3: VARCHAR
-      customString31: VARCHAR
-      customString32: VARCHAR
-      customString33: VARCHAR
-      customString34: VARCHAR
-      customString35: VARCHAR
-      customString36: VARCHAR
       customString37: VARCHAR
-      customString38: VARCHAR
-      customString39: VARCHAR
-      customString4: VARCHAR
-      customString40: VARCHAR
-      customString41: VARCHAR
-      customString43: VARCHAR
-      customString44: VARCHAR
-      customString45: VARCHAR
-      customString46: VARCHAR
-      customString47: VARCHAR
-      customString48: VARCHAR
-      customString49: VARCHAR
-      customString5: VARCHAR
-      customString50: VARCHAR
-      customString51: VARCHAR
       customString52: VARCHAR
       customString53: VARCHAR
-      customString59: VARCHAR
-      customString6: VARCHAR
-      customString60: VARCHAR
-      customString61: VARCHAR
-      customString62: VARCHAR
-      customString67: VARCHAR
-      customString68: VARCHAR
-      customString69: VARCHAR
-      customString72: VARCHAR
-      customString73: VARCHAR
-      customString74: VARCHAR
-      customString75: VARCHAR
-      customString76: VARCHAR
-      customString77: VARCHAR
-      customString78: VARCHAR
-      customString79: VARCHAR
-      customString80: VARCHAR
-      customString81: VARCHAR
-      customString82: VARCHAR
-      customString83: VARCHAR
-      customString84: VARCHAR
-      customString85: VARCHAR
-      customString88: VARCHAR
-      customString9: VARCHAR
-      customString91: VARCHAR
-      customString92: VARCHAR
-      customString93: VARCHAR
-      customString94: VARCHAR
-      customString95: VARCHAR
-      customString98: VARCHAR
       department: VARCHAR
       division: VARCHAR
-      effectiveLatestChange: BOOLEAN
-      emplStatus: VARCHAR
-      employeeClass: VARCHAR
-      employmentType: VARCHAR
       endDate: VARCHAR
-      event: VARCHAR
-      eventReason: VARCHAR
-      fte: DOUBLE
-      jobCode: VARCHAR
-      lastModifiedBy: VARCHAR
-      lastModifiedDateTime: VARCHAR
       lastModifiedOn: VARCHAR
-      location: VARCHAR
-      managerId: VARCHAR
-      operation: VARCHAR
-      position: VARCHAR
-      positionEntryDate: VARCHAR
-      probationPeriodEndDate: VARCHAR
       seqNumber: BIGINT
-      standardHours: DOUBLE
       startDate: VARCHAR
-      timeInPosition: VARCHAR
-      timeTypeProfileCode: VARCHAR
-      timezone: VARCHAR
       userId: VARCHAR
       customString10Nav: VARCHAR
-      customString37Nav: VARCHAR
-      customString46Nav: VARCHAR
-      customString68Nav: VARCHAR
-      customString69Nav: VARCHAR
-      emplStatusNav: VARCHAR
-      employmentTypeNav: VARCHAR
       userNav: VARCHAR
