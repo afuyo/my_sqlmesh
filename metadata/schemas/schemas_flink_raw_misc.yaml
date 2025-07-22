@@ -296,7 +296,6 @@ schemas:
       cda_test_ext: BOOLEAN
       cda_dateonly_ext: BIGINT
       parentorganization_ext: VARCHAR
-      country_ext: INTEGER
       gwcbi___lsn: BIGINT
       gwcbi___tx_id: BIGINT
       gwcbi___payload_ts_ms: BIGINT
@@ -501,9 +500,6 @@ schemas:
       productselectiondate_ext: BIGINT
       ratingselectiondate_ext: BIGINT
       deductibleproducercode_ext: BIGINT
-      campaign_ext: BIGINT
-      salespersonid_ext: VARCHAR
-      campaignend_ext: BIGINT
       waitingperiodenddate_ext: BIGINT
       gwcbi___lsn: BIGINT
       gwcbi___tx_id: BIGINT

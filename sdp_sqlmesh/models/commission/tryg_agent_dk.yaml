@@ -1,0 +1,133 @@
+dataObjectMappings:
+- name: int_agent_dk
+  sourceDataObjects:
+  - dataObjectType: dataObject
+    name: ehs_custbetjeneruser_dk
+  targetDataObject:
+    name: int_agent_dk
+  dataItemMappings:
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: externalcode
+    targetDataItem:
+      name: assignedidentifier_identifier_employee_number
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: cust_tagent
+    targetDataItem:
+      name: assignedidentifier_identifier_tagentur
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: cust_bagent
+    targetDataItem:
+      name: assignedidentifier_identifier_bagentur
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: cust_company
+    targetDataItem:
+      name: assignedidentifier_identifier_company
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: cust_bu
+    targetDataItem:
+      name: assignedidentifier_identifier_businessunit
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: businessunit_name
+    targetDataItem:
+      name: party_fullname_businessunit
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: cust_costcenter
+    targetDataItem:
+      name: assignedidentifier_identifier_costcenter
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: cust_department
+    targetDataItem:
+      name: assignedidentifier_identifier_department
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: department_name
+    targetDataItem:
+      name: party_fullname_department
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: cust_div
+    targetDataItem:
+      name: assignedidentifier_identifier_division
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: division_name
+    targetDataItem:
+      name: party_fullname_division
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: mdfsystemstatus
+    targetDataItem:
+      name: employmentrelationship_description
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: cust_hiredate
+    targetDataItem:
+      name: employmentrelationship_effectiveperiodstart
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: cust_endda
+    targetDataItem:
+      name: employmentrelationship_effectiveperiodend
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: cust_lastname
+    targetDataItem:
+      name: party_fullname
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: cust_address1
+    targetDataItem:
+      name: streetaddress_name1
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: cust_zipcode
+    targetDataItem:
+      name: postcode_assignedcode
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: cust_city
+    targetDataItem:
+      name: postcode_name
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: cust_country
+    targetDataItem:
+      name: country_alphalsocode
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: cust_phonenumber
+    targetDataItem:
+      name: telephonenumber_fullnumber
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: cust_email
+    targetDataItem:
+      name: txemailaddress_identifier
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: cust_ssn
+    targetDataItem:
+      name: txsocialsecuritynumber_identifier
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: cust_bankkey
+    targetDataItem:
+      name: assignedidentifier_identifier_bankkey
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: cust_bankaccount
+    targetDataItem:
+      name: accountagreement_identifier
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: cust_payout
+    targetDataItem:
+      name: payout
