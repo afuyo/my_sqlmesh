@@ -1451,6 +1451,62 @@
     kafka_timestamp: BIGINT
     kafka_topic: VARCHAR
   gateway: trino_gateway
+- name: '"raw"."dbo"."raw_perun_ui_successfactors_deduplicated_custbetjeneruser"'
+  columns:
+    createdby: VARCHAR
+    createddatetime: VARCHAR
+    cust_bankaccount: VARCHAR
+    cust_bankkey: VARCHAR
+    cust_jobcode: VARCHAR
+    cust_kontrakt: VARCHAR
+    cust_lastname: VARCHAR
+    cust_otp: VARCHAR
+    cust_payout: VARCHAR
+    cust_provisionpaidmanual: VARCHAR
+    cust_provisonpaidautomatic: VARCHAR
+    cust_ssn: VARCHAR
+    cust_ssntype: VARCHAR
+    cust_address1: VARCHAR
+    cust_bagent: VARCHAR
+    cust_bordmemfee: VARCHAR
+    cust_branch: VARCHAR
+    cust_bu: VARCHAR
+    cust_category: VARCHAR
+    cust_city: VARCHAR
+    cust_company: VARCHAR
+    cust_costcenter: VARCHAR
+    cust_country: VARCHAR
+    cust_department: VARCHAR
+    cust_div: VARCHAR
+    cust_email: VARCHAR
+    cust_endda: VARCHAR
+    cust_hiredate: VARCHAR
+    cust_milfee: VARCHAR
+    cust_phonenumber: VARCHAR
+    cust_position: VARCHAR
+    cust_remfee: VARCHAR
+    cust_riskfee: VARCHAR
+    cust_tagent: VARCHAR
+    cust_username: VARCHAR
+    cust_zipcode: VARCHAR
+    effectivestartdate: VARCHAR
+    externalcode: VARCHAR
+    externalname: VARCHAR
+    lastmodifiedby: VARCHAR
+    lastmodifieddatetime: VARCHAR
+    mdfsystemeffectiveenddate: VARCHAR
+    mdfsystemrecordstatus: VARCHAR
+    mdfsystemstatus: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+    cust_payoutnav: VARCHAR
+    cust_bunav: VARCHAR
+    cust_departmentnav: VARCHAR
+    cust_divnav: VARCHAR
+  gateway: trino_gateway
 - name: '"raw"."dbo"."raw_perun_ui_successfactors_deduplicated_empemployment"'
   columns:
     enddate: VARCHAR
