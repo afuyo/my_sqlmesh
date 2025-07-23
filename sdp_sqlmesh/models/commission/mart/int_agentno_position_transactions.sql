@@ -8,7 +8,7 @@ WITH agentno_position AS (
     position_name AS POSITIONNAME,
     DATE_FORMAT(FROM_ISO8601_TIMESTAMP(groupmember_roleplayerperiodstart), '%m/%d/%Y') AS EFFECTIVESTARTDATE,
     DATE_FORMAT(FROM_ISO8601_TIMESTAMP(groupmember_roleplayerperiodend), '%m/%d/%Y') AS EFFECTIVEENDDATE,
-    party_identifier AS PAYEEID,
+    CONCAT('NO', party_identifier::VARCHAR) AS PAYEEID,
     'Participant' AS PAYEETYPE,
     '' AS PLANNAME,
     manager_position_name AS MANAGERNAME,
