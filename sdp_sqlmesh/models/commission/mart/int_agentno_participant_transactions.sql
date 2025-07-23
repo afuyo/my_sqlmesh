@@ -5,7 +5,7 @@ MODEL (
 
 WITH agentno_participant AS (
   SELECT
-    party_identifier AS PAYEEID,
+    CONCAT('NO', party_identifier::VARCHAR) AS PAYEEID,
     DATE_FORMAT(FROM_ISO8601_TIMESTAMP(groupmember_roleplayerperiodstart), '%m/%d/%Y') AS EFFECTIVESTARTDATE,
     DATE_FORMAT(FROM_ISO8601_TIMESTAMP(groupmember_roleplayerperiodend), '%m/%d/%Y') AS EFFECTIVEENDDATE,
     '' AS PREFIX,

@@ -9,7 +9,7 @@ WITH sales_commission AS (
     LINENUMBER,
     SUBLINENUMBER,
     EVENTTYPEID,
-    product_agentnr1 AS PAYEEID,
+    CONCAT('NO', product_agentnr1::VARCHAR) AS PAYEEID,
     'Participant' AS PAYEETYPE,
     '' AS POSITIONNAME,
     '' AS TITLENAME,
