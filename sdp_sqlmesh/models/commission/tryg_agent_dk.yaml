@@ -80,7 +80,12 @@ dataObjectMappings:
     - dataItemType: dataItem
       name: cust_lastname
     targetDataItem:
-      name: party_fullname
+      name: party_lastname
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: externalname
+    targetDataItem:
+      name: party_firstname
   - sourceDataItems:
     - dataItemType: dataItem
       name: cust_address1
@@ -128,6 +133,6 @@ dataObjectMappings:
       name: accountagreement_identifier
   - sourceDataItems:
     - dataItemType: dataItem
-      name: cust_payout
+      name: payout
     targetDataItem:
       name: payout
