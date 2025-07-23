@@ -11,3 +11,5 @@ MODEL (
 SELECT
   @rename_ehs_to_acord(@mapping_name, @mapping_file)
 FROM party.ehs_custbetjeneruser_dk
+WHERE
+  1 = 1
