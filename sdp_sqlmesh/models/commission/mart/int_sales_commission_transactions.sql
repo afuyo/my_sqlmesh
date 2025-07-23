@@ -105,7 +105,7 @@ WITH sales_commission AS (
     'NO' AS BUSINESSUNITNAME,
     premium_txreasonforchange AS GENERICATTRIBUTE1,
     '' AS GENERICATTRIBUTE2,
-    '' AS GENERICATTRIBUTE3,
+    coverage_nr AS GENERICATTRIBUTE3,
     premium_txtypecode AS GENERICATTRIBUTE4,
     '' AS GENERICATTRIBUTE5,
     '' AS GENERICATTRIBUTE6,
