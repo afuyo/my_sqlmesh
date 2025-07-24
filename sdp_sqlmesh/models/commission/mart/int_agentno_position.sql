@@ -137,21 +137,13 @@ SELECT
     ELSE NULL
   END AS position_name,
   CASE
-    WHEN productgroup_lineofbusiness = '18' AND (
-      rolecategory_name IN ('01', '05')
-    )
+    WHEN productgroup_lineofbusiness = '18' AND rolecategory_name = '01'
     THEN CONCAT('AGENTUR-CAVAL-', TO_BASE(manager_party_identifier * 78, 16)::VARCHAR)
-    WHEN productgroup_lineofbusiness = '19' AND (
-      rolecategory_name IN ('21', '22')
-    )
+    WHEN productgroup_lineofbusiness = '19' AND rolecategory_name = '21'
     THEN CONCAT('FRANCHISE-STANDARD-', TO_BASE(manager_party_identifier * 78, 16)::VARCHAR)
-    WHEN productgroup_lineofbusiness = '19' AND (
-      rolecategory_name IN ('25', '26')
-    )
+    WHEN productgroup_lineofbusiness = '19' AND rolecategory_name = '25'
     THEN CONCAT('FRANCHISE-OSLO-', TO_BASE(manager_party_identifier * 78, 16)::VARCHAR)
-    WHEN productgroup_lineofbusiness = '72' AND (
-      rolecategory_name IN ('01', '05')
-    )
+    WHEN productgroup_lineofbusiness = '72' AND rolecategory_name = '01'
     THEN CONCAT('FRANCHISE-TM-', TO_BASE(manager_party_identifier * 78, 16)::VARCHAR)
     ELSE NULL
   END AS manager_position_name,
@@ -214,4 +206,5 @@ SELECT
   ) AS groupmember_roleplayerperiodend,
   is_current
 FROM agent_final
-where employmentrelationship_effectiveperiodend>='2025-01-01T00:00:00.000'
+WHERE
+  employmentrelationship_effectiveperiodend >= '2025-01-01T00:00:00.000'
