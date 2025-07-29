@@ -4394,3 +4394,147 @@
     txnetworkaddressidentifier_referencedassignedidentifierid: VARCHAR
     txwebpagetracking_referencingcommunicationcontentid: VARCHAR
   gateway: trino_gateway
+- name: '"raw"."dbo"."raw_stribog_siebel_kn_s_org_ext"'
+  columns:
+    data: VARCHAR
+    beforedata: VARCHAR
+    headers: VARCHAR
+    t360_metadata: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+  gateway: trino_gateway
+- name: '"raw"."dbo"."raw_stribog_siebel_kn_s_party"'
+  columns:
+    data: VARCHAR
+    beforedata: VARCHAR
+    headers: VARCHAR
+    t360_metadata: VARCHAR
+    kafka_key: VARCHAR
+    kafka_offset: BIGINT
+    kafka_partition: INTEGER
+    kafka_timestamp: BIGINT
+    kafka_topic: VARCHAR
+  gateway: trino_gateway
+- name: '"shared_source_layer"."t360_2519"."employeesummary"'
+  columns:
+    kafka_topic: VARCHAR
+    kafka_partition: INTEGER
+    kafka_offset: BIGINT
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
+    kafka_key: VARCHAR
+    kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
+    id: VARCHAR
+    applicabilitycode: VARCHAR
+    averageemployeeage: DOUBLE
+    averageemployeecount: DOUBLE
+    basicdatacompletecode: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
+    effectiveperiodend: VARCHAR
+    effectiveperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
+    effectiveperiodstart: VARCHAR
+    effectiveperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
+    employeeturnoverpercentage: DOUBLE
+    employmenttypecode: VARCHAR
+    femalestaffpercentage: DOUBLE
+    informationmodelobjectkind: VARCHAR
+    malestaffpercentage: DOUBLE
+    organizationdetailkind: VARCHAR
+    partydetailkey: VARCHAR
+    partydetailkind: VARCHAR
+    referenceperiodend: VARCHAR
+    referenceperiodendlocal: TIMESTAMP(6) WITH TIME ZONE
+    referenceperiodstart: VARCHAR
+    referenceperiodstartlocal: TIMESTAMP(6) WITH TIME ZONE
+    totalwagespaidamount: DOUBLE
+    totalwagespaidamountcurrency: VARCHAR
+    txaccess: VARCHAR
+    txemployeecount: INTEGER
+    txftecount: DOUBLE
+    txglobaltypename: VARCHAR
+    txinclusiveownerscount: INTEGER
+    txintervalemployeecount: VARCHAR
+    txintervalinclusiveownerscount: INTEGER
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
+    txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
+    txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
+    txprimarykey: VARCHAR
+    txtypecode: VARCHAR
+    typename: VARCHAR
+    company_detailownerid: VARCHAR
+    group_detailownerid: VARCHAR
+    operations_employingoperationsid: VARCHAR
+    organization_detailownerid: VARCHAR
+  gateway: trino_gateway
+- name: '"shared_source_layer"."t360_2519"."assignedidentifier"'
+  columns:
+    kafka_topic: VARCHAR
+    kafka_partition: INTEGER
+    kafka_offset: BIGINT
+    kafka_timestamp: TIMESTAMP(6) WITH TIME ZONE
+    kafka_key: VARCHAR
+    kafka_headers: MAP(VARCHAR, VARCHAR)
+    iceberg_timestamp: TIMESTAMP(6) WITH TIME ZONE
+    id: VARCHAR
+    assignedidentifierkey: VARCHAR
+    assignedidentifierkind: VARCHAR
+    assignorcode: VARCHAR
+    basicdatacompletecode: VARCHAR
+    creationdatetime: VARCHAR
+    creationdatetimelocal: TIMESTAMP(6) WITH TIME ZONE
+    identifier: VARCHAR
+    informationmodelobjectkind: VARCHAR
+    txaccess: VARCHAR
+    txglobaltypename: VARCHAR
+    txmetaaccessfilter: VARCHAR
+    txmetacapturetime: VARCHAR
+    txmetacapturetimelocal: TIMESTAMP(6) WITH TIME ZONE
+    txmetachange: VARCHAR
+    txmetacorrection: VARCHAR
+    txmetaloadtime: TIMESTAMP(6) WITH TIME ZONE
+    txmetasource: VARCHAR
+    txmetasourceeventtime: VARCHAR
+    txmetasourceeventtimelocal: TIMESTAMP(6) WITH TIME ZONE
+    txmetasourcekey: VARCHAR
+    txmetastarteventtime: VARCHAR
+    txmetastarteventtimelocal: TIMESTAMP(6) WITH TIME ZONE
+    txprimarykey: VARCHAR
+    txtypecode: VARCHAR
+    typename: VARCHAR
+    accessregistration_identifiedobjectid: VARCHAR
+    building_identifiedobjectid: VARCHAR
+    claim_identifiedobjectid: VARCHAR
+    customer_identifiedobjectid: VARCHAR
+    employee_identifiedobjectid: VARCHAR
+    employmentrelationship_identifiedobjectid: VARCHAR
+    frontingagreement_identifiedobjectid: VARCHAR
+    globalpositionaddress_identifiedobjectid: VARCHAR
+    informationprovider_assignorid: VARCHAR
+    insuranceagency_identifiedobjectid: VARCHAR
+    insuranceagreement_identifiedobjectid: VARCHAR
+    insurancecompany_identifiedobjectid: VARCHAR
+    landvehicle_identifiedobjectid: VARCHAR
+    legaladdress_identifiedobjectid: VARCHAR
+    partyroleonphysicalobject_assignorid: VARCHAR
+    party_identifiedobjectid: VARCHAR
+    personregistration_identifiedobjectid: VARCHAR
+    postaladdress_identifiedobjectid: VARCHAR
+    streetaddress_identifiedobjectid: VARCHAR
+    taxregistration_identifiedobjectid: VARCHAR
+    txwebpagetracking_referencingcommunicationcontentid: VARCHAR
+    vehicleregistration_identifiedobjectid: VARCHAR
+    watercraft_identifiedobjectid: VARCHAR
+  gateway: trino_gateway

@@ -1,8 +1,9 @@
 tab_name,predicate,dedup,column,unique_key,batch_size,start
-assignedidentifier,,N,"[id,kafka_partition]",,
+assignedidentifier,,Y,"[id,kafka_partition]",,
 childorganization,,Y,"[id,kafka_partition]",,
 contactmethod,,Y,"[id,kafka_partition]",,
 country,,Y,"[id,kafka_partition]",,
+employeesummary,,Y,"[id,kafka_partition]",,
 jt_assignedidentifier_party,,Y,"[assignedidentifier,party]","assignedidentifier,party",
 organizationrelationship,,Y,"[id,kafka_partition]",,
 partyroleinagreement,"txmetasource in ('SUCCESSFACTOR','BISNODE','FKS','GWAFF','CVR','PMS')",Y,"[id,kafka_partition]",,,2023-01-01
