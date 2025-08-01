@@ -7,7 +7,7 @@ MODEL (
   start '2024-01-01',
   cron '@daily',
   grain (
-    ARRAY[row_id]
+    row_id
   ),
   partitioned_by DAY(meta_load_dts)
 );
