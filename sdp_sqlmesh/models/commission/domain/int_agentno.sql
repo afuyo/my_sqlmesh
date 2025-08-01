@@ -25,18 +25,29 @@ SELECT
 FROM party.ehs_agentno_type2
 WHERE
   (
-    agenttype = '18'
-    AND agentkategori IN ('01', '05')
-    AND (
-      agentnr = 40646 OR hovedagentnr = 40646
+    (
+      agenttype = '18'
+      AND agentkategori IN ('01', '05')
+      AND (
+        agentnr = 40646 OR hovedagentnr = 40646
+      )
+    ) /* Agentur Caval */
+    OR (
+      agenttype = '19' AND agentkategori IN ('21', '22')
+    ) /* Franchise Standard */
+    OR (
+      agenttype = '19' AND agentkategori IN ('25', '26')
+    ) /* Franchise Oslo */
+    OR (
+      agenttype = '72' AND agentkategori IN ('01', '05')
     )
-  ) /* Agentur Caval */
-  OR (
-    agenttype = '19' AND agentkategori IN ('21', '22')
-  ) /* Franchise Standard */
-  OR (
-    agenttype = '19' AND agentkategori IN ('25', '26')
-  ) /* Franchise Oslo */
-  OR (
-    agenttype = '72' AND agentkategori IN ('01', '05')
   ) /* Franchise TM */
+  AND /* positions are created based on agenttype and agentkategori, so cleaning to avoid non existing position creation in scd type2 */ NOT (
+    agentnr = 65260 AND agenttype = '19' AND agentkategori = '25'
+  )
+  AND NOT (
+    agentnr = 65259 AND agenttype = '19' AND agentkategori = '25'
+  )
+  AND NOT (
+    agentnr = 65508 AND agenttype = '19' AND agentkategori = '21'
+  )

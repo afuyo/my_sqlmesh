@@ -4,7 +4,8 @@ MODEL (
   start '2021-01-01',
   cron '@daily',
   audits (
-    UNIQUE_COMBINATION_OF_COLUMNS_NON_BLOCKING(columns := (party_identifier, groupmember_roleplayerperiodstart))
+    UNIQUE_COMBINATION_OF_COLUMNS_NON_BLOCKING(columns := (party_identifier, groupmember_roleplayerperiodstart)),
+    MIN_NUMBER_OF_AGENTS
   )
 );
 
@@ -25,6 +26,7 @@ WITH base AS (
         COALESCE(party_identifier::VARCHAR, ''),
         COALESCE(partyrolerelationshipstatus_reason::VARCHAR, ''),
         COALESCE(productgroup_lineofbusiness::VARCHAR, ''),
+        COALESCE(rolecategory_name::VARCHAR, ''),
         COALESCE(manager_party_identifier::VARCHAR, ''),
         COALESCE(employmentrelationship_effectiveperiodstart::VARCHAR, ''),
         COALESCE(employmentrelationship_effectiveperiodend::VARCHAR, '')

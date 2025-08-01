@@ -1,6 +1,9 @@
 MODEL (
   name commission.int_agentno_position_transactions,
-  kind VIEW
+  kind VIEW,
+  audits (
+    MANAGER_POSITION_EXISTS
+  )
 );
 
 WITH agentno_position AS (
