@@ -26,6 +26,7 @@ WITH base AS (
         COALESCE(party_identifier::VARCHAR, ''),
         COALESCE(partyrolerelationshipstatus_reason::VARCHAR, ''),
         COALESCE(party_fullname::VARCHAR, ''),
+        COALESCE(accessregistration_username::VARCHAR, ''),
         COALESCE(employmentrelationship_effectiveperiodstart::VARCHAR, ''),
         COALESCE(employmentrelationship_effectiveperiodend::VARCHAR, ''),
         COALESCE(txemailaddress_identifier::VARCHAR, '')
@@ -143,4 +144,5 @@ SELECT
   ) AS groupmember_roleplayerperiodend,
   is_current
 FROM agent_final
-where employmentrelationship_effectiveperiodend>='2025-01-01T00:00:00.000'
+WHERE
+  employmentrelationship_effectiveperiodend >= '2025-01-01T00:00:00.000'
