@@ -1,7 +1,8 @@
 MODEL (
   name party.rhs_department_dk,
   kind INCREMENTAL_BY_TIME_RANGE (
-    time_column meta_kafka_dts
+    time_column meta_kafka_dts,
+    lookback 7
   ),
   start '1970-01-01',
   cron '@daily',
