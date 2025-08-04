@@ -51,3 +51,4 @@ WHERE
   AND NOT (
     agentnr = 65508 AND agenttype = '19' AND agentkategori = '21'
   )
+  AND NOT agentnr IN (64710, 64723) /* tmp remove bad data, it should be fixed at source */
