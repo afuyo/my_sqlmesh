@@ -3,7 +3,8 @@ MODEL (
   name agreement.ehs_PMS_SF_TS_PIF_43RX_PRODUKT_type1,
   kind INCREMENTAL_BY_UNIQUE_KEY (
     unique_key ARRAY[avtalenr, modulnr, stednr, produktnr, produktsekvens],
-    batch_size 10
+    batch_size 10,
+    lookback 7
   ),
   start '2023-01-01',
   cron '@daily',

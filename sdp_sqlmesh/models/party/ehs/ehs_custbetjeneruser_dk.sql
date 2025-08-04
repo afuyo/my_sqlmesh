@@ -1,7 +1,8 @@
 MODEL (
   name party.ehs_custbetjeneruser_dk,
   kind INCREMENTAL_BY_UNIQUE_KEY (
-    unique_key ARRAY[externalcode]
+    unique_key ARRAY[externalcode],
+    lookback 7
   ),
   start '1970-01-01',
   cron '@daily',

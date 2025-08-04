@@ -2,7 +2,8 @@ MODEL (
   name party.ehs_agentno,
   kind INCREMENTAL_BY_UNIQUE_KEY (
     unique_key ARRAY[agentnr, oppdateringsdato],
-    batch_size 30
+    batch_size 30,
+    lookback 7
   ),
   start '2022-07-01',
   cron '@daily',
