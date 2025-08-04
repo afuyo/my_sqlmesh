@@ -7,6 +7,9 @@ resources:
 - pn-upload-to-sftp-cron-preprod.yaml
 - pn-upload-to-sftp-cron-prod.yaml
 - gwaff-load-to-swl-cron.yaml
+- sqlmesh-ui-deployment.yaml
+- sqlmesh-ui-service.yaml
+- sqlmesh-ui-ingress.yaml
 
 generatorOptions:
   disableNameSuffixHash: true

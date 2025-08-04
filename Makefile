@@ -54,7 +54,7 @@ run:
 	poetry run sqlmesh -p $(PROJ_PATH) run
 
 docs:
-	poetry run sqlmesh -p $(PROJ_PATH) ui --mode docs
+	poetry run sqlmesh -p $(PROJ_PATH) ui --mode docs --host 0.0.0.0 --port 8000
 
 create-external-models:
 	rm -f $(PROJ_PATH)/external_models.yaml

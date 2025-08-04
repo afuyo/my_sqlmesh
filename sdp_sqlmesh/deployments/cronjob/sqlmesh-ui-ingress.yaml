@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: sqlmesh-ui-ingress
+  namespace: ws-sdp-nordic-group
+  annotations:
+    kubernetes.io/ingress.class: "nginx"
+spec:
+  rules:
+  - host: ws-sdp-nordic-group-sqlmesh-ui-prod-oke-thor.k8s.tryg.net
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: sqlmesh-ui-service
+            port:
+              number: 80

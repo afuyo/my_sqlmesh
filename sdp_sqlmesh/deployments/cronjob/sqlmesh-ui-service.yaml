@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: sqlmesh-ui-service
+  labels:
+    app: sqlmesh-ui
+  namespace: ws-sdp-nordic-group
+spec:
+  type: ClusterIP
+  ports:
+  - port: 80
+    targetPort: 8000
+    protocol: TCP
+    name: http
+  selector:
+    app: sqlmesh-ui
