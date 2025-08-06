@@ -702,6 +702,30 @@ schemas:
       operation: VARCHAR
       timestamp: VARCHAR
       changeSequence: VARCHAR
+- name: raw.stribog.SN.PROPERTY_OBJECT_1
+  records:
+  - record: data
+    columns:
+      PROPERTY_OBJECT_ID: VARCHAR
+      DISCRIMINATOR: VARCHAR
+      PROPERTY_TYPE_REF_ID: VARCHAR
+      LONG_VALUE: VARCHAR
+      STRING_VALUE: VARCHAR
+      DATE_VALUE: VARCHAR
+      DOUBLE_VALUE: VARCHAR
+      PROPERTY_VALUE_ID: VARCHAR
+      DATA_TYPE_ID: VARCHAR
+      DATA_OBJECT_ID: VARCHAR
+      CREATED_DATE: VARCHAR
+      UPDATED_DATE: VARCHAR
+      CREATED_BY: VARCHAR
+      UPDATED_BY: VARCHAR
+      CLOB_VALUE: VARCHAR
+  - record: headers
+    columns:
+      operation: VARCHAR
+      timestamp: VARCHAR
+      changeSequence: VARCHAR
 - name: raw.stribog.SN.PROPERTY_TYPE
   records:
   - record: data
