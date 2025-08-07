@@ -8,9 +8,7 @@ MODEL (
   ),
   start '2023-01-01',
   cron '@daily',
-  grain (
-    ARRAY[VTREF, ZZSTED, VSARL_VX, ZZSEKV, ZZOBJN, ZZCOVE]
-  ),
+  grain (VTREF, ZZSTED, VSARL_VX, ZZSEKV, ZZOBJN, ZZCOVE),
   partitioned_by DAY(meta_load_dts)
 );
 

@@ -8,9 +8,7 @@ MODEL (
   ),
   start '2023-01-01',
   cron '@daily',
-  grain (
-    ARRAY[PROPERTY_TYPE_REF_ID]
-  ),
+  grain (PROPERTY_TYPE_REF_ID),
   partitioned_by DAY(meta_load_dts)
 );
 
