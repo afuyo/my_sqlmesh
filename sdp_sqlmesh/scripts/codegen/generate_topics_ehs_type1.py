@@ -14,23 +14,23 @@ def main():
     tab_names = pd.read_csv(csv_path)
     tab_names = tab_names[tab_names["next_step"] == "ehs"]
 
-    defaults = {
-        "start": "2022-07-01",
-    }
+    defaults = {"start": "2022-07-01", "order": "kafka_offset"}
     tab_names = tab_names.fillna(defaults)
 
     for _, row in tab_names.iterrows():
         file_id = row["file_id"]
         business_key = row["business_key"]
         start = row["start"]
+        order = row["order"]
+        source = file_id.split("_", 1)[0]
         ehsModel = "ehs_" + file_id + "_type1"
         rhsModel = "rhs_" + file_id
 
         enriched_model_file = Path(os.path.join(ehs_model_path, f"{ehsModel}.sql"))
 
-        if file_id[:3] == "PMS":
+        if source in ("PMS", "SN", "FSCD"):
             columns = business_key[1:-1].split(",")
-            prefix = "PMS." + "|".join(column.upper() for column in columns) + ":"
+            prefix = source + "." + "|".join(column.upper() for column in columns) + ":"
             values = ",'|',".join(column.upper() for column in columns)
         else:
             return
@@ -40,7 +40,8 @@ def main():
             name {args.domain}.{ehsModel},
             kind INCREMENTAL_BY_UNIQUE_KEY (
             unique_key {business_key},
-            batch_size 10
+            batch_size 10,
+            lookback 7
             ),
             start '{start}',
             cron '@daily',
@@ -57,7 +58,7 @@ def main():
             *,
             CONCAT('{prefix}',{values}) AS id,
             FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) AS meta_load_dts,
-            ROW_NUMBER() OVER (PARTITION BY @EACH(@column_, x -> x) ORDER BY dwh_fra DESC) AS rn
+            ROW_NUMBER() OVER (PARTITION BY @EACH(@column_, x -> x) ORDER BY {order} DESC) AS rn
             FROM {args.domain}.{rhsModel}
             WHERE FROM_UNIXTIME(kafka_timestamp / 1000)::TIMESTAMP(6) BETWEEN @start_dt AND @end_dt
             )
