@@ -12,7 +12,15 @@ MODEL (
     id
   ),
   depends_on ARRAY[party.rhs_partyroleinagreement],
-  partitioned_by DAY(meta_load_dts)
+  partitioned_by DAY(meta_load_dts),
+  audits (
+    DATA_COMPLETENESS(
+      source := shared_source_layer.t360_2519.partyroleinagreement,
+      target := party.rhs_partyroleinagreement,
+      filter := txmetasource IN ('SUCCESSFACTOR', 'BISNODE', 'FKS', 'GWAFF', 'CVR', 'PMS'),
+      days := '30'
+    )
+  )
 );
 
 @DEF(filter_, txmetasource IN ('SUCCESSFACTOR', 'BISNODE', 'FKS', 'GWAFF', 'CVR', 'PMS'));

@@ -12,11 +12,20 @@ MODEL (
     id
   ),
   depends_on ARRAY[party.rhs_partyname],
-  partitioned_by DAY(meta_load_dts)
+  partitioned_by DAY(meta_load_dts),
+  audits (
+    DATA_COMPLETENESS(
+      source := shared_source_layer.t360_2519.partyname,
+      target := party.rhs_partyname,
+      filter := txmetasource IN ('SUCCESSFACTOR', 'BISNODE', 'FKS', 'CVR', 'PMS', 'KN', 'GWAFF', 'GWNO', 'GWDK')
+      AND NOT id IN ('CVR.Enhedsnummer:4006202323', 'CVR.Enhedsnummer:4000481588', 'CVR.Enhedsnummer:4003972035', 'CVR.Enhedsnummer:4003934505', 'CVR.Enhedsnummer:4006188261', 'CVR.Enhedsnummer:4006450744'),
+      days := '30'
+    )
+  )
 );
 
 @DEF(filter_, txmetasource IN ('SUCCESSFACTOR', 'BISNODE', 'FKS', 'CVR', 'PMS', 'KN', 'GWAFF', 'GWNO', 'GWDK')
-AND NOT id IN ('CVR.Enhedsnummer:4006202323', 'CVR.Enhedsnummer:4000481588', 'CVR.Enhedsnummer:4003972035', 'CVR.Enhedsnummer:4003934505', 'CVR.Enhedsnummer:4006188261', 'CVR.Enhedsnummer:4006450744'));
+AND NOT id IN ('CVR.Enhedsnummer:4006202323', 'CVR.Enhedsnummer:4000481588', 'CVR.Enhedsnummer:4003972035', 'CVR.Enhedsnummer:4003934505', 'CVR.Enhedsnummer:4006188261', 'CVR.Enhedsnummer:4006450744', 'DUMMY'));
 
 @DEF(column_, ARRAY[id, kafka_partition]);
 
