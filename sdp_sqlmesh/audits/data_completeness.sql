@@ -24,6 +24,7 @@ WITH ids_updated_today AS (
         id
       FROM ids_updated_today
     )
+    AND NOT txmetasource IN ('CVR', 'WINSUREAFFINITY', 'SOL', 'MOTOR')
     AND @filter
 ), latest_source_records AS (
   SELECT
