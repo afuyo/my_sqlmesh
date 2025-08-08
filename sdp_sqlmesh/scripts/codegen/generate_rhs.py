@@ -68,7 +68,15 @@ MODEL (
   cron '@daily',
   grain ({unique_key}),
   depends_on ARRAY[{domain}.{modelName}],
-  partitioned_by DAY(meta_load_dts)
+  partitioned_by DAY(meta_load_dts),
+  audits (
+    DATA_COMPLETENESS(
+      source := shared_source_layer.{release_kadl}.{tab_name},
+      target := {domain}.{modelName},
+      filter := {predicate},
+      days := '30'
+    )
+  )
 );
 """
         macro_variables = f"""

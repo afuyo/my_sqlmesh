@@ -12,7 +12,15 @@ MODEL (
     id
   ),
   depends_on ARRAY[agreement.rhs_insuranceagreement],
-  partitioned_by DAY(meta_load_dts)
+  partitioned_by DAY(meta_load_dts),
+  audits (
+    DATA_COMPLETENESS(
+      source := shared_source_layer.t360_2519.insuranceagreement,
+      target := agreement.rhs_insuranceagreement,
+      filter := NOT txmetasource IN ('TOSCA') AND NOT typename IN ('MASTER'),
+      days := '30'
+    )
+  )
 );
 
 @DEF(filter_, NOT txmetasource IN ('TOSCA') AND NOT typename IN ('MASTER'));

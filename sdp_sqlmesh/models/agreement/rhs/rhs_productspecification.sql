@@ -12,7 +12,15 @@ MODEL (
     id
   ),
   depends_on ARRAY[agreement.rhs_productspecification],
-  partitioned_by DAY(meta_load_dts)
+  partitioned_by DAY(meta_load_dts),
+  audits (
+    DATA_COMPLETENESS(
+      source := shared_source_layer.t360_2519.productspecification,
+      target := agreement.rhs_productspecification,
+      filter := NOT txmetasource IN ('TOSCA'),
+      days := '30'
+    )
+  )
 );
 
 @DEF(filter_, NOT txmetasource IN ('TOSCA'));

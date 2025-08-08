@@ -11,10 +11,17 @@ MODEL (
     id
   ),
   depends_on ARRAY[party.rhs_agentno],
-  partitioned_by DAY(meta_load_dts)
+  partitioned_by DAY(meta_load_dts),
+  audits (
+    DATA_COMPLETENESS_RAW(
+      source := raw.dbo.raw_perun_ui_agent_deduplicated_prod_v2,
+      target := party.ehs_agentno,
+      days := '30',
+      sorting_col := kafka_offset
+    )
+  )
 );
 
-/* @DEF(filter_, NOT typename IN ('MASTER')); */
 @DEF(column_, ARRAY[agentnr, oppdateringsdato]);
 
 WITH base AS (

@@ -9,7 +9,15 @@ MODEL (
   start '2023-01-01',
   cron '@daily',
   grain (avtalenr, modulnr, stednr, produktnr, produktsekvens, objektnr, dekningsnr),
-  partitioned_by DAY(meta_load_dts)
+  partitioned_by DAY(meta_load_dts),
+  audits (
+    DATA_COMPLETENESS_RAW(
+      source := raw.dbo.raw_stribog_PMS_SF_TS_PIF_43XX_DEKNING,
+      target := agreement.ehs_PMS_SF_TS_PIF_43XX_DEKNING_type1,
+      days := '30',
+      sorting_col := JSON_EXTRACT_SCALAR(data, '$.DWH_FRA')
+    )
+  )
 );
 
 @DEF(column_, ARRAY[avtalenr, modulnr, stednr, produktnr, produktsekvens, objektnr, dekningsnr]);
