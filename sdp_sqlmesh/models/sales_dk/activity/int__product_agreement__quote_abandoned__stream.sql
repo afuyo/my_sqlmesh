@@ -30,7 +30,8 @@ WITH productagreement_activity AS (
     b.event__bag__tosca__agreement_status_change_activity__quote_abandoned,
     d.employee__usernav_displayname,
     d.employee__usernav_username,
-    d.employee__tegningsagentur
+    d.employee__tegningsagentur,
+    ROW_NUMBER() OVER (PARTITION BY FROM_UTF8("_hook__agreement__product_agreement") ORDER BY product_agreement__record_valid_from) AS rn
   FROM sales_dk.int__product_agreement AS a
   INNER JOIN sales_dk.bridge__bag__tosca__product_agreement
     USING (_pit_hook__agreement__product_agreement)
@@ -64,6 +65,8 @@ WITH productagreement_activity AS (
     ) WITHIN GROUP (ORDER BY
       produc_agreement__insurancea_agreement_kind) AS feature_json
   FROM productagreement_activity
+  WHERE
+    rn = 1 /* workaround for prepol duplicates issue */
   GROUP BY
     product_agreement__policevariantident,
     product_agreement__forsident,

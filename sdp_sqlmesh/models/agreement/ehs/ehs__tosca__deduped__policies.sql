@@ -10,7 +10,7 @@ MODEL (
   cron '@daily',
   depends_on ARRAY[agreement.ehs__tosca__deduped__policies],
   partitioned_by DAY(meta_kafka_dts),
-  description "see ehs__tosca__deduped__policies.md for more details"
+  description " see correpsoning markdonw file for details"
 );
 
 WITH base AS (
