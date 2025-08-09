@@ -6,7 +6,7 @@ MODEL (
   tags agreement_ehs,
   start '2021-01-01',
   cron '@daily',
-  description "see agreement.ehs__tosca__deduped__policy for more details"
+  description "see correpsoning markdonw file for details"
 );
 
 WITH base AS (
