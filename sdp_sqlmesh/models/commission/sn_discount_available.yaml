@@ -1,0 +1,58 @@
+dataObjectMappings:
+- name: int_sn_discount_available
+  sourceDataObjects:
+  - dataObjectType: dataObject
+    name: ehs_sn_discount_available
+  targetDataObject:
+    name: int_sn_discount_available
+  dataItemMappings:
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: POLICYNUMBERPMS
+    targetDataItem:
+      name: versioned_insuranceagreement_identifier
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: MODULENUMBER
+    targetDataItem:
+      name: versioned_insuranceagreement_version
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: product_code
+    targetDataItem:
+      name: productagreement_insuranceagreement_identifier
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: PRODUCTSEQUENCENO
+    targetDataItem:
+      name: productagreement_insuranceagreement_version
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: AGENTNR1
+    targetDataItem:
+      name: party_identifier_agent
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: product_discountavailable
+    targetDataItem:
+      name: product_discountavailable
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DATA_OBJECT_ID
+    targetDataItem:
+      name: DATA_OBJECT_ID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: DATA_TYPE_ID
+    targetDataItem:
+      name: DATA_TYPE_ID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: PROPERTY_TYPE_ID
+    targetDataItem:
+      name: PROPERTY_TYPE_ID
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: PROPERTY_TYPE_REF_ID
+    targetDataItem:
+      name: PROPERTY_TYPE_REF_ID
