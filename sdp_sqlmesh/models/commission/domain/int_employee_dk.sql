@@ -27,7 +27,9 @@ WITH base AS (
     emp.enddate,
     empjob.bagentur,
     empjob.tegningsagentur,
-    empjob.customstring37
+    empjob.customstring37,
+    empjob.usernav_firstname,
+    empjob.usernav_lastname
   FROM party.ehs_employment_dk AS emp
   JOIN sdp.agreement.ehs__sf__deduped__empjob_usernav AS empjob
     ON emp.userid = empjob.usernav_userid
