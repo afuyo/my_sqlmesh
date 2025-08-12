@@ -25,3 +25,4 @@ spec:
   topics:
     avro:
     - name: raw.sun.bisnode-file-data-company
+    - name: raw.sun.bisnode-file-data-companyfinancial
