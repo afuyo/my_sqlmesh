@@ -96,3 +96,13 @@ dataObjectMappings:
       name: customstring37
     targetDataItem:
       name: customstring37
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: usernav_firstname
+    targetDataItem:
+      name: party_firstname
+  - sourceDataItems:
+    - dataItemType: dataItem
+      name: usernav_lastname
+    targetDataItem:
+      name: party_lastname

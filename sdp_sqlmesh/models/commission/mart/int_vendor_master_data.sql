@@ -14,7 +14,9 @@ WITH all_agents_no AS (
 SELECT
   '4000' AS company_code,
   employee.party_identifier AS agent_number,
-  employee.party_fullname AS employee_name,
+  NULL AS username,
+  NULL AS employee_firstname,
+  employee.party_fullname AS employee_lastname,
   CASE
     WHEN employee.manager_party_identifier = 0
     THEN employee.party_fullname
@@ -59,7 +61,9 @@ UNION ALL
 SELECT
   assignedidentifier_identifier_company AS company_code,
   NULL AS agent_number,
-  party_fullname AS employee_name,
+  party_fullname AS username,
+  party_firstname AS employee_firstname,
+  party_lastname AS employee_lastname,
   NULL AS company_name,
   employmentrelationship_description AS status,
   NULL AS agent_type,
@@ -98,7 +102,9 @@ UNION ALL
 SELECT
   assignedidentifier_identifier_company AS company_code,
   NULL AS agent_number,
-  party_lastname AS employee_name,
+  NULL AS username,
+  party_firstname AS employee_firstname,
+  party_lastname AS employee_lastname,
   NULL AS company_name,
   employmentrelationship_description AS status,
   NULL AS agent_type,
