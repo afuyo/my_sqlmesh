@@ -26,7 +26,7 @@ WITH org AS (
 ), agreementinsured AS (
   SELECT
     insured_partyname_id AS id,
-    DATE(ia.policyperiod_insuranceagreement_salesdate)::VARCHAR AS salesdate,
+    DATE(SUBSTRING(ia.policyperiod_insuranceagreement_salesdate, 1, 10))::VARCHAR AS salesdate,
     insuranceagreement_identifier AS policynumber,
     insured_partyname_fullname AS fullname,
     CASE
