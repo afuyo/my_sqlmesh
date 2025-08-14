@@ -5,7 +5,7 @@ from pathlib import Path
 
 PROJECT_PATH = Path(__file__).parent.parent.parent.resolve()
 HOOK_PATH = PROJECT_PATH / "scripts" / "codegen" / "hook"
-assert (PROJECT_PATH / "config.yaml").exists()
+assert (PROJECT_PATH / "config.py").exists()
 
 
 def load_schema(schema_path=None):

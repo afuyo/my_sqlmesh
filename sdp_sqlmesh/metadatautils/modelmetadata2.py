@@ -5,7 +5,7 @@ import logging
 
 PROJECT_PATH = Path(__file__).parent.parent.resolve()
 # CODEGEN_PATH = PROJECT_PATH / "scripts" / "codegen"
-assert (PROJECT_PATH / "config.yaml").exists()
+assert (PROJECT_PATH / "config.py").exists()
 
 
 def get_cte_query(table_name, select_columns, filter_condition="1=1"):

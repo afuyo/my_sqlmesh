@@ -10,7 +10,7 @@ MEATADATA_MAPPINGS_PATH = ROOT_PATH / "metadata" / "dataObjectMappings"
 print("prodject path", PROJECT_PATH)
 # Specify the path to the CSV file
 
-assert (PROJECT_PATH / "config.yaml").exists()
+assert (PROJECT_PATH / "config.py").exists()
 
 csv_file_path = Path(OBJECT_MAPPINGS_PATH / "tosca_translations.csv")
 # csv_file_path = Path(OBJECT_MAPPINGS_PATH / "tosca_acord_mappings.csv")

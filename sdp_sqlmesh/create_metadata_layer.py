@@ -1,35 +1,7 @@
 import os
 import trino
 import yaml
-import re
-
-
-# Function to load environment variables from the config file
-def load_config(config_path):
-    with open(config_path, "r") as file:
-        config = yaml.safe_load(file)
-    return config
-
-
-def load_config_with_env_vars(config_path):
-    # Read the YAML file content
-    with open(config_path, "r") as file:
-        config_content = file.read()
-
-    # Find all placeholders for environment variables
-    placeholders = re.findall(r"\{\{\s*env_var\(\'(.*?)\'\)\s*\}\}", config_content)
-
-    # Replace each placeholder with the corresponding environment variable value
-    for var in placeholders:
-        env_value = os.getenv(var, f"NOT_SET_{var}")
-        config_content = config_content.replace(
-            f"{{{{ env_var('{var}') }}}}", env_value
-        )
-
-    # Parse the modified string with YAML
-    config = yaml.safe_load(config_content)
-
-    return config
+from config import config
 
 
 # Function to fetch environment variables
@@ -37,34 +9,31 @@ def get_env_var(var_name, default=None):
     return os.environ.get(var_name, default)
 
 
-# Load configuration
-config_path = "sdp_sqlmesh/config.yaml"
-config = load_config_with_env_vars(config_path)
-trino_config = config["gateways"]["trino_gateway"]["connection"]
+# Get Trino configuration from SQLMesh config
+trino_gateway = config.gateways["trino_gateway"]
+trino_config = trino_gateway.connection
 
-# Establish Trino connection
+# Establish Trino connection using SQLMesh config
 conn = trino.dbapi.connect(
-    host=get_env_var("TRINO_URL"),
-    port=trino_config["port"],
-    user=get_env_var("scoped_db_user"),
-    catalog=trino_config["catalog"],
+    host=trino_config.host,
+    port=trino_config.port,
+    user=trino_config.user,
+    catalog=trino_config.catalog,
     schema="information_schema",
-    http_scheme=trino_config["http_scheme"],
-    auth=trino.auth.BasicAuthentication(
-        get_env_var("scoped_db_user"), get_env_var("scoped_db_pass")
-    ),
+    http_scheme=trino_config.http_scheme,
+    auth=trino.auth.BasicAuthentication(trino_config.user, trino_config.password),
 )
 
 
 query = f"""
 SELECT table_catalog, table_schema, table_name, column_name, data_type
- FROM {get_env_var("catalog")}.information_schema.columns
+ FROM {trino_config.catalog}.information_schema.columns
  WHERE table_name like ('enr_%')
  and table_schema in ('activity','agreement','claim','finance','marketing','party','physical_object','place','role_and_relationship')
 
  union all
  SELECT table_catalog, table_schema, table_name, column_name, data_type
- FROM {get_env_var("catalog")}.information_schema.columns
+ FROM {trino_config.catalog}.information_schema.columns
  WHERE  table_schema in ('sales','sales_affinity','sales_se')
 """
 

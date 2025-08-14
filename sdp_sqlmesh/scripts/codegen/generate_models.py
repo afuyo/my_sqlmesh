@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 PROJECT_PATH = Path(__file__).parent.parent.parent.resolve()
-assert (PROJECT_PATH / "config.yaml").exists()
+assert (PROJECT_PATH / "config.py").exists()
 
 
 def extract_schema_name(path):
