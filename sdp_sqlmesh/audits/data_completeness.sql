@@ -24,7 +24,7 @@ WITH ids_updated_today AS (
         id
       FROM ids_updated_today
     )
-    AND NOT txmetasource IN ('PMS')
+    AND txmetasource IN ('PMS')
     AND @filter
 ), latest_source_records AS (
   SELECT
