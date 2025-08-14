@@ -461,7 +461,7 @@ Based on the input metadata, currently yaml, we will generate SQLMesh models.
 
 Follow these steps to define mappings metadata.
 
-1. First we will create metadata layer, by executing below. It will use connection details from `config.yaml` and gather information from `iceberg.information_schema.columns` on all the EHS views/tables.
+1. First we will create metadata layer, by executing below. It will use connection details from `config.py` and gather information from `iceberg.information_schema.columns` on all the EHS views/tables.
 
 `make create-metadata-layer`
 

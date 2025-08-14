@@ -5,7 +5,7 @@ from pathlib import Path
 
 PROJECT_PATH = Path(__file__).parent.parent.parent.resolve()
 TESTS_PATH = PROJECT_PATH / "metadatautils" / "tests"
-assert (PROJECT_PATH / "config.yaml").exists()
+assert (PROJECT_PATH / "config.py").exists()
 
 
 class TestJsonToCustomYaml(unittest.TestCase):

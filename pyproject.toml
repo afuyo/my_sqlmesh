@@ -16,6 +16,7 @@ psycopg2-binary = "~2.9.9"
 paramiko = "~3.5.1"
 networkx = "^3.4.2"
 matplotlib = "^3.10.3"
+requests = "^2.31.0"
 
 
 [tool.poetry.group.dev.dependencies]

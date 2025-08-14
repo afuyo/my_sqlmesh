@@ -79,7 +79,7 @@ apply_to_virtual_data_environment:
         - sdp_sqlmesh/macros/**/*
         - sdp_sqlmesh/models/**/*
         - sdp_sqlmesh/seeds/**/*
-        - config.yaml
+        - config.py
         - external_models.yaml
         - metadata-layer.yaml
         - tosca_metadata.yaml
