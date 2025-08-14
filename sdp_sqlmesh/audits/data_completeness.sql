@@ -24,7 +24,7 @@ WITH ids_updated_today AS (
         id
       FROM ids_updated_today
     )
-    AND NOT txmetasource IN ('CVR', 'WINSUREAFFINITY', 'SOL', 'MOTOR')
+    AND NOT txmetasource IN ('PMS')
     AND @filter
 ), latest_source_records AS (
   SELECT
@@ -42,12 +42,9 @@ WITH ids_updated_today AS (
     kafka_timestamp >= CURRENT_DATE - INTERVAL @days DAY
 )
 SELECT
-  s.txmetasource,
-  COUNT(1)
+  *
 FROM latest_source_records AS s
 LEFT JOIN processed_records AS p
   ON s.id = p.id AND s.kafka_offset = p.kafka_offset
 WHERE
   p.id IS NULL
-GROUP BY
-  s.txmetasource
