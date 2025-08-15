@@ -1,0 +1,79 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: audit-cron
+  labels:
+    app: bicomponent
+    bicomponent_cr: sdp
+  namespace: ws-sdp-nordic-group
+spec:
+  concurrencyPolicy: Forbid
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    metadata:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: bicomponent
+            bicomponent_cr: sdp
+        spec:
+          automountServiceAccountToken: true
+          containers:
+          - args:
+            - cd /app && make audit
+            command:
+            - /bin/sh
+            - -c
+            env:
+            - name: bicomponent
+              value: sdp
+            - name: bc_namespace
+              value: ws-sdp-nordic-group
+            - name: bc_uid
+              value: 087d0a71-8b90-4e04-b787-d02a36d6af1e
+            - name: namespace
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: metadata.namespace
+            - name: pod_name
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: metadata.name
+            envFrom:
+            - secretRef:
+                name: subscription-strimzi
+                optional: false
+            - secretRef:
+                name: bf-database.sdp
+                optional: false
+            - secretRef:
+                name: state-database
+                optional: false
+            - configMapRef:
+                name: env-config
+            image: IMAGENAME
+            imagePullPolicy: Always
+            name: user-script-container
+            resources:
+              limits:
+                cpu: "4"
+                memory: 16Gi
+              requests:
+                cpu: "4"
+                memory: 8Gi
+            terminationMessagePath: /dev/termination-log
+            terminationMessagePolicy: File
+          dnsPolicy: ClusterFirst
+          imagePullSecrets:
+          - name: wecapacrdev001-azurecr-io-pull-secret
+          restartPolicy: OnFailure
+          schedulerName: default-scheduler
+          securityContext: {}
+          serviceAccount: ws-sdp-nordic-group
+          serviceAccountName: ws-sdp-nordic-group
+          terminationGracePeriodSeconds: 30
+  startingDeadlineSeconds: 300
+  successfulJobsHistoryLimit: 2

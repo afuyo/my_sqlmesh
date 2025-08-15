@@ -53,6 +53,9 @@ apply:
 run:
 	poetry run sqlmesh -p $(PROJ_PATH) run
 
+audit:
+	sqlmesh -p $(PROJ_PATH) audit
+
 docs:
 	poetry run sqlmesh -p $(PROJ_PATH) ui --mode docs --host 0.0.0.0 --port 8000
 

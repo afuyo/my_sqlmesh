@@ -3,6 +3,7 @@ kind: Kustomization
 
 resources:
 - sqlmesh-cron.yaml
+- audit-cron.yaml
 - pn-upload-to-sftp-cron-test.yaml
 - pn-upload-to-sftp-cron-preprod.yaml
 - pn-upload-to-sftp-cron-prod.yaml
@@ -21,6 +22,7 @@ configMapGenerator:
 
 patchesStrategicMerge:
 - overlays/ENV/sqlmesh-cron-patch.yaml
+- overlays/ENV/audit-cron-patch.yaml
 - overlays/ENV/pn-upload-to-sftp-cron-patch-test.yaml
 - overlays/ENV/pn-upload-to-sftp-cron-patch-preprod.yaml
 - overlays/ENV/pn-upload-to-sftp-cron-patch-prod.yaml
