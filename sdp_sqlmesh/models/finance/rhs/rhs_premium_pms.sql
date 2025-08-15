@@ -12,15 +12,7 @@ MODEL (
     id
   ),
   depends_on ARRAY[finance.rhs_premium_pms],
-  partitioned_by DAY(meta_load_dts),
-  audits (
-    DATA_COMPLETENESS(
-      source := shared_source_layer.t360_2519.premium,
-      target := finance.rhs_premium_pms,
-      filter := txmetasource IN ('PMS'),
-      days := '30'
-    )
-  )
+  partitioned_by DAY(meta_load_dts)
 );
 
 @DEF(filter_, txmetasource IN ('PMS'));
