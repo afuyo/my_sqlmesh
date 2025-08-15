@@ -1,6 +1,7 @@
 AUDIT (
   name data_completeness_rhs_premium_pms,
-  blocking FALSE
+  blocking FALSE,
+  standalone TRUE
 );
 
 WITH ids_updated_today AS (

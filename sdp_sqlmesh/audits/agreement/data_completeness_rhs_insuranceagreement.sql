@@ -1,6 +1,7 @@
 AUDIT (
   name data_completeness_rhs_insuranceagreement,
-  blocking FALSE
+  blocking FALSE,
+  standalone TRUE
 );
 
 WITH ids_updated_today AS (
