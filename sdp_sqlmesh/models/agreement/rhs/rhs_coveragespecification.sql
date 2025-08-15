@@ -12,15 +12,7 @@ MODEL (
     id
   ),
   depends_on ARRAY[agreement.rhs_coveragespecification],
-  partitioned_by DAY(meta_load_dts),
-  audits (
-    DATA_COMPLETENESS(
-      source := shared_source_layer.t360_2519.coveragespecification,
-      target := agreement.rhs_coveragespecification,
-      filter := NOT txmetasource IN ('TOSCA'),
-      days := '30'
-    )
-  )
+  partitioned_by DAY(meta_load_dts)
 );
 
 @DEF(filter_, NOT txmetasource IN ('TOSCA'));

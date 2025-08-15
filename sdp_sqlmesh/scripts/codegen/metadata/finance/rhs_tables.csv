@@ -1,8 +1,8 @@
-tab_name,predicate,dedup,column,unique_key,batch_size,start
-financialprovision,"txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2022-01-01
-financialprovisionspecification,"txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2022-01-01
-premium,"txmetasource  in ('PMS','GWAFF', 'HAC', 'SOL' )",Y,"[id,kafka_partition]",,30,2023-01-01
-premiumprovisionspecification," txmetasource not in ('TOSCA')",Y,"[id,kafka_partition]",,30,2022-07-01
-paidloss," txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2023-01-01
-reserve," txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2023-01-01
-claimdeductible," txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2023-01-01
+tab_name,predicate,dedup,column,unique_key,batch_size,start,data_completeness_check
+financialprovision,"txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2022-01-01,N
+financialprovisionspecification,"txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2022-01-01,N
+premium,"txmetasource  in ('PMS','GWAFF', 'HAC', 'SOL' )",Y,"[id,kafka_partition]",,30,2023-01-01,N
+premiumprovisionspecification," txmetasource not in ('TOSCA')",Y,"[id,kafka_partition]",,30,2022-07-01,N
+paidloss," txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2023-01-01,N
+reserve," txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2023-01-01,N
+claimdeductible," txmetasource = 'GWAFF'",Y,"[id,kafka_partition]",,,2023-01-01,N

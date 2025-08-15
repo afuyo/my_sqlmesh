@@ -88,6 +88,9 @@ generate-topics-%:
 	poetry run python $(PROJ_PATH)/scripts/codegen/generate_topics_$*.py --domain $(DOMAIN)
 	@$(MAKE) format
 
+generate-data-completeness-audits:
+	poetry run python $(PROJ_PATH)/scripts/codegen/generate_data_completeness_audits.py --domain $(DOMAIN)
+
 dbt-docs:
 	cd sdp/scripts/transform/shared_data_product/ && \
 	dbt deps && \
