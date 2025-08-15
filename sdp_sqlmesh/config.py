@@ -95,6 +95,18 @@ class TeamsWebhookNotificationTarget(GenericNotificationTarget):
             "title": f"{emoji_map.get(notification_status, '🔔')} SQLMesh {status_value.title()}",
             "text": msg,
             "sections": [{"facts": facts}],
+            "potentialAction": [
+                {
+                    "@type": "OpenUri",
+                    "name": "View Logs in Kibana",
+                    "targets": [
+                        {
+                            "os": "default",
+                            "uri": "https://data-platform-opensearch-dashboards-prod-oke-thor.k8s.tryg.net/app/data-explorer/discover#?_a=(discover:(columns:!(message),isDirty:!f,sort:!()),metadata:(indexPattern:b5ad2fd0-71da-11ef-9fe7-6784140e9cef,view:discover))&_g=(filters:!(),refreshInterval:(pause:!t,value:0),time:(from:now-1d,to:now))&_q=(filters:!(('$state':(store:appState),meta:(alias:!n,disabled:!f,index:b5ad2fd0-71da-11ef-9fe7-6784140e9cef,key:kubernetes.namespace_name,negate:!f,params:(query:ws-sdp-nordic-group),type:phrase),query:(match_phrase:(kubernetes.namespace_name:ws-sdp-nordic-group))),('$state':(store:appState),meta:(alias:!n,disabled:!f,index:b5ad2fd0-71da-11ef-9fe7-6784140e9cef,key:query,negate:!f,type:custom,value:'%7B%22wildcard%22:%7B%22kubernetes.labels.job-name%22:%7B%22value%22:%22sqlmesh*%22%7D%7D%7D'),query:(wildcard:(kubernetes.labels.job-name:(value:'sqlmesh*'))))),query:(language:kuery,query:''))",
+                        }
+                    ],
+                }
+            ],
         }
 
         try:
