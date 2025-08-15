@@ -79,7 +79,8 @@ def generate_audit_content(
     audit_content = dedent(f"""
     AUDIT (
       name {audit_name},
-      blocking FALSE
+      blocking FALSE,
+      standalone TRUE
     );
 
     WITH ids_updated_today AS (
