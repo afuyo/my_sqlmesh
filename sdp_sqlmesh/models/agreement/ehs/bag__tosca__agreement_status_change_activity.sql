@@ -49,7 +49,7 @@ MODEL (
   )
 );
 
-WITH staging /* and aktivitetnr = '16021565606707753365' */ AS (
+WITH staging /* and aktivitetnr = '16021565606707753365' */ /* requested by private_dk */ /* AND aktivitettype IN ('BEDA', 'BSAÆ', 'BSAF', 'BSKA', 'BSTB', 'TIDA', 'DIGR', 'GRBA', 'BSFE', 'MIDO', 'MIDF', 'LØUX', 'LØRØ', 'LØGU', 'LØGR', 'LØIN', 'SAFO', 'BSVA', 'TAKS', 'TAKR', 'ÆBBR', 'BSKF', 'PMAF', 'PMTI', 'BSTI', 'SKFO', 'FTAK', 'EMMO', 'RGSL', 'EMAI', 'ADBE', 'OPSI', 'OPSM', 'OPSW', 'SKFV', 'TSUA', 'TSFE', 'TSAT', 'TSKA', 'TSKI', 'TSMU', 'TSVA', 'TSÆN', 'SAPT', 'TIPR', 'TIAC', 'FUOP','WINB','FATI','FAAF') */ AS (
   SELECT
     aktivitetbeskrivelse AS agreement_status_change_activity__aktivitetbeskrivelse,
     aktivitetdato AS agreement_status_change_activity__aktivitetdato,
