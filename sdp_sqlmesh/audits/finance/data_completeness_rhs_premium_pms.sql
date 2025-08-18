@@ -7,7 +7,7 @@ AUDIT (
 WITH ids_updated_today AS (
   SELECT DISTINCT
     id
-  FROM shared_source_layer.t360_2519.premium_pms
+  FROM shared_source_layer.t360_2519.premium
   WHERE
     DATE(kafka_timestamp) = CURRENT_DATE
 ), source_records AS (
@@ -17,7 +17,7 @@ WITH ids_updated_today AS (
     kafka_timestamp,
     txmetasource,
     ROW_NUMBER() OVER (PARTITION BY id ORDER BY kafka_offset DESC) AS rn
-  FROM shared_source_layer.t360_2519.premium_pms
+  FROM shared_source_layer.t360_2519.premium
   WHERE
     kafka_timestamp >= CURRENT_DATE - INTERVAL 30 DAY
     AND NOT id IN (

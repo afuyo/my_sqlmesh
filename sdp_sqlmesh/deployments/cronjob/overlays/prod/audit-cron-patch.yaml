@@ -1,8 +1,0 @@
-apiVersion: batch/v1
-kind: CronJob
-metadata:
-  name: audit-cron
-  namespace: ws-sdp-nordic-group
-spec:
-  schedule: 0 8 * * *
-  suspend: false
