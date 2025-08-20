@@ -1,7 +1,7 @@
 MODEL (
   name party.ehs_bisnode_company,
   kind INCREMENTAL_BY_UNIQUE_KEY (
-    unique_key ARRAY[externalcode],
+    unique_key ARRAY[org_id],
     lookback 7
   ),
   start '1970-01-01',
