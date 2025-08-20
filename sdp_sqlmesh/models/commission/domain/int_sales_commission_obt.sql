@@ -83,6 +83,7 @@ SELECT
   insurance_agreement_versioned_pms.versioned_insuranceagreement_version AS policy_version_modul_sqn,
   insurance_agreement_versioned_pms.versioned_insuranceagreement_name AS customer_name,
   insurance_agreement_versioned_pms.partyname_partynamekind AS customer_type,
+  insurance_agreement_versioned_pms.partyname_id AS customer_id,
   insurance_agreement_versioned_pms.versioned_insuranceagreement_effectiveperiodstart AS policy_startdate,
   insurance_agreement_versioned_pms.versioned_insuranceagreement_effectiveperiodend AS policy_enddate,
   insurance_agreement_versioned_pms.productagreement_insuranceagreement_identifier AS product_code,

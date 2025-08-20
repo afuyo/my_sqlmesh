@@ -29,7 +29,8 @@ SELECT
   product_agreement.insuranceagreement_effectiveperiodstart AS productagreement_insuranceagreement_effectiveperiodstart,
   product_agreement.insuranceagreement_effectiveperiodend AS productagreement_insuranceagreement_effectiveperiodend,
   product_agreement.insuranceagreement_insuranceagreement_includingagreementid AS productagreement_insuranceagreement_insuranceagreement_includingagreementid,
-  customer_pms.partyname_partynamekind
+  customer_pms.partyname_partynamekind,
+  customer_pms.partyname_id
 FROM agreement.enr_insuranceagreement AS versioned
 INNER JOIN agreement.enr_insuranceagreement AS product_Agreement
   ON (
