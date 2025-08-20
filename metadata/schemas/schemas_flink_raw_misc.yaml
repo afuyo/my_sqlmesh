@@ -129,9 +129,6 @@ schemas:
   records:
   - record: root
     columns:
-      id: BIGINT
-      gwcbi___seqval_hex: VARCHAR
-      gwcbi___operation: INTEGER
       supervisorid: BIGINT
       publicid: VARCHAR
       contactpublicid_ext: VARCHAR
@@ -144,6 +141,7 @@ schemas:
       storename_ext: VARCHAR
       branchcode: VARCHAR
       updatetime: BIGINT
+      id: BIGINT
       storeid_ext: VARCHAR
       worldvisible: BOOLEAN
       createuserid: BIGINT
@@ -159,6 +157,8 @@ schemas:
       contactid: BIGINT
       description: VARCHAR
       storetype_ext: INTEGER
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___operation: INTEGER
       gwcbi___lsn: BIGINT
       gwcbi___tx_id: BIGINT
       gwcbi___payload_ts_ms: BIGINT
@@ -253,9 +253,6 @@ schemas:
   records:
   - record: root
     columns:
-      id: BIGINT
-      gwcbi___seqval_hex: VARCHAR
-      gwcbi___operation: INTEGER
       publicid: VARCHAR
       producerstatus: INTEGER
       namedenorm: VARCHAR
@@ -266,6 +263,7 @@ schemas:
       isrenewalhandling_ext: BOOLEAN
       updatetime: BIGINT
       customersurvey_ext: BOOLEAN
+      id: BIGINT
       partstartdate_ext: BIGINT
       tier: INTEGER
       createuserid: BIGINT
@@ -297,6 +295,8 @@ schemas:
       cda_dateonly_ext: BIGINT
       parentorganization_ext: VARCHAR
       country_ext: INTEGER
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___operation: INTEGER
       gwcbi___lsn: BIGINT
       gwcbi___tx_id: BIGINT
       gwcbi___payload_ts_ms: BIGINT
@@ -306,13 +306,13 @@ schemas:
   records:
   - record: root
     columns:
-      id: BIGINT
-      gwcbi___seqval_hex: VARCHAR
-      gwcbi___operation: INTEGER
       foreignentityid: BIGINT
       publicid: VARCHAR
       beanversion: INTEGER
+      id: BIGINT
       ownerid: BIGINT
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___operation: INTEGER
       gwcbi___lsn: BIGINT
       gwcbi___tx_id: BIGINT
       gwcbi___payload_ts_ms: BIGINT
@@ -514,9 +514,6 @@ schemas:
   records:
   - record: root
     columns:
-      id: BIGINT
-      gwcbi___seqval_hex: VARCHAR
-      gwcbi___operation: INTEGER
       attention_ext: VARCHAR
       ob10ref_ext: VARCHAR
       publicid: VARCHAR
@@ -533,6 +530,7 @@ schemas:
       bankclrno_ext: VARCHAR
       accountno_ext: VARCHAR
       updatetime: BIGINT
+      id: BIGINT
       type_ext: INTEGER
       createuserid: BIGINT
       swiftcode_ext: VARCHAR
@@ -553,6 +551,8 @@ schemas:
       autoassociategrouping_sp: BOOLEAN
       aggregatespecificationfile_ext: BOOLEAN
       disburseautomatically_ext: BOOLEAN
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___operation: INTEGER
       gwcbi___lsn: BIGINT
       gwcbi___tx_id: BIGINT
       gwcbi___payload_ts_ms: BIGINT
@@ -779,9 +779,6 @@ schemas:
   records:
   - record: root
     columns:
-      id: BIGINT
-      gwcbi___seqval_hex: VARCHAR
-      gwcbi___operation: INTEGER
       loadcommandid: BIGINT
       publicid: VARCHAR
       createtime: BIGINT
@@ -793,6 +790,7 @@ schemas:
       verificationtype: VARCHAR
       country: INTEGER
       updatetime: BIGINT
+      id: BIGINT
       productcode: VARCHAR
       expirationdate: BIGINT
       createuserid: BIGINT
@@ -848,6 +846,8 @@ schemas:
       submissionbillingmethod: INTEGER
       accountpaymentmethod: INTEGER
       ismandatory: BOOLEAN
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___operation: INTEGER
       gwcbi___lsn: BIGINT
       gwcbi___tx_id: BIGINT
       gwcbi___payload_ts_ms: BIGINT
@@ -857,9 +857,6 @@ schemas:
   records:
   - record: root
     columns:
-      id: BIGINT
-      gwcbi___seqval_hex: VARCHAR
-      gwcbi___operation: INTEGER
       loadcommandid: BIGINT
       createuserid: BIGINT
       afbpartnerproduct: BIGINT
@@ -871,9 +868,12 @@ schemas:
       updateuserid: BIGINT
       updatetime: BIGINT
       coveragegroup: BIGINT
+      id: BIGINT
       claimhandlingfee: DECIMAL(38, 15)
       policylength: INTEGER
       maxpolicylength: INTEGER
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___operation: INTEGER
       gwcbi___lsn: BIGINT
       gwcbi___tx_id: BIGINT
       gwcbi___payload_ts_ms: BIGINT
@@ -883,9 +883,6 @@ schemas:
   records:
   - record: root
     columns:
-      id: BIGINT
-      gwcbi___seqval_hex: VARCHAR
-      gwcbi___operation: INTEGER
       loadcommandid: BIGINT
       createuserid: BIGINT
       organization: BIGINT
@@ -895,7 +892,10 @@ schemas:
       beanversion: INTEGER
       createtime: BIGINT
       retired: BIGINT
+      id: BIGINT
       updateuserid: BIGINT
+      gwcbi___seqval_hex: VARCHAR
+      gwcbi___operation: INTEGER
       gwcbi___lsn: BIGINT
       gwcbi___tx_id: BIGINT
       gwcbi___payload_ts_ms: BIGINT
